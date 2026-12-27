@@ -1,0 +1,261 @@
+/* =============================================================================
+ * SRW WoD — MÓDULO DE COMBATE, VERIFICACIÓN HISTÓRICA Y CATÁLOGOS GBA
+ * Contiene: estados de verificación, fuentes, discrepancias GBA vs PS2,
+ * etiquetas de armas, partes (Manual GBA), habilidades PP, Spirit Commands,
+ * armas W-Gauge y ataques combinados.
+ * ============================================================================= */
+(function (root) {
+  'use strict';
+  root.SRW_WOD = root.SRW_WOD || {};
+
+  // Etiquetas de armamento táctico
+  root.SRW_WOD.WEAPON_BADGES = {
+    M: { label: 'M', name: 'Melee (Cuerpo a Cuerpo)', cls: 'bg-rose-500/15 text-rose-300 border-rose-500/40' },
+    R: { label: 'R', name: 'Ranged (Disparo)', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/40' },
+    P: { label: 'P', name: 'Post-Movimiento', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' },
+    MAP: { label: 'MAP', name: 'Ataque de Área (Mapa)', cls: 'bg-red-500/20 text-red-300 border-red-500/50' },
+    COMB: { label: 'COMB', name: 'Ataque Combinado (GBA)', cls: 'bg-violet-500/15 text-violet-300 border-violet-500/40' },
+    B: { label: 'B', name: 'Barrier Piercing (Perfora Barreras)', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/40' }
+  };
+
+  // Estándares de rigor histórico
+  root.SRW_WOD.VERIFICATION_STATUS = {
+    Verified: {
+      label: 'Verified',
+      cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/50',
+      desc: 'Contrastado directamente con el Manual Oficial GBA o tabla directa del cartucho GBA.'
+    },
+    'Secondary Source': {
+      label: 'Secondary Source',
+      cls: 'bg-sky-500/15 text-sky-300 border-sky-400/50',
+      desc: 'Documentado en guías veteranas (Akurasu/GameFAQs GBA) o libros oficiales de la saga.'
+    },
+    Disputed: {
+      label: 'Disputed',
+      cls: 'bg-amber-500/15 text-amber-300 border-amber-500/50',
+      desc: 'Existen diferencias de localización (JP/USA GBA) o divergencias frente al remake PS2 OGs.'
+    },
+    Unverified: {
+      label: 'Unverified',
+      cls: 'bg-rose-500/15 text-rose-300 border-rose-500/50',
+      desc: 'Valores exactos pendientes de volcado directo desde ROM o guía verificada de GBA.'
+    }
+  };
+
+  // Registro maestro de fuentes documentales
+  root.SRW_WOD.SOURCES_REGISTRY = {
+    og1_manual: { id: 'og1_manual', name: 'SRW: Original Generation (GBA) Official Instruction Booklet (USA/EUR)', scope: 'GBA OG1' },
+    og1_gamefaqs_walk: { id: 'og1_gamefaqs_walk', name: 'GameFAQs — OG1 GBA Walkthrough & Battle Masteries (#32993 / #52617)', scope: 'GBA OG1' },
+    og1_gamefaqs_pilots: { id: 'og1_gamefaqs_pilots', name: 'GameFAQs — OG1 GBA Pilot & Spirit Guide (#20592)', scope: 'GBA OG1' },
+    og1_akurasu: { id: 'og1_akurasu', name: 'Akurasu Wiki — SRW OG (GBA) Secrets & Mechanics', scope: 'GBA OG1' },
+    og2_gamefaqs_walk: { id: 'og2_gamefaqs_walk', name: 'GameFAQs — OG2 GBA Walkthrough (#35278)', scope: 'GBA OG2' },
+    og2_gamefaqs_units: { id: 'og2_gamefaqs_units', name: 'GameFAQs — OG2 GBA Units & Weapons (#44601 / #41985)', scope: 'GBA OG2' },
+    og2_akurasu: { id: 'og2_akurasu', name: 'Akurasu Wiki — SRW OG2 (GBA) Secrets', scope: 'GBA OG2' },
+    ogs_perfect_file: { id: 'ogs_perfect_file', name: 'SRW OG Official Perfect File (Banpresto, 2007)', scope: 'Solo Lore/Medidas — NO usar para stats GBA' }
+  };
+
+  // Matriz de cobertura real esperada por entrega GBA
+  root.SRW_WOD.EXPECTED_COVERAGE = {
+    og1: { units: 36, pilots: 32, scenarios: 62, weapons: 65, parts: 35, secrets: 12, achievements: 20 },
+    og2: { units: 48, pilots: 44, scenarios: 43, weapons: 80, parts: 42, secrets: 22, achievements: 20 }
+  };
+
+  // Control estricto de discrepancias entre GBA (2002/2005) y PS2 OGs (2007)
+  root.SRW_WOD.VERSION_DISCREPANCIES = [
+    {
+      topic: 'Sistema de Combate (Individual GBA vs Twin PS2)',
+      gba: 'Unidades individuales con Support Attack / Support Defend (hasta 4 usos por turno según nivel).',
+      ps2: 'Introduce el Twin Battle System (parejas de unidades) y reequilibra daño, críticos y habilidades.',
+      status: 'Verified'
+    },
+    {
+      topic: 'Nomenclatura Localizada (Atlus/505 GBA vs JP)',
+      gba: 'Cybuster, Lune Zoldark, Sanger Zonvolt, Raidiese F. Branstein, Wildraubtier.',
+      ps2: 'Official Perfect File (JP) usa: Cybaster, Ryune Zoldark, Zengar Zonvolt, Rätsel.',
+      status: 'Disputed'
+    },
+    {
+      topic: 'Secretos de OG1 (Huckebein 008L / Gespenst Mk-II S)',
+      gba: 'En OG1 GBA el Gespenst Mk-II S (Ruta Ryusei) se obtiene destruyendo el R-GUN en Ep. 30; el 008L pide Ingram Nv. 32 + 20 kills (Ep. 29) o Viletta Nv. 23 (Ep. 19).',
+      ps2: 'En PS2 OGs se modificaron capítulos límite, requisitos de nivel y exclusiones entre unidades.',
+      status: 'Verified'
+    },
+    {
+      topic: 'Dimensiones de R-2 y Alteisen',
+      gba: 'Manual GBA: R-2 (18.2m / 80.4t), Alteisen (22.2m / 85.4t).',
+      ps2: 'Official Perfect File (2007): R-2 (19.1m / 50.2t), Alteisen (22.3m / 85.4t).',
+      status: 'Disputed'
+    },
+    {
+      topic: 'Modos Post-Game (OG1 vs OG2 GBA)',
+      gba: 'OG1 GBA posee 10 barras de mejora y Ep. 42 secreto (32+ BM). OG2 GBA introduce EX-Hard (sin mejoras/PP), Full Upgrade Bonus y Special Mode (15 barras).',
+      ps2: 'OGs (PS2) unifica OG1 y OG2 en un mismo disco y agrega OG2.5.',
+      status: 'Verified'
+    }
+  ];
+
+  // Enciclopedia de Combate (Partes, Habilidades PP, Spirit Commands, W-Gauge, Combos)
+  root.SRW_WOD.COMBAT_DB = {
+    parts: [
+      { id: 'booster', name: 'Booster', cat: 'Movilidad', effect: 'Movimiento +1.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'megabooster', name: 'Megabooster', cat: 'Movilidad', effect: 'Movimiento +2.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'thruster', name: 'Thruster', cat: 'Movilidad', effect: 'Movilidad +25.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
+      { id: 'bio-sensor', name: 'Bio Sensor', cat: 'Movilidad', effect: 'Movilidad +20.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'servo-motor', name: 'Servo Motor', cat: 'Movilidad', effect: 'Movilidad +5.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
+      { id: 'apogee-motor', name: 'Apogee Motor', cat: 'Movilidad', effect: 'Movimiento +1, Movilidad +5.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'tesla-drive', name: 'Tesla Drive', cat: 'Terreno', effect: 'Habilita vuelo; cambia rendimiento en Aire de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
+      { id: 'thruster-set', name: 'Thruster Set', cat: 'Terreno', effect: 'Cambia rendimiento en Espacio de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
+      { id: 'dustproof', name: 'Dustproof', cat: 'Terreno', effect: 'Cambia rendimiento en Tierra de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
+      { id: 'water-jet', name: 'Water Jet', cat: 'Terreno', effect: 'Cambia rendimiento en Agua de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
+      { id: 'radar-module', name: 'Radar Module', cat: 'Sensores', effect: 'Aumenta el rango de todas las armas en +1 (excepto MAP y Rango 1).', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'custom-hud', name: 'Custom Head-Up Display', cat: 'Sensores', effect: 'Precisión de todas las armas +30%.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
+      { id: 'multisensor', name: 'Multisensor', cat: 'Sensores', effect: 'Precisión de todas las armas +20%.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
+      { id: 'dual-sensor', name: 'Dual Sensor', cat: 'Sensores', effect: 'Precisión de todas las armas +10%.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
+      { id: 'chobham-armor', name: 'Chobham Armor', cat: 'Blindaje', effect: 'HP Máx +500, Armadura +100.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'hybrid-armor', name: 'Hybrid Armor', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +150.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'orichalconium', name: 'Orichalconium', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +200.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
+      { id: 'zo-armor', name: 'Z.O. Armor', cat: 'Blindaje', effect: 'HP Máx +1500, Armadura +250.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
+      { id: 'generator', name: 'Generator', cat: 'Energía', effect: 'EN Máx +50.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'large-generator', name: 'Large Generator', cat: 'Energía', effect: 'EN Máx +100.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'solar-panel', name: 'Solar Panel', cat: 'Energía', effect: 'Restaura 10% del EN máximo al inicio de cada turno.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'beam-coat', name: 'Beam Coat', cat: 'Barreras', effect: 'Añade la habilidad especial Beam Coat (reduce daño de armas de haz).', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'ab-field', name: 'AB Field', cat: 'Barreras', effect: 'Añade la habilidad especial AB Field (barrera anti-haz avanzada).', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
+      { id: 'g-wall', name: 'G Wall', cat: 'Barreras', effect: 'Añade la habilidad especial G Wall (barrera gravitatoria).', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
+      { id: 'cartridge', name: 'Cartridge', cat: 'Consumible', effect: 'Restaura toda la munición de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'fuel-tank', name: 'Fuel Tank', cat: 'Consumible', effect: 'Restaura todo el EN de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'repair-kit', name: 'Repair Kit', cat: 'Consumible', effect: 'Restaura todo el HP de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'sp-drink', name: 'SP Drink', cat: 'Consumible', effect: 'Restaura 50 Spirit Points (SP) del piloto. Consumible.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
+      { id: 'emblem', name: 'Emblem', cat: 'Moral', effect: 'Moral (Will) inicial +5 al desplegarse.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
+      { id: 'medal', name: 'Medal', cat: 'Moral', effect: 'Moral (Will) inicial +10 al desplegarse.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
+      { id: 'heros-mark', name: "Hero's Mark", cat: 'Élite (Secreta)', effect: 'Armadura +200, Movilidad +25, Precisión +25 (Secreta Ep. 34 en OG1 GBA).', status: 'Secondary Source', source: 'Akurasu OG1 / GameFAQs #52617', games: ['og1', 'og2'] },
+      { id: 'steel-soul', name: 'Steel Soul', cat: 'Élite (Secreta)', effect: 'Armadura +250, Movilidad +30, Precisión +30 (Secreta Ep. 37 en OG1 GBA).', status: 'Secondary Source', source: 'Akurasu OG1 / GameFAQs #52617', games: ['og1', 'og2'] }
+    ],
+
+    skills: [
+      { id: 'support', name: 'Support', type: 'Nivel (+1)', learnable: true, effect: 'Permite Apoyo Ofensivo o Defensivo a aliados adyacentes (hasta 4 veces/turno según nivel).', status: 'Verified', source: 'Manual GBA p.36' },
+      { id: 'prevail', name: 'Prevail', type: 'Nivel (+1)', learnable: true, effect: 'Al bajar el HP, aumenta EVD, HIT, Crítico y Armadura.', status: 'Verified', source: 'Manual GBA p.36' },
+      { id: 'counter', name: 'Counter', type: 'Nivel (+1)', learnable: true, effect: 'Permite golpear primero al recibir un ataque enemigo.', status: 'Verified', source: 'Manual GBA p.36' },
+      { id: 'in-fight', name: 'In-Fight', type: 'Nivel (+1)', learnable: true, effect: 'Incrementa el movimiento y el daño con armas Melee (cuerpo a cuerpo).', status: 'Verified', source: 'Manual GBA p.36' },
+      { id: 'gunfight', name: 'Gunfight', type: 'Nivel (+1)', learnable: true, effect: 'Incrementa el rango y el daño con armas Ranged (disparo).', status: 'Verified', source: 'Manual GBA p.36' },
+      { id: 'sp-up', name: 'SP Up', type: 'Nivel (+1)', learnable: true, effect: 'Aumenta los Spirit Points (SP) máximos del piloto.', status: 'Verified', source: 'Manual GBA p.36' },
+      { id: 'lucky', name: 'Lucky', type: 'Pasiva', learnable: false, effect: 'Activación aleatoria: eleva HIT, EVD y Crítico al 100% en ese combate.', status: 'Verified', source: 'Manual GBA p.36' },
+      { id: 'sp-regenerate', name: 'SP Regenerate', type: 'Pasiva', learnable: true, effect: 'Restaura 10 Spirit Points (SP) al inicio de cada turno aliado.', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'mental', name: 'Mental', type: 'Pasiva', learnable: true, effect: 'Reduce el coste de SP de los Spirit Commands (80% del coste base).', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'hit-away', name: 'Hit & Away', type: 'Pasiva', learnable: true, effect: 'Si atacas sin haberte movido primero, permite desplazarte después de atacar.', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'genius', name: 'Genius', type: 'Pasiva', learnable: false, effect: 'Aumenta permanentemente HIT, Crítico y EVD.', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'fortune', name: 'Fortune', type: 'Pasiva', learnable: false, effect: 'Obtiene más dinero al derrotar enemigos.', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'attacker', name: 'Attacker', type: 'Pasiva', learnable: true, effect: 'Aumenta el poder ofensivo (+20%) cuando la Moral (Will) supera 130.', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'expert', name: 'Expert', type: 'Pasiva', learnable: true, effect: 'Reduce el consumo de EN de las armas en un 30%.', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'telekinesis', name: 'Telekinesis', type: 'Nivel', learnable: false, effect: 'Aumenta HIT y EVD según nivel y habilita armas T-Link.', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'command', name: 'Command', type: 'Nivel (+1)', learnable: true, effect: 'Aumenta HIT y EVD de aliados cercanos según nivel de mando.', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'revenge', name: 'Revenge', type: 'Pasiva', learnable: true, effect: 'Aumenta en +20% el daño infligido en contraataques.', status: 'Verified', source: 'Manual GBA p.37' },
+      { id: 'prophesy', name: 'Prophesy', type: 'Pasiva', learnable: false, effect: 'Aumenta EVD cuando la Moral supera 130 (solo en contraataques).', status: 'Verified', source: 'Manual GBA p.37' }
+    ],
+
+    spirits: [
+      { name: 'Valor', effect: 'Duplica el daño infligido en el próximo ataque.', cat: 'Ofensivo', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Daunt', effect: 'Reduce la Moral (Will) del objetivo en 10.', cat: 'Debuff', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Mercy', effect: 'Deja el HP enemigo en 10 si la Maniobra (Man) del piloto es mayor.', cat: 'Táctico', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Snipe', effect: 'Aumenta el rango de armas en +2 (excepto MAP y Rango 1).', cat: 'Ofensivo', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Alert', effect: 'Esquiva completamente el próximo ataque recibido.', cat: 'Defensivo', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Gain', effect: 'Duplica la EXP obtenida en el siguiente combate.', cat: 'Progreso', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Cheer', effect: 'Duplica la EXP obtenida por un aliado en su siguiente combate.', cat: 'Soporte', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Luck', effect: 'Duplica el dinero obtenido en el siguiente combate.', cat: 'Progreso', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Bless', effect: 'Duplica el dinero obtenido por un aliado en su siguiente combate.', cat: 'Soporte', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Focus', effect: 'Aumenta Precisión y Evasión en +30% por 1 turno.', cat: 'Táctico', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Strike', effect: 'Precisión al 100% durante 1 turno; anula Double Image.', cat: 'Ofensivo', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Attune', effect: 'Otorga Precisión al 100% a un aliado por 1 turno.', cat: 'Soporte', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Sense', effect: 'Combina los efectos de Strike y Alert.', cat: 'Táctico', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Guard', effect: 'Reduce el daño recibido a 1/4 durante 1 turno.', cat: 'Defensivo', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Accel', effect: 'Aumenta el Movimiento en +3.', cat: 'Movilidad', status: 'Verified', source: 'Manual GBA p.54' },
+      { name: 'Zeal', effect: 'Concede 1 acción adicional en el turno.', cat: 'Ofensivo', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Vigor', effect: 'Restaura el 30% del HP máximo propio.', cat: 'Curación', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Guts', effect: 'Restaura el 100% del HP propio.', cat: 'Curación', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Spirit', effect: 'Aumenta la Moral (Will) propia en +10.', cat: 'Moral', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Drive', effect: 'Aumenta la Moral (Will) propia en +30.', cat: 'Moral', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Trust', effect: 'Restaura 2000 HP a un aliado.', cat: 'Soporte', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Faith', effect: 'Restaura el 100% del HP de un aliado.', cat: 'Soporte', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Renew', effect: 'Restaura al máximo la munición y el EN de un aliado sin bajar Moral.', cat: 'Soporte', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Enable', effect: 'Permite que un aliado que ya actuó pueda actuar de nuevo.', cat: 'Soporte', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Scan', effect: 'Revela los datos y estado de una unidad enemiga.', cat: 'Táctico', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Rouse', effect: 'Aumenta la Moral (Will) de un aliado adyacente en +10.', cat: 'Soporte', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Hope', effect: 'Restaura 50 SP a un piloto aliado.', cat: 'Soporte', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Assail', effect: 'Permite usar cualquier arma (excepto MAP) tras moverse.', cat: 'Ofensivo', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Fury', effect: 'Anula habilidades defensivas y Support Defend enemigos.', cat: 'Ofensivo', status: 'Verified', source: 'Manual GBA p.55' },
+      { name: 'Love', effect: 'Activa múltiples comandos combinados (Accel, Strike, Alert, Valor, Spirit).', cat: 'Ofensivo', status: 'Verified', source: 'Manual GBA p.55' }
+    ],
+
+    specialWeaponEffects: [
+      { name: 'Energy Taker', effect: 'Reduce el EN enemigo en un 25%.', status: 'Verified', source: 'Manual GBA p.41' },
+      { name: 'Energy Drain', effect: 'Drena un 30% del EN enemigo y lo suma al EN del usuario.', status: 'Verified', source: 'Manual GBA p.41' },
+      { name: 'Spirit Taker', effect: 'Reduce la Moral (Will) enemiga en 5 puntos (mínimo 50).', status: 'Verified', source: 'Manual GBA p.41' },
+      { name: 'Spirit Drain', effect: 'Drena 30 SP del enemigo y los suma al SP del usuario.', status: 'Verified', source: 'Manual GBA p.41' },
+      { name: 'Spider Net', effect: 'Reduce la Movilidad enemiga a la mitad.', status: 'Verified', source: 'Manual GBA p.41' },
+      { name: 'Armor Breaker', effect: 'Reduce la Armadura enemiga a la mitad por 1 turno (clave contra jefes).', status: 'Verified', source: 'Manual GBA p.41' },
+      { name: 'Chaff Grenade', effect: 'Reduce la tasa de acierto (Hit) enemiga a la mitad.', status: 'Verified', source: 'Manual GBA p.41' },
+      { name: 'Jam Grenade', effect: 'Reduce el daño infligido por el enemigo a la mitad.', status: 'Verified', source: 'Manual GBA p.41' }
+    ],
+
+    wGaugeWeapons: [
+      { id: 'wg-plasma-cutter', name: 'Plasma Cutter', tags: ['M', 'P'], wSize: 20, atk: 2300, range: '1', hit: '+50', crit: '+30', cost: '0', will: '-', secret: false, status: 'Verified', source: 'Manual GBA p.46', games: ['og1', 'og2'] },
+      { id: 'wg-m95-mg', name: 'M95 Machine Gun', tags: ['R', 'P'], wSize: 15, atk: 2100, range: '1-3', hit: '+40', crit: '+10', cost: '10 Bal', will: '-', secret: false, status: 'Verified', source: 'Manual GBA p.18/46', games: ['og1', 'og2'] },
+      { id: 'wg-split-missile', name: 'Split Missile', tags: ['R'], wSize: 25, atk: 1900, range: '1-5', hit: '+45', crit: '+10', cost: '6 Bal', will: '-', secret: false, status: 'Verified', source: 'Manual GBA p.18/46', games: ['og1', 'og2'] },
+      { id: 'wg-armor-breaker', name: 'Armor Breaker', tags: ['R', 'P'], wSize: 30, atk: 1800, range: '1-4', hit: '+30', crit: '+0', cost: '3 Bal', will: '-', secret: false, status: 'Secondary Source', source: 'Manual GBA p.41', games: ['og1', 'og2'] },
+      { id: 'wg-chakram', name: 'Chakram Shooter', tags: ['M', 'P'], wSize: 30, atk: 3200, range: '1-3', hit: '+35', crit: '+25', cost: '15 EN', will: '105', secret: false, status: 'Secondary Source', source: 'GameFAQs OG1 #32993', games: ['og1', 'og2'] },
+      { id: 'wg-boost-hammer', name: 'Boost Hammer', tags: ['M', 'P', 'B'], wSize: 40, atk: 3400, range: '1', hit: '+15', crit: '+25', cost: '20 EN', will: '110', secret: true, status: 'Secondary Source', source: 'Akurasu OG1/OG2 Secrets', games: ['og1', 'og2'] },
+      { id: 'wg-shishioh-blade', name: 'Shishioh Blade', tags: ['M', 'P', 'B'], wSize: 45, atk: 4000, range: '1', hit: '+40', crit: '+40', cost: '10 EN', will: '115', secret: true, status: 'Secondary Source', source: 'Akurasu OG1/OG2 Secrets', games: ['og1', 'og2'] },
+      { id: 'wg-graviton-launcher', name: 'Graviton Launcher', tags: ['R', 'MAP'], wSize: 60, atk: 3600, range: '1-5', hit: '+20', crit: '+10', cost: '45 EN', will: '120', secret: true, status: 'Secondary Source', source: 'Akurasu OG1/OG2 Secrets', games: ['og1', 'og2'] },
+      { id: 'wg-photon-rifle', name: 'Photon Rifle', tags: ['R'], wSize: 35, atk: 3100, range: '2-6', hit: '+25', crit: '+15', cost: '20 EN', will: '-', secret: false, status: 'Unverified', source: 'Pendiente volcado GBA', games: ['og1', 'og2'] },
+      { id: 'wg-g-impact-stake', name: 'G-Impact Stake', tags: ['M', 'P', 'B'], wSize: 50, atk: 4300, range: '1', hit: '+25', crit: '+35', cost: '4 Bal', will: '120', secret: true, status: 'Secondary Source', source: 'Akurasu OG2 Secrets', games: ['og2'] }
+    ],
+
+    combinedAttacks: {
+      og1: [
+        {
+          id: 'ca-og1-rampage', name: 'Rampage Ghost', atk: 5400, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '50 EN', will: '135',
+          participants: [{ unitId: 'alteisen', pilotId: 'kyosuke' }, { unitId: 'weissritter', pilotId: 'excellen' }],
+          req: 'Alteisen y Weissritter adyacentes con Moral >= 135 y 50 EN disponibles.',
+          desc: 'Fuego de supresión del Weissritter seguido del impacto perforante a quemarropa del Alteisen.',
+          status: 'Secondary Source', source: 'GameFAQs OG1 #32993'
+        },
+        {
+          id: 'ca-og1-htb', name: 'HTB Cannon (Hyper Tronium Buster Cannon)', atk: 6500, range: '2-7', tags: ['R', 'COMB', 'B'], cost: '100 EN (SRX) / 80 EN (R-GUN)', will: '140',
+          participants: [{ unitId: 'srx', pilotId: 'ryusei' }, { unitId: 'r-gun-powered', pilotId: 'viletta' }],
+          req: 'SRX formado y R-GUN Powered adyacentes con Moral >= 140.',
+          desc: 'R-GUN Powered entra en modo Metal Genocider y canaliza la descarga total del Motor Tronium del SRX.',
+          status: 'Secondary Source', source: 'GameFAQs OG1 #32993'
+        },
+        {
+          id: 'ca-og1-form-r', name: 'Formation R', atk: 4500, range: '1-4', tags: ['R', 'P', 'COMB'], cost: '35 EN', will: '120',
+          participants: [{ unitId: 'r-1', pilotId: 'ryusei' }, { unitId: 'r-2-powered', pilotId: 'rai' }, { unitId: 'r-3-powered', pilotId: 'aya' }],
+          req: 'R-1, R-2 Powered y R-3 Powered desplegados separados y adyacentes.',
+          desc: 'Ofensiva coordinada del trío Serie R previa a la combinación Variable Formation.',
+          status: 'Unverified', source: 'Pendiente verificación GBA OG1'
+        }
+      ],
+      og2: [
+        {
+          id: 'ca-og2-tatsumaki', name: 'Tatsumaki Zankantou', atk: 6800, range: '1-2', tags: ['M', 'P', 'COMB', 'B'], cost: '70 EN', will: '140',
+          participants: [{ unitId: 'dygenguar', pilotId: 'sanger' }],
+          req: 'Dygenguar y Aussenseiter (Rätsel) adyacentes tras el Ep. 28 con Moral >= 140.',
+          desc: 'Aussenseiter adopta Pferd Mode y Dygenguar cabalga a velocidad supersónica para ejecutar el corte definitivo.',
+          status: 'Secondary Source', source: 'GameFAQs OG2 #44601'
+        },
+        {
+          id: 'ca-og2-twinbird', name: 'Twin Bird Strike', atk: 5300, range: '1-2', tags: ['M', 'P', 'COMB', 'B'], cost: '50 EN', will: '130',
+          participants: [{ unitId: 'wildwurger', pilotId: 'arado' }],
+          req: 'Wildwurger (High Mobility) y Wildfalken (Seolla) adyacentes con Moral >= 130.',
+          desc: 'Asalto combinado supersónico diseñado por el equipo de la Dra. Radom y Kirk Hamill.',
+          status: 'Secondary Source', source: 'Perfect File / GameFAQs OG2'
+        },
+        {
+          id: 'ca-og2-rampage', name: 'Rampage Ghost (OG2)', atk: 5800, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '50 EN', will: '130',
+          participants: [{ unitId: 'alteisen-riese', pilotId: 'kyosuke-og2' }],
+          req: 'Alteisen Riese y Rein Weissritter adyacentes con Moral >= 130.',
+          desc: 'Versión potenciada del asalto insignia del ATX Team con Revolving Bunker y Howling Launcher.',
+          status: 'Secondary Source', source: 'GameFAQs OG2 #44601'
+        }
+      ]
+    }
+  };
+})(window);

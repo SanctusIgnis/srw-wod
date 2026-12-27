@@ -1,0 +1,399 @@
+/* =============================================================================
+ * SRW WoD — MÓDULO DE INSPECCIÓN TÁCTICA DE ARMAMENTO Y REGISTRO DE MODELOS 3D
+ * Contiene:
+ *   1. WEAPON_HOTSPOTS: Coordenadas exactas (x%, y%) sobre el arte Real-Scale 1:1
+ *      y fichas técnicas/lore de cada componente o arma del mecha.
+ *   2. MODELS_3D_DB: Registro preparado para modelos locales (.glb en assets/models/)
+ *      y futuros embeds 3D de Sketchfab (Fase 2).
+ * ============================================================================= */
+(function (root) {
+  'use strict';
+  root.SRW_WOD = root.SRW_WOD || {};
+
+  // Registro verificado de modelos 3D (Fase 1: .glb locales | Fase 2: Sketchfab 3D API v3)
+  var SF_MODELS = {
+    dygenguar: { sketchfabId: '3fe0a222d0d54829871a301071655458', title: 'DGG-XAM1 Dygenguar', author: 'ryosenka', url: 'https://sketchfab.com/3d-models/3fe0a222d0d54829871a301071655458' },
+    rx78: { sketchfabId: '6ebacb522dfa4fa7be4d1115f80562a6', title: 'RX-78-2 Gundam', author: 'Li xiang', url: 'https://sketchfab.com/3d-models/6ebacb522dfa4fa7be4d1115f80562a6' },
+    zeta: { sketchfabId: 'c79a648bdd1b4ccfbf11f2dc5f836a66', title: 'MSZ-006 Zeta Gundam', author: 'cosmos28', url: 'https://sketchfab.com/3d-models/c79a648bdd1b4ccfbf11f2dc5f836a66' },
+    zz: { sketchfabId: 'eb4776fc1f3f45a19b19e3d31400bdff', title: 'MSZ-010 ZZ Gundam', author: 'Tigerar1', url: 'https://sketchfab.com/3d-models/eb4776fc1f3f45a19b19e3d31400bdff' },
+    nu: { sketchfabId: '85c329a2565043c58999afd43506c9a9', title: 'RX-93 Nu Gundam', author: 'Ryanwill679 / TrashCG', url: 'https://sketchfab.com/3d-models/85c329a2565043c58999afd43506c9a9' },
+    f91: { sketchfabId: '76de079c2d5e4c569884df89e6af63d1', title: 'F91 Gundam', author: 'JUSTGAME', url: 'https://sketchfab.com/3d-models/76de079c2d5e4c569884df89e6af63d1' },
+    sazabi: { sketchfabId: '0a36cb869d0e42c28af1a70378adecb1', title: 'MSN-04 Sazabi', author: 'Geug', url: 'https://sketchfab.com/3d-models/0a36cb869d0e42c28af1a70378adecb1' },
+    zeong: { sketchfabId: '7573a28d58284cb29d524186e9042a57', title: 'MSN-02 Zeong', author: 'One Year War Mod', url: 'https://sketchfab.com/3d-models/7573a28d58284cb29d524186e9042a57' },
+    psyco: { sketchfabId: 'bb79f5a8c4264027825162d01f820776', title: 'MRX-009 Psyco Gundam', author: 'krit yamsaso', url: 'https://sketchfab.com/3d-models/bb79f5a8c4264027825162d01f820776' },
+    whitebase: { sketchfabId: 'e85c9b83c1a846f9bbac5a3093221fa3', title: 'SCV-70 White Base (Weapons)', author: 'Adrian3D', url: 'https://sketchfab.com/3d-models/e85c9b83c1a846f9bbac5a3093221fa3' },
+    gp03: { sketchfabId: '24c70937b7df40efb20ab2238ea23453', title: 'RX-78 GP03D Gundam Dendrobium', author: 'One Year War Mod', url: 'https://sketchfab.com/3d-models/24c70937b7df40efb20ab2238ea23453' },
+    mazinger: { sketchfabId: '6f6c2cb0ff5343c6b378098185d09806', title: 'Mazinger Z', author: 'DrewsDigitalDesigns', url: 'https://sketchfab.com/3d-models/6f6c2cb0ff5343c6b378098185d09806' },
+    greatmazinger: { sketchfabId: '44521ba5d6504bbc8f1b308257af0b60', title: 'Great Mazinger', author: 'Facundo Vieyra', url: 'https://sketchfab.com/3d-models/44521ba5d6504bbc8f1b308257af0b60' },
+    getter1: { sketchfabId: 'c3d1743a99d54f9aa884c7550ad202c4', title: 'ES Getter Robo 1', author: 'Fat D', url: 'https://sketchfab.com/3d-models/c3d1743a99d54f9aa884c7550ad202c4' }
+  };
+
+  root.SRW_WOD.MODELS_3D_DB = {
+    // OG1 GBA (Modelado nativo en Blender 5.3 + Exportación GLB PBR)
+    'og1:unit:alteisen': {
+      glbUrl: './assets/models/alteisen.glb',
+      title: 'PTX-003C Alteisen — Pose de Ataque Revolving Stake',
+      author: 'SRW WoD Blender Studio',
+      hotspots3d: {
+        'heat-horn':       { pos: '0.06m 2.68m 0.62m',  normal: '0 0.4 0.9',   target: '0.04m 2.55m 0.40m',  orbit: '-24deg 72deg 2.3m' },
+        'square-claymore': { pos: '0.92m 2.12m 0.78m',  normal: '0.3 0 0.95',  target: '0.84m 2.10m 0.62m',  orbit: '32deg 78deg 2.3m' },
+        'revolving-stake': { pos: '-1.50m 1.98m 1.32m', normal: '-0.6 0 0.8',  target: '-1.32m 1.98m 1.05m', orbit: '-42deg 80deg 2.3m' },
+        'machine-cannon':  { pos: '1.25m 1.30m 0.22m',  normal: '0.8 0 0.6',   target: '1.15m 1.35m 0.14m',  orbit: '58deg 82deg 2.3m' },
+        'trump-card':      { pos: '-0.04m 2.09m 0.60m', normal: '0 0 1',       target: '-0.04m 2.05m 0.35m', orbit: '-14deg 80deg 2.8m' }
+      }
+    },
+    // OG2 GBA
+    'og2:unit:dygenguar': SF_MODELS.dygenguar,
+    // SRW 1 (GB)
+    'srw1:unit:rx-78-2': SF_MODELS.rx78,
+    'srw1:unit:zeta-gundam': SF_MODELS.zeta,
+    'srw1:unit:zz-gundam': SF_MODELS.zz,
+    'srw1:unit:nu-gundam': SF_MODELS.nu,
+    'srw1:unit:f91-gundam': SF_MODELS.f91,
+    'srw1:unit:sazabi': SF_MODELS.sazabi,
+    'srw1:unit:zeong': SF_MODELS.zeong,
+    'srw1:unit:mazinger-z': SF_MODELS.mazinger,
+    'srw1:unit:great-mazinger': SF_MODELS.greatmazinger,
+    'srw1:unit:getter-1': SF_MODELS.getter1,
+    // SRW 2 (NES)
+    'srw2:unit:rx-78-2-srw2': SF_MODELS.rx78,
+    'srw2:unit:zeta-srw2': SF_MODELS.zeta,
+    'srw2:unit:zz-srw2': SF_MODELS.zz,
+    'srw2:unit:nu-srw2': SF_MODELS.nu,
+    'srw2:unit:f91-srw2': SF_MODELS.f91,
+    'srw2:unit:psyco-gundam-srw2': SF_MODELS.psyco,
+    'srw2:unit:white-base-srw2': SF_MODELS.whitebase,
+    'srw2:unit:mazinger-z-srw2': SF_MODELS.mazinger,
+    'srw2:unit:great-mazinger-srw2': SF_MODELS.greatmazinger,
+    'srw2:unit:getter-1-srw2': SF_MODELS.getter1,
+    // SRW 3 (SNES)
+    'srw3:unit:gp03-dendrobium': SF_MODELS.gp03,
+    'srw3:unit:nu-srw3': SF_MODELS.nu,
+    'srw3:unit:zeta-srw3': SF_MODELS.zeta,
+    'srw3:unit:zz-srw3': SF_MODELS.zz,
+    'srw3:unit:f91-srw3': SF_MODELS.f91,
+    'srw3:unit:mazinger-z-srw3': SF_MODELS.mazinger,
+    'srw3:unit:great-mazinger-srw3': SF_MODELS.greatmazinger
+  };
+
+  // Hotspots calibrados sobre las siluetas 1:1 Oficial / Real-Scale de OG1 GBA
+  root.SRW_WOD.WEAPON_HOTSPOTS = {
+    'alteisen': [
+      {
+        id: 'heat-horn',
+        weaponMatch: 'Heat Horn',
+        partName: 'Heat Horn (Cuerno Térmico Frontal)',
+        x: 42, y: 14, zoom: 2.35,
+        zone: 'Cabeza / Sensor Principal',
+        engineering: 'Cuchilla de aleación de titanio montada sobre la frente del Alteisen. Al activarse alcanza temperaturas incandescentes para embestir blindajes enemigos a quemarropa tras una carga de propulsores.'
+      },
+      {
+        id: 'square-claymore',
+        weaponMatch: 'Square Claymore',
+        partName: 'Square Claymore (Baterías de Hombro)',
+        x: 68, y: 26, zoom: 2.15,
+        zone: 'Hombreras Blindadas',
+        engineering: 'Compuertas frontales en ambos hombros que liberan cientos de rodamientos metálicos de alta densidad a velocidad supersónica. Devastador a corta distancia contra objetivos masivos o formaciones cerradas.'
+      },
+      {
+        id: 'revolving-stake',
+        weaponMatch: 'Revolving Stake',
+        partName: 'Revolving Stake (Estaca Revólver)',
+        x: 19, y: 46, zoom: 2.35,
+        zone: 'Antebrazo Derecho',
+        engineering: 'El arma insignia de Kyosuke Nanbu: un ariete perforador de tungsteno impulsado por un tambor giratorio de 6 cartuchos explosivos. Diseñado para atravesar campos de energía y blindaje pesado de un solo golpe.'
+      },
+      {
+        id: 'machine-cannon',
+        weaponMatch: '3-Barrel Machine Cannon',
+        partName: '3-Barrel Machine Cannon',
+        x: 84, y: 49, zoom: 2.35,
+        zone: 'Antebrazo Izquierdo',
+        engineering: 'Cañón automático rotativo de triple cañón para fuego de supresión, interceptación de misiles y debilitamiento de enemigos mientras el Alteisen acorta distancia.'
+      },
+      {
+        id: 'trump-card',
+        weaponMatch: 'Trump Card',
+        partName: 'Asalto Total — Trump Card / Rampage Ghost',
+        x: 47, y: 36, zoom: 1.85,
+        zone: 'Núcleo Torácico y Propulsores',
+        engineering: 'Descarga sincronizada de todo el arsenal del Alteisen a máxima aceleración: ráfaga de Machine Cannon, detonación frontal de Square Claymore y remate perforante con Revolving Stake.'
+      }
+    ],
+
+    'cybuster': [
+      {
+        id: 'discutter',
+        weaponMatch: 'Discutter',
+        partName: 'Discutter (Espada Elemental)',
+        x: 16, y: 58, zoom: 2.25,
+        zone: 'Mano Derecha',
+        engineering: 'Espada forjada con tecnología alquímica de La Gias que canaliza energía pránica (Prana) de Masaki Andoh. Su filo vibra en resonancia con el viento elemental para tajar blindajes pesados.'
+      },
+      {
+        id: 'high-familiar',
+        weaponMatch: 'High Familiar',
+        partName: 'High Familiar (Familiares de Viento)',
+        x: 75, y: 25, zoom: 2.1,
+        zone: 'Alerones Dorsales',
+        engineering: 'Unidades remotas autónomas guiadas por los gatos familiares Kuro y Shiro, lanzadas desde los alerones plateados para ataques multidireccionales de largo alcance.'
+      },
+      {
+        id: 'cyflash',
+        weaponMatch: 'Cyflash',
+        partName: 'Cyflash (Descarga MAP Pránica)',
+        x: 44, y: 31, zoom: 2.2,
+        zone: 'Cristal Astral del Pecho',
+        engineering: 'Libera un pulso omnidireccional de energía astral desde el reactor elemental del pecho. Famoso en toda la saga por limpiar escuadrones enemigos enteros sin dañar aliados.'
+      },
+      {
+        id: 'akashic-buster',
+        weaponMatch: 'Akashic Buster',
+        partName: 'Akashic Buster (Cybird)',
+        x: 43, y: 19, zoom: 2.15,
+        zone: 'Cresta Aviar / Transformación',
+        engineering: 'Cybuster adopta su forma Cybird envuelto en un fénix de llamas astrales y dibuja un círculo mágico antes de embestir al objetivo a velocidad hipersónica.'
+      },
+      {
+        id: 'cosmo-nova',
+        weaponMatch: 'Cosmo Nova',
+        partName: 'Cosmo Nova (Técnica Definitiva)',
+        x: 45, y: 43, zoom: 2.0,
+        zone: 'Núcleo Elemental',
+        engineering: 'El ataque supremo del Señor Elemental del Viento: concentra energía estelar de La Gias en micro-supernovas que colapsan directamente sobre el objetivo.'
+      }
+    ],
+
+    'srx': [
+      {
+        id: 'dominion-eyes',
+        weaponMatch: 'Gaun Genocider',
+        partName: 'Dominion Eyes / Gaun Genocider',
+        x: 48, y: 15, zoom: 2.4,
+        zone: 'Visor Principal (Cabeza R-1)',
+        engineering: 'Visor esmeralda de alta sensibilidad psíquica que amplifica la telequinesis de Ryusei para disparar el rayo concentrado Gaun Genocider.'
+      },
+      {
+        id: 'r2-shoulders',
+        weaponMatch: 'Zol Orichalconium',
+        partName: 'Hombreras R-2 / Motor Tronium',
+        x: 28, y: 24, zoom: 2.1,
+        zone: 'Bloques de Hombro (R-2 Powered)',
+        engineering: 'Los módulos de R-2 Powered aportan blindaje Zol Orichalconium y el colosal Motor Tronium que alimenta la salida de potencia de 50 metros del SRX.'
+      },
+      {
+        id: 'hi-finger-launcher',
+        weaponMatch: 'Hi-Finger Launcher',
+        partName: 'Hi-Finger Launcher',
+        x: 19, y: 42, zoom: 2.25,
+        zone: 'Guanteletes Pesados',
+        engineering: 'Cañones de energía integrados en los dedos y antebrazos masivos del SRX, capaces de desatar descargas rápidas contra múltiples objetivos.'
+      },
+      {
+        id: 'telekinetic-wings',
+        weaponMatch: 'Telekinetic Missile',
+        partName: 'Alerones R-3 / Telekinetic Field',
+        x: 70, y: 18, zoom: 2.1,
+        zone: 'Mochila Dorsal (R-3 Powered)',
+        engineering: 'Los estabilizadores traseros derivados de R-3 Powered canalizan la barrera T-Link Field y guían proyectiles telequinéticos.'
+      },
+      {
+        id: 'tenjou-tenga',
+        weaponMatch: 'Tenjou Tenga',
+        partName: 'Núcleo Tronium — Tenjou Tenga Nendou Bakusai Ken',
+        x: 49, y: 31, zoom: 2.0,
+        zone: 'Pecho Central',
+        engineering: 'Sobrecarga conjunta de la energía psíquica de Ryusei, Rai y Aya a través del reactor Tronium para ejecutar el golpe definitivo del Proyecto SRX.'
+      }
+    ],
+
+    'weissritter': [
+      {
+        id: 'oxtongue',
+        weaponMatch: 'Oxtongue Launcher',
+        partName: 'Oxtongue Launcher (Modos B / E / W)',
+        x: 15, y: 42, zoom: 2.2,
+        zone: 'Brazo Derecho',
+        engineering: 'Rifle de francotirador híbrido capaz de disparar proyectiles sólidos perforantes (Modo B), haces de partículas de largo alcance (Modo E) o ráfaga combinada (Modo W).'
+      },
+      {
+        id: 'split-beam',
+        weaponMatch: 'Split Beam Cannon',
+        partName: 'Split Beam Cannon (Triple Cañón)',
+        x: 73, y: 47, zoom: 2.35,
+        zone: 'Antebrazo Izquierdo',
+        engineering: 'Emisor de haz de tres puntas optimizado para combate a media distancia y disparos precisos tras maniobras aéreas.'
+      },
+      {
+        id: 'tesla-wings',
+        weaponMatch: 'Plasma Cutter',
+        partName: 'Alas Tesla Drive',
+        x: 76, y: 24, zoom: 2.1,
+        zone: 'Propulsores Dorsales',
+        engineering: 'Sistema de vuelo atmosférico con aletas vectoriales que otorga al Weissritter agilidad aérea sobresaliente para cubrir al Alteisen.'
+      }
+    ],
+
+    'r-1': [
+      {
+        id: 't-link-head',
+        weaponMatch: 'T-Link Knuckle',
+        partName: 'Sistema T-Link (Unidad Craneal)',
+        x: 48, y: 16, zoom: 2.35,
+        zone: 'Cabeza / Interfaz Psíquica',
+        engineering: 'Amplificador neuro-telequinético que traduce las ondas mentales de Ryusei Date en precisión de combate y barreras de energía.'
+      },
+      {
+        id: 'g-revolver',
+        weaponMatch: 'G-Revolver',
+        partName: 'G-Revolver Doble',
+        x: 29, y: 48, zoom: 2.25,
+        zone: 'Funda de Cadera',
+        engineering: 'Pistolas revólver de gran calibre montadas en los faldones laterales para ataques rápidos tras movimiento (Post-Move).'
+      },
+      {
+        id: 'r-wing',
+        weaponMatch: 'Boosted Rifle',
+        partName: 'Alerones R-Wing / Transformación',
+        x: 68, y: 18, zoom: 2.1,
+        zone: 'Módulo Dorsal',
+        engineering: 'Módulo aerodinámico que permite al R-1 transformarse en el caza de alta velocidad R-Wing o acoplarse como torso y cabeza del SRX.'
+      }
+    ],
+
+    'grungust': [
+      {
+        id: 'final-beam',
+        weaponMatch: 'Final Beam',
+        partName: 'Cristal Estelar — Final Beam',
+        x: 42, y: 29, zoom: 2.25,
+        zone: 'Emblema Torácico',
+        engineering: 'Emisor de plasma de altísima potencia integrado en la estrella dorada del pecho; derrite acorazados enemigos en una sola línea de fuego.'
+      },
+      {
+        id: 'turbine-shoulders',
+        weaponMatch: 'Spiral Attack',
+        partName: 'Turbinas de Hombro (Wing Gust / Gust Lander)',
+        x: 70, y: 18, zoom: 2.15,
+        zone: 'Hombreras Turbina',
+        engineering: 'Propulsores masivos que permiten al Grungust transformarse en el caza Wing Gust y en el tanque pesado Gust Lander.'
+      },
+      {
+        id: 'boost-knuckle',
+        weaponMatch: 'Boost Knuckle',
+        partName: 'Boost Knuckle / Keito Raikoken',
+        x: 67, y: 42, zoom: 2.2,
+        zone: 'Antebrazos Reforzados',
+        engineering: 'Puños propulsados por cohetes que también empuñan la gigantesca espada Keito Raikoken (Espada de la Calamidad) en su técnica definitiva.'
+      }
+    ],
+
+    'r-2-powered': [
+      {
+        id: 'hi-zol',
+        weaponMatch: 'Hi-Zol Launcher',
+        partName: 'Twin Hi-Zol Launcher (5 Cañones)',
+        x: 45, y: 16, zoom: 2.2,
+        zone: 'Hombros Superiores (Plus Parts)',
+        engineering: 'Batería doble de cañones de partículas de cinco tubos acoplada sobre los hombros, alimentada directamente por el Motor Tronium.'
+      },
+      {
+        id: 'plus-shield',
+        weaponMatch: 'Magna Beam Rifle',
+        partName: 'Blindaje Plus Parts / Escudo Izquierdo',
+        x: 78, y: 45, zoom: 2.15,
+        zone: 'Brazo Izquierdo',
+        engineering: 'Escudo pesado Zol Orichalconium que absorbe fuego concentrado mientras Rai ejecuta fuego de artillería de precisión.'
+      },
+      {
+        id: 'tronium-chest',
+        weaponMatch: 'Tronium',
+        partName: 'Reactor Tronium Central',
+        x: 48, y: 36, zoom: 2.25,
+        zone: 'Torso Acorazado',
+        engineering: 'El corazón energético del equipo SRX; provee energía casi inagotable para armas pesadas y la combinación Variable Formation.'
+      }
+    ],
+
+    'r-3-powered': [
+      {
+        id: 'strike-shield',
+        weaponMatch: 'Strike Shield',
+        partName: 'Strike Shields (4 Módulos T-Link)',
+        x: 65, y: 15, zoom: 2.2,
+        zone: 'Batería Superior',
+        engineering: 'Cuatro escudos telequinéticos dirigidos por la mente de Aya Kobayashi; rodean objetivos a distancia y proyectan escudos defensivos.'
+      },
+      {
+        id: 'telekinetic-laser',
+        weaponMatch: 'Telekinetic Laser',
+        partName: 'Telekinetic Laser Cannon',
+        x: 72, y: 51, zoom: 2.2,
+        zone: 'Cañón Principal',
+        engineering: 'Cañón láser de largo alcance sincronizado con ondas telequinéticas para perforar barreras desde la retaguardia.'
+      },
+      {
+        id: 'plus-pods',
+        weaponMatch: 'Telekinetic Missile',
+        partName: 'Pods Plus Parts (Estabilizadores)',
+        x: 24, y: 28, zoom: 2.15,
+        zone: 'Módulo Trasero',
+        engineering: 'Propulsores masivos de vuelo espacial que conforman las piernas y mochila del SRX al combinarse.'
+      }
+    ],
+
+    'granzon': [
+      {
+        id: 'gravitron-cannon',
+        weaponMatch: 'Gravitron Cannon',
+        partName: 'Núcleo Gravitatorio — Gravitron Cannon',
+        x: 45, y: 29, zoom: 2.3,
+        zone: 'Reactor Central del Pecho',
+        engineering: 'Generador de ondas gravitatorias extremas capaz de aplastar ejércitos enteros en área (MAP) distorsionando el espacio-tiempo.'
+      },
+      {
+        id: 'black-hole-cluster',
+        weaponMatch: 'Black Hole Cluster',
+        partName: 'Emisores de Singularidad — Black Hole Cluster',
+        x: 73, y: 41, zoom: 2.25,
+        zone: 'Orbes de Antebrazo',
+        engineering: 'Los orbes anaranjados de sus antebrazos proyectan micro-agujeros negros artificiales que engullen y desintegran el objetivo.'
+      },
+      {
+        id: 'distortion-field',
+        weaponMatch: 'Worm Smasher',
+        partName: 'Generadores de Distortion Field',
+        x: 22, y: 20, zoom: 2.15,
+        zone: 'Hombreras Cornudas',
+        engineering: 'Curvan el espacio alrededor del Granzon para reducir drásticamente cualquier impacto físico o de energía enemigo.'
+      }
+    ],
+
+    'valsione': [
+      {
+        id: 'psychoblaster',
+        weaponMatch: 'Psychoblaster',
+        partName: 'Cristal Frontal — Psychoblaster (MAP)',
+        x: 45, y: 24, zoom: 2.3,
+        zone: 'Tiara y Núcleo Torácico',
+        engineering: 'Amplificador psiónico diseñado por Bian Zoldark que emite ondas destructivas en área alrededor del Valsione sin dañar aliados.'
+      },
+      {
+        id: 'cross-smasher',
+        weaponMatch: 'Cross Smasher',
+        partName: 'Alerones de Energía — Cross Smasher',
+        x: 78, y: 37, zoom: 2.15,
+        zone: 'Alerones Dorsales',
+        engineering: 'Estabilizadores de alta movilidad que canalizan haces cruzados de plasma de alta velocidad.'
+      },
+      {
+        id: 'divine-arm',
+        weaponMatch: 'Divine Arm',
+        partName: 'Sistema de Combate — Divine Arm',
+        x: 24, y: 45, zoom: 2.25,
+        zone: 'Antebrazos',
+        engineering: 'Espada de partículas de combate cercano manejada con la agilidad humanoide extrema del Valsione.'
+      }
+    ]
+  };
+})(window);

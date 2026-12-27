@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRW WoD — Enciclopedia Táctica y Museo de Coleccionismo de Super Robot Wars</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Visor 3D interactivo (.glb / glTF PBR) -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+  <!-- Tipografía Militar y Técnica: Rajdhani, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Rajdhani', 'Inter', 'system-ui', 'sans-serif'],
+              body: ['Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace']
+            },
+            colors: {
+              hangar: {
+                bg: '#090d14',
+                panel: '#111827',
+                card: '#161f30',
+                border: '#24324a',
+                cyan: '#38bdf8',
+                amber: '#f59e0b',
+                emerald: '#10b981',
+                crimson: '#ef4444',
+                violet: '#a855f7'
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background-color: #090d14;
+      color: #f1f5f9;
+      font-family: 'Rajdhani', 'Inter', system-ui, sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Grilla de hangar militar */
+    .bg-hangar-grid {
+      background-color: #090d14;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Fondos de inspección de sprites en Hangar Bay y Media DB */
+    .bg-radar-bay {
+      background-color: #070b12;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 65%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 20px 20px, 20px 20px;
+    }
+    .bay-bg-dark { background-color: #05080f; }
+    .bay-bg-checker {
+      background-color: #111827;
+      background-image:
+        linear-gradient(45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(-45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1e293b 75%),
+        linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    /* Cinta diagonal de expedientes técnicos */
+    .dossier-header-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(56, 189, 248, 0.08),
+        rgba(56, 189, 248, 0.08) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    /* Preservación estricta de pixel art GBA */
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Super Robot Spirits (Opción 3 — Portal Oficial Anime AAA) */
+    .slash-panel-right {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    @media (min-width: 1024px) {
+      .slash-panel-right {
+        clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+      }
+    }
+    .slash-cutin {
+      clip-path: polygon(2.5% 0, 100% 0, 97.5% 100%, 0 100%);
+    }
+    .slash-pill {
+      transform: skewX(-12deg);
+    }
+    .slash-pill-inner {
+      transform: skewX(12deg);
+    }
+    .spirits-hero-stage {
+      background:
+        radial-gradient(circle at 78% 35%, rgba(204, 0, 60, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 22% 85%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+        linear-gradient(125deg, #070a12 0%, #0e1424 52%, #090d18 100%);
+    }
+    .spirits-katakana {
+      font-family: 'Rajdhani', 'Inter', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.045);
+      user-select: none;
+      pointer-events: none;
+    }
+    .museum-gold-stage {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(240, 200, 79, 0.15) 0%, transparent 50%),
+        linear-gradient(135deg, #131826 0%, #0b0f1a 100%);
+    }
+    .mecha-card-hover {
+      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .mecha-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(204, 0, 60, 0.35);
+    }
+    .mecha-card-hover:hover img {
+      transform: scale(1.06);
+    }
+    .mecha-card-hover img {
+      transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* Ecualizador animado del reproductor táctico BGM */
+    @keyframes bgmEq {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .bgm-eq-bar {
+      width: 3px;
+      height: 12px;
+      border-radius: 1px;
+      transform-origin: bottom;
+      animation: bgmEq 0.75s ease-in-out infinite;
+    }
+
+    /* Hotspots tácticos interactivos de inspección de armas */
+    @keyframes hotspotPulse {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+      70% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+    }
+    .weapon-hotspot-ring {
+      animation: hotspotPulse 2s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 55%, rgba(56, 189, 248, 0.14) 0%, #070b14 70%);
+      --poster-color: transparent;
+    }
+
+    /* Scrollbar táctico */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #090d14; }
+    ::-webkit-scrollbar-thumb { background: #24324a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+    input[type="range"] { accent-color: #f59e0b; }
+  </style>
+</head>
+<body class="bg-hangar-grid text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Overlay móvil para sidebar -->
+  <div id="mobile-overlay" class="fixed inset-0 bg-black/75 z-40 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- =================================================================== -->
+    <!-- BARRA LATERAL PERSISTENTE + SELECTOR OG1 / OG2                      -->
+    <!-- =================================================================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen bg-hangar-panel border-r border-hangar-border flex flex-col overflow-x-hidden transform -translate-x-full lg:translate-x-0 transition-all duration-200 ease-in-out shrink-0 w-64">
+      <div class="h-14 px-3.5 border-b border-hangar-border flex items-center justify-between gap-2">
+        <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0">
+          <div id="brand-badge" class="w-8 h-8 rounded bg-sky-500/15 border border-sky-400/50 flex items-center justify-center font-mono font-bold text-xs text-sky-400 shrink-0 group-hover:bg-sky-500/25 transition">
+            OG1
+          </div>
+          <div class="sidebar-label truncate">
+            <div class="text-base font-bold tracking-wider text-slate-100 leading-none group-hover:text-sky-400 transition">SRW WoD</div>
+            <div class="text-[10px] font-mono text-sky-400/80 uppercase tracking-widest mt-0.5">TACTICAL ARCHIVE</div>
+          </div>
+        </button>
+        <button onclick="toggleDesktopCollapse()" class="hidden lg:flex p-1.5 rounded text-slate-400 hover:text-sky-400 hover:bg-hangar-card transition" title="Colapsar / Expandir menú">
+          <svg id="collapse-icon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+        </button>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded text-slate-400 hover:text-white hover:bg-hangar-card" aria-label="Cerrar menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Archivo Global Independiente (Toda la Saga SRW) -->
+      <div class="p-2 bg-[#0b101b] border-b border-hangar-border space-y-1">
+        <div class="sidebar-label text-[10px] font-mono text-amber-400/90 uppercase tracking-wider px-1">ARCHIVO GLOBAL // SAGA SRW</div>
+        <button id="nav-global-collection" onclick="navigate('collection')" title="Museo / Colección (Toda la Saga)" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded border text-left transition text-amber-200 border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20">
+          <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span class="sidebar-label text-xs font-mono font-bold truncate">Museo / Colección</span>
+        </button>
+      </div>
+
+      <!-- Selector escalable de juego activo -->
+      <div class="sidebar-label p-2.5 bg-[#0b101b] border-b border-hangar-border space-y-1.5">
+        <div class="text-[10px] font-mono text-slate-500 uppercase tracking-wider px-1">ENCICLOPEDIA ACTIVA</div>
+        <select id="game-switcher" onchange="switchGame(this.value)" class="w-full bg-hangar-panel border border-hangar-border focus:border-sky-400 rounded px-2.5 py-2 font-mono text-xs font-bold text-slate-100 outline-none cursor-pointer transition"></select>
+        <div id="game-platform-meta" class="text-[10px] font-mono text-slate-400 px-1 truncate"></div>
+      </div>
+
+      <!-- Menú de navegación dinámico -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-2 space-y-1"></nav>
+
+      <!-- Telemetría rápida -->
+      <div class="sidebar-label p-3 border-t border-hangar-border bg-[#0b101b] text-[11px] font-mono text-slate-500 space-y-1">
+        <div class="flex items-center justify-between">
+          <span>MEDIA DB</span>
+          <span id="sidebar-asset-count" class="text-sky-400">0/0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span>SECRETOS</span>
+          <span id="sidebar-secret-count" class="text-emerald-400">0/0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span>PLATINO</span>
+          <span id="sidebar-plat-count" class="text-amber-400">0/0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- ÁREA PRINCIPAL                                                      -->
+    <!-- =================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Barra superior cinética Super Robot Spirits + buscador global -->
+      <header class="sticky top-0 z-30 h-16 bg-[#080c16]/95 backdrop-blur-md border-b-2 border-[#CC003C]/80 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-1.5 rounded bg-hangar-card border border-hangar-border text-slate-300 hover:text-sky-400 transition" aria-label="Abrir menú">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div id="topbar-game-pills" class="hidden xl:flex items-center gap-1.5"></div>
+          <div id="breadcrumb" class="hidden sm:flex xl:hidden items-center gap-1.5 text-xs font-mono text-slate-400 truncate"></div>
+        </div>
+
+        <div class="flex items-center gap-3 flex-1 justify-end max-w-2xl">
+          <div class="relative flex-1 max-w-sm">
+            <div class="relative">
+              <svg class="w-4 h-4 text-sky-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input
+                id="global-search"
+                type="text"
+                autocomplete="off"
+                placeholder="Buscar mecha, piloto, JP, BGM..."
+                class="w-full bg-[#111827] border border-hangar-border focus:border-sky-400 rounded-sm px-9 py-1.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition"
+              />
+              <span id="search-kbd" class="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-slate-500 border border-hangar-border bg-hangar-card px-1.5 py-0.5 rounded pointer-events-none">/</span>
+              <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" aria-label="Limpiar búsqueda">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div id="search-results" class="hidden absolute left-0 right-0 mt-1.5 bg-[#0d1321] border border-sky-500/50 rounded shadow-2xl overflow-hidden z-50 max-h-96 overflow-y-auto"></div>
+          </div>
+
+          <button id="art-mode-toggle" onclick="toggleArtMode()" title="Alternar entre arte oficial y versión alterna Real-Scale" class="hidden sm:inline-flex items-center px-3 py-1.5 bg-[#131a2b] hover:border-sky-400 text-sky-300 border border-sky-400/50 slash-pill font-mono text-[11px] font-bold tracking-wider transition shrink-0">
+            <span class="slash-pill-inner">ARTE: OFICIAL</span>
+          </button>
+
+          <button onclick="navigate('collection')" class="hidden md:inline-flex items-center px-3.5 py-1.5 bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00] slash-pill font-mono text-xs font-bold tracking-wider transition shrink-0 shadow-lg shadow-amber-500/15">
+            <span class="slash-pill-inner flex items-center gap-1.5"><span>★</span><span>MUSEO 42</span></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Contenedor dinámico de vistas -->
+      <main id="app-content" class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
+        <div class="bg-hangar-panel border border-hangar-border rounded-lg p-8 text-center font-mono text-xs text-slate-400">
+          INICIALIZANDO TERMINAL TÁCTICA SRW WoD...
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal del Visor Media DB Pro (Zoom 1x-4x y Metadatos) -->
+  <div id="media-modal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4" onclick="if (event.target === this) closeMediaModal()">
+    <div id="media-modal-body" class="bg-hangar-panel border border-sky-500/50 rounded-lg max-w-4xl w-full p-5 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- Reproductor Táctico Persistente de BGM (SRW Sound Deck) -->
+  <div id="bgm-player-dock" class="fixed bottom-4 right-4 z-40 hidden w-80 sm:w-96 max-w-[calc(100vw-2rem)]"></div>
+
+  <!-- Toast de notificaciones (reemplaza alert()) -->
+  <div id="toast" class="fixed top-20 right-5 z-50 transform -translate-y-6 opacity-0 transition-all duration-200 pointer-events-none">
+    <div class="bg-hangar-panel border border-sky-400/60 text-slate-100 px-4 py-2.5 rounded shadow-xl flex items-center gap-2.5 text-sm font-mono">
+      <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+      <span id="toast-msg">OK</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- CARGA MODULAR DE DATOS Y MOTOR (Compatible con file:// y Vercel)    -->
+  <!-- =================================================================== -->
+  <script>
+    window.SRW_WOD = window.SRW_WOD || { GAMES_DB: {}, UNIT_RECOMMENDATIONS: {}, PILOT_RECOMMENDATIONS: {}, SECRETS_DB: {} };
+  </script>
+  <script src="./data-combat.js"></script>
+  <script src="./data-lore.js"></script>
+  <script src="./data-og1.js"></script>
+  <script src="./data-og2.js"></script>
+  <script src="./data-srw1.js"></script>
+  <script src="./data-srw2.js"></script>
+  <script src="./data-srw3.js"></script>
+  <script src="./data-collection.js"></script>
+  <script src="./assets/manifest.js"></script>
+  <script src="./data-inspect.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
