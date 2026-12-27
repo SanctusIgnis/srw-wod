@@ -97,38 +97,38 @@
   // Enciclopedia de Combate (Partes, Habilidades PP, Spirit Commands, W-Gauge, Combos)
   root.SRW_WOD.COMBAT_DB = {
     parts: [
-      { id: 'booster', name: 'Booster', cat: 'Movilidad', effect: 'Movimiento +1.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'megabooster', name: 'Megabooster', cat: 'Movilidad', effect: 'Movimiento +2.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'thruster', name: 'Thruster', cat: 'Movilidad', effect: 'Movilidad +25.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
-      { id: 'bio-sensor', name: 'Bio Sensor', cat: 'Movilidad', effect: 'Movilidad +20.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'servo-motor', name: 'Servo Motor', cat: 'Movilidad', effect: 'Movilidad +5.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
-      { id: 'apogee-motor', name: 'Apogee Motor', cat: 'Movilidad', effect: 'Movimiento +1, Movilidad +5.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'tesla-drive', name: 'Tesla Drive', cat: 'Terreno', effect: 'Habilita vuelo; cambia rendimiento en Aire de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
-      { id: 'thruster-set', name: 'Thruster Set', cat: 'Terreno', effect: 'Cambia rendimiento en Espacio de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
-      { id: 'dustproof', name: 'Dustproof', cat: 'Terreno', effect: 'Cambia rendimiento en Tierra de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
-      { id: 'water-jet', name: 'Water Jet', cat: 'Terreno', effect: 'Cambia rendimiento en Agua de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
-      { id: 'radar-module', name: 'Radar Module', cat: 'Sensores', effect: 'Aumenta el rango de todas las armas en +1 (excepto MAP y Rango 1).', status: 'Verified', source: 'Manual GBA p.56 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'custom-hud', name: 'Custom Head-Up Display', cat: 'Sensores', effect: 'Precisión de todas las armas +30%.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
-      { id: 'multisensor', name: 'Multisensor', cat: 'Sensores', effect: 'Precisión de todas las armas +20%.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2'] },
-      { id: 'dual-sensor', name: 'Dual Sensor', cat: 'Sensores', effect: 'Precisión de todas las armas +10%.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
-      { id: 'chobham-armor', name: 'Chobham Armor', cat: 'Blindaje', effect: 'HP Máx +500, Armadura +100.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'hybrid-armor', name: 'Hybrid Armor', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +150.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'orichalconium', name: 'Orichalconium', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +200.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
-      { id: 'zo-armor', name: 'Z.O. Armor', cat: 'Blindaje', effect: 'HP Máx +1500, Armadura +250.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
-      { id: 'generator', name: 'Generator', cat: 'Energía', effect: 'EN Máx +50.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'large-generator', name: 'Large Generator', cat: 'Energía', effect: 'EN Máx +100.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'solar-panel', name: 'Solar Panel', cat: 'Energía', effect: 'Restaura 10% del EN máximo al inicio de cada turno.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'beam-coat', name: 'Beam Coat', cat: 'Barreras', effect: 'Añade la habilidad especial Beam Coat (reduce daño de armas de haz).', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
+      { id: 'booster', name: 'Booster', cat: 'Movilidad', effect: 'Movimiento +1.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'megabooster', name: 'Megabooster', cat: 'Movilidad', effect: 'Movimiento +2.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'thruster', name: 'Thruster', cat: 'Movilidad', effect: 'Movilidad +25.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
+      { id: 'bio-sensor', name: 'Bio Sensor', cat: 'Movilidad', effect: 'Movilidad +20.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'servo-motor', name: 'Servo Motor', cat: 'Movilidad', effect: 'Movilidad +5.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
+      { id: 'apogee-motor', name: 'Apogee Motor', cat: 'Movilidad', effect: 'Movimiento +1, Movilidad +5.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'tesla-drive', name: 'Tesla Drive', cat: 'Terreno', effect: 'Habilita vuelo; cambia rendimiento en Aire de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56 / Minovsky Craft', games: ['og1', 'og2', 'srwex', 'srw4', 'srwa'] },
+      { id: 'thruster-set', name: 'Thruster Set', cat: 'Terreno', effect: 'Cambia rendimiento en Espacio de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
+      { id: 'dustproof', name: 'Dustproof', cat: 'Terreno', effect: 'Cambia rendimiento en Tierra de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
+      { id: 'water-jet', name: 'Water Jet', cat: 'Terreno', effect: 'Cambia rendimiento en Agua de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
+      { id: 'radar-module', name: 'Radar Module', cat: 'Sensores', effect: 'Aumenta el rango de todas las armas en +1 (excepto MAP y Rango 1).', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'custom-hud', name: 'Custom Head-Up Display', cat: 'Sensores', effect: 'Precisión de todas las armas +30%.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
+      { id: 'multisensor', name: 'Multisensor', cat: 'Sensores', effect: 'Precisión de todas las armas +20%.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srw4', 'srwa'] },
+      { id: 'dual-sensor', name: 'Dual Sensor', cat: 'Sensores', effect: 'Precisión de todas las armas +10%.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srw4', 'srwa'] },
+      { id: 'chobham-armor', name: 'Chobham Armor', cat: 'Blindaje', effect: 'HP Máx +500, Armadura +100.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'hybrid-armor', name: 'Hybrid Armor', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +150.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'orichalconium', name: 'Orichalconium', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +200.', status: 'Verified', source: 'Manual GBA p.57 / SRW 4-A', games: ['og1', 'og2', 'srw4', 'srwa'] },
+      { id: 'zo-armor', name: 'Z.O. Armor', cat: 'Blindaje', effect: 'HP Máx +1500, Armadura +250.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srwa'] },
+      { id: 'generator', name: 'Generator', cat: 'Energía', effect: 'EN Máx +50.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'large-generator', name: 'Large Generator', cat: 'Energía', effect: 'EN Máx +100.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'solar-panel', name: 'Solar Panel', cat: 'Energía', effect: 'Restaura 10% del EN máximo al inicio de cada turno.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'beam-coat', name: 'Beam Coat', cat: 'Barreras', effect: 'Añade la habilidad especial Beam Coat (reduce daño de armas de haz).', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
       { id: 'ab-field', name: 'AB Field', cat: 'Barreras', effect: 'Añade la habilidad especial AB Field (barrera anti-haz avanzada).', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
       { id: 'g-wall', name: 'G Wall', cat: 'Barreras', effect: 'Añade la habilidad especial G Wall (barrera gravitatoria).', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
-      { id: 'cartridge', name: 'Cartridge', cat: 'Consumible', effect: 'Restaura toda la munición de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'fuel-tank', name: 'Fuel Tank', cat: 'Consumible', effect: 'Restaura todo el EN de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'repair-kit', name: 'Repair Kit', cat: 'Consumible', effect: 'Restaura todo el HP de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3 SNES', games: ['og1', 'og2', 'srw3'] },
-      { id: 'sp-drink', name: 'SP Drink', cat: 'Consumible', effect: 'Restaura 50 Spirit Points (SP) del piloto. Consumible.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
-      { id: 'emblem', name: 'Emblem', cat: 'Moral', effect: 'Moral (Will) inicial +5 al desplegarse.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
-      { id: 'medal', name: 'Medal', cat: 'Moral', effect: 'Moral (Will) inicial +10 al desplegarse.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
-      { id: 'heros-mark', name: "Hero's Mark", cat: 'Élite (Secreta)', effect: 'Armadura +200, Movilidad +25, Precisión +25 (Secreta Ep. 34 en OG1 GBA).', status: 'Secondary Source', source: 'Akurasu OG1 / GameFAQs #52617', games: ['og1', 'og2'] },
-      { id: 'steel-soul', name: 'Steel Soul', cat: 'Élite (Secreta)', effect: 'Armadura +250, Movilidad +30, Precisión +30 (Secreta Ep. 37 en OG1 GBA).', status: 'Secondary Source', source: 'Akurasu OG1 / GameFAQs #52617', games: ['og1', 'og2'] }
+      { id: 'cartridge', name: 'Cartridge', cat: 'Consumible', effect: 'Restaura toda la munición de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'fuel-tank', name: 'Fuel Tank', cat: 'Consumible', effect: 'Restaura todo el EN de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'repair-kit', name: 'Repair Kit', cat: 'Consumible', effect: 'Restaura todo el HP de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'sp-drink', name: 'SP Drink', cat: 'Consumible', effect: 'Restaura 50 Spirit Points (SP) del piloto. Consumible.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srwa'] },
+      { id: 'emblem', name: 'Emblem', cat: 'Moral', effect: 'Moral (Will) inicial +5 al desplegarse.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srwa'] },
+      { id: 'medal', name: 'Medal', cat: 'Moral', effect: 'Moral (Will) inicial +10 al desplegarse.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srwa'] },
+      { id: 'heros-mark', name: "Hero's Mark", cat: 'Élite (Secreta)', effect: 'Armadura +200, Movilidad +25, Precisión +25 (Secreta Ep. 34 en OG1 GBA).', status: 'Secondary Source', source: 'Akurasu OG1 / GameFAQs #52617', games: ['og1', 'og2', 'srwa'] },
+      { id: 'steel-soul', name: 'Steel Soul', cat: 'Élite (Secreta)', effect: 'Armadura +250, Movilidad +30, Precisión +30 (Secreta Ep. 37 en OG1 GBA).', status: 'Secondary Source', source: 'Akurasu OG1 / GameFAQs #52617', games: ['og1', 'og2', 'srwa'] }
     ],
 
     skills: [
@@ -254,6 +254,36 @@
           req: 'Alteisen Riese y Rein Weissritter adyacentes con Moral >= 130.',
           desc: 'Versión potenciada del asalto insignia del ATX Team con Revolving Bunker y Howling Launcher.',
           status: 'Secondary Source', source: 'GameFAQs OG2 #44601'
+        }
+      ],
+      srwa: [
+        {
+          id: 'ca-srwa-fds', name: 'Final Dynamic Special', atk: 6400, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '70 EN', will: '130',
+          participants: [{ unitId: 'mazinger-z-srwa', pilotId: 'koji-srwa' }, { unitId: 'grendizer-srwa', pilotId: 'duke-srwa' }, { unitId: 'getter-dragon-srwa', pilotId: 'ryoma-srwa' }],
+          req: 'Mazinger Z, Great Mazinger, Grendizer y Getter Dragon adyacentes con Moral >= 130.',
+          desc: 'El legendario ataque conjunto de los cuatro pilares de Go Nagai que debutó en los clásicos SRW portátiles.',
+          status: 'Verified', source: 'SRW Advance (GBA 2001) / Akurasu'
+        },
+        {
+          id: 'ca-srwa-double-burning', name: 'Double Burning Fire', atk: 5100, range: '1-3', tags: ['R', 'P', 'COMB'], cost: '40 EN', will: '120',
+          participants: [{ unitId: 'mazinger-z-srwa', pilotId: 'koji-srwa' }, { unitId: 'grendizer-srwa', pilotId: 'duke-srwa' }],
+          req: 'Mazinger Z y Grendizer (o Great Mazinger) adyacentes con Moral >= 120.',
+          desc: 'Descarga sincronizada de Breast Fire y Space Thunder capaz de fundir jefes mecánicos en una sola fase.',
+          status: 'Verified', source: 'SRW Advance (GBA 2001)'
+        },
+        {
+          id: 'ca-srwa-shuffle', name: 'Shuffle Doumei Ken', atk: 6200, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '60 EN', will: '130',
+          participants: [{ unitId: 'god-gundam-srwa', pilotId: 'domon-srwa' }],
+          req: 'God Gundam adyacente a los demás miembros de la Shuffle Alliance con Hyper Mode (Moral >= 130).',
+          desc: 'Los cinco escudos dorados de la Shuffle Alliance convergen en un puño incandescente sobre el objetivo.',
+          status: 'Verified', source: 'SRW Advance (GBA 2001)'
+        },
+        {
+          id: 'ca-srwa-sekiha-master', name: 'Choukyuu Haou Deneidan (Dúo Maestro-Discípulo)', atk: 6000, range: '1-3', tags: ['M', 'P', 'COMB', 'B'], cost: '60 EN', will: '130',
+          participants: [{ unitId: 'god-gundam-srwa', pilotId: 'domon-srwa' }, { unitId: 'master-gundam-srwa', pilotId: 'master-asia-srwa' }],
+          req: 'Solo si desbloqueaste a Master Asia secreto; God Gundam y Master Gundam adyacentes con Moral >= 130.',
+          desc: 'Técnica secreta exclusiva de la escuela Touhou Fuhai ejecutada por Domon Kasshu junto a su maestro.',
+          status: 'Verified', source: 'SRW Advance (GBA 2001) Secrets'
         }
       ]
     }

@@ -1,0 +1,340 @@
+/* =============================================================================
+ * SRW WoD — BASE DE DATOS CANÓNICA: SUPER ROBOT WARS EX (SUPER FAMICOM, 1994)
+ * Las 3 Campañas de La Gias: Capítulo de Masaki, Capítulo de Ryune y Capítulo
+ * de Shu. Debut de los Señores Elementales (Granveil, Gaddes, Zamzeed),
+ * Valsione R, Aura Battler Dunbine y GoShogun.
+ * ============================================================================= */
+(function (root) {
+  'use strict';
+  var NS = root.SRW_WOD = root.SRW_WOD || {};
+  NS.GAMES_DB = NS.GAMES_DB || {};
+  NS.SECRETS_DB = NS.SECRETS_DB || {};
+  NS.UNIT_HISTORY = NS.UNIT_HISTORY || {};
+  NS.PILOT_HISTORY = NS.PILOT_HISTORY || {};
+  NS.LORE_DB = NS.LORE_DB || { storyActs: {}, keyCharacters: {}, factions: {}, chronology: {}, glossary: [], evolution: [] };
+
+  NS.GAMES_DB.srwex = {
+    id: 'srwex',
+    shortCode: 'EX',
+    title: 'Super Robot Wars EX',
+    platform: 'Super Famicom (SNES)',
+    year: 1994,
+    accent: 'emerald',
+    maxUpgradeBars: 8,
+    hasSpecialMode: false,
+    features: {
+      wGauge: false,
+      parts: true,
+      pp: false,
+      bm: false,
+      combos: false,
+      ngPlus: true,
+      humanPilots: true
+    },
+    heroTagline: 'CRÓNICAS DE LA GIAS · TRES CAMPAÑAS (MASAKI / RYUNE / SHU) — 1994',
+    heroDesc: 'Tras la guerra contra los Inspectores, los héroes de la superficie son invocados al mundo subterráneo de La Gias. Primer SRW dividido en tres campañas jugables independientes (incluyendo la legendaria ruta secreta protagonizada por Shu Shirakawa), donde debutan los cuatro Señores Elementales (Masou Kishin), el Valsione R y Aura Battler Dunbine.',
+    featuredUnitIds: ['cybuster-srwex', 'valsione-r-srwex', 'neo-granzon-srwex', 'billbine-srwex'],
+
+    units: [
+      {
+        id: 'cybuster-srwex', name: 'Cybuster', jp: 'サイバスター', romaji: 'Saibasuta', code: 'AGX-05',
+        type: 'Masou Kishin (Viento)', faction: 'Reino de Langran / La Gias', pilotId: 'masaki-srwex',
+        height: '28.4m', weight: '38.4t', status: 'Verified',
+        stats: { hp: 3800, en: 200, armor: 880, mob: 135, move: 8, wSpace: 0, size: 'M' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'C', spc: 'A' },
+        specials: ['Transformación Cybird', 'Cyflash (MAP)', 'Protagonista Ruta Masaki'],
+        weapons: [
+          { name: 'Discutter', atk: 1550, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'High Familiar', atk: 1650, range: '2-6', cost: '10 EN', will: '-', tags: ['R'] },
+          { name: 'Cyflash', atk: 1750, range: '1-5', cost: '50 EN', will: '110', tags: ['MAP', 'P'] },
+          { name: 'Akashic Buster', atk: 2450, range: '1-4', cost: '45 EN', will: '115', tags: ['R', 'P'] },
+          { name: 'Cosmo Nova', atk: 3600, range: '1-3', cost: '1 Bal', will: '130', tags: ['R', 'P'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Estrella del Capítulo de Masaki en SRW EX (SNES, 1994).'
+      },
+      {
+        id: 'granveil-srwex', name: 'Granveil', jp: 'グランヴェール', romaji: 'Guranveru', code: 'MK-FIRE',
+        type: 'Masou Kishin (Fuego)', faction: 'Reino de Langran / La Gias', pilotId: 'yanglong-srwex',
+        height: '27.8m', weight: '39.2t', status: 'Verified',
+        stats: { hp: 3600, en: 190, armor: 850, mob: 120, move: 7, wSpace: 0, size: 'M' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'D', spc: 'B' },
+        specials: ['Debut Histórico EX (1994)', 'Espíritu Elemental de Fuego', 'Caloric Smash'],
+        weapons: [
+          { name: 'Flame Sword', atk: 1650, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Caloric Smash', atk: 2400, range: '1-5', cost: '35 EN', will: '110', tags: ['R'] },
+          { name: 'Megiddo Flame', atk: 2800, range: '1-5', cost: '60 EN', will: '125', tags: ['MAP'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Debut de Granveil y Huang Yang Long como Señor Elemental del Fuego.'
+      },
+      {
+        id: 'gaddes-srwex', name: 'Gaddes', jp: 'ガッデス', romaji: 'Gaddesu', code: 'MK-WATER',
+        type: 'Masou Kishin (Agua)', faction: 'Reino de Langran / La Gias', pilotId: 'tytti-srwex',
+        height: '26.5m', weight: '34.8t', status: 'Verified',
+        stats: { hp: 3400, en: 205, armor: 760, mob: 126, move: 7, wSpace: 0, size: 'M' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'A', spc: 'B' },
+        specials: ['Debut Histórico EX (1994)', 'Espíritu Elemental de Agua', 'Dominio Acuático A'],
+        weapons: [
+          { name: 'Trident', atk: 1500, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Hydro Pressure', atk: 2150, range: '2-6', cost: '30 EN', will: '105', tags: ['R'] },
+          { name: 'Fenrir Crash', atk: 2700, range: '1-5', cost: '50 EN', will: '120', tags: ['R'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Debut de Gaddes y Tytti Noorbuck en SRW EX.'
+      },
+      {
+        id: 'zamzeed-srwex', name: 'Zamzeed', jp: 'ザムジード', romaji: 'Zamujido', code: 'MK-EARTH',
+        type: 'Masou Kishin (Tierra)', faction: 'Reino de Langran / La Gias', pilotId: 'mio-srwex',
+        height: '29.2m', weight: '46.5t', status: 'Verified',
+        stats: { hp: 4300, en: 185, armor: 1080, mob: 104, move: 6, wSpace: 0, size: 'M' },
+        terrain: { air: 'B', gnd: 'A', wtr: 'B', spc: 'C' },
+        specials: ['Debut Histórico EX (1994)', 'Espíritu Elemental de Tierra', 'Reparación Natural en Tierra'],
+        weapons: [
+          { name: 'Vibrational Fist', atk: 1650, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Resonance Quake', atk: 2350, range: '1-4', cost: '35 EN', will: '110', tags: ['M', 'P'] },
+          { name: 'Super Vibration Fist', atk: 2850, range: '1', cost: '45 EN', will: '125', tags: ['M', 'P'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Debut de Zamzeed y Mio Sasuga (tanque elemental de tierra).'
+      },
+      {
+        id: 'valsione-r-srwex', name: 'Valsione R', jp: 'ヴァルシオーネR', romaji: 'Varushione R', code: 'VAL-02R',
+        type: 'Super Robot Humanoide (Remodelado)', faction: 'Alianza La Gias / Ryune', pilotId: 'lune-srwex',
+        height: '20.4m', weight: '41.5t', status: 'Verified',
+        stats: { hp: 3700, en: 195, armor: 820, mob: 138, move: 8, wSpace: 0, size: 'M' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
+        specials: ['Debut Histórico EX (1994)', 'Protagonista Ruta Ryune', 'Psychoblaster (MAP)'],
+        weapons: [
+          { name: 'Divine Arm', atk: 1600, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Cross Smasher', atk: 2300, range: '1-5', cost: '35 EN', will: '110', tags: ['R'] },
+          { name: 'Psychoblaster', atk: 1850, range: '1-4', cost: '50 EN', will: '115', tags: ['MAP', 'P'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Rediseño icónico femenino del Valsione realizado por los alquimistas de Langran en EX.'
+      },
+      {
+        id: 'granzon-srwex', name: 'Granzon', jp: 'グランゾン', romaji: 'Guranzon', code: 'AGX-01',
+        type: 'Super Robot Gravitatorio', faction: 'Shu Shirakawa (Ruta Shu)', pilotId: 'shu-srwex',
+        height: '28.5m', weight: '124.0t', status: 'Verified',
+        stats: { hp: 5600, en: 240, armor: 1450, mob: 112, move: 6, wSpace: 0, size: 'L' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'A', spc: 'A' },
+        specials: ['Protagonista Ruta Shu', 'Distortion Field', 'Black Hole Cluster'],
+        weapons: [
+          { name: 'Granworm Sword', atk: 1850, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Worm Smasher', atk: 2250, range: '2-6', cost: '20 EN', will: '-', tags: ['R'] },
+          { name: 'Gravitron Cannon', atk: 2500, range: '1-5', cost: '60 EN', will: '115', tags: ['MAP'] },
+          { name: 'Black Hole Cluster', atk: 3700, range: '1-6', cost: '60 EN', will: '125', tags: ['R'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Primera vez en la saga que Granzon es unidad protagonista jugable.'
+      },
+      {
+        id: 'neo-granzon-srwex', name: 'Neo Granzon', jp: 'ネオ・グランゾン', romaji: 'Neo Guranzon', code: 'AGX-01N',
+        type: 'Unidad Secreta Suprema (Volkruss)', faction: 'Shu Shirakawa', pilotId: 'shu-srwex',
+        height: '32.8m', weight: '158.0t', status: 'Verified',
+        stats: { hp: 9200, en: 255, armor: 1950, mob: 132, move: 7, wSpace: 0, size: 'LL' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'A', spc: 'A' },
+        specials: ['Unidad Jugable Secreta (Ruta Shu)', 'Distortion Field', 'Shukutaihou (Degeneracy Cannon)'],
+        weapons: [
+          { name: 'Worm Smasher', atk: 2600, range: '2-7', cost: '20 EN', will: '-', tags: ['R'] },
+          { name: 'Black Hole Cluster', atk: 4200, range: '1-7', cost: '60 EN', will: '120', tags: ['R'] },
+          { name: 'Shukutaihou', atk: 5800, range: '1-8', cost: '100 EN', will: '130', tags: ['R', 'B'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Única entrega clásica donde puedes controlar al Neo Granzon en campaña (secreto de la Ruta Shu).'
+      },
+      {
+        id: 'billbine-srwex', name: 'Billbine', jp: 'ビルバイン', romaji: 'Birubain', code: 'AB-BILLBINE',
+        type: 'Aura Battler (Transformable)', faction: 'Byston Well / La Gias', pilotId: 'shou-srwex',
+        height: '8.8m', weight: '8.9t', status: 'Verified',
+        stats: { hp: 3100, en: 170, armor: 720, mob: 148, move: 8, wSpace: 0, size: 'S' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'B' },
+        specials: ['Debut Histórico EX (1994)', 'Aura Barrier', 'Bunshin (Double Image)', 'Tamaño S Evasivo'],
+        weapons: [
+          { name: 'Aura Sword', atk: 1650, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Aura Cannon', atk: 1950, range: '1-4', cost: '20 EN', will: '105', tags: ['R'] },
+          { name: 'Hyper Aura Giri', atk: 3250, range: '1', cost: '45 EN', will: '120', tags: ['M', 'P', 'B'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Debut de Aura Battler Dunbine en SRW: rey absoluto de la evasión y daño cuerpo a cuerpo.'
+      },
+      {
+        id: 'dunbine-srwex', name: 'Dunbine', jp: 'ダンバイン', romaji: 'Danbain', code: 'AB-DUNBINE',
+        type: 'Aura Battler', faction: 'Byston Well / La Gias', pilotId: 'shou-srwex',
+        height: '6.9m', weight: '6.4t', status: 'Verified',
+        stats: { hp: 2600, en: 150, armor: 640, mob: 140, move: 7, wSpace: 0, size: 'S' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'C' },
+        specials: ['Debut Histórico EX (1994)', 'Aura Barrier', 'Hyper Aura Giri'],
+        weapons: [
+          { name: 'Aura Shot', atk: 1200, range: '1-3', cost: '8 Bal', will: '-', tags: ['R', 'P'] },
+          { name: 'Aura Sword', atk: 1500, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Hyper Aura Giri', atk: 2700, range: '1', cost: '40 EN', will: '120', tags: ['M', 'P'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Máquina inicial de Shou Zama antes de recibir al Billbine.'
+      },
+      {
+        id: 'goshogun-srwex', name: 'GoShogun', jp: 'ゴーショーグン', romaji: 'Goshogun', code: 'GS-01',
+        type: 'Super Robot (3 Pilotos)', faction: 'Good Thunder', pilotId: 'shingo-srwex',
+        height: '52.5m', weight: '720.0t', status: 'Verified',
+        stats: { hp: 4600, en: 200, armor: 1180, mob: 96, move: 6, wSpace: 0, size: 'L' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
+        specials: ['Debut Histórico EX (1994)', '3 Pilotos (Shingo / Killy / Remy)', 'Go Flasher'],
+        weapons: [
+          { name: 'Go Saber', atk: 1650, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Space Bazooka', atk: 2100, range: '1-5', cost: '6 Bal', will: '-', tags: ['R'] },
+          { name: 'Go Flasher', atk: 3000, range: '1-5', cost: '50 EN', will: '120', tags: ['R'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Debut de Sengoku Majin GoShogun con 3 bancos de Spirit Commands.'
+      },
+      {
+        id: 'zeta-srwex', name: 'Zeta Gundam', jp: 'Ζガンダム', romaji: 'Zeta Gandamu', code: 'MSZ-006',
+        type: 'Real Robot Transformable', faction: 'Invocados de la Superficie', pilotId: 'kamille-srwex',
+        height: '19.8m', weight: '62.3t', status: 'Verified',
+        stats: { hp: 3100, en: 160, armor: 760, mob: 128, move: 7, wSpace: 0, size: 'M' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'C', spc: 'A' },
+        specials: ['Waverider', 'Hyper Mega Launcher', 'Escudo'],
+        weapons: [
+          { name: 'Beam Saber', atk: 1400, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Beam Rifle', atk: 1650, range: '1-5', cost: '10 Bal', will: '-', tags: ['R'] },
+          { name: 'Hyper Mega Launcher', atk: 2450, range: '2-7', cost: '45 EN', will: '110', tags: ['R'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Kamille acompaña a Masaki en La Gias.'
+      },
+      {
+        id: 'nu-srwex', name: 'Nu Gundam', jp: 'νガンダム', romaji: 'Nyu Gandamu', code: 'RX-93',
+        type: 'Real Robot Newtype', faction: 'Invocados de la Superficie', pilotId: 'amuro-srwex',
+        height: '23.0m', weight: '63.0t', status: 'Verified',
+        stats: { hp: 3500, en: 175, armor: 840, mob: 134, move: 7, wSpace: 0, size: 'M' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'C', spc: 'A' },
+        specials: ['Fin Funnel (Newtype)', 'Escudo', 'As de la Ruta Masaki'],
+        weapons: [
+          { name: 'Beam Rifle', atk: 1750, range: '1-5', cost: '12 Bal', will: '-', tags: ['R'] },
+          { name: 'New Hyper Bazooka', atk: 1950, range: '1-6', cost: '6 Bal', will: '-', tags: ['R'] },
+          { name: 'Fin Funnel', atk: 2700, range: '2-8', cost: '12 Bal', will: '110', tags: ['R'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Refuerzo estelar en La Gias.'
+      },
+      {
+        id: 'mazinger-z-srwex', name: 'Mazinger Z', jp: 'マジンガーZ', romaji: 'Majinga Zetto', code: 'MZ-01',
+        type: 'Super Robot', faction: 'Invocados de la Superficie', pilotId: 'koji-srwex',
+        height: '18.0m', weight: '20.0t', status: 'Verified',
+        stats: { hp: 4100, en: 185, armor: 1200, mob: 88, move: 6, wSpace: 0, size: 'M' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'B' },
+        specials: ['Jet Scrander', 'Breast Fire', 'Tanque Ruta Ryune'],
+        weapons: [
+          { name: 'Rocket Punch', atk: 1450, range: '1-4', cost: '10 EN', will: '-', tags: ['R', 'P'] },
+          { name: 'Breast Fire', atk: 2450, range: '1-3', cost: '45 EN', will: '110', tags: ['R', 'P'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Koji lucha codo a codo con Ryune en su capítulo.'
+      },
+      {
+        id: 'getter-dragon-srwex', name: 'Getter Dragon', jp: 'ゲッタードラゴン', romaji: 'Getta Doragon', code: 'GR-G1',
+        type: 'Super Robot (3 Pilotos)', faction: 'Invocados de la Superficie', pilotId: 'ryoma-srwex',
+        height: '50.0m', weight: '330.0t', status: 'Verified',
+        stats: { hp: 4300, en: 195, armor: 1120, mob: 102, move: 7, wSpace: 0, size: 'L' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'C', spc: 'A' },
+        specials: ['Open Get (Dragon / Liger / Poseidon)', 'Shine Spark'],
+        weapons: [
+          { name: 'Double Tomahawk', atk: 1650, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
+          { name: 'Getter Beam', atk: 2200, range: '1-4', cost: '30 EN', will: '105', tags: ['R'] },
+          { name: 'Shine Spark', atk: 3450, range: '1', cost: '60 EN', will: '130', tags: ['M', 'P'] }
+        ],
+        sources: ['ogs_perfect_file'], auditNote: 'Escolta ofensivo principal de Ryune Zoldark en La Gias.'
+      }
+    ],
+
+    pilots: [
+      { id: 'masaki-srwex', name: 'Masaki Andoh', jp: 'マサキ・アンドー', faction: 'Langran / La Gias', mainUnitId: 'cybuster-srwex', status: 'Verified', stats: { melee: 136, ranged: 128, def: 118, evade: 142, hit: 134, sp: 108 }, spirits: ['Accel', 'Focus', 'Valor', 'Luck', 'Spirit'], skills: ['Masou Kishin', 'Prana'], sources: ['ogs_perfect_file'] },
+      { id: 'yanglong-srwex', name: 'Huang Yang Long', jp: 'ホワン・ヤンロン', faction: 'Langran / La Gias', mainUnitId: 'granveil-srwex', status: 'Verified', stats: { melee: 138, ranged: 132, def: 122, evade: 130, hit: 136, sp: 102 }, spirits: ['Focus', 'Strike', 'Valor', 'Guard', 'Spirit'], skills: ['Masou Kishin', 'Estratega'], sources: ['ogs_perfect_file'] },
+      { id: 'tytti-srwex', name: 'Tytti Noorbuck', jp: 'テュッティ・ノールバック', faction: 'Langran / La Gias', mainUnitId: 'gaddes-srwex', status: 'Verified', stats: { melee: 124, ranged: 136, def: 112, evade: 134, hit: 138, sp: 115 }, spirits: ['Trust', 'Focus', 'Strike', 'Luck', 'Love'], skills: ['Masou Kishin', 'Soporte'], sources: ['ogs_perfect_file'] },
+      { id: 'mio-srwex', name: 'Mio Sasuga', jp: 'ミオ・サスガ', faction: 'Langran / La Gias', mainUnitId: 'zamzeed-srwex', status: 'Verified', stats: { melee: 132, ranged: 116, def: 134, evade: 126, hit: 128, sp: 112 }, spirits: ['Guts', 'Alert', 'Luck', 'Valor', 'Guard'], skills: ['Masou Kishin', 'Aikido'], sources: ['ogs_perfect_file'] },
+      { id: 'lune-srwex', name: 'Lune Zoldark', jp: 'リューネ・ゾルダーク', faction: 'Alianza La Gias', mainUnitId: 'valsione-r-srwex', status: 'Verified', stats: { melee: 134, ranged: 130, def: 114, evade: 140, hit: 134, sp: 110 }, spirits: ['Accel', 'Focus', 'Valor', 'Luck', 'Alert'], skills: ['Protagonista Ruta Ryune'], sources: ['ogs_perfect_file'] },
+      { id: 'shu-srwex', name: 'Shu Shirakawa', jp: 'シュウ・シラカワ', faction: 'Independiente (Ruta Shu)', mainUnitId: 'granzon-srwex', status: 'Verified', stats: { melee: 140, ranged: 152, def: 148, evade: 140, hit: 152, sp: 135 }, spirits: ['Scan', 'Strike', 'Guard', 'Valor', 'Zeal'], skills: ['Genio Absoluto', 'Protagonista Ruta Shu'], sources: ['ogs_perfect_file'] },
+      { id: 'shou-srwex', name: 'Shou Zama', jp: 'ショウ・ザマ', faction: 'Byston Well', mainUnitId: 'billbine-srwex', status: 'Verified', stats: { melee: 146, ranged: 124, def: 116, evade: 152, hit: 142, sp: 110 }, spirits: ['Accel', 'Focus', 'Valor', 'Alert', 'Spirit'], skills: ['Seisenshi (Poder Aura Nv.9)', 'Bunshin'], sources: ['ogs_perfect_file'] },
+      { id: 'shingo-srwex', name: 'Shingo Hojo', jp: '北条真吾', faction: 'Good Thunder', mainUnitId: 'goshogun-srwex', status: 'Verified', stats: { melee: 132, ranged: 130, def: 128, evade: 118, hit: 130, sp: 105 }, spirits: ['Valor', 'Strike', 'Guts', 'Spirit'], skills: ['Equipo de 3 Pilotos'], sources: ['ogs_perfect_file'] },
+      { id: 'kamille-srwex', name: 'Kamille Bidan', jp: 'カミーユ・ビダン', faction: 'Invocados', mainUnitId: 'zeta-srwex', status: 'Verified', stats: { melee: 134, ranged: 142, def: 116, evade: 142, hit: 144, sp: 108 }, spirits: ['Focus', 'Alert', 'Valor', 'Strike'], skills: ['Newtype'], sources: ['ogs_perfect_file'] },
+      { id: 'amuro-srwex', name: 'Amuro Ray', jp: 'アムロ・レイ', faction: 'Invocados', mainUnitId: 'nu-srwex', status: 'Verified', stats: { melee: 136, ranged: 148, def: 124, evade: 148, hit: 150, sp: 114 }, spirits: ['Focus', 'Strike', 'Valor', 'Zeal'], skills: ['Newtype'], sources: ['ogs_perfect_file'] },
+      { id: 'koji-srwex', name: 'Koji Kabuto', jp: '兜甲児', faction: 'Invocados', mainUnitId: 'mazinger-z-srwex', status: 'Verified', stats: { melee: 138, ranged: 126, def: 138, evade: 110, hit: 128, sp: 104 }, spirits: ['Guts', 'Guard', 'Valor', 'Strike'], skills: ['Espíritu Super Robot'], sources: ['ogs_perfect_file'] },
+      { id: 'ryoma-srwex', name: 'Ryoma Nagare', jp: '流竜馬', faction: 'Invocados', mainUnitId: 'getter-dragon-srwex', status: 'Verified', stats: { melee: 144, ranged: 122, def: 132, evade: 116, hit: 130, sp: 106 }, spirits: ['Valor', 'Guts', 'Strike', 'Spirit'], skills: ['Equipo de 3 Pilotos'], sources: ['ogs_perfect_file'] }
+    ],
+
+    arcs: [
+      {
+        id: 'masaki-chapter', name: 'Capítulo de Masaki (Fácil / 18 Mapas)',
+        scenarios: [
+          { id: 'ex-m01', num: 'Masaki 01', name: 'Invocación a La Gias', boss: 'Fuerzas de Shutedonias', bm: 'Asegura Langran con Cybuster y el escuadrón recién invocado.' },
+          { id: 'ex-m08', num: 'Masaki 08', name: 'Los Guerreros Aura de Byston Well', boss: 'Todd Guinness / Biaress', bm: 'Recluta a Shou Zama y al Dunbine / Billbine.' },
+          { id: 'ex-m14', num: 'Masaki 14', name: 'Los Cuatro Señores Elementales', boss: 'Luozorl', bm: 'Reúne a Cybuster, Granveil, Gaddes y Zamzeed.' },
+          { id: 'ex-m18', num: 'Masaki Final', name: 'El Emperador Oscuro Volkruss', boss: 'Duraxyll (Príncipe Feil-Lord)', bm: 'Derrota al Duraxyll en el clímax de la guerra civil de Langran.' }
+        ]
+      },
+      {
+        id: 'ryune-chapter', name: 'Capítulo de Ryune (Medio / 15 Mapas)',
+        scenarios: [
+          { id: 'ex-r01', num: 'Ryune 01', name: 'El Nuevo Valsione R', boss: 'Escuadrón Shutedonias', bm: 'Estrena el rediseñado Valsione R junto a Koji y Ryoma.' },
+          { id: 'ex-r09', num: 'Ryune 09', name: 'Duelo con los Generales', boss: 'Rodney / Ellis', bm: 'Cruza las fronteras de La Gias hacia la capital real.' },
+          { id: 'ex-r15', num: 'Ryune Final', name: 'Juicio en la Capital', boss: 'Karkus / Duraxyll', bm: 'Cierra la rebelión de Karkus defendiendo la libertad de La Gias.' }
+        ]
+      },
+      {
+        id: 'shu-chapter', name: 'Capítulo de Shu (Difícil / 11 Mapas)',
+        scenarios: [
+          { id: 'ex-s01', num: 'Shu 01', name: 'El Renacer de Shu Shirakawa', boss: 'Ejército de Langran', bm: 'Toma el control directo del Granzon junto a Saphine y Monica.' },
+          { id: 'ex-s06', num: 'Shu 06', name: 'El Pacto de Volkruss', boss: 'Sacerdotes de Volkruss', bm: 'Cumple las condiciones secretas para despertar al Neo Granzon jugable.' },
+          { id: 'ex-s11', num: 'Shu Final', name: 'Destructor de Dioses', boss: 'Volkruss (Forma Completa)', bm: 'Libera a Shu de la maldición derrotando al dios maligno Volkruss.' }
+        ]
+      }
+    ],
+
+    ngPlus: {
+      title: 'Sistema de 3 Campañas y Remakes Históricos',
+      intro: 'SRW EX introdujo el formato de múltiples campañas interconectadas en un mismo mundo (La Gias) y la posibilidad de transferir partidas claras para desbloquear extras.',
+      checklist: [
+        { id: 'ex-ng1', label: 'Completar el Capítulo de Masaki (ruta estándar de La Gias)' },
+        { id: 'ex-ng2', label: 'Completar el Capítulo de Ryune con el Valsione R' },
+        { id: 'ex-ng3', label: 'Desbloquear y completar el Capítulo de Shu (dificultad alta)' },
+        { id: 'ex-ng4', label: 'Despertar al Neo Granzon jugable en la Ruta de Shu' }
+      ],
+      notes: 'Remakeado en PS1 dentro de SRW Complete Box (1999) con animaciones mejoradas; su trama sirve de base directa para los eventos de Masou Kishin: The Lord of Elemental y OG Gaiden.'
+    },
+
+    achievements: [
+      { id: 'ex-a1', name: 'Señor del Viento', desc: 'Completa el Capítulo de Masaki en La Gias.', pts: 25 },
+      { id: 'ex-a2', name: 'La Hija de Zoldark', desc: 'Completa el Capítulo de Ryune con el Valsione R.', pts: 30 },
+      { id: 'ex-a3', name: 'Singularidad Jugable', desc: 'Despierta y controla al Neo Granzon en el Capítulo de Shu.', pts: 50 },
+      { id: 'ex-a4', name: 'Guerrero Aura', desc: 'Consigue al Billbine de Shou Zama.', pts: 20 }
+    ]
+  };
+
+  NS.SECRETS_DB.srwex = [
+    {
+      id: 'ex-sec-neogranzon', name: 'Neo Granzon Jugable (Ruta Shu)', category: 'Unidad',
+      triggerStage: 'Capítulo de Shu (Mapas 01–09)', obtainStage: 'Capítulo de Shu (Final)',
+      req: 'Juega el Capítulo de Shu cumpliendo la ruta oculta hacia el enfrentamiento total contra Volkruss sin perder aliados clave.',
+      reward: 'Permite transformar al Granzon en el legendario Neo Granzon con Shukutaihou jugable.', status: 'Verified'
+    },
+    {
+      id: 'ex-sec-billbine', name: 'Billbine (Mejora de Dunbine)', category: 'Unidad',
+      triggerStage: 'Capítulo de Masaki (Mapa 08)', obtainStage: 'Capítulo de Masaki (Mapa 10)',
+      req: 'Mantén a Shou Zama vivo y sigue la ruta de Byston Well para recibir al Billbine (unidad más evasiva del juego).',
+      reward: 'Desbloquea al Billbine con Aura Barrier y Hyper Aura Giri.', status: 'Verified'
+    },
+    {
+      id: 'ex-sec-sazabi', name: 'Sazabi / Refuerzos de la Superficie', category: 'Unidad',
+      triggerStage: 'Capítulo de Ryune', obtainStage: 'Capítulo de Ryune (Tramo Final)',
+      req: 'Recluta a los pilotos de Zeon/Neo Zeon perdidos en La Gias mediante Persuasión en los mapas intermedios.',
+      reward: 'Añade Mobile Suits de élite (Sazabi / Qubeley) al ejército de Ryune.', status: 'Secondary Source'
+    }
+  ];
+
+  NS.LORE_DB.storyActs.srwex = [
+    { act: 'ACTO I — CAPÍTULO DE MASAKI', title: 'La Guerra Civil de Langran', summary: 'Al regresar a La Gias tras 3rd SRW, Masaki descubre que el Reino de Langran ha caído en una guerra civil tras el asesinato del rey. Los héroes de la superficie (Amuro, Kamille, Shou Zama) son invocados para detener a Shutedonias y a los cuatro cultistas de Volkruss.' },
+    { act: 'ACTO II — CAPÍTULO DE RYUNE', title: 'El Despertar del Valsione R', summary: 'Ryune Zoldark aterriza en otra región de La Gias junto a Koji Kabuto y el Equipo Getter. Con su Valsione remodelado en el ágil Valsione R, lidera su propia resistencia contra el general Karkus.' },
+    { act: 'ACTO III — CAPÍTULO DE SHU', title: 'El Pacto con Volkruss', summary: 'Resucitado por el culto de Volkruss, Shu Shirakawa juega su propio tablero de ajedrez: manipula a todos los bandos desde las sombras con el Granzon hasta obtener el poder suficiente para destruir al propio dios Volkruss y reclamar su libertad.' }
+  ];
+
+  var exHist = {
+    'cybuster-srwex': { debut: '2nd Super Robot Wars (NES, 1991)', summary: 'En SRW EX, Cybuster regresa a su hogar natal de La Gias y lidera por primera vez a los cuatro Masou Kishin completos.', sagaLegacy: 'Consolidó a La Gias como el pilar fantástico-mecha más querido del universo Banpresto.' },
+    'granveil-srwex': { debut: 'Super Robot Wars EX (SNES, 1994)', summary: 'Señor Elemental del Fuego pactado con el espíritu Granba y pilotado por Huang Yang Long.', sagaLegacy: 'Junto a Gaddes y Zamzeed, completó el cuarteto elemental que protagonizaría Masou Kishin.' },
+    'gaddes-srwex': { debut: 'Super Robot Wars EX (SNES, 1994)', summary: 'Señor Elemental del Agua pilotado por Tytti Noorbuck, especialista en precisión y combate a distancia.', sagaLegacy: 'Icono recurrente en Masou Kishin y SRW OG: The Moon Dwellers.' },
+    'zamzeed-srwex': { debut: 'Super Robot Wars EX (SNES, 1994)', summary: 'Señor Elemental de la Tierra, blindado y capaz de regenerarse al pisar terreno sólido; pilotado por Mio Sasuga.', sagaLegacy: 'El pilar defensivo del cuarteto Masou Kishin.' },
+    'valsione-r-srwex': { debut: 'Super Robot Wars EX (SNES, 1994)', summary: 'Reconstrucción elegante y ultra-ágil del Valsione original que Ryune estrena como protagonista de su propia campaña.', sagaLegacy: 'Su diseño se volvió el estándar definitivo de Ryune en OG2, OGs y el anime The Inspector.' },
+    'neo-granzon-srwex': { debut: '3rd Super Robot Wars (SNES, 1993)', summary: 'En SRW EX pasa de ser el jefe más temido de la historia a convertirse por única vez en una unidad secreta jugable en la ruta de Shu.', sagaLegacy: 'Un hito legendario entre veteranos de la era Super Famicom.' },
+    'billbine-srwex': { debut: 'Super Robot Wars EX (SNES, 1994)', summary: 'El Aura Battler definitivo de Shou Zama debuta en la saga revolucionando el meta por su diminuto tamaño S, evasión casi intocable y daño Hyper Aura Giri.', sagaLegacy: 'Aura Battler Dunbine se convirtió en un clásico imprescindible de SRW.' },
+    'goshogun-srwex': { debut: 'Super Robot Wars EX (SNES, 1994)', summary: 'Super Robot pilotado por tres pilotos (Shingo, Killy y Remy), otorgando una enorme reserva de Spirit Commands.', sagaLegacy: 'Abrió el camino para el humor y potencia de GoShogun en entregas como F, Impact y X.' }
+  };
+  Object.keys(exHist).forEach(function (k) { NS.UNIT_HISTORY[k] = exHist[k]; });
+})(window);

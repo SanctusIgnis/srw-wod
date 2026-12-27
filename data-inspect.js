@@ -25,7 +25,13 @@
     gp03: { sketchfabId: '24c70937b7df40efb20ab2238ea23453', title: 'RX-78 GP03D Gundam Dendrobium', author: 'One Year War Mod', url: 'https://sketchfab.com/3d-models/24c70937b7df40efb20ab2238ea23453' },
     mazinger: { sketchfabId: '6f6c2cb0ff5343c6b378098185d09806', title: 'Mazinger Z', author: 'DrewsDigitalDesigns', url: 'https://sketchfab.com/3d-models/6f6c2cb0ff5343c6b378098185d09806' },
     greatmazinger: { sketchfabId: '44521ba5d6504bbc8f1b308257af0b60', title: 'Great Mazinger', author: 'Facundo Vieyra', url: 'https://sketchfab.com/3d-models/44521ba5d6504bbc8f1b308257af0b60' },
-    getter1: { sketchfabId: 'c3d1743a99d54f9aa884c7550ad202c4', title: 'ES Getter Robo 1', author: 'Fat D', url: 'https://sketchfab.com/3d-models/c3d1743a99d54f9aa884c7550ad202c4' }
+    getter1: { sketchfabId: 'c3d1743a99d54f9aa884c7550ad202c4', title: 'ES Getter Robo 1', author: 'Fat D', url: 'https://sketchfab.com/3d-models/c3d1743a99d54f9aa884c7550ad202c4' },
+    godgundam: { sketchfabId: '4ace06209e3a4517ae60e34f6e0c01ff', title: 'GF13-017NJII God Gundam', author: 'JUSTGAME', url: 'https://sketchfab.com/3d-models/4ace06209e3a4517ae60e34f6e0c01ff' },
+    wingzero: { sketchfabId: 'd710178ffdba4013b237a12ae171e0ae', title: 'XXXG-00W0 Wing Gundam Zero (TV)', author: 'Tigerar1', url: 'https://sketchfab.com/3d-models/d710178ffdba4013b237a12ae171e0ae' },
+    deathscythe: { sketchfabId: 'edf2e7d90bd04bf4868010c17382c9ed', title: 'XXXG-01D2 Gundam Deathscythe Hell (TV)', author: 'Tigerar1', url: 'https://sketchfab.com/3d-models/edf2e7d90bd04bf4868010c17382c9ed' },
+    grendizer: { sketchfabId: '0143eac304614f93b7c454fcfd32bc7d', title: 'UFO Robo Grendizer (Goldorak)', author: 'Pikoandniki', url: 'https://sketchfab.com/3d-models/0143eac304614f93b7c454fcfd32bc7d' },
+    voltesv: { sketchfabId: '24e388e4eae2450698d498c6286299cc', title: 'Super Electromagnetic Machine Voltes V', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/24e388e4eae2450698d498c6286299cc' },
+    dunbine: { sketchfabId: 'ede18bb4ed12405fbcbf96c74aef2247', title: 'Aura Battler Dunbine', author: 'Galax27', url: 'https://sketchfab.com/3d-models/ede18bb4ed12405fbcbf96c74aef2247' }
   };
 
   root.SRW_WOD.MODELS_3D_DB = {
@@ -73,7 +79,23 @@
     'srw3:unit:zz-srw3': SF_MODELS.zz,
     'srw3:unit:f91-srw3': SF_MODELS.f91,
     'srw3:unit:mazinger-z-srw3': SF_MODELS.mazinger,
-    'srw3:unit:great-mazinger-srw3': SF_MODELS.greatmazinger
+    'srw3:unit:great-mazinger-srw3': SF_MODELS.greatmazinger,
+    // SRW EX (SNES)
+    'srwex:unit:dunbine-srwex': SF_MODELS.dunbine,
+    'srwex:unit:zeta-srwex': SF_MODELS.zeta,
+    'srwex:unit:nu-srwex': SF_MODELS.nu,
+    'srwex:unit:mazinger-z-srwex': SF_MODELS.mazinger,
+    // 4th SRW (SNES)
+    'srw4:unit:nu-srw4': SF_MODELS.nu,
+    'srw4:unit:zz-srw4': SF_MODELS.zz,
+    'srw4:unit:mazinger-z-srw4': SF_MODELS.mazinger,
+    // SRW Advance / A (GBA)
+    'srwa:unit:god-gundam-srwa': SF_MODELS.godgundam,
+    'srwa:unit:wing-zero-srwa': SF_MODELS.wingzero,
+    'srwa:unit:deathscythe-srwa': SF_MODELS.deathscythe,
+    'srwa:unit:grendizer-srwa': SF_MODELS.grendizer,
+    'srwa:unit:voltes-v-srwa': SF_MODELS.voltesv,
+    'srwa:unit:mazinger-z-srwa': SF_MODELS.mazinger
   };
 
   // Hotspots calibrados sobre las siluetas 1:1 Oficial / Real-Scale de OG1 GBA

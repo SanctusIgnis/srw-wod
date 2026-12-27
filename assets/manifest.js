@@ -1379,7 +1379,7 @@
   },
   "srw3:pilot:hyouma-srw3": {
     "key": "srw3:pilot:hyouma-srw3",
-    "dataUrl": "https://static.wikia.nocookie.net/p__/images/7/7f/Hyouma_Aoi.png",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b62915-Q5VvrsWnrk2F.png",
     "source": "Heroes Wiki — Hyouma Aoi Official Art",
     "updatedAt": "2026-12-27"
   },
@@ -1454,6 +1454,624 @@
     "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/2/29/Shu.png/revision/latest?cb=20180311225059",
     "source": "SRW Wiki (Shu Shirakawa)",
     "updatedAt": "2026-12-27"
+  },
+  "srwex:unit:cybuster-srwex": {
+    "key": "srwex:unit:cybuster-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/3/37/Cybuster_front.png",
+    "source": "SRW Wiki — Cybuster Official Art",
+    "updatedAt": "2026-12-27",
+    "altRealUrl": "./assets/og1-real/cybuster-real.jpg",
+    "altRealSource": "SRW WoD Real-Scale 1:1 (Ref. Oficial Banpresto)"
+  },
+  "srwex:unit:granzon-srwex": {
+    "key": "srwex:unit:granzon-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/6/61/Granzon.jpg/revision/latest?cb=20111009042423",
+    "width": 286,
+    "height": 400,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki (Granzon)",
+    "altRealUrl": "./assets/og1-real/granzon-real.jpg",
+    "altRealSource": "SRW WoD Real-Scale 1:1 (Ref. Oficial Banpresto)"
+  },
+  "srwex:unit:neo-granzon-srwex": {
+    "key": "srwex:unit:neo-granzon-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/9/93/Neo_Granzon_CotE.png",
+    "source": "SRW Wiki — Neo Granzon Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwex:unit:zeta-srwex": {
+    "key": "srwex:unit:zeta-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/d/d9/Zeta_Gundam_Front_HD.png",
+    "source": "Gundam Wiki — MSZ-006 Zeta Gundam Front HD",
+    "updatedAt": "2026-12-27"
+  },
+  "srwex:unit:nu-srwex": {
+    "key": "srwex:unit:nu-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/8/8c/Rx-93.jpg",
+    "source": "Gundam Wiki — RX-93 Nu Gundam Official Lineart (HD)",
+    "updatedAt": "2026-12-27"
+  },
+  "srwex:unit:mazinger-z-srwex": {
+    "key": "srwex:unit:mazinger-z-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/4/4f/Mazinger_Z_EX.png",
+    "source": "SRW Wiki — Mazinger Z Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwex:unit:getter-dragon-srwex": {
+    "key": "srwex:unit:getter-dragon-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/d5/Getter_Dragon_EX.png",
+    "source": "SRW Wiki — Getter Dragon (1975) Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwex:unit:granveil-srwex": {
+    "key": "srwex:unit:granveil-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/8/8f/Granveil2.png/revision/latest?cb=20260530023856",
+    "width": 501,
+    "height": 640,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Granveil Official Art"
+  },
+  "srwex:unit:gaddes-srwex": {
+    "key": "srwex:unit:gaddes-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/7/76/Gaddess.png/revision/latest?cb=20260530032632",
+    "width": 480,
+    "height": 660,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Gaddess Official Art"
+  },
+  "srwex:unit:zamzeed-srwex": {
+    "key": "srwex:unit:zamzeed-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/5/5f/Zamzeed2.png/revision/latest?cb=20260530040911",
+    "width": 1394,
+    "height": 1500,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Zamzeed Official Art"
+  },
+  "srwex:unit:valsione-r-srwex": {
+    "key": "srwex:unit:valsione-r-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/f/f8/Valsione_R_CotE.png/revision/latest?cb=20260829074605",
+    "width": 680,
+    "height": 630,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Valsione R Official Art"
+  },
+  "srwex:unit:billbine-srwex": {
+    "key": "srwex:unit:billbine-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/b/b2/Billbine_in_Crusade_System_TCG_%28T-002%29%2C_by_Tomotake_Kinoshita.jpg/revision/latest?cb=20260904005828",
+    "width": 1080,
+    "height": 1546,
+    "kind": "artwork-oficial",
+    "source": "Bandai Crusade Official Art — Billbine (Tomotake Kinoshita)"
+  },
+  "srwex:unit:dunbine-srwex": {
+    "key": "srwex:unit:dunbine-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/f/f7/Dunbine_EX.png/revision/latest?cb=20200407015251",
+    "width": 398,
+    "height": 404,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Dunbine (SRW EX Official Art)"
+  },
+  "srwex:unit:goshogun-srwex": {
+    "key": "srwex:unit:goshogun-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/3/38/GoShogun_EX.png/revision/latest?cb=20200406181316",
+    "width": 580,
+    "height": 528,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — GoShogun (SRW EX Official Art)"
+  },
+  "srwex:pilot:masaki-srwex": {
+    "key": "srwex:pilot:masaki-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/4/4d/Masaki.png/revision/latest?cb=20180216185711",
+    "width": 734,
+    "height": 1683,
+    "kind": "retrato-oficial",
+    "source": "SRW Wiki (Masaki Andoh)"
+  },
+  "srwex:pilot:lune-srwex": {
+    "key": "srwex:pilot:lune-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/17/Ryune.png/revision/latest?cb=20180312000000",
+    "width": 254,
+    "height": 602,
+    "kind": "retrato-oficial",
+    "source": "SRW Wiki (Lune Zoldark)"
+  },
+  "srwex:pilot:shu-srwex": {
+    "key": "srwex:pilot:shu-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/2/29/Shu.png/revision/latest?cb=20180311225059",
+    "width": 427,
+    "height": 768,
+    "kind": "retrato-oficial",
+    "source": "SRW Wiki (Shu Shirakawa)"
+  },
+  "srwex:pilot:kamille-srwex": {
+    "key": "srwex:pilot:kamille-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/7/70/KamilleLineart-ZetaGundam.png",
+    "source": "Gundam Wiki — Kamille Bidan Official Lineart",
+    "updatedAt": "2026-12-27"
+  },
+  "srwex:pilot:amuro-srwex": {
+    "key": "srwex:pilot:amuro-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/3/33/AmuroCCA-ArsenalBase.png",
+    "source": "Gundam Wiki — Amuro Ray Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwex:pilot:koji-srwex": {
+    "key": "srwex:pilot:koji-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/mazinger/images/2/26/Koji_Kabuto.png",
+    "source": "Mazinger Wiki — Koji Kabuto Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwex:pilot:ryoma-srwex": {
+    "key": "srwex:pilot:ryoma-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/getterrobo/images/4/45/01._Ryoma_Nagare.png",
+    "source": "Getter Robo Wiki — Ryoma Nagare Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwex:pilot:yanglong-srwex": {
+    "key": "srwex:pilot:yanglong-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/e/e3/Huang_Yang-Long.png/revision/latest?cb=20260601084438",
+    "width": 300,
+    "height": 830,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Huang Yang Long Official Art"
+  },
+  "srwex:pilot:tytti-srwex": {
+    "key": "srwex:pilot:tytti-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/12/Tyutti.png/revision/latest?cb=20130509013456",
+    "width": 275,
+    "height": 795,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Tytti Noorbuck Official Art"
+  },
+  "srwex:pilot:mio-srwex": {
+    "key": "srwex:pilot:mio-srwex",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/c/c9/Mio_Sasuga.png/revision/latest?cb=20260601085929",
+    "width": 470,
+    "height": 800,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Mio Sasuga Official Art"
+  },
+  "srwex:pilot:shou-srwex": {
+    "key": "srwex:pilot:shou-srwex",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/19014.jpg",
+    "width": 230,
+    "height": 345,
+    "kind": "artwork-oficial",
+    "source": "AniList Official Character — Shou Zama"
+  },
+  "srwex:pilot:shingo-srwex": {
+    "key": "srwex:pilot:shingo-srwex",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/4433.jpg",
+    "width": 230,
+    "height": 345,
+    "kind": "artwork-oficial",
+    "source": "AniList Official Character — Shingo Hojo"
+  },
+  "srw4:unit:grungust-srw4": {
+    "key": "srw4:unit:grungust-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/d6/Grungustfront2.png/revision/latest?cb=20211202091509",
+    "width": 677,
+    "height": 935,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki (Grungust)",
+    "altRealUrl": "./assets/og1-real/grungust-real.jpg",
+    "altRealSource": "SRW WoD Real-Scale 1:1 (Ref. Oficial Banpresto)"
+  },
+  "srw4:unit:gespenst-srw4": {
+    "key": "srw4:unit:gespenst-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/dc/GespenstMk-II_front.png/revision/latest?cb=20220622155542",
+    "width": 625,
+    "height": 884,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Gespenst Official Art"
+  },
+  "srw4:unit:huckebein-srw4": {
+    "key": "srw4:unit:huckebein-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/e/ee/Hucke.png/revision/latest?cb=20180312001933",
+    "width": 492,
+    "height": 940,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Huckebein Official Art"
+  },
+  "srw4:unit:billbine-srw4": {
+    "key": "srw4:unit:billbine-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/b/b2/Billbine_in_Crusade_System_TCG_%28T-002%29%2C_by_Tomotake_Kinoshita.jpg/revision/latest?cb=20260904005828",
+    "width": 1080,
+    "height": 1546,
+    "kind": "artwork-oficial",
+    "source": "Bandai Crusade Official Art — Billbine (Tomotake Kinoshita)"
+  },
+  "srw4:unit:cybuster-srw4": {
+    "key": "srw4:unit:cybuster-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/3/37/Cybuster_front.png",
+    "source": "SRW Wiki — Cybuster Official Art",
+    "updatedAt": "2026-12-27",
+    "altRealUrl": "./assets/og1-real/cybuster-real.jpg",
+    "altRealSource": "SRW WoD Real-Scale 1:1 (Ref. Oficial Banpresto)"
+  },
+  "srw4:unit:daitarn-3-srw4": {
+    "key": "srw4:unit:daitarn-3-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/2/2f/Daitarn_3_%28SRW-V%29.png",
+    "source": "SRW Wiki — Daitarn 3 Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:unit:combattler-v-srw4": {
+    "key": "srw4:unit:combattler-v-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/3/35/Combattler_V.png",
+    "source": "SRW Wiki — Combattler V Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:unit:nu-srw4": {
+    "key": "srw4:unit:nu-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/8/8c/Rx-93.jpg",
+    "source": "Gundam Wiki — RX-93 Nu Gundam Official Lineart (HD)",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:unit:zz-srw4": {
+    "key": "srw4:unit:zz-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/8/81/ZZ_Gundam_Front_HD.png",
+    "source": "Gundam Wiki — MSZ-010 ZZ Gundam Front HD",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:unit:mazinger-z-srw4": {
+    "key": "srw4:unit:mazinger-z-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/4/4f/Mazinger_Z_EX.png",
+    "source": "SRW Wiki — Mazinger Z Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:unit:getter-dragon-srw4": {
+    "key": "srw4:unit:getter-dragon-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/d5/Getter_Dragon_EX.png",
+    "source": "SRW Wiki — Getter Dragon (1975) Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:unit:dancouga-srw4": {
+    "key": "srw4:unit:dancouga-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/4/48/J_Dancouga.png/revision/latest?cb=20211205085624",
+    "width": 413,
+    "height": 366,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Dancouga Classic Official Art"
+  },
+  "srw4:unit:daimos-srw4": {
+    "key": "srw4:unit:daimos-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/d3/Daimos.png/revision/latest?cb=20250804093630",
+    "width": 410,
+    "height": 823,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Daimos Official Art"
+  },
+  "srw4:unit:lgaim-mk2-srw4": {
+    "key": "srw4:unit:lgaim-mk2-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/2/2d/L-gaim-mk2.jpg/revision/latest?cb=20100212110951",
+    "width": 277,
+    "height": 400,
+    "kind": "artwork-oficial",
+    "source": "Gundam/Sunrise Archive — L-Gaim Mk-II Official Lineart"
+  },
+  "srw4:unit:zambot-3-srw4": {
+    "key": "srw4:unit:zambot-3-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/b/ba/Zambot_3_%28SRW-V%29.png/revision/latest?cb=20210407061941",
+    "width": 433,
+    "height": 543,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Zambot 3 Official Art"
+  },
+  "srw4:pilot:irm-srw4": {
+    "key": "srw4:pilot:irm-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/d6/IrmgardOGArt.png/revision/latest?cb=20221122234636",
+    "width": 449,
+    "height": 905,
+    "kind": "retrato-oficial",
+    "source": "SRW Wiki (Irmgard Kazahara)"
+  },
+  "srw4:pilot:shou-srw4": {
+    "key": "srw4:pilot:shou-srw4",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/19014.jpg",
+    "width": 230,
+    "height": 345,
+    "kind": "artwork-oficial",
+    "source": "AniList Official Character — Shou Zama"
+  },
+  "srw4:pilot:masaki-srw4": {
+    "key": "srw4:pilot:masaki-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/4/4d/Masaki.png/revision/latest?cb=20180216185711",
+    "width": 734,
+    "height": 1683,
+    "kind": "retrato-oficial",
+    "source": "SRW Wiki (Masaki Andoh)"
+  },
+  "srw4:pilot:banjo-srw4": {
+    "key": "srw4:pilot:banjo-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/b/b6/Banjou_Haran.jpg",
+    "source": "SRW Wiki — Banjo Haran Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:pilot:hyouma-srw4": {
+    "key": "srw4:pilot:hyouma-srw4",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b62915-Q5VvrsWnrk2F.png",
+    "source": "Heroes Wiki — Hyouma Aoi Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:pilot:amuro-srw4": {
+    "key": "srw4:pilot:amuro-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/3/33/AmuroCCA-ArsenalBase.png",
+    "source": "Gundam Wiki — Amuro Ray Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:pilot:judau-srw4": {
+    "key": "srw4:pilot:judau-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/0/0e/MSGZZ-Judau.png",
+    "source": "Gundam Wiki — Judau Ashta Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:pilot:koji-srw4": {
+    "key": "srw4:pilot:koji-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/mazinger/images/2/26/Koji_Kabuto.png",
+    "source": "Mazinger Wiki — Koji Kabuto Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:pilot:ryoma-srw4": {
+    "key": "srw4:pilot:ryoma-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/getterrobo/images/4/45/01._Ryoma_Nagare.png",
+    "source": "Getter Robo Wiki — Ryoma Nagare Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srw4:pilot:ring-srw4": {
+    "key": "srw4:pilot:ring-srw4",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/2/22/Ring_Mao.jpg/revision/latest?cb=20250317104153",
+    "width": 350,
+    "height": 512,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Ring Mao Official Art"
+  },
+  "srw4:pilot:shinobu-srw4": {
+    "key": "srw4:pilot:shinobu-srw4",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/8078.jpg",
+    "width": 230,
+    "height": 345,
+    "kind": "artwork-oficial",
+    "source": "AniList Official Character — Shinobu Fujiwara"
+  },
+  "srw4:pilot:kazuya-srw4": {
+    "key": "srw4:pilot:kazuya-srw4",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/9006.jpg",
+    "width": 230,
+    "height": 345,
+    "kind": "artwork-oficial",
+    "source": "AniList Official Character — Kazuya Ryuzaki"
+  },
+  "srw4:pilot:daba-srw4": {
+    "key": "srw4:pilot:daba-srw4",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b15492-lmdvaAQSM1mC.png",
+    "width": 230,
+    "height": 345,
+    "kind": "artwork-oficial",
+    "source": "AniList Official Character — Daba Myroad"
+  },
+  "srw4:pilot:kappei-srw4": {
+    "key": "srw4:pilot:kappei-srw4",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/6558.jpg",
+    "width": 230,
+    "height": 345,
+    "kind": "artwork-oficial",
+    "source": "AniList Official Character — Kappei Jin"
+  },
+  "srwa:unit:soulgain-srwa": {
+    "key": "srwa:unit:soulgain-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/a/ac/Soulgain.png/revision/latest?cb=20110104091343",
+    "width": 303,
+    "height": 400,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki (Soulgain)"
+  },
+  "srwa:unit:angelg-srwa": {
+    "key": "srwa:unit:angelg-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/12/Angelg.jpg/revision/latest?cb=20111009054227",
+    "width": 365,
+    "height": 400,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki (Angelg)"
+  },
+  "srwa:unit:vysaga-srwa": {
+    "key": "srwa:unit:vysaga-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/3/34/Vr-02.jpg/revision/latest?cb=20261106144756",
+    "width": 647,
+    "height": 889,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki (Vaisaga)"
+  },
+  "srwa:unit:ashsaviour-srwa": {
+    "key": "srwa:unit:ashsaviour-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/0/08/Ask-ad02_NEW.jpg/revision/latest?cb=20241201135820",
+    "width": 1280,
+    "height": 1500,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki (Ashsaviour)"
+  },
+  "srwa:unit:daimos-srwa": {
+    "key": "srwa:unit:daimos-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/d3/Daimos.png/revision/latest?cb=20250804093630",
+    "width": 410,
+    "height": 823,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Daimos Official Art"
+  },
+  "srwa:unit:mazinger-z-srwa": {
+    "key": "srwa:unit:mazinger-z-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/4/4f/Mazinger_Z_EX.png",
+    "source": "SRW Wiki — Mazinger Z Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwa:unit:getter-dragon-srwa": {
+    "key": "srwa:unit:getter-dragon-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/d5/Getter_Dragon_EX.png",
+    "source": "SRW Wiki — Getter Dragon (1975) Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwa:unit:zweizergain-srwa": {
+    "key": "srwa:unit:zweizergain-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/df/Zweizergain.png/revision/latest?cb=20260703030040",
+    "width": 1091,
+    "height": 1437,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Zweizergain Official Art"
+  },
+  "srwa:unit:god-gundam-srwa": {
+    "key": "srwa:unit:god-gundam-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/c/c9/God_Gundam_Front_%28transparent%29.png/revision/latest?cb=20251012212727",
+    "width": 700,
+    "height": 1087,
+    "kind": "artwork-oficial",
+    "source": "Gundam Wiki — GF13-017NJII God Gundam Official Art"
+  },
+  "srwa:unit:master-gundam-srwa": {
+    "key": "srwa:unit:master-gundam-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/5/53/GF13-001NHII_Master_Gundam_Attack_Mode_Front.png/revision/latest?cb=20251012213149",
+    "width": 700,
+    "height": 869,
+    "kind": "artwork-oficial",
+    "source": "Gundam Wiki — GF13-001NHII Master Gundam Official Art"
+  },
+  "srwa:unit:wing-zero-srwa": {
+    "key": "srwa:unit:wing-zero-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/5/59/Wing_Zero_TV_Front_%28Official%29.png/revision/latest?cb=20251010041724",
+    "width": 700,
+    "height": 915,
+    "kind": "artwork-oficial",
+    "source": "Gundam Wiki — XXXG-00W0 Wing Gundam Zero (TV) Official Art"
+  },
+  "srwa:unit:deathscythe-srwa": {
+    "key": "srwa:unit:deathscythe-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/8/88/Xxxg-01d2.jpg/revision/latest?cb=20140413040815",
+    "width": 1194,
+    "height": 1424,
+    "kind": "artwork-oficial",
+    "source": "Gundam Wiki — XXXG-01D2 Deathscythe Hell (TV) Official Art"
+  },
+  "srwa:unit:nadesico-srwa": {
+    "key": "srwa:unit:nadesico-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/11/J_Nadesico.png/revision/latest?cb=20211203142440",
+    "width": 641,
+    "height": 346,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — ND-001 Nadesico Official Art"
+  },
+  "srwa:unit:grendizer-srwa": {
+    "key": "srwa:unit:grendizer-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/mazinger/images/f/fb/GRENDIZER_-_EIJI_IMAMICHI.jpg/revision/latest?cb=20241216002426",
+    "width": 2706,
+    "height": 4124,
+    "kind": "artwork-oficial",
+    "source": "Mazinger Wiki — UFO Robo Grendizer Official Art (Eiji Imamichi)"
+  },
+  "srwa:unit:voltes-v-srwa": {
+    "key": "srwa:unit:voltes-v-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/8/8c/Voltes_V.png/revision/latest?cb=20221212125411",
+    "width": 326,
+    "height": 580,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Voltes V Official Art"
+  },
+  "srwa:pilot:axel-srwa": {
+    "key": "srwa:pilot:axel-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/5/5e/Axel.jpg/revision/latest?cb=20100409210027",
+    "width": 640,
+    "height": 995,
+    "kind": "retrato-oficial",
+    "source": "SRW Wiki (Axel Almer)"
+  },
+  "srwa:pilot:lamia-srwa": {
+    "key": "srwa:pilot:lamia-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/9/92/399560-lamia_large.png/revision/latest?cb=20120817115825",
+    "width": 300,
+    "height": 685,
+    "kind": "retrato-oficial",
+    "source": "SRW Wiki (Lamia Loveless)"
+  },
+  "srwa:pilot:kazuya-srwa": {
+    "key": "srwa:pilot:kazuya-srwa",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/9006.jpg",
+    "width": 230,
+    "height": 345,
+    "kind": "artwork-oficial",
+    "source": "AniList Official Character — Kazuya Ryuzaki"
+  },
+  "srwa:pilot:koji-srwa": {
+    "key": "srwa:pilot:koji-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/mazinger/images/2/26/Koji_Kabuto.png",
+    "source": "Mazinger Wiki — Koji Kabuto Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwa:pilot:ryoma-srwa": {
+    "key": "srwa:pilot:ryoma-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/getterrobo/images/4/45/01._Ryoma_Nagare.png",
+    "source": "Getter Robo Wiki — Ryoma Nagare Official Art",
+    "updatedAt": "2026-12-27"
+  },
+  "srwa:pilot:vindel-srwa": {
+    "key": "srwa:pilot:vindel-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/7/7e/Vindelmauser.png/revision/latest?cb=20120829130645",
+    "width": 298,
+    "height": 286,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Vindel Mauser Official Art"
+  },
+  "srwa:pilot:domon-srwa": {
+    "key": "srwa:pilot:domon-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/4/4f/MFGG-Domon-Kasshu.png/revision/latest?cb=20250511132540",
+    "width": 1457,
+    "height": 2174,
+    "kind": "artwork-oficial",
+    "source": "Gundam Wiki — Domon Kasshu Official Art"
+  },
+  "srwa:pilot:master-asia-srwa": {
+    "key": "srwa:pilot:master-asia-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/c/c8/MFGG-Master-Asia.png/revision/latest?cb=20250511142040",
+    "width": 1709,
+    "height": 2549,
+    "kind": "artwork-oficial",
+    "source": "Gundam Wiki — Master Asia Official Art"
+  },
+  "srwa:pilot:heero-srwa": {
+    "key": "srwa:pilot:heero-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/a/a4/NMRGW-Heero-%28AC-195%29.png/revision/latest?cb=20260223101029",
+    "width": 1699,
+    "height": 2540,
+    "kind": "artwork-oficial",
+    "source": "Gundam Wiki — Heero Yuy (AC 195) Official Art"
+  },
+  "srwa:pilot:duo-srwa": {
+    "key": "srwa:pilot:duo-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/gundam/images/7/7c/NMRGW-Duo-%28AC-195%29.png/revision/latest?cb=20260223101447",
+    "width": 1788,
+    "height": 2673,
+    "kind": "artwork-oficial",
+    "source": "Gundam Wiki — Duo Maxwell (AC 195) Official Art"
+  },
+  "srwa:pilot:yurika-srwa": {
+    "key": "srwa:pilot:yurika-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/nadesico/images/a/a1/Nadesico03_Yurika.jpg/revision/latest?cb=20120911150632",
+    "width": 554,
+    "height": 434,
+    "kind": "artwork-oficial",
+    "source": "SRW Wiki — Yurika Misumaru Official Art"
+  },
+  "srwa:pilot:duke-srwa": {
+    "key": "srwa:pilot:duke-srwa",
+    "dataUrl": "https://static.wikia.nocookie.net/mazinger/images/e/e4/Duke_Fleed_%28OTA%29.png/revision/latest?cb=20240919223932",
+    "width": 468,
+    "height": 674,
+    "kind": "artwork-oficial",
+    "source": "Mazinger Wiki — Duke Fleed Official Art"
+  },
+  "srwa:pilot:kenichi-srwa": {
+    "key": "srwa:pilot:kenichi-srwa",
+    "dataUrl": "https://s4.anilist.co/file/anilistcdn/character/large/b21118-SuG5erQOOCfP.png",
+    "width": 230,
+    "height": 345,
+    "kind": "artwork-oficial",
+    "source": "AniList Official Character — Kenichi Gou"
   }
 };
 })(window);
