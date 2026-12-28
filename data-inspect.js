@@ -43,7 +43,17 @@
     justice: { sketchfabId: '764f572a4f3b48e6ac7a0d49a6d9b4e8', title: 'ZGMF-X09A Justice Gundam', author: 'みそ太郎', url: 'https://sketchfab.com/3d-models/764f572a4f3b48e6ac7a0d49a6d9b4e8' },
     v2gundam: { sketchfabId: '4afce70d7bc645d0992d4739bd055ef6', title: 'LM314V21 Victory 2 Gundam', author: 'DrewsDigitalDesigns', url: 'https://sketchfab.com/3d-models/4afce70d7bc645d0992d4739bd055ef6' },
     arbalest: { sketchfabId: '8abae55d362a409c877699aba2154b30', title: 'ARX-7 Arbalest', author: 'thezoneend', url: 'https://sketchfab.com/3d-models/8abae55d362a409c877699aba2154b30' },
-    tekkaman: { sketchfabId: 'be19b3e503154229b50291d1dd87a39c', title: 'Tekkaman Blade', author: 'UTF2005', url: 'https://sketchfab.com/3d-models/be19b3e503154229b50291d1dd87a39c' }
+    tekkaman: { sketchfabId: 'be19b3e503154229b50291d1dd87a39c', title: 'Tekkaman Blade', author: 'UTF2005', url: 'https://sketchfab.com/3d-models/be19b3e503154229b50291d1dd87a39c' },
+    strikefreedom: { sketchfabId: 'b480398fadb747d282081b2176794a4b', title: 'ZGMF-X20A Strike Freedom Gundam', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/b480398fadb747d282081b2176794a4b' },
+    crossbone: { sketchfabId: '08c79b16271c4fc59785f47822a09f66', title: 'XM-X1 Crossbone Gundam X1', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/08c79b16271c4fc59785f47822a09f66' },
+    gaogaigar: { sketchfabId: '971024130190449fa8260e2bc55dd8f5', title: 'King of Braves GaoGaiGar', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/971024130190449fa8260e2bc55dd8f5' },
+    temjin: { sketchfabId: 'bd5f0bb7e26c4f8496be2c59d682e446', title: 'MBV-747-J Temjin (Virtual-On)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/bd5f0bb7e26c4f8496be2c59d682e446' },
+    nirvash: { sketchfabId: 'c11fdeb52d7b439eb3d2dbe50e9e1410', title: 'Nirvash typeZERO (Eureka Seven)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/c11fdeb52d7b439eb3d2dbe50e9e1410' },
+    astrayred: { sketchfabId: '8ac729fed2d64811b0a9d1a5ffc4b783', title: 'MBF-P02 Gundam Astray Red Frame', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/8ac729fed2d64811b0a9d1a5ffc4b783' },
+    ooqant: { sketchfabId: 'e11b583787f94948874025573a9746f6', title: 'GNT-0000 00 Qan[T] Full Saber', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/e11b583787f94948874025573a9746f6' },
+    lancelot: { sketchfabId: 'dfe50622cd7d4525814c743ac53d96b2', title: 'Z-01 Lancelot (Code Geass)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/dfe50622cd7d4525814c743ac53d96b2' },
+    vf25f: { sketchfabId: '0c2ae754e22747ce983b10e62b7f6386', title: 'VF-25F Super Messiah (Macross F)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/0c2ae754e22747ce983b10e62b7f6386' },
+    scopedog: { sketchfabId: '273fc0cd96f642b7951bbfa7d4b57292', title: 'ATM-09-ST Scopedog (VOTOMS)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/273fc0cd96f642b7951bbfa7d4b57292' }
   };
 
   root.SRW_WOD.MODELS_3D_DB = {
@@ -144,7 +154,44 @@
     'srwj:unit:arbalest-srwj': SF_MODELS.arbalest,
     'srwj:unit:tekkaman-blade-srwj': SF_MODELS.tekkaman,
     'srwj:unit:god-gundam-srwj': SF_MODELS.godgundam,
-    'srwj:unit:voltes-v-srwj': SF_MODELS.voltesv
+    'srwj:unit:voltes-v-srwj': SF_MODELS.voltesv,
+    // 2nd SRW Alpha (PS2)
+    'srwalpha2:unit:dygenguar-a2': SF_MODELS.dygenguar,
+    'srwalpha2:unit:star-gaogaigar-a2': SF_MODELS.gaogaigar,
+    'srwalpha2:unit:crossbone-x1-a2': SF_MODELS.crossbone,
+    'srwalpha2:unit:hi-nu-a2': SF_MODELS.hinu,
+    'srwalpha2:unit:wing-zero-ew-a2': SF_MODELS.wingzeroew,
+    // 3rd SRW Alpha (PS2)
+    'srwalpha3:unit:dygenguar-a3': SF_MODELS.dygenguar,
+    'srwalpha3:unit:genesic-gaogaigar-a3': SF_MODELS.gaogaigar,
+    'srwalpha3:unit:temjin-747j-a3': SF_MODELS.temjin,
+    'srwalpha3:unit:freedom-a3': SF_MODELS.freedom,
+    'srwalpha3:unit:gunbuster-a3': SF_MODELS.gunbuster,
+    'srwalpha3:unit:eva-01-a3': SF_MODELS.eva01,
+    'srwalpha3:unit:hi-nu-a3': SF_MODELS.hinu,
+    // SRW Z (PS2)
+    'srwz:unit:nirvash-z': SF_MODELS.nirvash,
+    'srwz:unit:strike-freedom-z': SF_MODELS.strikefreedom,
+    'srwz:unit:gundam-dx-z': SF_MODELS.gundamdx,
+    'srwz:unit:zeta-z': SF_MODELS.zeta,
+    // SRW W (Nintendo DS)
+    'srww:unit:astray-red-w': SF_MODELS.astrayred,
+    'srww:unit:genesic-gaogaigar-w': SF_MODELS.gaogaigar,
+    'srww:unit:arbalest-w': SF_MODELS.arbalest,
+    'srww:unit:tekkaman-blade-w': SF_MODELS.tekkaman,
+    'srww:unit:freedom-w': SF_MODELS.freedom,
+    'srww:unit:justice-w': SF_MODELS.justice,
+    'srww:unit:wing-zero-ew-w': SF_MODELS.wingzeroew,
+    // 2nd SRW Z (PSP)
+    'srwz2:unit:lancelot-z2': SF_MODELS.lancelot,
+    'srwz2:unit:vf25f-z2': SF_MODELS.vf25f,
+    'srwz2:unit:scopedog-z2': SF_MODELS.scopedog,
+    'srwz2:unit:shin-mazinger-z2': SF_MODELS.mazinger,
+    'srwz2:unit:wing-zero-z2': SF_MODELS.wingzero,
+    // SRW UX (Nintendo 3DS)
+    'srwux:unit:oo-qant-ux': SF_MODELS.ooqant,
+    'srwux:unit:strike-freedom-ux': SF_MODELS.strikefreedom,
+    'srwux:unit:vf25f-ux': SF_MODELS.vf25f
   };
 
   // Hotspots calibrados sobre las siluetas 1:1 Oficial / Real-Scale de OG1 GBA

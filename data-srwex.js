@@ -50,6 +50,7 @@
           { name: 'Akashic Buster', atk: 2450, range: '1-4', cost: '45 EN', will: '115', tags: ['R', 'P'] },
           { name: 'Cosmo Nova', atk: 3600, range: '1-3', cost: '1 Bal', will: '130', tags: ['R', 'P'] }
         ],
+        lore: 'Estrella del Capítulo de Masaki en SRW EX (SNES, 1994).',
         sources: ['ogs_perfect_file'], auditNote: 'Estrella del Capítulo de Masaki en SRW EX (SNES, 1994).'
       },
       {
@@ -64,6 +65,7 @@
           { name: 'Caloric Smash', atk: 2400, range: '1-5', cost: '35 EN', will: '110', tags: ['R'] },
           { name: 'Megiddo Flame', atk: 2800, range: '1-5', cost: '60 EN', will: '125', tags: ['MAP'] }
         ],
+        lore: 'Debut de Granveil y Huang Yang Long como Señor Elemental del Fuego.',
         sources: ['ogs_perfect_file'], auditNote: 'Debut de Granveil y Huang Yang Long como Señor Elemental del Fuego.'
       },
       {
@@ -78,6 +80,7 @@
           { name: 'Hydro Pressure', atk: 2150, range: '2-6', cost: '30 EN', will: '105', tags: ['R'] },
           { name: 'Fenrir Crash', atk: 2700, range: '1-5', cost: '50 EN', will: '120', tags: ['R'] }
         ],
+        lore: 'Debut de Gaddes y Tytti Noorbuck en SRW EX.',
         sources: ['ogs_perfect_file'], auditNote: 'Debut de Gaddes y Tytti Noorbuck en SRW EX.'
       },
       {
@@ -92,6 +95,7 @@
           { name: 'Resonance Quake', atk: 2350, range: '1-4', cost: '35 EN', will: '110', tags: ['M', 'P'] },
           { name: 'Super Vibration Fist', atk: 2850, range: '1', cost: '45 EN', will: '125', tags: ['M', 'P'] }
         ],
+        lore: 'Debut de Zamzeed y Mio Sasuga (tanque elemental de tierra).',
         sources: ['ogs_perfect_file'], auditNote: 'Debut de Zamzeed y Mio Sasuga (tanque elemental de tierra).'
       },
       {
@@ -106,6 +110,7 @@
           { name: 'Cross Smasher', atk: 2300, range: '1-5', cost: '35 EN', will: '110', tags: ['R'] },
           { name: 'Psychoblaster', atk: 1850, range: '1-4', cost: '50 EN', will: '115', tags: ['MAP', 'P'] }
         ],
+        lore: 'Rediseño icónico femenino del Valsione realizado por los alquimistas de Langran en EX.',
         sources: ['ogs_perfect_file'], auditNote: 'Rediseño icónico femenino del Valsione realizado por los alquimistas de Langran en EX.'
       },
       {
@@ -121,6 +126,7 @@
           { name: 'Gravitron Cannon', atk: 2500, range: '1-5', cost: '60 EN', will: '115', tags: ['MAP'] },
           { name: 'Black Hole Cluster', atk: 3700, range: '1-6', cost: '60 EN', will: '125', tags: ['R'] }
         ],
+        lore: 'Primera vez en la saga que Granzon es unidad protagonista jugable.',
         sources: ['ogs_perfect_file'], auditNote: 'Primera vez en la saga que Granzon es unidad protagonista jugable.'
       },
       {
@@ -135,6 +141,7 @@
           { name: 'Black Hole Cluster', atk: 4200, range: '1-7', cost: '60 EN', will: '120', tags: ['R'] },
           { name: 'Shukutaihou', atk: 5800, range: '1-8', cost: '100 EN', will: '130', tags: ['R', 'B'] }
         ],
+        lore: 'Única entrega clásica donde puedes controlar al Neo Granzon en campaña (secreto de la Ruta Shu).',
         sources: ['ogs_perfect_file'], auditNote: 'Única entrega clásica donde puedes controlar al Neo Granzon en campaña (secreto de la Ruta Shu).'
       },
       {
@@ -149,6 +156,7 @@
           { name: 'Aura Cannon', atk: 1950, range: '1-4', cost: '20 EN', will: '105', tags: ['R'] },
           { name: 'Hyper Aura Giri', atk: 3250, range: '1', cost: '45 EN', will: '120', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Debut de Aura Battler Dunbine en SRW: rey absoluto de la evasión y daño cuerpo a cuerpo.',
         sources: ['ogs_perfect_file'], auditNote: 'Debut de Aura Battler Dunbine en SRW: rey absoluto de la evasión y daño cuerpo a cuerpo.'
       },
       {
@@ -163,6 +171,7 @@
           { name: 'Aura Sword', atk: 1500, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
           { name: 'Hyper Aura Giri', atk: 2700, range: '1', cost: '40 EN', will: '120', tags: ['M', 'P'] }
         ],
+        lore: 'Máquina inicial de Shou Zama antes de recibir al Billbine.',
         sources: ['ogs_perfect_file'], auditNote: 'Máquina inicial de Shou Zama antes de recibir al Billbine.'
       },
       {
@@ -177,6 +186,7 @@
           { name: 'Space Bazooka', atk: 2100, range: '1-5', cost: '6 Bal', will: '-', tags: ['R'] },
           { name: 'Go Flasher', atk: 3000, range: '1-5', cost: '50 EN', will: '120', tags: ['R'] }
         ],
+        lore: 'Debut de Sengoku Majin GoShogun con 3 bancos de Spirit Commands.',
         sources: ['ogs_perfect_file'], auditNote: 'Debut de Sengoku Majin GoShogun con 3 bancos de Spirit Commands.'
       },
       {
@@ -191,6 +201,7 @@
           { name: 'Beam Rifle', atk: 1650, range: '1-5', cost: '10 Bal', will: '-', tags: ['R'] },
           { name: 'Hyper Mega Launcher', atk: 2450, range: '2-7', cost: '45 EN', will: '110', tags: ['R'] }
         ],
+        lore: 'Kamille acompaña a Masaki en La Gias.',
         sources: ['ogs_perfect_file'], auditNote: 'Kamille acompaña a Masaki en La Gias.'
       },
       {
@@ -205,6 +216,7 @@
           { name: 'New Hyper Bazooka', atk: 1950, range: '1-6', cost: '6 Bal', will: '-', tags: ['R'] },
           { name: 'Fin Funnel', atk: 2700, range: '2-8', cost: '12 Bal', will: '110', tags: ['R'] }
         ],
+        lore: 'Refuerzo estelar en La Gias.',
         sources: ['ogs_perfect_file'], auditNote: 'Refuerzo estelar en La Gias.'
       },
       {
@@ -218,6 +230,7 @@
           { name: 'Rocket Punch', atk: 1450, range: '1-4', cost: '10 EN', will: '-', tags: ['R', 'P'] },
           { name: 'Breast Fire', atk: 2450, range: '1-3', cost: '45 EN', will: '110', tags: ['R', 'P'] }
         ],
+        lore: 'Koji lucha codo a codo con Ryune en su capítulo.',
         sources: ['ogs_perfect_file'], auditNote: 'Koji lucha codo a codo con Ryune en su capítulo.'
       },
       {
@@ -232,23 +245,24 @@
           { name: 'Getter Beam', atk: 2200, range: '1-4', cost: '30 EN', will: '105', tags: ['R'] },
           { name: 'Shine Spark', atk: 3450, range: '1', cost: '60 EN', will: '130', tags: ['M', 'P'] }
         ],
+        lore: 'Escolta ofensivo principal de Ryune Zoldark en La Gias.',
         sources: ['ogs_perfect_file'], auditNote: 'Escolta ofensivo principal de Ryune Zoldark en La Gias.'
       }
     ],
 
     pilots: [
-      { id: 'masaki-srwex', name: 'Masaki Andoh', jp: 'マサキ・アンドー', faction: 'Langran / La Gias', mainUnitId: 'cybuster-srwex', status: 'Verified', stats: { melee: 136, ranged: 128, def: 118, evade: 142, hit: 134, sp: 108 }, spirits: ['Accel', 'Focus', 'Valor', 'Luck', 'Spirit'], skills: ['Masou Kishin', 'Prana'], sources: ['ogs_perfect_file'] },
-      { id: 'yanglong-srwex', name: 'Huang Yang Long', jp: 'ホワン・ヤンロン', faction: 'Langran / La Gias', mainUnitId: 'granveil-srwex', status: 'Verified', stats: { melee: 138, ranged: 132, def: 122, evade: 130, hit: 136, sp: 102 }, spirits: ['Focus', 'Strike', 'Valor', 'Guard', 'Spirit'], skills: ['Masou Kishin', 'Estratega'], sources: ['ogs_perfect_file'] },
-      { id: 'tytti-srwex', name: 'Tytti Noorbuck', jp: 'テュッティ・ノールバック', faction: 'Langran / La Gias', mainUnitId: 'gaddes-srwex', status: 'Verified', stats: { melee: 124, ranged: 136, def: 112, evade: 134, hit: 138, sp: 115 }, spirits: ['Trust', 'Focus', 'Strike', 'Luck', 'Love'], skills: ['Masou Kishin', 'Soporte'], sources: ['ogs_perfect_file'] },
-      { id: 'mio-srwex', name: 'Mio Sasuga', jp: 'ミオ・サスガ', faction: 'Langran / La Gias', mainUnitId: 'zamzeed-srwex', status: 'Verified', stats: { melee: 132, ranged: 116, def: 134, evade: 126, hit: 128, sp: 112 }, spirits: ['Guts', 'Alert', 'Luck', 'Valor', 'Guard'], skills: ['Masou Kishin', 'Aikido'], sources: ['ogs_perfect_file'] },
-      { id: 'lune-srwex', name: 'Lune Zoldark', jp: 'リューネ・ゾルダーク', faction: 'Alianza La Gias', mainUnitId: 'valsione-r-srwex', status: 'Verified', stats: { melee: 134, ranged: 130, def: 114, evade: 140, hit: 134, sp: 110 }, spirits: ['Accel', 'Focus', 'Valor', 'Luck', 'Alert'], skills: ['Protagonista Ruta Ryune'], sources: ['ogs_perfect_file'] },
-      { id: 'shu-srwex', name: 'Shu Shirakawa', jp: 'シュウ・シラカワ', faction: 'Independiente (Ruta Shu)', mainUnitId: 'granzon-srwex', status: 'Verified', stats: { melee: 140, ranged: 152, def: 148, evade: 140, hit: 152, sp: 135 }, spirits: ['Scan', 'Strike', 'Guard', 'Valor', 'Zeal'], skills: ['Genio Absoluto', 'Protagonista Ruta Shu'], sources: ['ogs_perfect_file'] },
-      { id: 'shou-srwex', name: 'Shou Zama', jp: 'ショウ・ザマ', faction: 'Byston Well', mainUnitId: 'billbine-srwex', status: 'Verified', stats: { melee: 146, ranged: 124, def: 116, evade: 152, hit: 142, sp: 110 }, spirits: ['Accel', 'Focus', 'Valor', 'Alert', 'Spirit'], skills: ['Seisenshi (Poder Aura Nv.9)', 'Bunshin'], sources: ['ogs_perfect_file'] },
-      { id: 'shingo-srwex', name: 'Shingo Hojo', jp: '北条真吾', faction: 'Good Thunder', mainUnitId: 'goshogun-srwex', status: 'Verified', stats: { melee: 132, ranged: 130, def: 128, evade: 118, hit: 130, sp: 105 }, spirits: ['Valor', 'Strike', 'Guts', 'Spirit'], skills: ['Equipo de 3 Pilotos'], sources: ['ogs_perfect_file'] },
-      { id: 'kamille-srwex', name: 'Kamille Bidan', jp: 'カミーユ・ビダン', faction: 'Invocados', mainUnitId: 'zeta-srwex', status: 'Verified', stats: { melee: 134, ranged: 142, def: 116, evade: 142, hit: 144, sp: 108 }, spirits: ['Focus', 'Alert', 'Valor', 'Strike'], skills: ['Newtype'], sources: ['ogs_perfect_file'] },
-      { id: 'amuro-srwex', name: 'Amuro Ray', jp: 'アムロ・レイ', faction: 'Invocados', mainUnitId: 'nu-srwex', status: 'Verified', stats: { melee: 136, ranged: 148, def: 124, evade: 148, hit: 150, sp: 114 }, spirits: ['Focus', 'Strike', 'Valor', 'Zeal'], skills: ['Newtype'], sources: ['ogs_perfect_file'] },
-      { id: 'koji-srwex', name: 'Koji Kabuto', jp: '兜甲児', faction: 'Invocados', mainUnitId: 'mazinger-z-srwex', status: 'Verified', stats: { melee: 138, ranged: 126, def: 138, evade: 110, hit: 128, sp: 104 }, spirits: ['Guts', 'Guard', 'Valor', 'Strike'], skills: ['Espíritu Super Robot'], sources: ['ogs_perfect_file'] },
-      { id: 'ryoma-srwex', name: 'Ryoma Nagare', jp: '流竜馬', faction: 'Invocados', mainUnitId: 'getter-dragon-srwex', status: 'Verified', stats: { melee: 144, ranged: 122, def: 132, evade: 116, hit: 130, sp: 106 }, spirits: ['Valor', 'Guts', 'Strike', 'Spirit'], skills: ['Equipo de 3 Pilotos'], sources: ['ogs_perfect_file'] }
+      {"id":"masaki-srwex","name":"Masaki Andoh","jp":"マサキ・アンドー","age":17,"rank":"Señor Elemental del Viento","faction":"Langran / La Gias","mainUnitId":"cybuster-srwex","status":"Verified","terrain":{"air":"S","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":136,"rng":128,"hit":134,"evd":142,"def":118,"man":138,"sp":108,"refNote":"SRW EX (SNES, 1994)"},"skills":["Prevail (底力)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":10,"lv":1},{"name":"Alert","sp":10,"lv":4},{"name":"Accel","sp":10,"lv":8},{"name":"Luck","sp":35,"lv":14},{"name":"Valor","sp":35,"lv":21},{"name":"Spirit","sp":25,"lv":28}],"bio":"Protagonista del Capítulo de Masaki en La Gias y piloto del Cybuster. Lidera la defensa del reino de Langran junto a sus familiares Shiro y Kuro.","sources":["ogs_perfect_file"]},
+      {"id":"yanglong-srwex","name":"Huang Yang Long","jp":"ホワン・ヤンロン","age":24,"rank":"Señor Elemental del Fuego","faction":"Langran / La Gias","mainUnitId":"granveil-srwex","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":138,"rng":132,"hit":136,"evd":130,"def":122,"man":133,"sp":102,"refNote":"SRW EX (SNES, 1994)"},"skills":["Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Strike","sp":15,"lv":6},{"name":"Guard","sp":25,"lv":12},{"name":"Spirit","sp":25,"lv":18},{"name":"Valor","sp":35,"lv":24},{"name":"Awaken","sp":60,"lv":34}],"bio":"Exprofesor de historia y elegido del Masou Kishin de fuego Granveil. Aporta disciplina táctica y poder ofensivo flameante en La Gias.","sources":["ogs_perfect_file"]},
+      {"id":"tytti-srwex","name":"Tytti Noorbuck","jp":"テュッティ・ノールバック","age":20,"rank":"Señora Elemental del Agua","faction":"Langran / La Gias","mainUnitId":"gaddes-srwex","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"S","spc":"A"},"stats":{"mel":124,"rng":136,"hit":138,"evd":134,"def":112,"man":136,"sp":115,"refNote":"SRW EX (SNES, 1994)"},"skills":["Prevail (底力)","2x Action (2回行動)"],"spirits":[{"name":"Trust","sp":20,"lv":1},{"name":"Focus","sp":15,"lv":6},{"name":"Strike","sp":15,"lv":11},{"name":"Luck","sp":35,"lv":17},{"name":"Valor","sp":35,"lv":24},{"name":"Love","sp":60,"lv":33}],"bio":"Elegida nórdica del Masou Kishin acuático Gaddes y mentora serena de los jóvenes pilotos de Langran.","sources":["ogs_perfect_file"]},
+      {"id":"mio-srwex","name":"Mio Sasuga","jp":"ミオ・サスガ","age":15,"rank":"Señora Elemental de la Tierra","faction":"Langran / La Gias","mainUnitId":"zamzeed-srwex","status":"Verified","terrain":{"air":"B","gnd":"S","wtr":"B","spc":"A"},"stats":{"mel":132,"rng":116,"hit":128,"evd":126,"def":134,"man":127,"sp":112,"refNote":"SRW EX (SNES, 1994)"},"skills":["Prevail (底力)","2x Action (2回行動)"],"spirits":[{"name":"Guts","sp":20,"lv":1},{"name":"Alert","sp":10,"lv":5},{"name":"Guard","sp":25,"lv":11},{"name":"Luck","sp":30,"lv":16},{"name":"Valor","sp":35,"lv":23},{"name":"Super Guts","sp":45,"lv":31}],"bio":"Joven practicante de Aikido que hereda el colosal Masou Kishin terrestre Zamzeed, destacando por su carisma y resistencia.","sources":["ogs_perfect_file"]},
+      {"id":"lune-srwex","name":"Lune Zoldark","jp":"リューネ・ゾルダーク","age":16,"rank":"Protagonista Capítulo de Ryune","faction":"Alianza La Gias","mainUnitId":"valsione-r-srwex","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":134,"rng":130,"hit":134,"evd":140,"def":114,"man":137,"sp":110,"refNote":"SRW EX (SNES, 1994)"},"skills":["Prevail (底力)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":5},{"name":"Accel","sp":10,"lv":10},{"name":"Luck","sp":35,"lv":16},{"name":"Valor","sp":35,"lv":23},{"name":"Love","sp":60,"lv":34}],"bio":"Protagonista del segundo capítulo de SRW EX al mando del renovado Valsione R, encabezando su propia campaña en La Gias.","sources":["ogs_perfect_file"]},
+      {"id":"shu-srwex","name":"Shu Shirakawa","jp":"シュウ・シラカワ","age":25,"rank":"Protagonista Capítulo de Shu","faction":"Independiente (Ruta Shu)","mainUnitId":"granzon-srwex","status":"Verified","terrain":{"air":"S","gnd":"S","wtr":"A","spc":"S"},"stats":{"mel":140,"rng":152,"hit":152,"evd":140,"def":148,"man":146,"sp":135,"refNote":"SRW EX (SNES, 1994)"},"skills":["Prevail (底力)","2x Action (2回行動)"],"spirits":[{"name":"Scan","sp":5,"lv":1},{"name":"Focus","sp":15,"lv":5},{"name":"Strike","sp":15,"lv":10},{"name":"Guard","sp":25,"lv":17},{"name":"Valor","sp":35,"lv":25},{"name":"Awaken","sp":55,"lv":35}],"bio":"Resucitado en La Gias, protagoniza la legendaria tercera campaña de SRW EX buscando romper su vínculo con el dios oscuro Volkruss a bordo del Granzon / Neo Granzon.","sources":["ogs_perfect_file"]},
+      {"id":"shou-srwex","name":"Shou Zama","jp":"ショウ・ザマ","age":18,"rank":"Guerrero Santo (Aura Battler)","faction":"Byston Well","mainUnitId":"billbine-srwex","status":"Verified","terrain":{"air":"S","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":146,"rng":124,"hit":142,"evd":152,"def":116,"man":147,"sp":110,"refNote":"SRW EX (SNES, 1994)"},"skills":["Holy Warrior (聖戦士)","Sword Cut (切り払い)","Shield Defense (シールド防御)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":5},{"name":"Accel","sp":10,"lv":9},{"name":"Spirit","sp":25,"lv":15},{"name":"Valor","sp":35,"lv":22},{"name":"Awaken","sp":55,"lv":33}],"bio":"Guerrero Aura invocado desde Byston Well a La Gias. Su habilidad Holy Warrior potencia exponencialmente la Aura Sword del Dunbine y Billbine.","sources":["ogs_perfect_file"]},
+      {"id":"shingo-srwex","name":"Shingo Hojo","jp":"北条真吾","age":20,"rank":"Líder Equipo Good Thunder","faction":"Good Thunder","mainUnitId":"goshogun-srwex","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":132,"rng":130,"hit":130,"evd":118,"def":128,"man":124,"sp":105,"refNote":"SRW EX (SNES, 1994)"},"skills":["Prevail (底力)","Sword Cut (切り払い)","Shield Defense (シールド防御)"],"spirits":[{"name":"Guts","sp":25,"lv":1},{"name":"Strike","sp":15,"lv":7},{"name":"Spirit","sp":25,"lv":14},{"name":"Valor","sp":35,"lv":21},{"name":"Awaken","sp":60,"lv":34}],"bio":"Piloto principal del Goshogun acompañado en cabina por Killy Gagley y Remy Shimada, aportando tres reservas simultáneas de Spirit Commands.","sources":["ogs_perfect_file"]},
+      {"id":"kamille-srwex","name":"Kamille Bidan","jp":"カミーユ・ビダン","age":17,"rank":"As Newtype (AEUG)","faction":"Invocados","mainUnitId":"zeta-srwex","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"S"},"stats":{"mel":134,"rng":142,"hit":144,"evd":142,"def":116,"man":143,"sp":108,"refNote":"SRW EX (SNES, 1994)"},"skills":["Newtype (ニュータイプ)","Sword Cut (切り払い)","Shield Defense (シールド防御)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":5},{"name":"Strike","sp":15,"lv":11},{"name":"Spirit","sp":25,"lv":17},{"name":"Valor","sp":35,"lv":22},{"name":"Awaken","sp":60,"lv":35}],"bio":"Invocado a La Gias con el Zeta Gundam, Kamille destaca como uno de los mejores pilotos Newtype disponibles en la campaña de Masaki.","sources":["ogs_perfect_file"]},
+      {"id":"amuro-srwex","name":"Amuro Ray","jp":"アムロ・レイ","age":29,"rank":"Capitán Londo Bell","faction":"Invocados","mainUnitId":"nu-srwex","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"S"},"stats":{"mel":136,"rng":148,"hit":150,"evd":148,"def":124,"man":149,"sp":114,"refNote":"SRW EX (SNES, 1994)"},"skills":["Newtype (ニュータイプ)","Sword Cut (切り払い)","Shield Defense (シールド防御)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":4},{"name":"Strike","sp":15,"lv":10},{"name":"Spirit","sp":25,"lv":16},{"name":"Valor","sp":35,"lv":23},{"name":"Awaken","sp":55,"lv":33}],"bio":"El legendario piloto Newtype del Nu Gundam presta su experiencia táctica en los conflictos dimensionales de La Gias.","sources":["ogs_perfect_file"]},
+      {"id":"koji-srwex","name":"Koji Kabuto","jp":"兜甲児","age":17,"rank":"Piloto Mazinger Z","faction":"Invocados","mainUnitId":"mazinger-z-srwex","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"B"},"stats":{"mel":138,"rng":126,"hit":128,"evd":110,"def":138,"man":119,"sp":104,"refNote":"SRW EX (SNES, 1994)"},"skills":["Prevail (底力)","2x Action (2回行動)"],"spirits":[{"name":"Guts","sp":25,"lv":1},{"name":"Strike","sp":15,"lv":6},{"name":"Guard","sp":25,"lv":11},{"name":"Spirit","sp":25,"lv":16},{"name":"Valor","sp":35,"lv":20}],"bio":"Pilar de la primera línea tanto en el Capítulo de Masaki como en el de Ryune a bordo de Mazinger Z.","sources":["ogs_perfect_file"]},
+      {"id":"ryoma-srwex","name":"Ryoma Nagare","jp":"流竜馬","age":17,"rank":"Líder Equipo Getter","faction":"Invocados","mainUnitId":"getter-dragon-srwex","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":144,"rng":122,"hit":130,"evd":116,"def":132,"man":123,"sp":106,"refNote":"SRW EX (SNES, 1994)"},"skills":["Prevail (底力)","2x Action (2回行動)"],"spirits":[{"name":"Strike","sp":15,"lv":1},{"name":"Spirit","sp":25,"lv":7},{"name":"Guts","sp":25,"lv":12},{"name":"Valor","sp":35,"lv":19},{"name":"Awaken","sp":60,"lv":34}],"bio":"Escolta principal de Ryune Zoldark en La Gias al mando del devastador Getter Dragon y su Shine Spark.","sources":["ogs_perfect_file"]}
     ],
 
     arcs: [

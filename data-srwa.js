@@ -49,6 +49,7 @@
           { name: 'Maihime', atk: 3200, range: '1', cost: '25 EN', will: '110', tags: ['M', 'P'] },
           { name: 'Code: Kirin', atk: 4700, range: '1', cost: '50 EN', will: '130', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Máquina Super Robot elegible de Axel Almer (debut original antes de OG2).',
         sources: ['ogs_perfect_file'], auditNote: 'Máquina Super Robot elegible de Axel Almer (debut original antes de OG2).'
       },
       {
@@ -63,6 +64,7 @@
           { name: 'Illusion Arrow', atk: 2950, range: '2-6', cost: '25 EN', will: '110', tags: ['R'] },
           { name: 'Phantom Phoenix', atk: 4400, range: '1-3', cost: '55 EN', will: '130', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Unidad emblema de Lamia Loveless en SRW Advance (GBA, 2001).',
         sources: ['ogs_perfect_file'], auditNote: 'Unidad emblema de Lamia Loveless en SRW Advance (GBA, 2001).'
       },
       {
@@ -76,6 +78,7 @@
           { name: 'Rekka Blade', atk: 2300, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
           { name: 'Koujin Sen', atk: 4600, range: '1', cost: '50 EN', will: '130', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Una de las unidades más equilibradas y queridas de SRW A (después secreta en OG2).',
         sources: ['ogs_perfect_file'], auditNote: 'Una de las unidades más equilibradas y queridas de SRW A (después secreta en OG2).'
       },
       {
@@ -89,6 +92,7 @@
           { name: 'Halberd Launcher', atk: 2450, range: '2-6', cost: '15 EN', will: '-', tags: ['R'] },
           { name: 'Sword Breaker', atk: 3950, range: '2-7', cost: '45 EN', will: '125', tags: ['R', 'B'] }
         ],
+        lore: 'Real Robot original de largo alcance de SRW Advance.',
         sources: ['ogs_perfect_file'], auditNote: 'Real Robot original de largo alcance de SRW Advance.'
       },
       {
@@ -102,6 +106,7 @@
           { name: 'Gekishinha', atk: 3600, range: '1-6', cost: '20 EN', will: '-', tags: ['R'] },
           { name: 'Mabudachi / Kirin Kiwami', atk: 5400, range: '1-4', cost: '50 EN', will: '130', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Jefe final de SRW A (y posteriormente jefe emblemático del clímax de OG2 GBA).',
         sources: ['ogs_perfect_file'], auditNote: 'Jefe final de SRW A (y posteriormente jefe emblemático del clímax de OG2 GBA).'
       },
       {
@@ -117,6 +122,7 @@
           { name: 'Sekiha Tenkyoken', atk: 4650, range: '1-4', cost: '60 EN', will: '135', tags: ['R', 'B'] },
           { name: 'Shuffle Doumei Ken', atk: 5200, range: '1', cost: '60 EN', will: '140', tags: ['M', 'P', 'COMB'] }
         ],
+        lore: 'Una de las unidades más devastadoras de SRW Advance con Hyper Mode.',
         sources: ['ogs_perfect_file'], auditNote: 'Una de las unidades más devastadoras de SRW Advance con Hyper Mode.'
       },
       {
@@ -131,6 +137,7 @@
           { name: 'Darkness Finger', atk: 4100, range: '1', cost: '35 EN', will: '120', tags: ['M', 'P', 'B'] },
           { name: 'Sekiha Tenkyoken', atk: 4800, range: '1-4', cost: '60 EN', will: '130', tags: ['R', 'B'] }
         ],
+        lore: 'El secreto más famoso de SRW Advance: reclutar a Master Asia y su Master Gundam.',
         sources: ['ogs_perfect_file'], auditNote: 'El secreto más famoso de SRW Advance: reclutar a Master Asia y su Master Gundam.'
       },
       {
@@ -145,6 +152,7 @@
           { name: 'Twin Buster Rifle', atk: 3850, range: '2-7', cost: '45 EN', will: '115', tags: ['R', 'B'] },
           { name: 'Rolling Buster Rifle', atk: 3400, range: '1-4', cost: '65 EN', will: '125', tags: ['MAP'] }
         ],
+        lore: 'Estrella de Gundam Wing en SRW A con su icónico Rolling Buster Rifle MAP.',
         sources: ['ogs_perfect_file'], auditNote: 'Estrella de Gundam Wing en SRW A con su icónico Rolling Buster Rifle MAP.'
       },
       {
@@ -158,6 +166,7 @@
           { name: 'Buster Shield', atk: 2100, range: '1-4', cost: '6 Bal', will: '-', tags: ['R', 'P'] },
           { name: 'Twin Beam Scythe', atk: 3450, range: '1', cost: '10 EN', will: '105', tags: ['M', 'P'] }
         ],
+        lore: 'Asesino de críticos y evasión extrema en GBA.',
         sources: ['ogs_perfect_file'], auditNote: 'Asesino de críticos y evasión extrema en GBA.'
       },
       {
@@ -172,6 +181,7 @@
           { name: 'Gravity Blast', atk: 3700, range: '2-8', cost: '50 EN', will: '120', tags: ['R'] },
           { name: 'Gravity Blast (MAP)', atk: 3200, range: '1-8', cost: '75 EN', will: '125', tags: ['MAP'] }
         ],
+        lore: 'Nave nodriza estrella de SRW A con Distortion Field y gran alcance.',
         sources: ['ogs_perfect_file'], auditNote: 'Nave nodriza estrella de SRW A con Distortion Field y gran alcance.'
       },
       {
@@ -186,6 +196,7 @@
           { name: 'Space Thunder', atk: 3800, range: '1-5', cost: '45 EN', will: '120', tags: ['R'] },
           { name: 'Final Dynamic Special', atk: 5400, range: '1', cost: '60 EN', will: '135', tags: ['M', 'P', 'COMB'] }
         ],
+        lore: 'Triada Mazinger completa en GBA junto a Mazinger Z y Great Mazinger.',
         sources: ['ogs_perfect_file'], auditNote: 'Triada Mazinger completa en GBA junto a Mazinger Z y Great Mazinger.'
       },
       {
@@ -199,6 +210,7 @@
           { name: 'Choudenji Goma', atk: 2200, range: '1-4', cost: '10 EN', will: '-', tags: ['R', 'P'] },
           { name: 'Tenkuuken V-no-Ji Giri', atk: 4350, range: '1', cost: '55 EN', will: '130', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Estrella de la Trilogía Romántica en SRW Advance junto a Combattler V y Daimos.',
         sources: ['ogs_perfect_file'], auditNote: 'Estrella de la Trilogía Romántica en SRW Advance junto a Combattler V y Daimos.'
       },
       {
@@ -212,6 +224,7 @@
           { name: 'Fire Blizzard', atk: 2700, range: '1-4', cost: '30 EN', will: '110', tags: ['R'] },
           { name: 'Hissatsu Reppuu Seikenzuki', atk: 4550, range: '1', cost: '55 EN', will: '130', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Uno de los mejores matadores de jefes de todo SRW Advance.',
         sources: ['ogs_perfect_file'], auditNote: 'Uno de los mejores matadores de jefes de todo SRW Advance.'
       },
       {
@@ -225,6 +238,7 @@
           { name: 'Breast Fire', atk: 3200, range: '1-3', cost: '40 EN', will: '110', tags: ['R', 'P'] },
           { name: 'Double Burning Fire', atk: 4400, range: '1-3', cost: '50 EN', will: '125', tags: ['R', 'COMB'] }
         ],
+        lore: 'Tanque de armadura sobresaliente en SRW A.',
         sources: ['ogs_perfect_file'], auditNote: 'Tanque de armadura sobresaliente en SRW A.'
       },
       {
@@ -238,24 +252,25 @@
           { name: 'Getter Beam', atk: 2700, range: '1-4', cost: '25 EN', will: '105', tags: ['R'] },
           { name: 'Shine Spark', atk: 4450, range: '1', cost: '55 EN', will: '130', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Imprescindible en ataques combinados Dynamic en GBA.',
         sources: ['ogs_perfect_file'], auditNote: 'Imprescindible en ataques combinados Dynamic en GBA.'
       }
     ],
 
     pilots: [
-      { id: 'axel-srwa', name: 'Axel Almer', jp: 'アクセル・アルマー', faction: 'Shadow-Mirror / Protagonista', mainUnitId: 'soulgain-srwa', status: 'Verified', stats: { melee: 152, ranged: 138, def: 142, evade: 144, hit: 146, sp: 118 }, spirits: ['Accel', 'Alert', 'Strike', 'Valor', 'Spirit', 'Zeal'], skills: ['Debut Histórico SRW A', 'Prevail', 'Counter'], sources: ['ogs_perfect_file'] },
-      { id: 'lamia-srwa', name: 'Lamia Loveless', jp: 'ラミア・ラヴレス', faction: 'Shadow-Mirror / Protagonista', mainUnitId: 'angelg-srwa', status: 'Verified', stats: { melee: 144, ranged: 146, def: 132, evade: 150, hit: 148, sp: 120 }, spirits: ['Focus', 'Alert', 'Strike', 'Valor', 'Guard', 'Love'], skills: ['Debut Histórico SRW A', 'W-17', 'Prevail'], sources: ['ogs_perfect_file'] },
-      { id: 'vindel-srwa', name: 'Vindel Mauser', jp: 'ヴィンデル・マウザー', faction: 'Shadow-Mirror (Jefe Final)', mainUnitId: 'zweizergain-srwa', status: 'Verified', stats: { melee: 158, ranged: 154, def: 162, evade: 148, hit: 158, sp: 140 }, spirits: ['Strike', 'Guard', 'Valor'], skills: ['Comandante Shadow-Mirror', 'Prevail Nv.9'], sources: ['ogs_perfect_file'] },
-      { id: 'domon-srwa', name: 'Domon Kasshu', jp: 'ドモン・カッシュ', faction: 'Shuffle Alliance', mainUnitId: 'god-gundam-srwa', status: 'Verified', stats: { melee: 160, ranged: 122, def: 144, evade: 148, hit: 146, sp: 118 }, spirits: ['Focus', 'Valor', 'Guts', 'Strike', 'Spirit', 'Love'], skills: ['Meikyou Shisui (Hyper Mode)', 'Counter'], sources: ['ogs_perfect_file'] },
-      { id: 'master-asia-srwa', name: 'Master Asia', jp: 'マスター・アジア', faction: 'Este Invencible (Secreto)', mainUnitId: 'master-gundam-srwa', status: 'Verified', stats: { melee: 168, ranged: 134, def: 152, evade: 158, hit: 156, sp: 125 }, spirits: ['Focus', 'Alert', 'Valor', 'Spirit', 'Zeal'], skills: ['Meikyou Shisui', 'El Invencible del Este'], sources: ['ogs_perfect_file'] },
-      { id: 'heero-srwa', name: 'Heero Yuy', jp: 'ヒイロ・ユイ', faction: 'Pilotos Gundam', mainUnitId: 'wing-zero-srwa', status: 'Verified', stats: { melee: 142, ranged: 154, def: 136, evade: 148, hit: 152, sp: 116 }, spirits: ['Focus', 'Alert', 'Strike', 'Valor', 'Zeal'], skills: ['Sistema ZERO', 'Prevail'], sources: ['ogs_perfect_file'] },
-      { id: 'duo-srwa', name: 'Duo Maxwell', jp: 'デュオ・マックスウェル', faction: 'Pilotos Gundam', mainUnitId: 'deathscythe-srwa', status: 'Verified', stats: { melee: 146, ranged: 134, def: 124, evade: 154, hit: 146, sp: 114 }, spirits: ['Accel', 'Focus', 'Luck', 'Valor', 'Alert'], skills: ['Dios de la Muerte', 'Críticos'], sources: ['ogs_perfect_file'] },
-      { id: 'yurika-srwa', name: 'Yurika Misumaru', jp: 'ミスマル・ユリカ', faction: 'Nadesico', mainUnitId: 'nadesico-srwa', status: 'Verified', stats: { melee: 110, ranged: 136, def: 130, evade: 118, hit: 138, sp: 130 }, spirits: ['Trust', 'Bless', 'Cheer', 'Strike', 'Love'], skills: ['Capitana Nadesico', 'Mando'], sources: ['ogs_perfect_file'] },
-      { id: 'duke-srwa', name: 'Duke Fleed', jp: 'デューク・フリード', faction: 'Planeta Fleed', mainUnitId: 'grendizer-srwa', status: 'Verified', stats: { melee: 146, ranged: 140, def: 146, evade: 134, hit: 142, sp: 116 }, spirits: ['Accel', 'Guard', 'Valor', 'Strike', 'Spirit'], skills: ['Príncipe de Fleed', 'Prevail'], sources: ['ogs_perfect_file'] },
-      { id: 'kenichi-srwa', name: 'Kenichi Gou', jp: '剛健一', faction: 'Fuerza Voltes', mainUnitId: 'voltes-v-srwa', status: 'Verified', stats: { melee: 146, ranged: 130, def: 140, evade: 122, hit: 138, sp: 112 }, spirits: ['Valor', 'Guts', 'Strike', 'Guard', 'Spirit'], skills: ['Equipo 5 Pilotos'], sources: ['ogs_perfect_file'] },
-      { id: 'kazuya-srwa', name: 'Kazuya Ryuzaki', jp: '竜崎一矢', faction: 'Daimovic', mainUnitId: 'daimos-srwa', status: 'Verified', stats: { melee: 154, ranged: 124, def: 142, evade: 130, hit: 142, sp: 116 }, spirits: ['Valor', 'Guts', 'Strike', 'Guard', 'Spirit'], skills: ['Kiriharai', 'Prevail'], sources: ['ogs_perfect_file'] },
-      { id: 'koji-srwa', name: 'Koji Kabuto', jp: '兜甲児', faction: 'Instituto Fotónico', mainUnitId: 'mazinger-z-srwa', status: 'Verified', stats: { melee: 144, ranged: 132, def: 146, evade: 116, hit: 134, sp: 110 }, spirits: ['Guts', 'Guard', 'Valor', 'Strike'], skills: ['Espíritu Super Robot'], sources: ['ogs_perfect_file'] },
-      { id: 'ryoma-srwa', name: 'Ryoma Nagare', jp: '流竜馬', faction: 'Instituto Saotome', mainUnitId: 'getter-dragon-srwa', status: 'Verified', stats: { melee: 150, ranged: 126, def: 138, evade: 122, hit: 136, sp: 112 }, spirits: ['Valor', 'Guts', 'Strike', 'Spirit'], skills: ['Equipo 3 Pilotos'], sources: ['ogs_perfect_file'] }
+      {"id":"axel-srwa","name":"Axel Almer","jp":"アクセル・アルマー","age":25,"rank":"Capitán Shadow-Mirror (Protagonista)","faction":"Shadow-Mirror / Protagonista","mainUnitId":"soulgain-srwa","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"A"},"stats":{"mel":152,"rng":138,"hit":146,"evd":144,"def":142,"man":145,"sp":118,"refNote":"SRW A (GBA, 2001)"},"skills":["Prevail (底力)","Counter (カウンター)","Support Attack (援護攻撃)","Support Defend (援護防御)"],"spirits":[{"name":"Accel","sp":10,"lv":1},{"name":"Alert","sp":10,"lv":5},{"name":"Strike","sp":15,"lv":11},{"name":"Spirit","sp":25,"lv":18},{"name":"Valor","sp":35,"lv":24},{"name":"Soul","sp":55,"lv":35}],"bio":"Protagonista masculino original de Super Robot Wars A. Sufre amnesia tras saltar de dimensión y combate a sus antiguos camaradas de Shadow-Mirror a bordo del Soulgain.","sources":["ogs_perfect_file"]},
+      {"id":"lamia-srwa","name":"Lamia Loveless","jp":"ラミア・ラヴレス","age":19,"rank":"Serie W-17 (Protagonista)","faction":"Shadow-Mirror / Protagonista","mainUnitId":"angelg-srwa","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":144,"rng":146,"hit":148,"evd":150,"def":132,"man":149,"sp":120,"refNote":"SRW A (GBA, 2001)"},"skills":["Prevail (底力)","Counter (カウンター)","Support Attack (援護攻撃)","Shield Defense (シールド防御)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":5},{"name":"Strike","sp":15,"lv":11},{"name":"Guard","sp":25,"lv":18},{"name":"Valor","sp":35,"lv":25},{"name":"Love","sp":60,"lv":35}],"bio":"Protagonista femenina original de Super Robot Wars A y androide de élite W-17. Despierta conciencia propia junto a Londo Bell pilotando el elegante Angelg o Vysaga.","sources":["ogs_perfect_file"]},
+      {"id":"vindel-srwa","name":"Vindel Mauser","jp":"ヴィンデル・マウザー","age":32,"rank":"Comandante Supremo Shadow-Mirror","faction":"Shadow-Mirror (Jefe Final)","mainUnitId":"zweizergain-srwa","status":"Verified","terrain":{"air":"S","gnd":"S","wtr":"A","spc":"S"},"stats":{"mel":158,"rng":154,"hit":158,"evd":148,"def":162,"man":153,"sp":140,"refNote":"SRW A (GBA, 2001)"},"skills":["Commander (指揮官 Nv.4)","Prevail (底力 Nv.9)","Counter (カウンター)"],"spirits":[{"name":"Strike","sp":0,"lv":1},{"name":"Guard","sp":0,"lv":1},{"name":"Valor","sp":0,"lv":1}],"bio":"Líder de Shadow-Mirror convencido de que la humanidad solo evoluciona bajo una guerra perpetua. Aguarda en el final de SRW A al mando del colosal Zweizergain.","sources":["ogs_perfect_file"]},
+      {"id":"domon-srwa","name":"Domon Kasshu","jp":"ドモン・カッシュ","age":20,"rank":"King of Hearts (G Gundam)","faction":"Shuffle Alliance","mainUnitId":"god-gundam-srwa","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"A"},"stats":{"mel":160,"rng":122,"hit":146,"evd":148,"def":144,"man":147,"sp":118,"refNote":"SRW A (GBA, 2001)"},"skills":["Meikyou Shisui (明鏡止水)","Prevail (底力)","Counter (カウンター)","Sword Cut (切り払い)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Guts","sp":20,"lv":6},{"name":"Strike","sp":15,"lv":12},{"name":"Spirit","sp":25,"lv":18},{"name":"Valor","sp":35,"lv":24},{"name":"Soul","sp":55,"lv":34}],"bio":"Eje ofensivo de SRW A al mando del Shining y God Gundam. Si reclutas a Master Asia, desbloquea el devastador Sekiha Kyuukyoku Tenkyouken combinado.","sources":["ogs_perfect_file"]},
+      {"id":"master-asia-srwa","name":"Master Asia","jp":"マスター・アジア","age":49,"rank":"El Invencible del Este (Secreto)","faction":"Este Invencible (Secreto)","mainUnitId":"master-gundam-srwa","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"A","spc":"A"},"stats":{"mel":168,"rng":134,"hit":156,"evd":158,"def":152,"man":157,"sp":125,"refNote":"SRW A (GBA, 2001)"},"skills":["Meikyou Shisui (明鏡止水)","Prevail (底力 Nv.8)","Counter (カウンター)","Sword Cut (切り払い)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":6},{"name":"Spirit","sp":25,"lv":14},{"name":"Valor","sp":35,"lv":23},{"name":"Awaken","sp":55,"lv":32},{"name":"Soul","sp":55,"lv":37}],"bio":"Uno de los secretos más codiciados de SRW A en GBA: al cumplir los duelos de Domon, el maestro Toho Fuhai sobrevive y se une con Master Gundam.","sources":["ogs_perfect_file"]},
+      {"id":"heero-srwa","name":"Heero Yuy","jp":"ヒイロ・ユイ","age":16,"rank":"Piloto Wing Gundam Zero","faction":"Pilotos Gundam","mainUnitId":"wing-zero-srwa","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"S"},"stats":{"mel":142,"rng":154,"hit":152,"evd":148,"def":136,"man":150,"sp":116,"refNote":"SRW A (GBA, 2001)"},"skills":["ZERO System (ゼロシステム)","Prevail (底力)","Support Attack (援護攻撃)","Shield Defense (シールド防御)","Shoot Down (撃ち落とし)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":5},{"name":"Strike","sp":15,"lv":12},{"name":"Valor","sp":35,"lv":23},{"name":"Awaken","sp":55,"lv":32},{"name":"Soul","sp":55,"lv":36}],"bio":"Con el Sistema ZERO activado a 130+ de Moral y el Twin Buster Rifle de Wing Zero, Heero limpia escuadrones enteros y perfora jefes con precisión total.","sources":["ogs_perfect_file"]},
+      {"id":"duo-srwa","name":"Duo Maxwell","jp":"デュオ・マックスウェル","age":16,"rank":"Piloto Gundam Deathscythe Hell","faction":"Pilotos Gundam","mainUnitId":"deathscythe-srwa","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"S"},"stats":{"mel":146,"rng":134,"hit":146,"evd":154,"def":124,"man":150,"sp":114,"refNote":"SRW A (GBA, 2001)"},"skills":["Prevail (底力)","Counter (カウンター)","Support Attack (援護攻撃)","Shield Defense (シールド防御)","Sword Cut (切り払い)"],"spirits":[{"name":"Accel","sp":10,"lv":1},{"name":"Focus","sp":15,"lv":5},{"name":"Alert","sp":10,"lv":10},{"name":"Luck","sp":30,"lv":16},{"name":"Valor","sp":35,"lv":24},{"name":"Soul","sp":55,"lv":35}],"bio":"Especialista en infiltración y golpes críticos del equipo Gundam Wing; casi intocable en primera línea gracias a Hyper Jammer y Focus.","sources":["ogs_perfect_file"]},
+      {"id":"yurika-srwa","name":"Yurika Misumaru","jp":"ミスマル・ユリカ","age":20,"rank":"Capitana del Nadesico","faction":"Nadesico","mainUnitId":"nadesico-srwa","status":"Verified","terrain":{"air":"A","gnd":"-","wtr":"B","spc":"S"},"stats":{"mel":110,"rng":136,"hit":138,"evd":118,"def":130,"man":128,"sp":130,"refNote":"SRW A (GBA, 2001)"},"skills":["Commander (指揮官 Nv.4)","IFS","Support Defend (援護防御)"],"spirits":[{"name":"Trust","sp":20,"lv":1},{"name":"Cheer","sp":25,"lv":7},{"name":"Strike","sp":15,"lv":13},{"name":"Bless","sp":35,"lv":19},{"name":"Love","sp":60,"lv":32}],"bio":"Brillante y optimista capitana del acorazado Nadesico. Su aura Commander Nv.4 otorga bonos masivos de acierto y evasión a todas las unidades adyacentes.","sources":["ogs_perfect_file"]},
+      {"id":"duke-srwa","name":"Duke Fleed","jp":"デューク・フリード","age":20,"rank":"Príncipe del Planeta Fleed","faction":"Planeta Fleed","mainUnitId":"grendizer-srwa","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"A","spc":"S"},"stats":{"mel":146,"rng":140,"hit":142,"evd":134,"def":146,"man":138,"sp":116,"refNote":"SRW A (GBA, 2001)"},"skills":["Prevail (底力)","Support Attack (援護攻撃)","Support Defend (援護防御)","Sword Cut (切り払い)"],"spirits":[{"name":"Accel","sp":10,"lv":1},{"name":"Strike","sp":15,"lv":7},{"name":"Guard","sp":25,"lv":13},{"name":"Spirit","sp":25,"lv":19},{"name":"Valor","sp":35,"lv":24},{"name":"Love","sp":60,"lv":34}],"bio":"Piloto del poderoso Grendizer capaz de ejecutar ataques combinados devastadores junto a Mazinger Z y Great Mazinger en SRW A.","sources":["ogs_perfect_file"]},
+      {"id":"kenichi-srwa","name":"Kenichi Gou","jp":"剛健一","age":18,"rank":"Líder Equipo Voltes V","faction":"Fuerza Voltes","mainUnitId":"voltes-v-srwa","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":146,"rng":130,"hit":138,"evd":122,"def":140,"man":130,"sp":112,"refNote":"SRW A (GBA, 2001)"},"skills":["Commander (指揮官)","Prevail (底力)","Sword Cut (切り払い)","Support Attack (援護攻撃)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Guts","sp":20,"lv":6},{"name":"Strike","sp":15,"lv":12},{"name":"Guard","sp":25,"lv":18},{"name":"Valor","sp":35,"lv":23},{"name":"Spirit","sp":25,"lv":29}],"bio":"Lidera a los cinco hermanos y compañeros del Voltes V, habilitando el ataque combinado Choudenji junto al Combattler V.","sources":["ogs_perfect_file"]},
+      {"id":"kazuya-srwa","name":"Kazuya Ryuzaki","jp":"竜崎一矢","age":18,"rank":"Piloto de Daimos","faction":"Daimovic","mainUnitId":"daimos-srwa","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"B"},"stats":{"mel":154,"rng":124,"hit":142,"evd":130,"def":142,"man":136,"sp":116,"refNote":"SRW A (GBA, 2001)"},"skills":["Prevail (底力 Nv.7)","Counter (カウンター)","Sword Cut (切り払い Nv.8)","Support Defend (援護防御)"],"spirits":[{"name":"Guts","sp":20,"lv":1},{"name":"Strike","sp":15,"lv":6},{"name":"Guard","sp":25,"lv":12},{"name":"Spirit","sp":25,"lv":18},{"name":"Valor","sp":35,"lv":23},{"name":"Love","sp":60,"lv":33}],"bio":"En SRW A, Daimos y Kazuya son famosos por su tasa extrema de Sword Cut y el demoledor Reppuu Seikenzuki Kai desbloqueable.","sources":["ogs_perfect_file"]},
+      {"id":"koji-srwa","name":"Koji Kabuto","jp":"兜甲児","age":17,"rank":"Piloto Mazinger Z","faction":"Instituto Fotónico","mainUnitId":"mazinger-z-srwa","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"B"},"stats":{"mel":144,"rng":132,"hit":134,"evd":116,"def":146,"man":125,"sp":110,"refNote":"SRW A (GBA, 2001)"},"skills":["Prevail (底力)","Support Attack (援護攻撃)","Support Defend (援護防御)"],"spirits":[{"name":"Guts","sp":20,"lv":1},{"name":"Strike","sp":15,"lv":6},{"name":"Guard","sp":25,"lv":12},{"name":"Spirit","sp":25,"lv":18},{"name":"Valor","sp":35,"lv":23}],"bio":"Pilar del trío Mazinger en SRW A, indispensable para activar los combos Triple Mazinger Blade y Final Dynamic Special.","sources":["ogs_perfect_file"]},
+      {"id":"ryoma-srwa","name":"Ryoma Nagare","jp":"流竜馬","age":17,"rank":"Líder Getter Dragon / Shin Getter","faction":"Instituto Saotome","mainUnitId":"getter-dragon-srwa","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":150,"rng":126,"hit":136,"evd":122,"def":138,"man":129,"sp":112,"refNote":"SRW A (GBA, 2001)"},"skills":["Prevail (底力)","Support Attack (援護攻撃)","Counter (カウンター)"],"spirits":[{"name":"Strike","sp":15,"lv":1},{"name":"Guts","sp":25,"lv":7},{"name":"Spirit","sp":25,"lv":14},{"name":"Valor","sp":35,"lv":21},{"name":"Awaken","sp":55,"lv":34}],"bio":"Encabeza la potencia ofensiva bruta del Equipo Getter a lo largo de la guerra contra Shadow-Mirror.","sources":["ogs_perfect_file"]}
     ],
 
     arcs: [

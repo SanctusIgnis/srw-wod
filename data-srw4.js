@@ -48,6 +48,7 @@
           { name: 'Final Beam', atk: 2450, range: '1-5', cost: '40 EN', will: '110', tags: ['R'] },
           { name: 'Keito Raikoken', atk: 3800, range: '1', cost: '60 EN', will: '130', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Nacimiento histórico de la línea Grungust en 4th SRW (1995).',
         sources: ['ogs_perfect_file'], auditNote: 'Nacimiento histórico de la línea Grungust en 4th SRW (1995).'
       },
       {
@@ -62,6 +63,7 @@
           { name: 'Jet Magnum', atk: 1850, range: '1', cost: '15 EN', will: '105', tags: ['M', 'P'] },
           { name: 'Neutron Beam', atk: 2400, range: '1-5', cost: '40 EN', will: '115', tags: ['R'] }
         ],
+        lore: 'Unidad inicial del protagonista original de 4th SRW antes de pasar a Grungust o Huckebein.',
         sources: ['ogs_perfect_file'], auditNote: 'Unidad inicial del protagonista original de 4th SRW antes de pasar a Grungust o Huckebein.'
       },
       {
@@ -76,6 +78,7 @@
           { name: 'Leap Slasher', atk: 2150, range: '1-4', cost: '20 EN', will: '105', tags: ['R', 'P'] },
           { name: 'Black Hole Cannon', atk: 3550, range: '2-7', cost: '60 EN', will: '125', tags: ['R', 'B'] }
         ],
+        lore: 'Unidad definitiva de la Ruta Real Robot en 4th SRW; origen del legendario Vanishing Trooper.',
         sources: ['ogs_perfect_file'], auditNote: 'Unidad definitiva de la Ruta Real Robot en 4th SRW; origen del legendario Vanishing Trooper.'
       },
       {
@@ -90,6 +93,7 @@
           { name: 'Dankuuken', atk: 3250, range: '1', cost: '40 EN', will: '120', tags: ['M', 'P', 'B'] },
           { name: 'Dankuuhou', atk: 3450, range: '1-6', cost: '60 EN', will: '130', tags: ['R'] }
         ],
+        lore: '¡Yatte yaru ze! Debut icónico de Dancouga con 4 pilotos simultáneos.',
         sources: ['ogs_perfect_file'], auditNote: '¡Yatte yaru ze! Debut icónico de Dancouga con 4 pilotos simultáneos.'
       },
       {
@@ -104,6 +108,7 @@
           { name: 'Fire Blizzard', atk: 2450, range: '1-4', cost: '35 EN', will: '110', tags: ['R'] },
           { name: 'Reppuu Seikenzuki', atk: 3750, range: '1', cost: '55 EN', will: '130', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Completó la Trilogía Romántica de Nagahama junto a Combattler V.',
         sources: ['ogs_perfect_file'], auditNote: 'Completó la Trilogía Romántica de Nagahama junto a Combattler V.'
       },
       {
@@ -118,6 +123,7 @@
           { name: 'Buster Launcher', atk: 2950, range: '2-8', cost: '55 EN', will: '115', tags: ['R'] },
           { name: 'Buster Launcher (MAP)', atk: 2400, range: '1-9', cost: '70 EN', will: '120', tags: ['MAP'] }
         ],
+        lore: 'Debut de Heavy Metal L-Gaim con el devastador Buster Launcher de largo alcance.',
         sources: ['ogs_perfect_file'], auditNote: 'Debut de Heavy Metal L-Gaim con el devastador Buster Launcher de largo alcance.'
       },
       {
@@ -132,6 +138,7 @@
           { name: 'Zambot Moon Attack', atk: 3350, range: '1-4', cost: '50 EN', will: '125', tags: ['R'] },
           { name: 'Ion Cannon', atk: 2550, range: '1-7', cost: '65 EN', will: '120', tags: ['MAP'] }
         ],
+        lore: 'Debut de Invincible Super Man Zambot 3 en SRW 4.',
         sources: ['ogs_perfect_file'], auditNote: 'Debut de Invincible Super Man Zambot 3 en SRW 4.'
       },
       {
@@ -145,6 +152,7 @@
           { name: 'Aura Sword', atk: 1700, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
           { name: 'Hyper Aura Giri', atk: 3400, range: '1', cost: '45 EN', will: '120', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Una de las unidades más rotas de SRW 4 por su evasión natural.',
         sources: ['ogs_perfect_file'], auditNote: 'Una de las unidades más rotas de SRW 4 por su evasión natural.'
       },
       {
@@ -159,6 +167,7 @@
           { name: 'Akashic Buster', atk: 2600, range: '1-4', cost: '45 EN', will: '115', tags: ['R', 'P'] },
           { name: 'Cosmo Nova', atk: 3800, range: '1-3', cost: '1 Bal', will: '130', tags: ['R', 'P'] }
         ],
+        lore: 'Rey de la limpieza de mapas en 4th SRW.',
         sources: ['ogs_perfect_file'], auditNote: 'Rey de la limpieza de mapas en 4th SRW.'
       },
       {
@@ -172,6 +181,7 @@
           { name: 'Daitarn Javelin', atk: 1950, range: '1', cost: '0', will: '-', tags: ['M', 'P'] },
           { name: 'Sun Attack', atk: 3850, range: '1-4', cost: '60 EN', will: '130', tags: ['R', 'B'] }
         ],
+        lore: 'El golpe individual más alto entre los Super Robots clásicos.',
         sources: ['ogs_perfect_file'], auditNote: 'El golpe individual más alto entre los Super Robots clásicos.'
       },
       {
@@ -185,6 +195,7 @@
           { name: 'Choudenji Yo-Yo', atk: 1750, range: '1-3', cost: '10 EN', will: '-', tags: ['R', 'P'] },
           { name: 'Choudenji Spin', atk: 3400, range: '1', cost: '50 EN', will: '125', tags: ['M', 'P', 'B'] }
         ],
+        lore: 'Imprescindible contra jefes Guest por sus 5 barras de SP.',
         sources: ['ogs_perfect_file'], auditNote: 'Imprescindible contra jefes Guest por sus 5 barras de SP.'
       },
       {
@@ -198,6 +209,7 @@
           { name: 'Beam Rifle', atk: 1800, range: '1-5', cost: '12 Bal', will: '-', tags: ['R'] },
           { name: 'Fin Funnel', atk: 2850, range: '2-8', cost: '12 Bal', will: '110', tags: ['R'] }
         ],
+        lore: 'Líder de los Real Robots de la Federación.',
         sources: ['ogs_perfect_file'], auditNote: 'Líder de los Real Robots de la Federación.'
       },
       {
@@ -211,6 +223,7 @@
           { name: 'Double Beam Rifle', atk: 1950, range: '1-5', cost: '20 EN', will: '-', tags: ['R'] },
           { name: 'High Mega Cannon', atk: 2700, range: '1-7', cost: '70 EN', will: '120', tags: ['MAP'] }
         ],
+        lore: 'Uno de los mejores cañones MAP de toda la era Super Famicom.',
         sources: ['ogs_perfect_file'], auditNote: 'Uno de los mejores cañones MAP de toda la era Super Famicom.'
       },
       {
@@ -224,6 +237,7 @@
           { name: 'Rocket Punch', atk: 1500, range: '1-4', cost: '10 EN', will: '-', tags: ['R', 'P'] },
           { name: 'Breast Fire', atk: 2600, range: '1-3', cost: '45 EN', will: '110', tags: ['R', 'P'] }
         ],
+        lore: 'Pilar de los Super Robots clásicos hasta el cierre de la Guerra DC.',
         sources: ['ogs_perfect_file'], auditNote: 'Pilar de los Super Robots clásicos hasta el cierre de la Guerra DC.'
       },
       {
@@ -237,25 +251,26 @@
           { name: 'Getter Beam', atk: 2300, range: '1-4', cost: '30 EN', will: '105', tags: ['R'] },
           { name: 'Shine Spark', atk: 3650, range: '1', cost: '60 EN', will: '130', tags: ['M', 'P'] }
         ],
+        lore: 'Destructor de jefes con Valor + Shine Spark.',
         sources: ['ogs_perfect_file'], auditNote: 'Destructor de jefes con Valor + Shine Spark.'
       }
     ],
 
     pilots: [
-      { id: 'irm-srw4', name: 'Irmgard Kazahara', jp: 'イルムガルト・カザハラ', faction: 'Protagonista Original (Super)', mainUnitId: 'grungust-srw4', status: 'Verified', stats: { melee: 142, ranged: 132, def: 138, evade: 124, hit: 136, sp: 118 }, spirits: ['Guts', 'Guard', 'Valor', 'Strike', 'Love'], skills: ['Protagonista Original SRW 4'], sources: ['ogs_perfect_file'] },
-      { id: 'ring-srw4', name: 'Ring Mao', jp: 'リン・マオ', faction: 'Protagonista Original (Real)', mainUnitId: 'huckebein-srw4', status: 'Verified', stats: { melee: 130, ranged: 144, def: 120, evade: 146, hit: 144, sp: 116 }, spirits: ['Focus', 'Alert', 'Valor', 'Luck', 'Love'], skills: ['Protagonista Original SRW 4'], sources: ['ogs_perfect_file'] },
-      { id: 'shinobu-srw4', name: 'Shinobu Fujiwara', jp: '藤原忍', faction: 'Jūsenki-tai', mainUnitId: 'dancouga-srw4', status: 'Verified', stats: { melee: 144, ranged: 128, def: 134, evade: 118, hit: 132, sp: 112 }, spirits: ['Valor', 'Guts', 'Spirit', 'Strike'], skills: ['Modo Salvaje', 'Equipo 4 Pilotos'], sources: ['ogs_perfect_file'] },
-      { id: 'kazuya-srw4', name: 'Kazuya Ryuzaki', jp: '竜崎一矢', faction: 'Daimovic', mainUnitId: 'daimos-srw4', status: 'Verified', stats: { melee: 150, ranged: 120, def: 136, evade: 126, hit: 138, sp: 114 }, spirits: ['Valor', 'Guts', 'Strike', 'Guard', 'Spirit'], skills: ['Karateca Maestro', 'Kiriharai'], sources: ['ogs_perfect_file'] },
-      { id: 'daba-srw4', name: 'Daba Myroad', jp: 'ダバ・マイロード', faction: 'Pentagona', mainUnitId: 'lgaim-mk2-srw4', status: 'Verified', stats: { melee: 132, ranged: 142, def: 120, evade: 140, hit: 142, sp: 110 }, spirits: ['Focus', 'Strike', 'Valor', 'Alert'], skills: ['As Heavy Metal'], sources: ['ogs_perfect_file'] },
-      { id: 'kappei-srw4', name: 'Kappei Jin', jp: '神勝平', faction: 'Familia Jin', mainUnitId: 'zambot-3-srw4', status: 'Verified', stats: { melee: 136, ranged: 126, def: 128, evade: 118, hit: 128, sp: 108 }, spirits: ['Valor', 'Guts', 'Luck', 'Spirit'], skills: ['Equipo 3 Pilotos'], sources: ['ogs_perfect_file'] },
-      { id: 'shou-srw4', name: 'Shou Zama', jp: 'ショウ・ザマ', faction: 'Byston Well', mainUnitId: 'billbine-srw4', status: 'Verified', stats: { melee: 148, ranged: 124, def: 118, evade: 154, hit: 144, sp: 112 }, spirits: ['Accel', 'Focus', 'Valor', 'Alert'], skills: ['Poder Aura Nv.9'], sources: ['ogs_perfect_file'] },
-      { id: 'masaki-srw4', name: 'Masaki Andoh', jp: 'マサキ・アンドー', faction: 'La Gias', mainUnitId: 'cybuster-srw4', status: 'Verified', stats: { melee: 138, ranged: 130, def: 120, evade: 144, hit: 136, sp: 110 }, spirits: ['Accel', 'Focus', 'Valor', 'Luck'], skills: ['Masou Kishin'], sources: ['ogs_perfect_file'] },
-      { id: 'banjo-srw4', name: 'Banjo Haran', jp: '破嵐万丈', faction: 'Haran Foundation', mainUnitId: 'daitarn-3-srw4', status: 'Verified', stats: { melee: 144, ranged: 136, def: 142, evade: 122, hit: 138, sp: 118 }, spirits: ['Valor', 'Guard', 'Strike', 'Luck'], skills: ['As Super Robot'], sources: ['ogs_perfect_file'] },
-      { id: 'hyouma-srw4', name: 'Hyouma Aoi', jp: '葵豹馬', faction: 'Equipo Battle', mainUnitId: 'combattler-v-srw4', status: 'Verified', stats: { melee: 138, ranged: 124, def: 134, evade: 114, hit: 132, sp: 108 }, spirits: ['Valor', 'Guts', 'Strike', 'Spirit'], skills: ['Equipo 5 Pilotos'], sources: ['ogs_perfect_file'] },
-      { id: 'amuro-srw4', name: 'Amuro Ray', jp: 'アムロ・レイ', faction: 'Londo Bell', mainUnitId: 'nu-srw4', status: 'Verified', stats: { melee: 138, ranged: 150, def: 126, evade: 150, hit: 152, sp: 118 }, spirits: ['Focus', 'Strike', 'Valor', 'Zeal'], skills: ['Newtype'], sources: ['ogs_perfect_file'] },
-      { id: 'judau-srw4', name: 'Judau Ashta', jp: 'ジュドー・アーシタ', faction: 'Londo Bell', mainUnitId: 'zz-srw4', status: 'Verified', stats: { melee: 134, ranged: 142, def: 124, evade: 138, hit: 140, sp: 112 }, spirits: ['Luck', 'Focus', 'Valor', 'Strike'], skills: ['Newtype'], sources: ['ogs_perfect_file'] },
-      { id: 'koji-srw4', name: 'Koji Kabuto', jp: '兜甲児', faction: 'Instituto Fotónico', mainUnitId: 'mazinger-z-srw4', status: 'Verified', stats: { melee: 140, ranged: 128, def: 140, evade: 112, hit: 130, sp: 106 }, spirits: ['Guts', 'Guard', 'Valor', 'Strike'], skills: ['Espíritu Super Robot'], sources: ['ogs_perfect_file'] },
-      { id: 'ryoma-srw4', name: 'Ryoma Nagare', jp: '流竜馬', faction: 'Instituto Saotome', mainUnitId: 'getter-dragon-srw4', status: 'Verified', stats: { melee: 146, ranged: 124, def: 134, evade: 118, hit: 132, sp: 108 }, spirits: ['Valor', 'Guts', 'Strike', 'Spirit'], skills: ['Equipo 3 Pilotos'], sources: ['ogs_perfect_file'] }
+      {"id":"irm-srw4","name":"Irmgard Kazahara","jp":"イルムガルト・カザハラ","age":20,"rank":"Protagonista Super Robot","faction":"Protagonista Original (Super)","mainUnitId":"grungust-srw4","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"A"},"stats":{"mel":142,"rng":132,"hit":136,"evd":124,"def":138,"man":130,"sp":118,"refNote":"4th SRW (SNES, 1995)"},"skills":["Prevail (底力)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Guts","sp":25,"lv":1},{"name":"Strike","sp":15,"lv":5},{"name":"Guard","sp":25,"lv":11},{"name":"Valor","sp":35,"lv":19},{"name":"Love","sp":60,"lv":30},{"name":"Miracle","sp":70,"lv":39}],"bio":"Protagonista original masculino por defecto de 4th SRW. En la ruta Super Robot recibe el colosal Grungust y su espada Keito Raikoken.","sources":["ogs_perfect_file"]},
+      {"id":"ring-srw4","name":"Ring Mao","jp":"リン・マオ","age":19,"rank":"Protagonista Real Robot","faction":"Protagonista Original (Real)","mainUnitId":"huckebein-srw4","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"S"},"stats":{"mel":130,"rng":144,"hit":144,"evd":146,"def":120,"man":145,"sp":116,"refNote":"4th SRW (SNES, 1995)"},"skills":["Shield Defense (シールド防御)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":4},{"name":"Luck","sp":35,"lv":11},{"name":"Valor","sp":35,"lv":20},{"name":"Awaken","sp":55,"lv":31},{"name":"Miracle","sp":70,"lv":40}],"bio":"Protagonista original femenina de 4th SRW (fundadora futura de Mao Industries en OG). En la ruta Real Robot estrena el legendario Huckebein con Black Hole Cannon.","sources":["ogs_perfect_file"]},
+      {"id":"shinobu-srw4","name":"Shinobu Fujiwara","jp":"藤原忍","age":17,"rank":"Líder Cyber Beast Force","faction":"Jūsenki-tai","mainUnitId":"dancouga-srw4","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"A"},"stats":{"mel":144,"rng":128,"hit":132,"evd":118,"def":134,"man":125,"sp":112,"refNote":"4th SRW (SNES, 1995)"},"skills":["Prevail (底力)","Sword Cut (切り払い)"],"spirits":[{"name":"Spirit","sp":25,"lv":1},{"name":"Guts","sp":25,"lv":6},{"name":"Strike","sp":15,"lv":12},{"name":"Valor","sp":35,"lv":18},{"name":"Super Guts","sp":45,"lv":29}],"bio":"Ardiente comandante del Dancouga en su debut histórico en Super Robot Wars, compartiendo cabina con Sara, Masato y Ryo.","sources":["ogs_perfect_file"]},
+      {"id":"kazuya-srw4","name":"Kazuya Ryuzaki","jp":"竜崎一矢","age":18,"rank":"Piloto de Daimos","faction":"Daimovic","mainUnitId":"daimos-srw4","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"B"},"stats":{"mel":150,"rng":120,"hit":138,"evd":126,"def":136,"man":132,"sp":114,"refNote":"4th SRW (SNES, 1995)"},"skills":["Prevail (底力)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Guts","sp":20,"lv":1},{"name":"Strike","sp":15,"lv":6},{"name":"Guard","sp":25,"lv":12},{"name":"Spirit","sp":25,"lv":17},{"name":"Valor","sp":35,"lv":22},{"name":"Love","sp":60,"lv":33}],"bio":"Maestro de karate que sincroniza cada movimiento corporal con el Super Robot Daimos para ejecutar el letal Reppuu Seikenzuki.","sources":["ogs_perfect_file"]},
+      {"id":"daba-srw4","name":"Daba Myroad","jp":"ダバ・マイロード","age":17,"rank":"Príncipe de Yaman / Rebelión","faction":"Pentagona","mainUnitId":"lgaim-mk2-srw4","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":132,"rng":142,"hit":142,"evd":140,"def":120,"man":141,"sp":110,"refNote":"4th SRW (SNES, 1995)"},"skills":["Shield Defense (シールド防御)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":6},{"name":"Strike","sp":15,"lv":12},{"name":"Luck","sp":35,"lv":18},{"name":"Valor","sp":35,"lv":24},{"name":"Love","sp":60,"lv":35}],"bio":"Líder de la resistencia contra Poseidal en el sistema Pentagona, pilotando el L-Gaim Mk-II y su devastador Buster Launcher.","sources":["ogs_perfect_file"]},
+      {"id":"kappei-srw4","name":"Kappei Jin","jp":"神勝平","age":12,"rank":"Líder Familia Jin","faction":"Familia Jin","mainUnitId":"zambot-3-srw4","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":136,"rng":126,"hit":128,"evd":118,"def":128,"man":123,"sp":108,"refNote":"4th SRW (SNES, 1995)"},"skills":["Prevail (底力)","Sword Cut (切り払い)"],"spirits":[{"name":"Guts","sp":25,"lv":1},{"name":"Accel","sp":10,"lv":7},{"name":"Luck","sp":35,"lv":13},{"name":"Spirit","sp":25,"lv":18},{"name":"Valor","sp":35,"lv":23}],"bio":"Joven e intrépido piloto principal del Zambot 3 acompañado por Uchuta y Keiko para desatar el Moon Attack.","sources":["ogs_perfect_file"]},
+      {"id":"shou-srw4","name":"Shou Zama","jp":"ショウ・ザマ","age":18,"rank":"Guerrero Santo de Byston Well","faction":"Byston Well","mainUnitId":"billbine-srw4","status":"Verified","terrain":{"air":"S","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":148,"rng":124,"hit":144,"evd":154,"def":118,"man":149,"sp":112,"refNote":"4th SRW (SNES, 1995)"},"skills":["Holy Warrior (聖戦士)","Sword Cut (切り払い)","Shield Defense (シールド防御)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":5},{"name":"Accel","sp":10,"lv":9},{"name":"Spirit","sp":25,"lv":15},{"name":"Valor","sp":35,"lv":22},{"name":"Awaken","sp":55,"lv":33}],"bio":"Con Holy Warrior Nv.9 y el Billbine (o Sirbine secreto), Shou es uno de los mayores ases mata-jefes de todo 4th SRW.","sources":["ogs_perfect_file"]},
+      {"id":"masaki-srw4","name":"Masaki Andoh","jp":"マサキ・アンドー","age":17,"rank":"Señor Elemental del Viento","faction":"La Gias","mainUnitId":"cybuster-srw4","status":"Verified","terrain":{"air":"S","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":138,"rng":130,"hit":136,"evd":144,"def":120,"man":140,"sp":110,"refNote":"4th SRW (SNES, 1995)"},"skills":["Prevail (底力)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":10,"lv":1},{"name":"Alert","sp":10,"lv":5},{"name":"Accel","sp":10,"lv":10},{"name":"Luck","sp":35,"lv":16},{"name":"Valor","sp":35,"lv":23},{"name":"Spirit","sp":25,"lv":29}],"bio":"Regresa junto a Londo Bell con el Cybuster para hacer frente a la amenaza extraterrestre de los Guests.","sources":["ogs_perfect_file"]},
+      {"id":"banjo-srw4","name":"Banjo Haran","jp":"破嵐万丈","age":18,"rank":"Comandante Daitarn 3","faction":"Haran Foundation","mainUnitId":"daitarn-3-srw4","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"A"},"stats":{"mel":144,"rng":136,"hit":138,"evd":122,"def":142,"man":130,"sp":118,"refNote":"4th SRW (SNES, 1995)"},"skills":["Prevail (底力)","Shield Defense (シールド防御)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Strike","sp":15,"lv":7},{"name":"Guard","sp":25,"lv":12},{"name":"Luck","sp":30,"lv":17},{"name":"Valor","sp":35,"lv":23},{"name":"Love","sp":65,"lv":35}],"bio":"Carismático millonario y piloto del colosal Daitarn 3, pieza clave contra los blindajes pesados de los comandantes Guest.","sources":["ogs_perfect_file"]},
+      {"id":"hyouma-srw4","name":"Hyouma Aoi","jp":"葵豹馬","age":17,"rank":"Líder Equipo Combattler","faction":"Equipo Battle","mainUnitId":"combattler-v-srw4","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":138,"rng":124,"hit":132,"evd":114,"def":134,"man":123,"sp":108,"refNote":"4th SRW (SNES, 1995)"},"skills":["Prevail (底力)","Sword Cut (切り払い)"],"spirits":[{"name":"Guts","sp":25,"lv":1},{"name":"Strike","sp":15,"lv":8},{"name":"Spirit","sp":25,"lv":14},{"name":"Valor","sp":35,"lv":20},{"name":"Super Guts","sp":45,"lv":30}],"bio":"Encabeza a los cinco pilotos del Combattler V, garantizando acceso simultáneo a Valor, Luck, Guard, Trust y Accel.","sources":["ogs_perfect_file"]},
+      {"id":"amuro-srw4","name":"Amuro Ray","jp":"アムロ・レイ","age":29,"rank":"Capitán Londo Bell","faction":"Londo Bell","mainUnitId":"nu-srw4","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"S"},"stats":{"mel":138,"rng":150,"hit":152,"evd":150,"def":126,"man":151,"sp":118,"refNote":"4th SRW (SNES, 1995)"},"skills":["Newtype (ニュータイプ)","Shield Defense (シールド防御)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Focus","sp":15,"lv":1},{"name":"Alert","sp":10,"lv":4},{"name":"Strike","sp":15,"lv":10},{"name":"Spirit","sp":25,"lv":17},{"name":"Valor","sp":35,"lv":23},{"name":"Awaken","sp":55,"lv":33}],"bio":"Veterano líder de Mobile Suits de Londo Bell al mando del Nu Gundam HWS en el cierre de la era Super Famicom.","sources":["ogs_perfect_file"]},
+      {"id":"judau-srw4","name":"Judau Ashta","jp":"ジュドー・アーシタ","age":14,"rank":"As Newtype (ZZ Gundam)","faction":"Londo Bell","mainUnitId":"zz-srw4","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":134,"rng":142,"hit":140,"evd":138,"def":124,"man":139,"sp":112,"refNote":"4th SRW (SNES, 1995)"},"skills":["Newtype (ニュータイプ)","Shield Defense (シールド防御)","Sword Cut (切り払い)","2x Action (2回行動)"],"spirits":[{"name":"Guts","sp":25,"lv":1},{"name":"Luck","sp":30,"lv":7},{"name":"Focus","sp":15,"lv":12},{"name":"Strike","sp":15,"lv":17},{"name":"Valor","sp":35,"lv":22},{"name":"Spirit","sp":25,"lv":28}],"bio":"Con Luck + High Mega Cannon MAP del ZZ Gundam, Judau es el motor económico indiscutible de Londo Bell en 4th SRW.","sources":["ogs_perfect_file"]},
+      {"id":"koji-srw4","name":"Koji Kabuto","jp":"兜甲児","age":17,"rank":"Piloto Mazinger Z","faction":"Instituto Fotónico","mainUnitId":"mazinger-z-srw4","status":"Verified","terrain":{"air":"A","gnd":"S","wtr":"B","spc":"B"},"stats":{"mel":140,"rng":128,"hit":130,"evd":112,"def":140,"man":121,"sp":106,"refNote":"4th SRW (SNES, 1995)"},"skills":["Prevail (底力)","2x Action (2回行動)"],"spirits":[{"name":"Guts","sp":25,"lv":1},{"name":"Strike","sp":15,"lv":6},{"name":"Guard","sp":25,"lv":11},{"name":"Spirit","sp":25,"lv":16},{"name":"Valor","sp":35,"lv":20}],"bio":"Piloto titular de Mazinger Z que recibe el Jet Scrander mejorado y nuevas armas fotónicas en 4th SRW.","sources":["ogs_perfect_file"]},
+      {"id":"ryoma-srw4","name":"Ryoma Nagare","jp":"流竜馬","age":17,"rank":"Líder Shin Getter Robo","faction":"Instituto Saotome","mainUnitId":"getter-dragon-srw4","status":"Verified","terrain":{"air":"A","gnd":"A","wtr":"B","spc":"A"},"stats":{"mel":146,"rng":124,"hit":132,"evd":118,"def":134,"man":125,"sp":108,"refNote":"4th SRW (SNES, 1995)"},"skills":["Prevail (底力)","2x Action (2回行動)"],"spirits":[{"name":"Strike","sp":15,"lv":1},{"name":"Spirit","sp":25,"lv":7},{"name":"Guts","sp":25,"lv":12},{"name":"Valor","sp":35,"lv":19},{"name":"Awaken","sp":60,"lv":34}],"bio":"Estrena por primera vez en la franquicia al colosal Shin Getter-1 y su ataque Stoner Sunshine.","sources":["ogs_perfect_file"]}
     ],
 
     arcs: [

@@ -280,9 +280,10 @@
         aceBonus: 'SRW 1 (GB, 1991): Los propios mechas son seres conscientes; el Líder posee Carisma para Persuadir enemigos.',
         stats: { mel: 120, rng: 145, hit: 165, evd: 160, def: 115, man: 140, refNote: 'Perfil Consciente SRW 1 (1991)' },
         terrain: { air: 'B', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Persuasion (Reclutar)', 'Hero Command'],
+        skills: ['Persuasión (説得 — Reclutar)', 'Líder de Escuadrón'],
         spirits: [
-          { name: 'Focus', sp: 15, lv: 1 }, { name: 'Vigor', sp: 20, lv: 5 }, { name: 'Valor', sp: 30, lv: 12 }
+          { name: 'Focus (集中)', sp: 15, lv: 1 }, { name: 'Alert (ひらめき)', sp: 10, lv: 4 },
+          { name: 'Spirit (気合)', sp: 20, lv: 7 }, { name: 'Valor (熱血)', sp: 30, lv: 12 }
         ],
         bio: 'En el primer Super Robot Wars (1991) no existen pilotos humanos: el propio RX-78-2 Gundam habla, lidera al equipo y persuade enemigos para unirse a la causa.',
         status: 'Verified', sources: ['ogs_perfect_file'],
@@ -294,9 +295,10 @@
         aceBonus: 'SRW 1 (GB, 1991): Líder tanque con alta resistencia y comando Persuadir.',
         stats: { mel: 150, rng: 125, hit: 145, evd: 115, def: 170, man: 125, refNote: 'Perfil Consciente SRW 1 (1991)' },
         terrain: { air: 'B', gnd: 'S', wtr: 'B', spc: 'B' },
-        skills: ['Persuasion (Reclutar)', 'Hero Command'],
+        skills: ['Persuasión (説得 — Reclutar)', 'Líder de Escuadrón'],
         spirits: [
-          { name: 'Guts', sp: 20, lv: 1 }, { name: 'Guard', sp: 20, lv: 6 }, { name: 'Valor', sp: 30, lv: 12 }
+          { name: 'Guts (根性)', sp: 20, lv: 1 }, { name: 'Guard (鉄壁)', sp: 25, lv: 5 },
+          { name: 'Spirit (気合)', sp: 20, lv: 8 }, { name: 'Valor (熱血)', sp: 30, lv: 12 }
         ],
         bio: 'Guerrero noble de hierro que encabeza el Equipo Mazinger en la aventura original de 1991, protegiendo a sus compañeros con su cuerpo blindado.',
         status: 'Verified', sources: ['ogs_perfect_file'],
@@ -308,9 +310,10 @@
         aceBonus: 'SRW 1 (GB, 1991): Líder transformable de ataque explosivo y vuelo.',
         stats: { mel: 155, rng: 135, hit: 150, evd: 140, def: 145, man: 135, refNote: 'Perfil Consciente SRW 1 (1991)' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Persuasion (Reclutar)', 'Hero Command'],
+        skills: ['Persuasión (説得 — Reclutar)', 'Transformación (変形)'],
         spirits: [
-          { name: 'Accel', sp: 10, lv: 1 }, { name: 'Strike', sp: 15, lv: 6 }, { name: 'Valor', sp: 30, lv: 11 }
+          { name: 'Accel (加速)', sp: 10, lv: 1 }, { name: 'Strike (必中)', sp: 15, lv: 5 },
+          { name: 'Spirit (気合)', sp: 20, lv: 8 }, { name: 'Valor (熱血)', sp: 30, lv: 11 }
         ],
         bio: 'Comandante intrépido del Equipo Getter en SRW 1, famoso por su potencia ofensiva temprana y su evolución hacia Getter Dragon.',
         status: 'Verified', sources: ['ogs_perfect_file'],
@@ -322,8 +325,8 @@
         aceBonus: 'Evoluciona de Zeta Gundam a ZZ Gundam en combate.',
         stats: { mel: 135, rng: 155, hit: 170, evd: 168, def: 135, man: 148, refNote: 'SRW 1 (1991)' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Transform'],
-        spirits: [{ name: 'Focus', sp: 15, lv: 1 }, { name: 'Valor', sp: 30, lv: 10 }],
+        skills: ['Transformación (変形)'],
+        spirits: [{ name: 'Focus (集中)', sp: 15, lv: 1 }, { name: 'Accel (加速)', sp: 10, lv: 5 }, { name: 'Valor (熱血)', sp: 30, lv: 10 }],
         bio: 'Veterano de élite de la rama Gundam en el cartucho original de Game Boy.',
         status: 'Secondary Source', sources: ['ogs_perfect_file'],
         auditNote: 'Pilar ofensivo a media y larga distancia.'
@@ -334,8 +337,8 @@
         aceBonus: 'Precisión y evasión supremas en la recta final.',
         stats: { mel: 145, rng: 168, hit: 185, evd: 188, def: 140, man: 162, refNote: 'SRW 1 (1991)' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'S' },
-        skills: ['High Evasion'],
-        spirits: [{ name: 'Focus', sp: 15, lv: 1 }, { name: 'Alert', sp: 10, lv: 6 }, { name: 'Valor', sp: 30, lv: 12 }],
+        skills: ['Funnels (All-Range GB)'],
+        spirits: [{ name: 'Focus (集中)', sp: 15, lv: 1 }, { name: 'Alert (ひらめき)', sp: 10, lv: 5 }, { name: 'Strike (必中)', sp: 15, lv: 8 }, { name: 'Valor (熱血)', sp: 30, lv: 12 }],
         bio: 'Representa la generación más avanzada de Mobile Suits disponibles en 1991.',
         status: 'Secondary Source', sources: ['ogs_perfect_file'],
         auditNote: 'F91 fue incorporado justo tras su estreno cinematográfico en 1991.'
@@ -346,8 +349,8 @@
         aceBonus: 'Ejemplo emblemático de enemigo convertido en aliado por Persuasión.',
         stats: { mel: 155, rng: 162, hit: 178, evd: 172, def: 155, man: 158, refNote: 'SRW 1 (1991)' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'S' },
-        skills: ['Rival Spirit'],
-        spirits: [{ name: 'Focus', sp: 15, lv: 1 }, { name: 'Valor', sp: 30, lv: 10 }],
+        skills: ['Funnels (All-Range GB)', 'Unidad Reclutable'],
+        spirits: [{ name: 'Focus (集中)', sp: 15, lv: 1 }, { name: 'Strike (必中)', sp: 15, lv: 6 }, { name: 'Valor (熱血)', sp: 30, lv: 10 }],
         bio: 'Originalmente controlado por Gilgilgan, se convierte en un aliado imparable si tu héroe logra persuadirlo en el campo de batalla.',
         status: 'Secondary Source', sources: ['ogs_perfect_file'],
         auditNote: 'Sube el Carisma del héroe antes de intentar persuadirlo.'
@@ -358,8 +361,8 @@
         aceBonus: 'Tanque aéreo definitivo de SRW 1.',
         stats: { mel: 165, rng: 140, hit: 155, evd: 125, def: 185, man: 135, refNote: 'SRW 1 (1991)' },
         terrain: { air: 'A', gnd: 'S', wtr: 'B', spc: 'B' },
-        skills: ['Super Armor'],
-        spirits: [{ name: 'Guard', sp: 20, lv: 1 }, { name: 'Valor', sp: 30, lv: 10 }],
+        skills: ['Vuelo Atmosférico'],
+        spirits: [{ name: 'Guts (根性)', sp: 20, lv: 1 }, { name: 'Guard (鉄壁)', sp: 25, lv: 6 }, { name: 'Valor (熱血)', sp: 30, lv: 10 }],
         bio: 'Evolución heroica de Mazinger Z lista para enfrentar a Mecha Gilgilgan de frente.',
         status: 'Secondary Source', sources: ['ogs_perfect_file'],
         auditNote: 'Clave para tanquear los escenarios 10 al 13.'
@@ -370,8 +373,8 @@
         aceBonus: 'Soporte curativo y reclutamiento clásico por Persuasión.',
         stats: { mel: 130, rng: 135, hit: 155, evd: 145, def: 145, man: 138, refNote: 'SRW 1 (1991)' },
         terrain: { air: 'B', gnd: 'A', wtr: 'B', spc: 'B' },
-        skills: ['Repair / Support'],
-        spirits: [{ name: 'Trust', sp: 20, lv: 1 }, { name: 'Vigor', sp: 20, lv: 8 }],
+        skills: ['Reparación Aliada (修理)'],
+        spirits: [{ name: 'Trust (友情)', sp: 20, lv: 1 }, { name: 'Guts (根性)', sp: 15, lv: 5 }, { name: 'Love (愛)', sp: 50, lv: 11 }],
         bio: 'Unidades aliadas esenciales para mantener con vida al grupo en el cartucho de Game Boy.',
         status: 'Secondary Source', sources: ['ogs_perfect_file'],
         auditNote: 'Minerva X se une mediante Persuasión en la primera mitad.'
@@ -382,8 +385,8 @@
         aceBonus: 'Máximo daño individual con Shine Spark.',
         stats: { mel: 175, rng: 142, hit: 158, evd: 148, def: 165, man: 142, refNote: 'SRW 1 (1991)' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Transform'],
-        spirits: [{ name: 'Strike', sp: 15, lv: 1 }, { name: 'Valor', sp: 30, lv: 10 }],
+        skills: ['Transformación (変形)'],
+        spirits: [{ name: 'Strike (必中)', sp: 15, lv: 1 }, { name: 'Spirit (気合)', sp: 20, lv: 6 }, { name: 'Valor (熱血)', sp: 30, lv: 10 }],
         bio: 'Fuerza de choque suprema del Equipo Getter en el tramo final contra Gilgilgan.',
         status: 'Secondary Source', sources: ['ogs_perfect_file'],
         auditNote: 'Shine Spark + Valor es la estrategia reina en el Escenario 13.'
@@ -394,8 +397,8 @@
         aceBonus: 'Espíritu indomable y golpes críticos sorpresa.',
         stats: { mel: 120, rng: 95, hit: 125, evd: 105, def: 115, man: 130, refNote: 'SRW 1 (1991)' },
         terrain: { air: 'D', gnd: 'A', wtr: 'C', spc: 'D' },
-        skills: ['Lucky'],
-        spirits: [{ name: 'Guts', sp: 15, lv: 1 }, { name: 'Luck', sp: 25, lv: 8 }],
+        skills: ['Reabastecimiento / Soporte'],
+        spirits: [{ name: 'Guts (根性)', sp: 15, lv: 1 }, { name: 'Trust (友情)', sp: 20, lv: 5 }, { name: 'Luck (幸運)', sp: 25, lv: 8 }],
         bio: 'El corazón cómico del primer SRW, demostrando que el valor importa más que la aleación.',
         status: 'Secondary Source', sources: ['ogs_perfect_file'],
         auditNote: 'Entrañable presencia desde la primera entrega de 1991.'
@@ -406,8 +409,8 @@
         aceBonus: 'Primer gran antagonista de la historia de Super Robot Wars.',
         stats: { mel: 185, rng: 180, hit: 185, evd: 150, def: 200, man: 170, refNote: 'Jefe Final Escenario 13' },
         terrain: { air: 'A', gnd: 'A', wtr: 'A', spc: 'A' },
-        skills: ['Multi-Phase Evolution'],
-        spirits: [{ name: 'Guard', sp: 0, lv: 1 }, { name: 'Valor', sp: 0, lv: 1 }],
+        skills: ['Evolución Multi-Fase (Mecha Gilgilgan)'],
+        spirits: [{ name: 'Guard (鉄壁)', sp: 0, lv: 1 }, { name: 'Valor (熱血)', sp: 0, lv: 1 }],
         bio: 'Monstruo mecánico que lavó el cerebro a los ejércitos de robots del universo, obligando a Gundam, Mazinger Z y Getter Robo a unirse por primera vez en la historia.',
         status: 'Verified', sources: ['ogs_perfect_file'],
         auditNote: 'Originario de la película de 1975 Great Mazinger vs Getter Robo G.'

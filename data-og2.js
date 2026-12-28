@@ -486,7 +486,7 @@
         aceBonus: 'OG2 GBA (50 Derribos): Estado ACE (+5 Moral inicial).',
         stats: { mel: 168, rng: 140, hit: 188, evd: 174, def: 136, man: 152, refNote: 'Referencia OG2 GBA' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Counter', 'Fortune', 'Command', 'Prevail'],
+        skills: ['Counter', 'In-Fight', 'Command', 'Prevail'],
         spirits: [
           { name: 'Accel', sp: 10, lv: 1 }, { name: 'Focus', sp: 15, lv: 6 }, { name: 'Assail', sp: 25, lv: 14 },
           { name: 'Sense', sp: 25, lv: 20 }, { name: 'Valor', sp: 35, lv: 26 }, { name: 'Fury', sp: 30, lv: 34 }
@@ -534,11 +534,11 @@
         skills: ['Genius', 'Gunfight', 'Hit & Away', 'Command'],
         spirits: [
           { name: 'Focus', sp: 15, lv: 1 }, { name: 'Alert', sp: 10, lv: 6 }, { name: 'Accel', sp: 10, lv: 12 },
-          { name: 'Strike', sp: 15, lv: 18 }, { name: 'Valor', sp: 35, lv: 26 }, { name: 'Soul', sp: 55, lv: 36 }
+          { name: 'Strike', sp: 15, lv: 18 }, { name: 'Valor', sp: 35, lv: 26 }, { name: 'Assail', sp: 25, lv: 36 }
         ],
         bio: 'Misterioso piloto enmascarado (cuya identidad como Elzam todos reconocen al instante) que pilota el Aussenseiter y forma con Sanger el dúo más icónico de SRW.',
         status: 'Secondary Source', sources: ['og2_gamefaqs_walk', 'ogs_perfect_file'],
-        auditNote: 'Con Genius + Hit & Away + Soul + Aussenseiter es uno de los pilotos más fuertes del juego.'
+        auditNote: 'Con Genius + Hit & Away + Valor/Assail + Aussenseiter es uno de los pilotos más fuertes de OG2 GBA.'
       },
       {
         id: 'arado', name: 'Arado Balanga', jp: 'アラド・バランガ', romaji: 'Arado Baranga', aliases: ['Arado'],
@@ -621,14 +621,14 @@
         aceBonus: 'OG2 GBA (50 Derribos): Estado ACE (+5 Moral inicial).',
         stats: { mel: 124, rng: 146, hit: 190, evd: 202, def: 96, man: 158, refNote: 'Referencia OG2 GBA' },
         terrain: { air: 'S', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Precognition', 'Support', 'Lucky'],
+        skills: ['Prophesy', 'Support', 'Lucky'],
         spirits: [
           { name: 'Focus', sp: 10, lv: 1 }, { name: 'Bless', sp: 30, lv: 8 }, { name: 'Cheer', sp: 25, lv: 14 },
           { name: 'Attune', sp: 20, lv: 20 }, { name: 'Love', sp: 55, lv: 34 }
         ],
         bio: 'Princesa del Principado de Riksent dotada de precognición. Tras ser rescatada en OG1, decide pilotar el Fairlion Type-G junto a su amiga Latooni.',
         status: 'Secondary Source', sources: ['og2_gamefaqs_walk', 'ogs_perfect_file'],
-        auditNote: 'Precognition + Fairlion Type-G + Bless/Cheer la vuelven una unidad de élite.'
+        auditNote: 'Prophesy (localización oficial GBA de Yochi) + Fairlion Type-G + Bless/Cheer la vuelven una unidad de élite.'
       },
       {
         id: 'latooni-og2', name: 'Latooni Subbota (OG2)', jp: 'ラトゥーニ・スゥボータ', romaji: 'Ratuuni Suuboota', aliases: ['Lat'],
@@ -669,7 +669,7 @@
         skills: ['Telekinesis', 'Prevail', 'In-Fight'],
         spirits: [
           { name: 'Strike', sp: 15, lv: 1 }, { name: 'Guts', sp: 30, lv: 8 }, { name: 'Focus', sp: 15, lv: 14 },
-          { name: 'Valor', sp: 35, lv: 25 }, { name: 'Soul', sp: 55, lv: 38 }
+          { name: 'Valor', sp: 35, lv: 25 }, { name: 'Drive', sp: 45, lv: 36 }
         ],
         bio: 'Piloto principal del Grungust Type-3 y del Koryuoh en OG2, demostrando madurez y coraje en cada batalla por proteger a Kusuha y al ATX Team.',
         status: 'Secondary Source', sources: ['og2_gamefaqs_walk', 'ogs_perfect_file'],
@@ -696,7 +696,7 @@
         aceBonus: 'OG2 GBA (50 Derribos): Estado ACE (+5 Moral inicial).',
         stats: { mel: 150, rng: 158, hit: 192, evd: 194, def: 124, man: 150, refNote: 'Referencia OG2 GBA' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Telekinesis', 'Support', 'Prevail'],
+        skills: ['Expert', 'Support', 'Prevail'],
         spirits: [
           { name: 'Focus', sp: 15, lv: 1 }, { name: 'Alert', sp: 10, lv: 7 }, { name: 'Strike', sp: 15, lv: 13 },
           { name: 'Gain', sp: 20, lv: 19 }, { name: 'Valor', sp: 35, lv: 28 }
@@ -726,14 +726,14 @@
         aceBonus: 'OG2 GBA (50 Derribos): Estado ACE (+5 Moral inicial).',
         stats: { mel: 154, rng: 140, hit: 178, evd: 170, def: 158, man: 146, refNote: 'Referencia OG2 GBA' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Prevail', 'Support Defend', 'Lucky'],
+        skills: ['Prevail', 'Support', 'Lucky'],
         spirits: [
           { name: 'Guard', sp: 25, lv: 1 }, { name: 'Strike', sp: 15, lv: 6 }, { name: 'Luck', sp: 30, lv: 12 },
           { name: 'Guts', sp: 30, lv: 20 }, { name: 'Valor', sp: 35, lv: 29 }
         ],
         bio: 'Recibe el Giganscudo Duro en OG2 para sostener la primera línea defensiva junto a Leona.',
         status: 'Secondary Source', sources: ['og2_gamefaqs_walk', 'ogs_perfect_file'],
-        auditNote: 'Fundamental en EX-Hard Mode por su combinación de Guard + Support Defend.'
+        auditNote: 'Fundamental en EX-Hard Mode por su combinación de Guard + Support en Giganscudo Duro.'
       },
       {
         id: 'gilliam-og2', name: 'Gilliam Yeager (OG2)', jp: 'ギリアム・イェーガー', romaji: 'Giriamu Ieegaa', aliases: ['Helios Olympus'],
@@ -744,7 +744,7 @@
         skills: ['Genius', 'Support', 'Hit & Away'],
         spirits: [
           { name: 'Focus', sp: 15, lv: 1 }, { name: 'Alert', sp: 10, lv: 6 }, { name: 'Strike', sp: 15, lv: 12 },
-          { name: 'Valor', sp: 35, lv: 25 }, { name: 'Soul', sp: 55, lv: 37 }
+          { name: 'Valor', sp: 35, lv: 25 }, { name: 'Zeal', sp: 55, lv: 37 }
         ],
         bio: 'Pieza central del misterio de Shadow-Mirror en OG2, ya que su propia tecnología de salto dimensional fue la que permitió a Vindel cruzar a este universo.',
         status: 'Secondary Source', sources: ['og2_gamefaqs_walk', 'ogs_perfect_file'],

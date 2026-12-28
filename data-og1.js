@@ -636,14 +636,14 @@
         aceBonus: 'Manual GBA (50 Derribos): Estado ACE (+5 Moral inicial al desplegarse).',
         stats: { mel: 162, rng: 135, hit: 184, evd: 170, def: 130, man: 148, refNote: 'Referencia Media GBA' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Counter', 'Fortune', 'Command', 'Prevail'],
+        skills: ['Counter', 'In-Fight', 'Command', 'Prevail'],
         spirits: [
           { name: 'Accel', sp: 10, lv: 1 }, { name: 'Focus', sp: 15, lv: 6 }, { name: 'Assail', sp: 25, lv: 14 },
           { name: 'Sense', sp: 25, lv: 20 }, { name: 'Valor', sp: 35, lv: 26 }, { name: 'Fury', sp: 30, lv: 34 }
         ],
         bio: 'Táctico sereno y apostador nato capaz de domar el desequilibrado Alteisen. Su prioridad absoluta en el campo de batalla es proteger a Excellen.',
         status: 'Verified', sources: ['og1_manual', 'ogs_perfect_file'],
-        auditNote: 'Manual GBA (p.34, 61) confirma edad 22, habilidades Counter/Fortune/Command y su lista completa de 6 Spirit Commands.'
+        auditNote: 'Manual GBA (p.34, 61) confirma edad 22, habilidades Counter/In-Fight/Command/Prevail y su lista completa de 6 Spirit Commands.'
       },
       {
         id: 'excellen', name: 'Excellen Browning', jp: 'エクセレン・ブロウニング', romaji: 'Ekuseren Burouningu', aliases: ['Exce'],
@@ -819,11 +819,11 @@
         skills: ['Genius', 'Gunfight', 'Hit & Away', 'Command'],
         spirits: [
           { name: 'Focus', sp: 15, lv: 1 }, { name: 'Alert', sp: 10, lv: 5 }, { name: 'Accel', sp: 10, lv: 12 },
-          { name: 'Strike', sp: 15, lv: 18 }, { name: 'Valor', sp: 35, lv: 28 }, { name: 'Soul', sp: 55, lv: 38 }
+          { name: 'Strike', sp: 15, lv: 18 }, { name: 'Valor', sp: 35, lv: 28 }, { name: 'Assail', sp: 25, lv: 36 }
         ],
         bio: 'Hermano mayor de Raidiese y maestro indiscutible de los Real Robots. Tras el incidente Elpis se distancia de la Federación, pero une fuerzas en la Campaña L5.',
         status: 'Secondary Source', sources: ['og1_gamefaqs_pilots', 'ogs_perfect_file'],
-        auditNote: 'Con Genius + Hit & Away + Soul es uno de los pilotos más completos de todo OG1 GBA.'
+        auditNote: 'Con Genius + Hit & Away + Valor/Assail es uno de los pilotos más completos de OG1 GBA (Soul recién se incorporó en el remake OGs de PS2).'
       },
       {
         id: 'leona', name: 'Leona Garstein', jp: 'レオナ・ガーシュタイン', romaji: 'Reona Gaashutain', aliases: ['Leona'],
@@ -861,14 +861,14 @@
         aceBonus: 'Manual GBA (50 Derribos): Estado ACE (+5 Moral inicial al desplegarse).',
         stats: { mel: 148, rng: 136, hit: 172, evd: 165, def: 150, man: 142, refNote: 'Referencia OG1 GBA' },
         terrain: { air: 'B', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Prevail', 'Support Defend', 'Lucky'],
+        skills: ['Prevail', 'Support', 'Lucky'],
         spirits: [
           { name: 'Guard', sp: 25, lv: 1 }, { name: 'Strike', sp: 15, lv: 6 }, { name: 'Luck', sp: 30, lv: 12 },
           { name: 'Guts', sp: 30, lv: 20 }, { name: 'Valor', sp: 35, lv: 29 }
         ],
         bio: 'Piloto despreocupado pero con una suerte legendaria. Al mando del Giganscudo protege a aliados vulnerables y multiplica ingresos con Luck.',
         status: 'Secondary Source', sources: ['og1_gamefaqs_pilots', 'ogs_perfect_file'],
-        auditNote: 'Guard + Support Defend en Giganscudo lo hacen uno de los mejores escudos humanos de OG1 GBA.'
+        auditNote: 'Guard + Support (ataque/defensa de apoyo unificada en OG1 GBA) en Giganscudo lo hacen uno de los mejores escudos humanos.'
       },
       {
         id: 'ryoto', name: 'Ryoto Hikawa', jp: 'リョウト・ヒカワ', romaji: 'Ryouto Hikawa', aliases: ['Ryoto'],
@@ -876,12 +876,12 @@
         aceBonus: 'Manual GBA (50 Derribos): Estado ACE (+5 Moral inicial al desplegarse).',
         stats: { mel: 142, rng: 150, hit: 184, evd: 188, def: 118, man: 145, refNote: 'Referencia OG1 GBA' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Telekinesis', 'Support', 'Prevail'],
+        skills: ['Expert', 'Support', 'Prevail'],
         spirits: [
           { name: 'Focus', sp: 15, lv: 1 }, { name: 'Alert', sp: 10, lv: 7 }, { name: 'Strike', sp: 15, lv: 13 },
           { name: 'Gain', sp: 20, lv: 19 }, { name: 'Valor', sp: 35, lv: 28 }
         ],
-        bio: 'Joven piloto de pruebas con aptitudes telequinéticas de alto potencial. Brilla en Real Robots ágiles como el Huckebein Mk-II o Wildraubtier.',
+        bio: 'Joven piloto de pruebas de Mao Industries con extraordinaria destreza técnica (Expert). Brilla en Real Robots ágiles como el Huckebein Mk-II o Wildraubtier.',
         status: 'Secondary Source', sources: ['og1_gamefaqs_pilots', 'ogs_perfect_file'],
         auditNote: 'Excelente candidato para Huckebein Mk-II o 008L si Viletta pilotea el R-GUN Powered.'
       },
@@ -906,7 +906,7 @@
         aceBonus: 'Manual GBA (50 Derribos): Estado ACE (+5 Moral inicial al desplegarse).',
         stats: { mel: 144, rng: 158, hit: 190, evd: 192, def: 115, man: 154, refNote: 'Referencia OG1 GBA (Recta Final)' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'S' },
-        skills: ['Telekinesis', 'Focus', 'Support'],
+        skills: ['Telekinesis', 'SP Regenerate', 'Support'],
         spirits: [
           { name: 'Focus', sp: 15, lv: 1 }, { name: 'Attune', sp: 25, lv: 10 }, { name: 'Strike', sp: 15, lv: 16 },
           { name: 'Rouse', sp: 40, lv: 26 }, { name: 'Valor', sp: 35, lv: 32 }
@@ -951,12 +951,12 @@
         aceBonus: 'Manual GBA (50 Derribos): Estado ACE (+5 Moral inicial al desplegarse).',
         stats: { mel: 134, rng: 140, hit: 174, evd: 168, def: 146, man: 134, refNote: 'Referencia OG1 GBA' },
         terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'A' },
-        skills: ['Support Defend', 'Prevail'],
+        skills: ['Support', 'Prevail'],
         spirits: [
           { name: 'Guard', sp: 25, lv: 1 }, { name: 'Trust', sp: 25, lv: 8 }, { name: 'Strike', sp: 15, lv: 14 },
           { name: 'Cheer', sp: 25, lv: 22 }, { name: 'Guts', sp: 30, lv: 29 }
         ],
-        bio: 'Subordinado sereno y leal de Katina en el Octopus Squad. Su especialidad es proteger a sus compañeros con Guard, Trust y Support Defend.',
+        bio: 'Subordinado sereno y leal de Katina en el Octopus Squad. Su especialidad es proteger a sus compañeros con Guard, Trust y Support.',
         status: 'Secondary Source', sources: ['og1_gamefaqs_pilots', 'ogs_perfect_file'],
         auditNote: 'Excelente piloto de apoyo defensivo y portador de Cheer en la campaña.'
       },
@@ -984,7 +984,7 @@
         skills: ['Support'],
         spirits: [
           { name: 'Trust', sp: 25, lv: 1 }, { name: 'Cheer', sp: 25, lv: 8 }, { name: 'Bless', sp: 35, lv: 18 },
-          { name: 'Faith', sp: 50, lv: 28 }, { name: 'Prayer', sp: 30, lv: 34 }
+          { name: 'Faith', sp: 50, lv: 28 }, { name: 'Hope', sp: 45, lv: 34 }
         ],
         bio: 'Alegre piloto de soporte del equipo de pruebas y pareja de Giada. Aunque sus estadísticas ofensivas son modestas, su set de Spirits de soporte es oro puro.',
         status: 'Secondary Source', sources: ['og1_gamefaqs_pilots', 'ogs_perfect_file'],
@@ -999,7 +999,7 @@
         skills: ['Genius', 'Support', 'Hit & Away'],
         spirits: [
           { name: 'Focus', sp: 15, lv: 1 }, { name: 'Alert', sp: 10, lv: 6 }, { name: 'Strike', sp: 15, lv: 12 },
-          { name: 'Valor', sp: 35, lv: 25 }, { name: 'Soul', sp: 55, lv: 37 }
+          { name: 'Valor', sp: 35, lv: 25 }, { name: 'Zeal', sp: 55, lv: 37 }
         ],
         bio: 'Enigmático agente de inteligencia y creador original del sistema Gespenst. Su habilidad Genius y precisión lo colocan en la élite absoluta de Real Robots.',
         status: 'Secondary Source', sources: ['og1_gamefaqs_pilots', 'ogs_perfect_file'],

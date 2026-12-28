@@ -185,7 +185,6 @@
     secretsFilter: 'all',
     secretsCat: 'Todos',
     favorites: safeParseJSON(safeStorageGet('srw_v3_favs', '{}'), {}),
-    userNotes: safeParseJSON(safeStorageGet('srw_v3_notes', '{}'), {}),
     ppPlanner: safeParseJSON(safeStorageGet('srw_v3_pp', '{}'), {}),
     loreTab: 'story',
     loreSearch: '',
@@ -258,10 +257,10 @@
     var isOg = g.id === 'og1' || g.id === 'og2';
     var defaults = {
       wGauge: isOg,
-      parts: isOg || g.id === 'srw3' || g.id === 'srwex' || g.id === 'srw4' || g.id === 'srwf' || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj',
-      pp: isOg,
-      bm: isOg || g.id === 'srwalpha' || g.id === 'srwag',
-      combos: isOg || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj',
+      parts: isOg || g.id === 'srw3' || g.id === 'srwex' || g.id === 'srw4' || g.id === 'srwf' || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srww' || g.id === 'srwz2' || g.id === 'srwux',
+      pp: isOg || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srwz2',
+      bm: isOg || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srwz2',
+      combos: isOg || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srww' || g.id === 'srwz2' || g.id === 'srwux',
       ngPlus: true,
       humanPilots: g.id !== 'srw1'
     };
@@ -735,12 +734,27 @@
     );
   }
 
-  function getVerificationBadgeHtml(status) {
+  function isOgAuditGame(gid) {
+    var id = gid || state.activeGame;
+    return id === 'og1' || id === 'og2';
+  }
+
+  function getVerificationBadgeHtml(status, forceShow) {
+    if (!forceShow && !isOgAuditGame()) return '';
     var info = VERIFICATION_STATUS[status] || VERIFICATION_STATUS.Unverified;
     return '<span class="inline-flex items-center px-1.5 py-0.5 rounded font-mono text-[10px] border ' + info.cls + '" title="' + escAttr(info.desc) + '">' + escHtml(info.label) + '</span>';
   }
 
   function renderSourcesBox(sourceIds, auditNote) {
+    if (!isOgAuditGame()) {
+      if (!auditNote) return '';
+      var gCur = getGame();
+      return (
+        '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-4">' +
+          '<div class="text-xs font-body bg-[#090d14] border-l-2 border-sky-400 pl-3 py-2 text-slate-200"><strong class="font-mono text-sky-400">NOTA TÁCTICA (' + escHtml(gCur.shortCode) + '):</strong> ' + escHtml(auditNote) + '</div>' +
+        '</section>'
+      );
+    }
     var list = (sourceIds || []).map(function (sid) {
       var s = SOURCES_REGISTRY[sid];
       if (!s) return '';
@@ -749,7 +763,7 @@
 
     return (
       '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2.5">' +
-        '<div class="font-mono text-[10px] text-sky-400 uppercase tracking-widest">VERIFICACIÓN Y FUENTES DOCUMENTALES</div>' +
+        '<div class="font-mono text-[10px] text-sky-400 uppercase tracking-widest">VERIFICACIÓN Y FUENTES DOCUMENTALES (AUDITORÍA GBA)</div>' +
         '<ul class="space-y-1.5">' + (list || '<li class="text-xs text-slate-500 font-mono">Sin fuente asignada</li>') + '</ul>' +
         (auditNote ? '<div class="text-xs font-body bg-[#090d14] border-l-2 border-amber-400 pl-3 py-2 text-amber-100/90"><strong class="font-mono text-amber-400">NOTA DE AUDITORÍA:</strong> ' + escHtml(auditNote) + '</div>' : '') +
       '</section>'
@@ -860,8 +874,8 @@
       badge.className = 'w-8 h-8 rounded border flex items-center justify-center font-mono font-bold text-[10px] shrink-0 ' + acc.badge;
     }
     if (switcher) {
-      var orderedIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwd', 'og2', 'srwj'].concat(Object.keys(GAMES_DB).filter(function (k) {
-        return ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwd', 'og2', 'srwj'].indexOf(k) === -1;
+      var orderedIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux'].concat(Object.keys(GAMES_DB).filter(function (k) {
+        return ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux'].indexOf(k) === -1;
       })).filter(function (k) { return !!GAMES_DB[k]; });
       switcher.innerHTML = orderedIds.map(function (gid) {
         var gm = GAMES_DB[gid];
@@ -872,11 +886,11 @@
       platMeta.textContent = g.title;
     }
 
-    // Selector rápido cinético en la barra superior (14 entregas activas)
+    // Selector rápido cinético en la barra superior (20 entregas activas)
     var topPills = document.getElementById('topbar-game-pills');
     if (topPills) {
-      var pillOrder = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwd', 'og2', 'srwj'].filter(function (id) { return !!GAMES_DB[id]; });
-      var pillShort = { srw1: '1', srw2: '2', srw3: '3', srwex: 'EX', srw4: '4', srwf: 'F', srwalpha: 'α', srwag: 'αG', srwa: 'A', srwr: 'R', og1: 'OG1', srwd: 'D', og2: 'OG2', srwj: 'J' };
+      var pillOrder = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux'].filter(function (id) { return !!GAMES_DB[id]; });
+      var pillShort = { srw1: '1', srw2: '2', srw3: '3', srwex: 'EX', srw4: '4', srwf: 'F', srwalpha: 'α', srwag: 'αG', srwa: 'A', srwr: 'R', og1: 'OG1', srwalpha2: 'α2', srwd: 'D', og2: 'OG2', srwalpha3: 'α3', srwj: 'J', srww: 'W', srwz: 'Z', srwz2: 'Z2', srwux: 'UX' };
       topPills.className = 'hidden xl:flex items-center gap-1';
       topPills.innerHTML = pillOrder.map(function (id) {
         var gm = GAMES_DB[id];
@@ -1131,7 +1145,7 @@
       ? '<img src="' + escAttr(heroAsset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(heroUnit.name) + '" class="' + (heroIsReal ? 'w-full h-full object-cover object-top' : 'max-h-[420px] w-auto object-contain drop-shadow-[0_18px_36px_rgba(56,189,248,0.35)] p-6') + ' transition-transform duration-500 group-hover:scale-105"/>'
       : '<span class="font-mono text-xs text-slate-500">MECHA EN HANGAR</span>';
 
-    // Línea Temporal Cinética (1991 -> 2025: 14 Enciclopedias Activas + Museo Global = 15 tarjetas en 5×3)
+    // Línea Temporal Cinética (1991 -> 2025: 20 Enciclopedias Activas + Museo Global = 21 tarjetas en 7×3)
     var timelineItems = [
       { id: 'srw1', year: '1991 · GB', code: 'SRW1', sub: 'El Origen' },
       { id: 'srw2', year: '1991 · NES', code: 'SRW2', sub: 'Pilotos & Cybuster' },
@@ -1144,9 +1158,15 @@
       { id: 'srwa', year: '2001 · GBA', code: 'SRW A', sub: 'Shadow-Mirror' },
       { id: 'srwr', year: '2002 · GBA', code: 'SRW R', sub: 'Excellence & Dendoh' },
       { id: 'og1', year: '2002 · GBA', code: 'OG1', sub: 'Universo Original' },
+      { id: 'srwalpha2', year: '2003 · PS2', code: 'ALPHA 2', sub: 'Dygenguar & GGG' },
       { id: 'srwd', year: '2003 · GBA', code: 'SRW D', sub: 'Macross 7 & Big O' },
       { id: 'og2', year: '2005 · GBA', code: 'OG2', sub: 'Cumbre OG GBA' },
-      { id: 'srwj', year: '2005 · GBA', code: 'SRW J', sub: 'SEED & Zeorymer' }
+      { id: 'srwalpha3', year: '2005 · PS2', code: 'ALPHA 3', sub: 'Dis Astranagant' },
+      { id: 'srwj', year: '2005 · GBA', code: 'SRW J', sub: 'SEED & Zeorymer' },
+      { id: 'srww', year: '2007 · NDS', code: 'SRW W', sub: 'Valzacard & Golion' },
+      { id: 'srwz', year: '2008 · PS2', code: 'SRW Z', sub: 'Tri-Battle & ZEUTH' },
+      { id: 'srwz2', year: '2011–12 · PSP', code: 'SRW Z2', sub: 'Gurren, Geass & 00' },
+      { id: 'srwux', year: '2013 · 3DS', code: 'SRW UX', sub: 'Fafner & Demonbane' }
     ];
     var timelineHtml = timelineItems.map(function (t) {
       var active = g.id === t.id;
@@ -1316,9 +1336,9 @@
         '<section class="bg-[#0b101d] border border-hangar-border p-4 sm:p-5 space-y-3">' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
             '<h2 class="text-xl font-extrabold text-white tracking-wide">Línea Temporal de la Saga · 1991 → 2025</h2>' +
-            '<span class="font-mono text-[11px] font-bold text-[#FF7A96] tracking-wider uppercase">14 ARCHIVOS JUGABLES (ERA GBA COMPLETA) + MUSEO</span>' +
+            '<span class="font-mono text-[11px] font-bold text-[#FF7A96] tracking-wider uppercase">20 ARCHIVOS JUGABLES (ERA PORTÁTIL DS/PSP/3DS) + MUSEO</span>' +
           '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">' + timelineHtml + '</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5">' + timelineHtml + '</div>' +
         '</section>' +
 
         // 3. VITRINA MECHA CUT-IN (4 UNIDADES EMBLEMA + REAL-SCALE OG1)
@@ -1684,7 +1704,6 @@
     var asset = getAssetRecord(g.id, 'unit', u.id);
     var favKey = g.id + ':unit:' + u.id;
     var fav = !!state.favorites[favKey];
-    var note = state.userNotes[favKey] || '';
 
     var maxBars = state.specialModeSim && g.hasSpecialMode ? 15 : g.maxUpgradeBars;
     var hpSim = Math.round(u.stats.hp * (1 + state.upgradeBars.hp * 0.08));
@@ -1879,11 +1898,6 @@
 
         recHtml +
         renderSourcesBox(u.sources, u.auditNote) +
-
-        '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2">' +
-          '<div class="font-mono text-[10px] text-sky-400 uppercase">NOTAS PERSONALES (INCLUIDAS EN BACKUP V3)</div>' +
-          '<textarea rows="2" onchange="saveUserNote(\'' + favKey + '\', this.value)" placeholder="Anota partes equipadas, builds o recordatorios..." class="w-full bg-[#090d14] border border-hangar-border focus:border-sky-400 rounded p-2.5 text-sm text-slate-100 outline-none">' + escHtml(note) + '</textarea>' +
-        '</section>' +
       '</div>'
     );
   }
@@ -1933,10 +1947,14 @@
     var asset = getAssetRecord(g.id, 'pilot', p.id);
     var favKey = g.id + ':pilot:' + p.id;
     var fav = !!state.favorites[favKey];
-    var note = state.userNotes[favKey] || '';
 
     var spiritsRows = (p.spirits || []).map(function (sp) {
-      return '<tr class="border-b border-hangar-border/60 font-mono text-xs"><td class="py-1.5 text-sky-300 font-bold">' + escHtml(sp.name) + '</td><td class="py-1.5 text-amber-300">' + sp.sp + ' SP</td><td class="py-1.5 text-slate-400">Nv. ' + sp.lv + '</td></tr>';
+      if (typeof sp === 'string') {
+        return '<tr class="border-b border-hangar-border/60 font-mono text-xs"><td class="py-1.5 text-sky-300 font-bold">' + escHtml(sp) + '</td><td class="py-1.5 text-amber-300">—</td><td class="py-1.5 text-slate-400">—</td></tr>';
+      }
+      var costLbl = (sp.sp === 0 || sp.sp === 'IA') ? 'IA Jefe' : (sp.sp + ' SP');
+      var lvLbl = sp.lv ? ('Nv. ' + sp.lv) : 'Inicial';
+      return '<tr class="border-b border-hangar-border/60 font-mono text-xs"><td class="py-1.5 text-sky-300 font-bold">' + escHtml(sp.name) + '</td><td class="py-1.5 text-amber-300">' + escHtml(costLbl) + '</td><td class="py-1.5 text-slate-400">' + escHtml(lvLbl) + '</td></tr>';
     }).join('');
 
     var rec = PILOT_REC[g.id + ':' + p.id];
@@ -2005,7 +2023,7 @@
             '<div class="space-y-3">' +
               '<div class="flex flex-wrap items-center gap-2">' +
                 getVerificationBadgeHtml(p.status) +
-                '<span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold">' + escHtml(p.rank) + '</span>' +
+                (p.rank ? '<span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold">' + escHtml(p.rank) + '</span>' : '') +
                 (p.jp ? '<span class="font-mono text-[11px] text-slate-400">' + escHtml(p.jp) + '</span>' : '') +
               '</div>' +
               '<div>' +
@@ -2014,11 +2032,11 @@
               '</div>' +
               '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs bg-[#0b101b] border border-hangar-border rounded-lg p-3">' +
                 '<div><span class="block font-mono text-[9px] text-slate-500 uppercase">FACCIÓN</span><span class="font-semibold text-emerald-300">' + escHtml(p.faction) + '</span></div>' +
-                '<div><span class="block font-mono text-[9px] text-slate-500 uppercase">EDAD</span><span class="font-mono text-slate-200">' + (p.age ? p.age + ' años' : 'Desconocida') + '</span></div>' +
-                '<div><span class="block font-mono text-[9px] text-slate-500 uppercase">REFERENCIA</span><span class="font-mono text-slate-300">' + escHtml((p.stats && p.stats.refNote) || 'OG GBA') + '</span></div>' +
+                '<div><span class="block font-mono text-[9px] text-slate-500 uppercase">EDAD</span><span class="font-mono text-slate-200">' + (p.age ? p.age + ' años' : (g.id === 'srw1' ? 'IA Consciente' : 'Desconocida')) + '</span></div>' +
+                '<div><span class="block font-mono text-[9px] text-slate-500 uppercase">JUEGO / REF.</span><span class="font-mono text-slate-300">' + escHtml((p.stats && p.stats.refNote) || (g.shortCode + ' (' + g.year + ')')) + '</span></div>' +
               '</div>' +
               '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escHtml(p.bio) + '</p>' +
-              '<div class="text-xs font-mono text-amber-300 bg-[#090d14] border border-amber-500/30 rounded px-3 py-2">' + escHtml(p.aceBonus) + '</div>' +
+              (p.aceBonus ? '<div class="text-xs font-mono text-amber-300 bg-[#090d14] border border-amber-500/30 rounded px-3 py-2">' + escHtml(p.aceBonus) + '</div>' : '') +
             '</div>' +
 
             '<div class="space-y-2.5">' +
@@ -2051,22 +2069,21 @@
         pilotHistoryHtml +
         '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
           '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2">' +
-            '<h3 class="text-lg font-bold">Habilidades Innatas</h3>' +
-            '<div class="flex flex-wrap gap-2">' + p.skills.map(function (s) { return '<span class="px-2.5 py-1 rounded bg-[#090d14] border border-hangar-border font-mono text-xs text-emerald-300">' + escHtml(s) + '</span>'; }).join('') + '</div>' +
+            '<h3 class="text-lg font-bold">' + (g.id === 'srw1' ? 'Funciones de Unidad (SRW 1 GB)' : (g.id === 'srw2' ? 'Capacidades de Piloto (SRW 2 NES)' : 'Habilidades Innatas / Especiales')) + '</h3>' +
+            ((p.skills && p.skills.length)
+              ? '<div class="flex flex-wrap gap-2">' + p.skills.map(function (s) { return '<span class="px-2.5 py-1 rounded bg-[#090d14] border border-hangar-border font-mono text-xs text-emerald-300">' + escHtml(s) + '</span>'; }).join('') + '</div>'
+              : '<p class="text-xs font-mono text-slate-400">Este piloto no posee habilidades especiales pasivas en ' + escHtml(g.shortCode) + '.</p>') +
           '</section>' +
           '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5">' +
             '<h3 class="text-lg font-bold mb-2">Spirit Commands (Seishin)</h3>' +
-            '<table class="w-full text-left"><tbody>' + spiritsRows + '</tbody></table>' +
+            (spiritsRows
+              ? '<table class="w-full text-left"><thead><tr class="border-b border-hangar-border font-mono text-[10px] text-slate-500"><th class="pb-1">SEISHIN</th><th class="pb-1">COSTE</th><th class="pb-1">DESBLOQUEO</th></tr></thead><tbody>' + spiritsRows + '</tbody></table>'
+              : '<p class="text-xs font-mono text-slate-400">Esta unidad no utiliza comandos Seishin en ' + escHtml(g.shortCode) + '.</p>') +
           '</section>' +
         '</div>' +
 
         recHtml +
         renderSourcesBox(p.sources, p.auditNote) +
-
-        '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2">' +
-          '<div class="font-mono text-[10px] text-emerald-400 uppercase">NOTAS PERSONALES</div>' +
-          '<textarea rows="2" onchange="saveUserNote(\'' + favKey + '\', this.value)" class="w-full bg-[#090d14] border border-hangar-border rounded p-2.5 text-sm text-slate-100 outline-none">' + escHtml(note) + '</textarea>' +
-        '</section>' +
       '</div>'
     );
   }
@@ -2190,21 +2207,29 @@
     var cards = filtered.map(function (s) {
       var key = g.id + ':' + s.id;
       var isDone = !!state.secretsChecked[key];
+      var condText = s.conditions || s.req || 'Cumplir evento en campaña.';
+      var rewardOrMiss = s.missConsequence
+        ? '<div><strong class="font-mono text-rose-400">SI FALLAS:</strong> ' + escHtml(s.missConsequence) + '</div>'
+        : (s.reward ? '<div><strong class="font-mono text-emerald-400">RECOMPENSA:</strong> ' + escHtml(s.reward) + '</div>' : '');
       return (
         '<article class="bg-hangar-panel border ' + (isDone ? 'border-emerald-500/60 bg-emerald-950/10' : 'border-hangar-border') + ' rounded-lg p-5 space-y-3">' +
           '<div class="flex items-start justify-between gap-3">' +
             '<label class="flex items-start gap-3 cursor-pointer flex-1">' +
               '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="toggleSecret(\'' + key + '\')" class="mt-1 w-4 h-4 accent-emerald-400"/>' +
-              '<div><div class="flex flex-wrap gap-1.5 items-center"><span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300">' + escHtml(s.category) + '</span><span class="font-mono text-[10px] text-sky-300">' + escHtml(s.route) + '</span>' + getVerificationBadgeHtml(s.status) + '</div><h3 class="text-lg font-bold mt-1 ' + (isDone ? 'line-through text-slate-400' : 'text-slate-100') + '">' + escHtml(s.name) + '</h3></div>' +
+              '<div><div class="flex flex-wrap gap-1.5 items-center"><span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300">' + escHtml(s.category || 'Secreto') + '</span>' + (s.route ? '<span class="font-mono text-[10px] text-sky-300">' + escHtml(s.route) + '</span>' : '') + getVerificationBadgeHtml(s.status) + '</div><h3 class="text-lg font-bold mt-1 ' + (isDone ? 'line-through text-slate-400' : 'text-slate-100') + '">' + escHtml(s.name) + '</h3></div>' +
             '</label>' +
             (s.unitId && g.units.some(function (u) { return u.id === s.unitId; }) ? '<button onclick="navigate(\'unit-detail\', \'' + s.unitId + '\')" class="font-mono text-xs text-sky-400 hover:underline shrink-0">MECHA →</button>' : '') +
           '</div>' +
           '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-body">' +
-            '<div class="bg-[#0b101b] border border-hangar-border rounded p-3 space-y-1"><div><strong class="font-mono text-sky-400">ACTIVACIÓN:</strong> ' + escHtml(s.triggerStage) + '</div><div><strong class="font-mono text-emerald-400">OBTENCIÓN:</strong> ' + escHtml(s.obtainStage) + '</div><div><strong class="font-mono text-violet-300">PRE-REQ:</strong> ' + escHtml(s.prereqs) + '</div></div>' +
-            '<div class="bg-[#0b101b] border border-hangar-border rounded p-3 space-y-1"><div><strong class="font-mono text-amber-400">CONDICIONES:</strong> ' + escHtml(s.conditions) + '</div><div><strong class="font-mono text-rose-400">SI FALLAS:</strong> ' + escHtml(s.missConsequence) + '</div></div>' +
+            '<div class="bg-[#0b101b] border border-hangar-border rounded p-3 space-y-1">' +
+              (s.triggerStage ? '<div><strong class="font-mono text-sky-400">ACTIVACIÓN:</strong> ' + escHtml(s.triggerStage) + '</div>' : '') +
+              (s.obtainStage ? '<div><strong class="font-mono text-emerald-400">OBTENCIÓN:</strong> ' + escHtml(s.obtainStage) + '</div>' : '') +
+              (s.prereqs ? '<div><strong class="font-mono text-violet-300">PRE-REQ:</strong> ' + escHtml(s.prereqs) + '</div>' : '') +
+            '</div>' +
+            '<div class="bg-[#0b101b] border border-hangar-border rounded p-3 space-y-1"><div><strong class="font-mono text-amber-400">CONDICIONES:</strong> ' + escHtml(condText) + '</div>' + rewardOrMiss + '</div>' +
           '</div>' +
-          (s.tacticalTips ? '<div class="text-xs font-body bg-emerald-950/20 border-l-2 border-emerald-400 pl-3 py-2 text-emerald-100"><strong class="font-mono text-emerald-400">CÓMO CUMPLIRLO (GUÍA GBA):</strong> ' + escHtml(s.tacticalTips) + '</div>' : '') +
-          '<div class="text-xs font-body bg-[#090d14] border-l-2 border-rose-400 pl-3 py-2 text-slate-300"><strong class="font-mono text-rose-300">GBA vs PS2:</strong> ' + escHtml(s.gbaVsPs2Note) + ' <span class="font-mono text-[10px] text-slate-500">(' + escHtml(s.source) + ')</span></div>' +
+          (s.tacticalTips ? '<div class="text-xs font-body bg-emerald-950/20 border-l-2 border-emerald-400 pl-3 py-2 text-emerald-100"><strong class="font-mono text-emerald-400">CONSEJO TÁCTICO:</strong> ' + escHtml(s.tacticalTips) + '</div>' : '') +
+          (s.gbaVsPs2Note ? '<div class="text-xs font-body bg-[#090d14] border-l-2 border-rose-400 pl-3 py-2 text-slate-300"><strong class="font-mono text-rose-300">' + (isOgAuditGame() ? 'GBA vs PS2:' : 'NOTA HISTÓRICA:') + '</strong> ' + escHtml(s.gbaVsPs2Note) + (s.source ? ' <span class="font-mono text-[10px] text-slate-500">(' + escHtml(s.source) + ')</span>' : '') + '</div>' : '') +
         '</article>'
       );
     }).join('');
@@ -2235,9 +2260,10 @@
       { id: 'characters', label: 'Personajes Clave' },
       { id: 'factions', label: 'Facciones' },
       { id: 'chronology', label: 'Cronología' },
-      { id: 'glossary', label: 'Glosario' },
-      { id: 'evolution', label: 'Evolución OG1 ↔ OG2' }
+      { id: 'glossary', label: 'Glosario' }
     ];
+    if (isOgAuditGame()) tabs.push({ id: 'evolution', label: 'Evolución OG1 ↔ OG2' });
+    if (!tabs.some(function (t) { return t.id === state.loreTab; })) state.loreTab = 'story';
 
     var body = '';
     if (state.loreTab === 'story') {
@@ -2247,18 +2273,18 @@
       body = '<div class="space-y-4">' + acts.map(function (a) {
         return (
           '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-3">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono text-xs text-sky-400 font-bold">' + escHtml(a.act) + ' · ' + escHtml(a.chapters) + '</span>' + getVerificationBadgeHtml(a.status) + '</div>' +
+            '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono text-xs text-sky-400 font-bold">' + escHtml(a.act + (a.chapters ? ' · ' + a.chapters : '')) + '</span>' + getVerificationBadgeHtml(a.status) + '</div>' +
             '<h3 class="text-xl font-bold text-slate-100">' + escHtml(a.title) + '</h3>' +
             '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escHtml(a.summary) + '</p>' +
-            '<ul class="space-y-1 text-xs text-slate-300 font-body list-disc pl-5">' + (a.highlights || []).map(function (h) { return '<li>' + escHtml(h) + '</li>'; }).join('') + '</ul>' +
-            '<div class="text-[11px] font-mono text-amber-300/90">' + escHtml(a.gbaNote) + '</div>' +
+            ((a.highlights && a.highlights.length) ? '<ul class="space-y-1 text-xs text-slate-300 font-body list-disc pl-5">' + a.highlights.map(function (h) { return '<li>' + escHtml(h) + '</li>'; }).join('') + '</ul>' : '') +
+            (a.gbaNote ? '<div class="text-[11px] font-mono text-amber-300/90">' + escHtml(a.gbaNote) + '</div>' : '') +
           '</article>'
         );
       }).join('') + '</div>';
     } else if (state.loreTab === 'characters') {
       var chars = (LORE_DB.keyCharacters[g.id] || []).filter(function (c) {
         if (state.loreRoleFilter !== 'Todos' && c.role !== state.loreRoleFilter) return false;
-        return !q || (c.name + ' ' + c.importance + ' ' + c.faction).toLowerCase().indexOf(q) !== -1;
+        return !q || (c.name + ' ' + (c.importance || c.desc || '') + ' ' + (c.faction || '')).toLowerCase().indexOf(q) !== -1;
       });
       body =
         '<div class="flex gap-2 mb-3">' + ['Todos', 'Protagonista', 'Aliado Clave', 'Antagonista'].map(function (r) {
@@ -2268,26 +2294,26 @@
         '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + chars.map(function (c) {
           var link = c.pilotId && g.pilots.some(function (p) { return p.id === c.pilotId; })
             ? '<button onclick="navigate(\'pilot-detail\', \'' + c.pilotId + '\')" class="font-mono text-xs text-emerald-400 hover:underline">DOSSIER PILOTO →</button>'
-            : '<span class="font-mono text-[10px] text-slate-500">FIGURA NARRATIVA / NO JUGABLE</span>';
+            : '';
           return (
             '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2">' +
-              '<div class="flex justify-between items-center"><span class="font-mono text-[10px] text-amber-300 uppercase">' + escHtml(c.role) + ' · ' + escHtml(c.faction) + '</span>' + getVerificationBadgeHtml(c.status) + '</div>' +
+              '<div class="flex justify-between items-center"><span class="font-mono text-[10px] text-amber-300 uppercase">' + escHtml([c.role, c.faction].filter(Boolean).join(' · ')) + '</span>' + getVerificationBadgeHtml(c.status) + '</div>' +
               '<h3 class="text-lg font-bold text-slate-100">' + escHtml(c.name) + '</h3>' +
-              '<p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(c.importance) + '</p>' +
-              '<div class="text-xs text-sky-200/90 font-body"><strong>Relaciones:</strong> ' + escHtml(c.relations) + '</div>' +
-              '<div class="pt-1">' + link + '</div>' +
+              '<p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(c.importance || c.desc || '') + '</p>' +
+              (c.relations ? '<div class="text-xs text-sky-200/90 font-body"><strong>Relaciones:</strong> ' + escHtml(c.relations) + '</div>' : '') +
+              (link ? '<div class="pt-1">' + link + '</div>' : '') +
             '</article>'
           );
         }).join('') + '</div>';
     } else if (state.loreTab === 'factions') {
       var facs = LORE_DB.factions[g.id] || [];
       body = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + facs.map(function (f) {
-        return '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2"><div class="flex justify-between"><span class="font-mono text-[10px] text-sky-400">' + escHtml(f.type) + '</span>' + getVerificationBadgeHtml(f.status) + '</div><h3 class="text-lg font-bold">' + escHtml(f.name) + '</h3><p class="text-xs text-slate-300 font-body">' + escHtml(f.summary) + '</p><div class="text-[11px] font-mono text-amber-300">' + escHtml(f.note) + '</div></article>';
+        return '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2"><div class="flex justify-between"><span class="font-mono text-[10px] text-sky-400">' + escHtml(f.type || 'FACCIÓN') + '</span>' + getVerificationBadgeHtml(f.status) + '</div><h3 class="text-lg font-bold">' + escHtml(f.name) + '</h3><p class="text-xs text-slate-300 font-body">' + escHtml(f.summary || f.desc || '') + '</p>' + (f.note ? '<div class="text-[11px] font-mono text-amber-300">' + escHtml(f.note) + '</div>' : '') + '</article>';
       }).join('') + '</div>';
     } else if (state.loreTab === 'chronology') {
       var ch = LORE_DB.chronology[g.id] || [];
       body = '<div class="space-y-3 border-l-2 border-sky-500/40 pl-4 ml-2">' + ch.map(function (c) {
-        return '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-4"><div class="font-mono text-xs text-amber-400 font-bold">' + escHtml(c.era) + '</div><h3 class="text-base font-bold mt-0.5">' + escHtml(c.title) + '</h3><p class="text-xs text-slate-300 font-body mt-1">' + escHtml(c.desc) + '</p></article>';
+        return '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-4"><div class="font-mono text-xs text-amber-400 font-bold">' + escHtml(c.era || c.year || '') + '</div><h3 class="text-base font-bold mt-0.5">' + escHtml(c.title || c.event || '') + '</h3>' + (c.desc ? '<p class="text-xs text-slate-300 font-body mt-1">' + escHtml(c.desc) + '</p>' : '') + '</article>';
       }).join('') + '</div>';
     } else if (state.loreTab === 'glossary') {
       var gls = LORE_DB.glossary.filter(function (x) { return x.games.indexOf(g.id) !== -1; });
@@ -2324,13 +2350,14 @@
 
   function renderNGPlus() {
     var g = getGame();
-    var ng = g.ngPlus;
+    var ng = g.ngPlus || { title: 'Nuevo Juego +', intro: '', carryOver: [], checklist: [] };
+    var carryList = ng.carryOver || (ng.notes ? [ng.notes] : []);
     return (
       '<div class="space-y-5">' +
         '<div><div class="font-mono text-[11px] text-violet-300">' + escHtml(g.shortCode + ' · ' + g.platform.toUpperCase()) + ' // CLEAR DATA &amp; REJUGABILIDAD</div><h2 class="text-2xl font-bold">' + escHtml(ng.title) + '</h2></div>' +
         '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-3">' +
           '<p class="text-sm text-slate-300 font-body">' + escHtml(ng.intro) + '</p>' +
-          '<ul class="space-y-1.5 text-xs text-sky-200 font-body list-disc pl-5">' + ng.carryOver.map(function (c) { return '<li>' + escHtml(c) + '</li>'; }).join('') + '</ul>' +
+          (carryList.length ? '<ul class="space-y-1.5 text-xs text-sky-200 font-body list-disc pl-5">' + carryList.map(function (c) { return '<li>' + escHtml(c) + '</li>'; }).join('') + '</ul>' : '') +
         '</section>' +
         '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2.5">' +
           '<h3 class="text-lg font-bold">Checklist de Vueltas</h3>' +
@@ -2353,7 +2380,7 @@
       return (
         '<label class="bg-hangar-panel border ' + (chk ? 'border-amber-400/60 bg-amber-950/10' : 'border-hangar-border') + ' rounded-lg p-4 flex items-start gap-3 cursor-pointer">' +
           '<input type="checkbox" ' + (chk ? 'checked' : '') + ' onchange="toggleAch(\'' + key + '\')" class="mt-1 w-4 h-4 accent-amber-400"/>' +
-          '<div class="flex-1"><div class="flex justify-between"><span class="font-bold text-slate-100">' + escHtml(a.title) + '</span><span class="font-mono text-xs text-amber-300">' + escHtml(a.tier) + ' · ' + a.pts + ' PTS</span></div><p class="text-xs text-slate-300 font-body mt-1">' + escHtml(a.desc) + '</p></div>' +
+          '<div class="flex-1"><div class="flex justify-between gap-2"><span class="font-bold text-slate-100">' + escHtml(a.title || a.name) + '</span><span class="font-mono text-xs text-amber-300 shrink-0">' + escHtml((a.tier ? a.tier + ' · ' : '') + a.pts + ' PTS') + '</span></div><p class="text-xs text-slate-300 font-body mt-1">' + escHtml(a.desc) + '</p></div>' +
         '</label>'
       );
     }).join('');
@@ -3126,7 +3153,6 @@
     var og2Scen = og2.arcs.reduce(function (a, x) { return a + x.scenarios.length; }, 0);
     var idbCount = Object.keys(state.assetsMap).length;
     var favCount = Object.values(state.favorites).filter(Boolean).length;
-    var notesCount = Object.keys(state.userNotes).length;
 
     var rows = [
       { label: 'Unidades / Mechas', c1: og1.units.length, e1: EXPECTED_COVERAGE.og1.units, c2: og2.units.length, e2: EXPECTED_COVERAGE.og2.units },
@@ -3139,7 +3165,7 @@
     }).join('');
 
     var discHtml = VERSION_DISCREPANCIES.map(function (d) {
-      return '<article class="bg-[#0b101b] border border-hangar-border rounded p-3.5 space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-sm text-slate-100">' + escHtml(d.topic) + '</span>' + getVerificationBadgeHtml(d.status) + '</div><div class="text-xs text-sky-200 font-body"><strong>GBA:</strong> ' + escHtml(d.gba) + '</div><div class="text-xs text-amber-200 font-body"><strong>PS2 OGs:</strong> ' + escHtml(d.ps2) + '</div></article>';
+      return '<article class="bg-[#0b101b] border border-hangar-border rounded p-3.5 space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-sm text-slate-100">' + escHtml(d.topic) + '</span>' + getVerificationBadgeHtml(d.status, true) + '</div><div class="text-xs text-sky-200 font-body"><strong>GBA:</strong> ' + escHtml(d.gba) + '</div><div class="text-xs text-amber-200 font-body"><strong>PS2 OGs:</strong> ' + escHtml(d.ps2) + '</div></article>';
     }).join('');
 
     return (
@@ -3147,8 +3173,8 @@
         '<div><div class="font-mono text-[11px] text-emerald-400">QUALITY ASSURANCE // FULL BACKUP V3</div><h2 class="text-2xl font-bold">Auditoría de Cobertura, Discrepancias y Backup Total</h2></div>' +
 
         '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-4">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-lg font-bold">Respaldo Completo (localStorage + IndexedDB + Manifiesto)</h3><span class="font-mono text-xs text-sky-300">' + idbCount + ' imágenes IDB · ' + favCount + ' favs · ' + notesCount + ' notas</span></div>' +
-          '<p class="text-xs text-slate-300 font-body">Funcionamiento 100% local sin sincronización automática entre dispositivos. Exporta un JSON con todo tu progreso, secretos, notas, manifiesto de medios e imágenes de IndexedDB. La API Key de RetroAchievements se omite salvo que la marques explícitamente.</p>' +
+          '<div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-lg font-bold">Respaldo Completo (localStorage + IndexedDB + Manifiesto)</h3><span class="font-mono text-xs text-sky-300">' + idbCount + ' imágenes IDB · ' + favCount + ' favs</span></div>' +
+          '<p class="text-xs text-slate-300 font-body">Funcionamiento 100% local sin sincronización automática entre dispositivos. Exporta un JSON con todo tu progreso, secretos, favoritos, manifiesto de medios e imágenes de IndexedDB. La API Key de RetroAchievements se omite salvo que la marques explícitamente.</p>' +
           '<div class="flex flex-wrap gap-3">' +
             '<button onclick="exportFullBackupV3()" class="px-4 py-2 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 font-mono text-xs font-bold">EXPORTAR BACKUP V3 (.JSON)</button>' +
             '<label class="px-4 py-2 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/60 text-sky-200 font-mono text-xs font-bold cursor-pointer">IMPORTAR BACKUP (.JSON)<input type="file" accept="application/json,.json" class="hidden" onchange="importFullBackupV3(this.files[0])"/></label>' +
@@ -3186,7 +3212,6 @@
       },
       personal: {
         favorites: state.favorites,
-        userNotes: state.userNotes,
         ppPlanner: state.ppPlanner,
         collectionOwned: state.collectionOwned
       },
@@ -3227,7 +3252,6 @@
 
         var pers = data.personal || {};
         if (pers.favorites) { state.favorites = Object.assign({}, state.favorites, pers.favorites); safeStorageSet('srw_v3_favs', JSON.stringify(state.favorites)); }
-        if (pers.userNotes) { state.userNotes = Object.assign({}, state.userNotes, pers.userNotes); safeStorageSet('srw_v3_notes', JSON.stringify(state.userNotes)); }
         if (pers.ppPlanner) { state.ppPlanner = Object.assign({}, state.ppPlanner, pers.ppPlanner); safeStorageSet('srw_v3_pp', JSON.stringify(state.ppPlanner)); }
         if (pers.collectionOwned) { state.collectionOwned = Object.assign({}, state.collectionOwned, pers.collectionOwned); safeStorageSet('srw_v3_collection_owned', JSON.stringify(state.collectionOwned)); }
 
@@ -3259,7 +3283,6 @@
   function toggleAch(key) { state.achChecked[key] = !state.achChecked[key]; safeStorageSet('srw_v2_ach', JSON.stringify(state.achChecked)); render(); }
   function toggleSecret(key) { state.secretsChecked[key] = !state.secretsChecked[key]; safeStorageSet('srw_v3_secrets', JSON.stringify(state.secretsChecked)); render(); }
   function toggleFavorite(key) { state.favorites[key] = !state.favorites[key]; safeStorageSet('srw_v3_favs', JSON.stringify(state.favorites)); render(); }
-  function saveUserNote(key, val) { state.userNotes[key] = val; safeStorageSet('srw_v3_notes', JSON.stringify(state.userNotes)); showToast('Nota guardada'); }
   function saveRaCfg() { safeStorageSet('srw_v2_ra_cfg', JSON.stringify(state.raConfig)); showToast('Configuración RA guardada'); }
 
   function toggleWGaugeWeapon(wid) {
@@ -3320,7 +3343,6 @@
   root.toggleAch = toggleAch;
   root.toggleSecret = toggleSecret;
   root.toggleFavorite = toggleFavorite;
-  root.saveUserNote = saveUserNote;
   root.saveRaCfg = saveRaCfg;
   root.toggleWGaugeWeapon = toggleWGaugeWeapon;
   root.togglePpSkill = togglePpSkill;
