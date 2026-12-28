@@ -53,7 +53,10 @@
     ooqant: { sketchfabId: 'e11b583787f94948874025573a9746f6', title: 'GNT-0000 00 Qan[T] Full Saber', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/e11b583787f94948874025573a9746f6' },
     lancelot: { sketchfabId: 'dfe50622cd7d4525814c743ac53d96b2', title: 'Z-01 Lancelot (Code Geass)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/dfe50622cd7d4525814c743ac53d96b2' },
     vf25f: { sketchfabId: '0c2ae754e22747ce983b10e62b7f6386', title: 'VF-25F Super Messiah (Macross F)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/0c2ae754e22747ce983b10e62b7f6386' },
-    scopedog: { sketchfabId: '273fc0cd96f642b7951bbfa7d4b57292', title: 'ATM-09-ST Scopedog (VOTOMS)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/273fc0cd96f642b7951bbfa7d4b57292' }
+    scopedog: { sketchfabId: '273fc0cd96f642b7951bbfa7d4b57292', title: 'ATM-09-ST Scopedog (VOTOMS)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/273fc0cd96f642b7951bbfa7d4b57292' },
+    unicorn: { sketchfabId: 'e1f5ecac3fb248edb3fca1e321d60e86', title: 'RX-0 Full Armor Unicorn Gundam', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/e1f5ecac3fb248edb3fca1e321d60e86' },
+    swordfish: { sketchfabId: 'aac759579ac54b4eaa97887a0129e75c', title: 'Swordfish II (Cowboy Bebop)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/aac759579ac54b4eaa97887a0129e75c' },
+    yamato: { sketchfabId: '526cf6c315dd4056848f1431140d1965', title: 'Space Battleship Yamato', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/526cf6c315dd4056848f1431140d1965' }
   };
 
   root.SRW_WOD.MODELS_3D_DB = {
@@ -191,7 +194,24 @@
     // SRW UX (Nintendo 3DS)
     'srwux:unit:oo-qant-ux': SF_MODELS.ooqant,
     'srwux:unit:strike-freedom-ux': SF_MODELS.strikefreedom,
-    'srwux:unit:vf25f-ux': SF_MODELS.vf25f
+    'srwux:unit:vf25f-ux': SF_MODELS.vf25f,
+    // SRW V (HD)
+    'srwv:unit:yamato-v': SF_MODELS.yamato,
+    'srwv:unit:unicorn-v': SF_MODELS.unicorn,
+    'srwv:unit:eva-01-v': SF_MODELS.eva01,
+    'srwv:unit:oo-qant-v': SF_MODELS.ooqant,
+    'srwv:unit:strike-freedom-v': SF_MODELS.strikefreedom,
+    'srwv:unit:zz-v': SF_MODELS.zz,
+    // SRW X (HD)
+    'srwx:unit:hi-nu-x': SF_MODELS.hinu,
+    'srwx:unit:wing-zero-ew-x': SF_MODELS.wingzeroew,
+    // SRW T (HD)
+    'srwt:unit:swordfish-t': SF_MODELS.swordfish,
+    'srwt:unit:star-gaogaigar-t': SF_MODELS.gaogaigar,
+    'srwt:unit:gunbuster-t': SF_MODELS.gunbuster,
+    'srwt:unit:god-gundam-t': SF_MODELS.godgundam,
+    'srwt:unit:nu-t': SF_MODELS.nu,
+    'srwt:unit:scopedog-t': SF_MODELS.scopedog
   };
 
   // Hotspots calibrados sobre las siluetas 1:1 Oficial / Real-Scale de OG1 GBA
