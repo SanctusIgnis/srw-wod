@@ -31,7 +31,19 @@
     deathscythe: { sketchfabId: 'edf2e7d90bd04bf4868010c17382c9ed', title: 'XXXG-01D2 Gundam Deathscythe Hell (TV)', author: 'Tigerar1', url: 'https://sketchfab.com/3d-models/edf2e7d90bd04bf4868010c17382c9ed' },
     grendizer: { sketchfabId: '0143eac304614f93b7c454fcfd32bc7d', title: 'UFO Robo Grendizer (Goldorak)', author: 'Pikoandniki', url: 'https://sketchfab.com/3d-models/0143eac304614f93b7c454fcfd32bc7d' },
     voltesv: { sketchfabId: '24e388e4eae2450698d498c6286299cc', title: 'Super Electromagnetic Machine Voltes V', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/24e388e4eae2450698d498c6286299cc' },
-    dunbine: { sketchfabId: 'ede18bb4ed12405fbcbf96c74aef2247', title: 'Aura Battler Dunbine', author: 'Galax27', url: 'https://sketchfab.com/3d-models/ede18bb4ed12405fbcbf96c74aef2247' }
+    dunbine: { sketchfabId: 'ede18bb4ed12405fbcbf96c74aef2247', title: 'Aura Battler Dunbine', author: 'Galax27', url: 'https://sketchfab.com/3d-models/ede18bb4ed12405fbcbf96c74aef2247' },
+    eva01: { sketchfabId: '2e0c150a4d864e838d1bed40b173ff8b', title: 'Neon Genesis Evangelion Unit 01', author: 'lucaspitaperex', url: 'https://sketchfab.com/3d-models/2e0c150a4d864e838d1bed40b173ff8b' },
+    eva02: { sketchfabId: 'd094f206ef514f499079b1ae9c08d8bf', title: 'Evangelion Unit-02', author: 'SpatialNeglect', url: 'https://sketchfab.com/3d-models/d094f206ef514f499079b1ae9c08d8bf' },
+    wingzeroew: { sketchfabId: '74c6504e1cb74bc0b764d890a079e03d', title: 'EW Wing Gundam Zero Custom', author: 'FCGplace', url: 'https://sketchfab.com/3d-models/74c6504e1cb74bc0b764d890a079e03d' },
+    vf1s: { sketchfabId: 'c799c75608f84169819881415079a32', title: 'VF-1 Valkyrie', author: 'UTF2005', url: 'https://sketchfab.com/3d-models/c799c75608f84169819881415079a32' },
+    hinu: { sketchfabId: '10b65578958d4abdbb0e59b7badf05a3', title: 'RX-93-2 Hi-Nu Gundam', author: 'JUSTGAME', url: 'https://sketchfab.com/3d-models/10b65578958d4abdbb0e59b7badf05a3' },
+    gundamdx: { sketchfabId: '3a211ec2ae67484bb29a1e8e9b9811ae', title: 'GX-9901-DX Gundam Double-X', author: 'Tigerar1', url: 'https://sketchfab.com/3d-models/3a211ec2ae67484bb29a1e8e9b9811ae' },
+    gunbuster: { sketchfabId: 'af62276d1eb2437ebf10be52f025de15', title: 'Gunbuster (RX-7)', author: 'UTF2005', url: 'https://sketchfab.com/3d-models/af62276d1eb2437ebf10be52f025de15' },
+    freedom: { sketchfabId: '02042775eda240c09d8a39ecc989ad29', title: 'ZGMF-X10A Freedom Gundam', author: 'cosmos28', url: 'https://sketchfab.com/3d-models/02042775eda240c09d8a39ecc989ad29' },
+    justice: { sketchfabId: '764f572a4f3b48e6ac7a0d49a6d9b4e8', title: 'ZGMF-X09A Justice Gundam', author: 'みそ太郎', url: 'https://sketchfab.com/3d-models/764f572a4f3b48e6ac7a0d49a6d9b4e8' },
+    v2gundam: { sketchfabId: '4afce70d7bc645d0992d4739bd055ef6', title: 'LM314V21 Victory 2 Gundam', author: 'DrewsDigitalDesigns', url: 'https://sketchfab.com/3d-models/4afce70d7bc645d0992d4739bd055ef6' },
+    arbalest: { sketchfabId: '8abae55d362a409c877699aba2154b30', title: 'ARX-7 Arbalest', author: 'thezoneend', url: 'https://sketchfab.com/3d-models/8abae55d362a409c877699aba2154b30' },
+    tekkaman: { sketchfabId: 'be19b3e503154229b50291d1dd87a39c', title: 'Tekkaman Blade', author: 'UTF2005', url: 'https://sketchfab.com/3d-models/be19b3e503154229b50291d1dd87a39c' }
   };
 
   root.SRW_WOD.MODELS_3D_DB = {
@@ -95,7 +107,44 @@
     'srwa:unit:deathscythe-srwa': SF_MODELS.deathscythe,
     'srwa:unit:grendizer-srwa': SF_MODELS.grendizer,
     'srwa:unit:voltes-v-srwa': SF_MODELS.voltesv,
-    'srwa:unit:mazinger-z-srwa': SF_MODELS.mazinger
+    'srwa:unit:mazinger-z-srwa': SF_MODELS.mazinger,
+    // SRW F / F Final (Sega Saturn)
+    'srwf:unit:eva-01-srwf': SF_MODELS.eva01,
+    'srwf:unit:eva-02-srwf': SF_MODELS.eva02,
+    'srwf:unit:gunbuster-srwf': SF_MODELS.gunbuster,
+    'srwf:unit:god-gundam-srwf': SF_MODELS.godgundam,
+    'srwf:unit:wing-zero-ew-srwf': SF_MODELS.wingzeroew,
+    'srwf:unit:nu-srwf': SF_MODELS.nu,
+    'srwf:unit:sazabi-srwf': SF_MODELS.sazabi,
+    // SRW Alpha (PS1)
+    'srwalpha:unit:vf1s-alpha': SF_MODELS.vf1s,
+    'srwalpha:unit:eva-01-alpha': SF_MODELS.eva01,
+    'srwalpha:unit:gunbuster-alpha': SF_MODELS.gunbuster,
+    'srwalpha:unit:wing-zero-ew-alpha': SF_MODELS.wingzeroew,
+    'srwalpha:unit:hi-nu-alpha': SF_MODELS.hinu,
+    'srwalpha:unit:voltes-v-alpha': SF_MODELS.voltesv,
+    // SRW Alpha Gaiden (PS1)
+    'srwag:unit:gundam-dx-srwag': SF_MODELS.gundamdx,
+    'srwag:unit:wing-zero-ew-srwag': SF_MODELS.wingzeroew,
+    'srwag:unit:nu-srwag': SF_MODELS.nu,
+    // SRW Reversal / R (GBA)
+    'srwr:unit:god-gundam-srwr': SF_MODELS.godgundam,
+    'srwr:unit:gundam-dx-srwr': SF_MODELS.gundamdx,
+    'srwr:unit:wing-zero-ew-srwr': SF_MODELS.wingzeroew,
+    'srwr:unit:voltes-v-srwr': SF_MODELS.voltesv,
+    // SRW Destiny / D (GBA)
+    'srwd:unit:v2-gundam-srwd': SF_MODELS.v2gundam,
+    'srwd:unit:wing-zero-ew-srwd': SF_MODELS.wingzeroew,
+    'srwd:unit:nu-srwd': SF_MODELS.nu,
+    'srwd:unit:sazabi-srwd': SF_MODELS.sazabi,
+    'srwd:unit:mazinger-z-srwd': SF_MODELS.mazinger,
+    // SRW Judgement / J (GBA)
+    'srwj:unit:freedom-srwj': SF_MODELS.freedom,
+    'srwj:unit:justice-srwj': SF_MODELS.justice,
+    'srwj:unit:arbalest-srwj': SF_MODELS.arbalest,
+    'srwj:unit:tekkaman-blade-srwj': SF_MODELS.tekkaman,
+    'srwj:unit:god-gundam-srwj': SF_MODELS.godgundam,
+    'srwj:unit:voltes-v-srwj': SF_MODELS.voltesv
   };
 
   // Hotspots calibrados sobre las siluetas 1:1 Oficial / Real-Scale de OG1 GBA

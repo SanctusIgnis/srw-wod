@@ -258,10 +258,10 @@
     var isOg = g.id === 'og1' || g.id === 'og2';
     var defaults = {
       wGauge: isOg,
-      parts: isOg || g.id === 'srw3' || g.id === 'srwex' || g.id === 'srw4' || g.id === 'srwa',
+      parts: isOg || g.id === 'srw3' || g.id === 'srwex' || g.id === 'srw4' || g.id === 'srwf' || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj',
       pp: isOg,
-      bm: isOg,
-      combos: isOg || g.id === 'srwa',
+      bm: isOg || g.id === 'srwalpha' || g.id === 'srwag',
+      combos: isOg || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj',
       ngPlus: true,
       humanPilots: g.id !== 'srw1'
     };
@@ -447,7 +447,92 @@
     'nadesico-srwa': { bgm: 'Ace Attacker', quote: '¡Distortion Field activo! ¡Gravity Blast listo para disparar!' },
     'grendizer-srwa': { bgm: 'Combattler V', quote: '¡Space Thunder! ¡El Príncipe de Fleed protege la Tierra!' },
     'voltes-v-srwa': { bgm: 'Combattler V', quote: '¡Tenkuuken V-no-Ji Giri! ¡Por la libertad de Boazan y la Tierra!' },
-    'daimos-srwa': { bgm: 'Combattler V', quote: '¡Reppu Seikenzuki Kai a máxima moral!' }
+    'daimos-srwa': { bgm: 'Combattler V', quote: '¡Reppu Seikenzuki Kai a máxima moral!' },
+    // SRW F / F Final (Sega Saturn, 1997-98)
+    'eva-01-srwf': { bgm: 'Armageddon', quote: 'No debo huir… ¡no debo huir! ¡AT Field a máxima potencia!' },
+    'shinji-srwf': { bgm: 'Armageddon', quote: 'Si pilotar el EVA-01 protege a todos en Tokio-3, lucharé.' },
+    'eva-02-srwf': { bgm: 'Flapper Girl', quote: '¡Quítense del camino! ¡El EVA-02 se encargará de este Ángel!' },
+    'gunbuster-srwf': { bgm: 'Come Here! Daitarn 3', quote: '¡Con esfuerzo y coraje lo lograremos! ¡SUPER INAZUMA KICK!' },
+    'noriko-srwf': { bgm: 'Come Here! Daitarn 3', quote: '¡Kazumi, dispara los reactores de degeneración! ¡Gunbuster adelante!' },
+    'ideon-srwf': { bgm: 'Dark Prison', quote: '¡El Ideon Gauge está al límite! ¡Dispara el Ideon Gun antes de que sea tarde!' },
+    'mazinkaiser-srwf': { bgm: 'Time to Come', quote: '¡Con este poder puedes ser un dios o un demonio! ¡Fire Blaster!' },
+    'shin-getter-srwf': { bgm: 'Getter Robo!', quote: '¡Abre los cielos, Shin Getter! ¡STONER SUNSHINE!' },
+    'god-gundam-srwf': { bgm: 'Come Here! Daitarn 3', quote: '¡Bakunetsu God Finger debuta en Sega Saturn!' },
+    'wing-zero-ew-srwf': { bgm: 'Tobe! Gundam', quote: 'El futuro que mostró el Sistema ZERO termina aquí. ¡Twin Buster Rifle!' },
+    'huckebein-srwf': { bgm: 'Vanishing Trooper', quote: '¡Black Hole Cannon cargado en 32-bit! Fuego autorizado.' },
+    'grungust-srwf': { bgm: 'Time to Come', quote: '¡Keito Raikoken a toda voz en Sega Saturn!' },
+    'cybuster-srwf': { bgm: 'Neppu! Shippu! Cybuster', quote: '¡Cybuster y Masaki regresan para cerrar la Guerra DC!' },
+    // SRW Alpha (PS1, 2000)
+    'srx-alpha': { bgm: 'Variable Formation', quote: '¡VARIABLE FORMATION! ¡El Proyecto SRX cobra vida en PlayStation!' },
+    'ryusei-alpha': { bgm: 'Every Battle / Variable Formation', quote: '¡Todos juntos, Rai, Aya! ¡Hyper Tronium Buster Cannon!' },
+    'ryukooh-alpha': { bgm: 'Ware ni Teki Nashi', quote: '¡Dragón y Tigre despiertan en SRW Alpha! ¡Ryuo Haouken!' },
+    'kusuha-alpha': { bgm: 'Ware ni Teki Nashi', quote: '¡Bullet, escucha el rugido de Ryukooh!' },
+    'huckebein-mk2-alpha': { bgm: 'Vanishing Trooper', quote: '¡G-Impact Cannon en posición! El nuevo estándar Real Robot.' },
+    'grungust-type2-alpha': { bgm: 'Time to Come', quote: '¡Grungust Type-2 desplegado! ¡Keito Raikoken!' },
+    'astranagant-alpha': { bgm: 'Time Diver', quote: 'El tiempo y el vacío me pertenecen… ¡Infinity Cylinder!' },
+    'ingram-alpha': { bgm: 'Time Diver', quote: 'Superen al Astranagant si desean cambiar el destino de esta galaxia.' },
+    'vf1s-alpha': { bgm: 'Ace Attacker', quote: '¡Escuadrón Skull listo! ¡Macross entra en combate por primera vez!' },
+    'hikaru-alpha': { bgm: 'Ace Attacker', quote: '¡Minmay, el cielo de la Tierra sigue siendo nuestro!' },
+    'vf19-alpha': { bgm: 'Shooting Star', quote: '¡Nadie alcanza al YF-19! ¡Pinpoint Barrier Punch!' },
+    'giant-robo-alpha': { bgm: 'Combattler V', quote: '¡Giant Robo, toda tu fuerza en un solo golpe! ¡Zenryoku Punch!' },
+    'hi-nu-alpha': { bgm: 'Tobe! Gundam', quote: '¡Fin Funnels y Hyper Mega Bazooka listos! El as definitivo de Amuro.' },
+    'eva-01-alpha': { bgm: 'Armageddon', quote: '¡Asuka, sincroniza conmigo! ¡Unison Kick!' },
+    'gunbuster-alpha': { bgm: 'Come Here! Daitarn 3', quote: '¡Buster Home Run y Super Inazuma Kick animados en PS1!' },
+    'mazinkaiser-alpha': { bgm: 'Time to Come', quote: '¡Kaiser Nova a máxima potencia!' },
+    'shin-getter-alpha': { bgm: 'Getter Robo!', quote: '¡Stoner Sunshine ilumina el espacio de Alpha!' },
+    // SRW Alpha Gaiden (PS1, 2001)
+    'turn-a-srwag': { bgm: 'Tobe! Gundam', quote: '¡El Muñeco Blanco protegerá la paz de este mundo! ¡Moonlight Butterfly!' },
+    'loran-srwag': { bgm: 'Tobe! Gundam', quote: '¡No dejaremos que la Historia Oscura vuelva a repetirse!' },
+    'gundam-dx-srwag': { bgm: 'Tobe! Gundam', quote: '¿La Luna está afuera? ¡TWIN SATELLITE CANNON, FUEGO!' },
+    'garrod-srwag': { bgm: 'Tobe! Gundam', quote: '¡Por Tiffa y la Freeden, atraviesa el cielo, Double X!' },
+    'xabungle-srwag': { bgm: 'Come Here! Daitarn 3', quote: '¡No existe ley de tres días que detenga a Jiron Amos!' },
+    'turn-x-srwag': { bgm: 'Dark Prison', quote: '¡Este es el verdadero poder del hermano mayor de Turn A! ¡Bloody Siege!' },
+    'braiger-srwag': { bgm: 'Combattler V', quote: '¡Cosmo Rangers J9 en escena! ¡Brai-Cannon!' },
+    'grungust-type3-srwag': { bgm: 'The Sword That Cleaves Evil', quote: '¡Soy Sanger Zonvolt, la Espada que Corta el Mal! ¡Zankantou!' },
+    'thrude-srwag': { bgm: 'The Sword That Cleaves Evil (Wodan)', quote: '¡No existe nada que mi Zankantou Hoshinagi no pueda tajar!' },
+    'sanger-srwag': { bgm: 'The Sword That Cleaves Evil', quote: '¡En Alpha Gaiden nació la leyenda eterna de la Zankantou!' },
+    'cybuster-srwag': { bgm: 'Neppu! Shippu! Cybuster', quote: '¡Incluso en el futuro devastado, el viento de Cybuster no se apaga!' },
+    'valsione-r-srwag': { bgm: 'Flapper Girl', quote: '¡Engetsu Sappou! ¡Lune Zoldark abre camino!' },
+    'granzon-srwag': { bgm: 'Dark Prison', quote: 'El flujo del tiempo es solo una variable más para el Granzon.' },
+    'mazinkaiser-srwag': { bgm: 'Time to Come', quote: '¡Kaiser Nova contra el trono de Magus!' },
+    'shin-getter-srwag': { bgm: 'Getter Robo!', quote: '¡El poder de los Rayos Getter rompe el futuro apocalíptico!' },
+    // SRW Reversal / R (GBA, 2002)
+    'excellence-srwr': { bgm: 'Ace Attacker', quote: '¡Time Flow Engine activo! ¡Cambiamos el futuro con el Frame Eternal!' },
+    'raul-srwr': { bgm: 'Ace Attacker', quote: 'Si retrocedimos 5 años, es para salvar a todos los que perdimos.' },
+    'excellence-fiona-srwr': { bgm: 'Flapper Girl', quote: '¡Frame Lightning sincronizado! ¡Reactor Smasher, fuego!' },
+    'dendoh-srwr': { bgm: 'Combattler V', quote: '¡Data Weapon instalada! ¡Final Attack: Akatsuki no Oodachi!' },
+    'hokuto-srwr': { bgm: 'Combattler V', quote: '¡Vamos Ginga! ¡Dendoh protegerá la Tierra del Imperio Garufa!' },
+    'black-sarena-srwr': { bgm: 'Dark Knight', quote: 'El Fantasma Negro no perdona… ¡Distortion Attack a quemarropa!' },
+    'akito-srwr': { bgm: 'Dark Knight', quote: 'Solo queda avanzar entre las sombras hasta rescatar a Yurika.' },
+    'nadesico-b-srwr': { bgm: 'Ace Attacker', quote: 'Capitana Ruri Hoshino al mando. ¡Phase Transition Cannon, disparo!' },
+    // SRW Destiny / D (GBA, 2003)
+    'aile-chevalier-srwd': { bgm: 'Steel Beowulf', quote: '¡Aile Chevalier despega! ¡No dejaré que los Ruin sellen nuestro futuro!' },
+    'joshua-srwd': { bgm: 'Steel Beowulf', quote: 'Rim… prometo que recuperaremos la Tierra y el legado de nuestro padre.' },
+    'ganador-srwd': { bgm: 'Time to Come', quote: '¡Forte Gigas en línea! ¡Riot Buster contra Perfectio!' },
+    'blanche-neige-srwd': { bgm: 'Flapper Girl', quote: '¡Blanche Neige apuntando! Ningún Ruin romperá nuestra línea.' },
+    'fire-valkyrie-srwd': { bgm: 'Shooting Star', quote: '¡DEJEN DE PELEAR Y ESCUCHEN MI CANCIÓN! ¡Totsugeki Love Heart!' },
+    'basara-srwd': { bgm: 'Shooting Star', quote: '¡Mi guitarra moverá hasta las montañas y despertará el alma del universo!' },
+    'big-o-srwd': { bgm: 'Armageddon', quote: 'Cast in the name of God, ye not guilty… ¡BIG O, SHOWTIME!' },
+    'roger-srwd': { bgm: 'Armageddon', quote: 'Un buen negociador siempre lleva un Megadeus de 30 metros bajo la manga.' },
+    'v2-gundam-srwd': { bgm: 'Tobe! Gundam', quote: '¡Alas de Luz desplegadas! ¡V2 Assault Buster rompe el asedio!' },
+    'black-getter-srwd': { bgm: 'Getter Robo!', quote: '¡Regresé del infierno para arrasar con los Invaders!' },
+    'daltanious-srwd': { bgm: 'Combattler V', quote: '¡Cross In! ¡Espada Flamígera Kaenken, corta la oscuridad!' },
+    'garland-srwd': { bgm: 'Ace Attacker', quote: '¡Transformación a Maneuver Slave! Shogo Yahagi acelera a fondo.' },
+    // SRW Judgement / J (GBA, 2005)
+    'granteed-srwj': { bgm: 'Time to Come', quote: '¡Orgone Cloud desplegado! ¡Infinity Calibur contra el imperio Fury!' },
+    'touya-srwj': { bgm: 'Time to Come', quote: 'No pedí esta guerra, pero protegeré este planeta con Granteed.' },
+    'bellzelute-srwj': { bgm: 'Woman the Cool Spy', quote: 'Objetivo en la mira a máxima distancia. ¡Orgone Buster Cannon!' },
+    'calvina-srwj': { bgm: 'Woman the Cool Spy', quote: '¡Al-Van Lanks! Hoy responderás por mis compañeros caídos.' },
+    'coustwell-srwj': { bgm: 'Dark Knight', quote: '¡Velocidad supersónica y puños Orgone! ¡Brachium Finish!' },
+    'raftclans-srwj': { bgm: 'The Sword That Cleaves Evil', quote: '¡El Caballero Fury desata su Orgone Sword con honor absoluto!' },
+    'freedom-srwj': { bgm: 'Tobe! Gundam', quote: '¡HiMAT Full Burst fijando todos los objetivos! ¡Freedom avanza!' },
+    'kira-srwj': { bgm: 'Tobe! Gundam', quote: '¡Incluso si el mundo entero se opone, protegeré a quienes amo!' },
+    'justice-srwj': { bgm: 'Tobe! Gundam', quote: '¡Fatum-00 desplegado! ¡Kira, vamos con el Combination Assault!' },
+    'arbalest-srwj': { bgm: 'Ace Attacker', quote: '¡Lambda Driver activado! ¡Sargento Sousuke Sagara en posición!' },
+    'zeorymer-srwj': { bgm: 'Dark Prison', quote: '¡Contemplen el poder absoluto del Rey de los Cielos! ¡MEIOU ATTACK!' },
+    'masato-srwj': { bgm: 'Dark Prison', quote: 'Ningún enemigo sobrevive al Dimensional Coupler del Great Zeorymer.' },
+    'tekkaman-blade-srwj': { bgm: 'Dark Knight', quote: '¡TEK SETTER! ¡VOLTEKKA A MÁXIMA POTENCIA!' },
+    'mazinkaiser-srwj': { bgm: 'Time to Come', quote: '¡Final Kaiser Blade desenvainada en la cumbre visual de GBA!' }
   };
 
   // Catálogo verificado de pistas OST oficiales de SRW (YouTube Embed Verificados)
@@ -610,13 +695,17 @@
     if (d.indexOf('alpha gaiden') !== -1) return 'srw-alpha-gaiden';
     if (d.indexOf('alpha') !== -1) return 'srw-alpha-ps1';
     if (d.indexOf('advance') !== -1 || d.indexOf('srw a') !== -1) return 'srw-a-gba';
+    if (d.indexOf('srw r') !== -1 || d.indexOf('wars r') !== -1 || d.indexOf('reversal') !== -1) return 'srw-r-gba';
+    if (d.indexOf('srw d') !== -1 || d.indexOf('wars d') !== -1 || d.indexOf('destiny') !== -1) return 'srw-d-gba';
+    if (d.indexOf('srw j') !== -1 || d.indexOf('wars j') !== -1 || d.indexOf('judgement') !== -1 || d.indexOf('judgment') !== -1) return 'srw-j-gba';
     if (d.indexOf('og2') !== -1) return 'srw-og2-gba';
     if (d.indexOf('og1') !== -1) return 'srw-og1-gba';
     if (d.indexOf('wars 4') !== -1 || d.indexOf('srw 4') !== -1 || d.indexOf('4th') !== -1) return 'srw-4-snes';
     if (d.indexOf('masou kishin') !== -1) return 'srw-mk1-snes';
     if (d.indexOf('wars 3') !== -1 || d.indexOf('srw 3') !== -1 || d.indexOf('3rd') !== -1) return 'srw-3-snes';
     if (d.indexOf('wars 2') !== -1 || d.indexOf('srw 2') !== -1 || d.indexOf('2nd') !== -1) return 'srw-2-nes';
-    if (d.indexOf('srw f') !== -1) return 'srw-f-saturn';
+    if (d.indexOf('f final') !== -1) return 'srw-ffinal-saturn';
+    if (d.indexOf('srw f') !== -1 || d.indexOf('wars f') !== -1) return 'srw-f-saturn';
     return null;
   }
 
@@ -771,8 +860,8 @@
       badge.className = 'w-8 h-8 rounded border flex items-center justify-center font-mono font-bold text-[10px] shrink-0 ' + acc.badge;
     }
     if (switcher) {
-      var orderedIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwa', 'og1', 'og2'].concat(Object.keys(GAMES_DB).filter(function (k) {
-        return ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwa', 'og1', 'og2'].indexOf(k) === -1;
+      var orderedIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwd', 'og2', 'srwj'].concat(Object.keys(GAMES_DB).filter(function (k) {
+        return ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwd', 'og2', 'srwj'].indexOf(k) === -1;
       })).filter(function (k) { return !!GAMES_DB[k]; });
       switcher.innerHTML = orderedIds.map(function (gid) {
         var gm = GAMES_DB[gid];
@@ -783,10 +872,12 @@
       platMeta.textContent = g.title;
     }
 
-    // Selector rápido cinético en la barra superior (8 entregas activas)
+    // Selector rápido cinético en la barra superior (14 entregas activas)
     var topPills = document.getElementById('topbar-game-pills');
     if (topPills) {
-      var pillOrder = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwa', 'og1', 'og2'].filter(function (id) { return !!GAMES_DB[id]; });
+      var pillOrder = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwd', 'og2', 'srwj'].filter(function (id) { return !!GAMES_DB[id]; });
+      var pillShort = { srw1: '1', srw2: '2', srw3: '3', srwex: 'EX', srw4: '4', srwf: 'F', srwalpha: 'α', srwag: 'αG', srwa: 'A', srwr: 'R', og1: 'OG1', srwd: 'D', og2: 'OG2', srwj: 'J' };
+      topPills.className = 'hidden xl:flex items-center gap-1';
       topPills.innerHTML = pillOrder.map(function (id) {
         var gm = GAMES_DB[id];
         var isAct = gm.id === g.id;
@@ -794,8 +885,8 @@
           ? 'bg-sky-400 text-[#05121f] border-sky-300 shadow-[0_0_14px_-2px_rgba(56,189,248,0.65)]'
           : 'bg-[#131a2b] text-slate-300 border-hangar-border hover:border-sky-400/70 hover:text-white';
         return (
-          '<button onclick="switchGame(\'' + gm.id + '\')" title="' + escAttr(gm.title + ' (' + gm.year + ')') + '" class="px-2 py-1 border slash-pill font-mono text-[10px] font-bold transition shrink-0 ' + cls + '">' +
-            '<span class="block slash-pill-inner">' + escHtml(gm.shortCode) + '</span>' +
+          '<button onclick="switchGame(\'' + gm.id + '\')" title="' + escAttr(gm.title + ' (' + gm.platform + ', ' + gm.year + ')') + '" class="px-1.5 py-1 border slash-pill font-mono text-[10px] font-bold transition shrink-0 ' + cls + '">' +
+            '<span class="block slash-pill-inner">' + escHtml(pillShort[gm.id] || gm.shortCode) + '</span>' +
           '</button>'
         );
       }).join('');
@@ -1040,16 +1131,22 @@
       ? '<img src="' + escAttr(heroAsset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(heroUnit.name) + '" class="' + (heroIsReal ? 'w-full h-full object-cover object-top' : 'max-h-[420px] w-auto object-contain drop-shadow-[0_18px_36px_rgba(56,189,248,0.35)] p-6') + ' transition-transform duration-500 group-hover:scale-105"/>'
       : '<span class="font-mono text-xs text-slate-500">MECHA EN HANGAR</span>';
 
-    // Línea Temporal Cinética (1991 -> 2025: 8 Enciclopedias Activas + Museo Global)
+    // Línea Temporal Cinética (1991 -> 2025: 14 Enciclopedias Activas + Museo Global = 15 tarjetas en 5×3)
     var timelineItems = [
       { id: 'srw1', year: '1991 · GB', code: 'SRW1', sub: 'El Origen' },
       { id: 'srw2', year: '1991 · NES', code: 'SRW2', sub: 'Pilotos & Cybuster' },
       { id: 'srw3', year: '1993 · SNES', code: 'SRW3', sub: 'Neo Granzon' },
       { id: 'srwex', year: '1994 · SNES', code: 'EX', sub: 'La Gias · 3 Rutas' },
       { id: 'srw4', year: '1995 · SNES', code: 'SRW4', sub: 'Fin Guerra DC' },
+      { id: 'srwf', year: '1997–98 · SAT', code: 'SRW F', sub: 'Eva & Mazinkaiser' },
+      { id: 'srwalpha', year: '2000 · PS1', code: 'SRW α', sub: 'Macross & SRX' },
+      { id: 'srwag', year: '2001 · PS1', code: 'α GAID', sub: 'Turn A & Sanger' },
       { id: 'srwa', year: '2001 · GBA', code: 'SRW A', sub: 'Shadow-Mirror' },
+      { id: 'srwr', year: '2002 · GBA', code: 'SRW R', sub: 'Excellence & Dendoh' },
       { id: 'og1', year: '2002 · GBA', code: 'OG1', sub: 'Universo Original' },
-      { id: 'og2', year: '2005 · GBA', code: 'OG2', sub: 'Cumbre GBA' }
+      { id: 'srwd', year: '2003 · GBA', code: 'SRW D', sub: 'Macross 7 & Big O' },
+      { id: 'og2', year: '2005 · GBA', code: 'OG2', sub: 'Cumbre OG GBA' },
+      { id: 'srwj', year: '2005 · GBA', code: 'SRW J', sub: 'SEED & Zeorymer' }
     ];
     var timelineHtml = timelineItems.map(function (t) {
       var active = g.id === t.id;
@@ -1057,17 +1154,17 @@
         ? 'bg-[#1b2338] border-l-4 border-[#CC003C] shadow-[0_0_24px_-8px_rgba(204,0,60,0.65)]'
         : 'bg-[#111726] border-l-4 border-slate-700 hover:border-sky-400 hover:bg-[#161f33]';
       return (
-        '<button onclick="switchGame(\'' + t.id + '\')" class="text-left px-3.5 py-3 transition flex flex-col gap-0.5 ' + cls + '">' +
+        '<button onclick="switchGame(\'' + t.id + '\')" class="text-left px-3 py-2.5 transition flex flex-col gap-0.5 ' + cls + '">' +
           '<span class="font-mono text-[10px] font-bold tabular-nums ' + (active ? 'text-[#FF6B8B]' : 'text-slate-400') + '">' + t.year + '</span>' +
-          '<span class="text-base font-bold text-slate-100 leading-tight">' + t.code + (active ? ' ACTIVO' : '') + '</span>' +
+          '<span class="text-sm font-bold text-slate-100 leading-tight">' + t.code + (active ? ' ●' : '') + '</span>' +
           '<span class="text-[11px] text-slate-400 font-body truncate">' + t.sub + '</span>' +
         '</button>'
       );
     }).join('') +
-    '<button onclick="navigate(\'collection\')" class="col-span-2 sm:col-span-3 lg:col-span-2 text-left px-4 py-3 bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00] transition flex flex-col justify-center gap-0.5">' +
-      '<span class="font-mono text-[10px] font-bold tabular-nums">1991–2025 · ARCHIVO GLOBAL</span>' +
-      '<span class="text-base font-extrabold leading-tight">★ MUSEO COLECCIONISTA (' + COLLECTION_DB.games.length + ' TÍTULOS)</span>' +
-      '<span class="text-[11px] font-body font-semibold">Cajas Físicas, Ediciones Especiales y Diferencias →</span>' +
+    '<button onclick="navigate(\'collection\')" class="text-left px-3 py-2.5 bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00] transition flex flex-col justify-center gap-0.5">' +
+      '<span class="font-mono text-[10px] font-bold tabular-nums">1991–2025 · GLOBAL</span>' +
+      '<span class="text-sm font-extrabold leading-tight">★ MUSEO (' + COLLECTION_DB.games.length + ')</span>' +
+      '<span class="text-[11px] font-body font-semibold truncate">Ediciones Físicas →</span>' +
     '</button>';
 
     // Tarjetas Mecha Cut-In (Opción 3 — con soporte Real-Scale full-bleed)
@@ -1219,7 +1316,7 @@
         '<section class="bg-[#0b101d] border border-hangar-border p-4 sm:p-5 space-y-3">' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
             '<h2 class="text-xl font-extrabold text-white tracking-wide">Línea Temporal de la Saga · 1991 → 2025</h2>' +
-            '<span class="font-mono text-[11px] font-bold text-[#FF7A96] tracking-wider uppercase">8 ARCHIVOS JUGABLES + PORTAL COLECCIONISTA</span>' +
+            '<span class="font-mono text-[11px] font-bold text-[#FF7A96] tracking-wider uppercase">14 ARCHIVOS JUGABLES (ERA GBA COMPLETA) + MUSEO</span>' +
           '</div>' +
           '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">' + timelineHtml + '</div>' +
         '</section>' +

@@ -97,38 +97,38 @@
   // Enciclopedia de Combate (Partes, Habilidades PP, Spirit Commands, W-Gauge, Combos)
   root.SRW_WOD.COMBAT_DB = {
     parts: [
-      { id: 'booster', name: 'Booster', cat: 'Movilidad', effect: 'Movimiento +1.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'megabooster', name: 'Megabooster', cat: 'Movilidad', effect: 'Movimiento +2.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'thruster', name: 'Thruster', cat: 'Movilidad', effect: 'Movilidad +25.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
-      { id: 'bio-sensor', name: 'Bio Sensor', cat: 'Movilidad', effect: 'Movilidad +20.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'servo-motor', name: 'Servo Motor', cat: 'Movilidad', effect: 'Movilidad +5.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
-      { id: 'apogee-motor', name: 'Apogee Motor', cat: 'Movilidad', effect: 'Movimiento +1, Movilidad +5.', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'tesla-drive', name: 'Tesla Drive', cat: 'Terreno', effect: 'Habilita vuelo; cambia rendimiento en Aire de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56 / Minovsky Craft', games: ['og1', 'og2', 'srwex', 'srw4', 'srwa'] },
-      { id: 'thruster-set', name: 'Thruster Set', cat: 'Terreno', effect: 'Cambia rendimiento en Espacio de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
-      { id: 'dustproof', name: 'Dustproof', cat: 'Terreno', effect: 'Cambia rendimiento en Tierra de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
-      { id: 'water-jet', name: 'Water Jet', cat: 'Terreno', effect: 'Cambia rendimiento en Agua de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
-      { id: 'radar-module', name: 'Radar Module', cat: 'Sensores', effect: 'Aumenta el rango de todas las armas en +1 (excepto MAP y Rango 1).', status: 'Verified', source: 'Manual GBA p.56 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'custom-hud', name: 'Custom Head-Up Display', cat: 'Sensores', effect: 'Precisión de todas las armas +30%.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srwa'] },
-      { id: 'multisensor', name: 'Multisensor', cat: 'Sensores', effect: 'Precisión de todas las armas +20%.', status: 'Verified', source: 'Manual GBA p.56', games: ['og1', 'og2', 'srw4', 'srwa'] },
-      { id: 'dual-sensor', name: 'Dual Sensor', cat: 'Sensores', effect: 'Precisión de todas las armas +10%.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srw4', 'srwa'] },
-      { id: 'chobham-armor', name: 'Chobham Armor', cat: 'Blindaje', effect: 'HP Máx +500, Armadura +100.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'hybrid-armor', name: 'Hybrid Armor', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +150.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'orichalconium', name: 'Orichalconium', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +200.', status: 'Verified', source: 'Manual GBA p.57 / SRW 4-A', games: ['og1', 'og2', 'srw4', 'srwa'] },
-      { id: 'zo-armor', name: 'Z.O. Armor', cat: 'Blindaje', effect: 'HP Máx +1500, Armadura +250.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srwa'] },
-      { id: 'generator', name: 'Generator', cat: 'Energía', effect: 'EN Máx +50.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'large-generator', name: 'Large Generator', cat: 'Energía', effect: 'EN Máx +100.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'solar-panel', name: 'Solar Panel', cat: 'Energía', effect: 'Restaura 10% del EN máximo al inicio de cada turno.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'beam-coat', name: 'Beam Coat', cat: 'Barreras', effect: 'Añade la habilidad especial Beam Coat (reduce daño de armas de haz).', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
+      { id: 'booster', name: 'Booster', cat: 'Movilidad', effect: 'Movimiento +1.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'megabooster', name: 'Megabooster', cat: 'Movilidad', effect: 'Movimiento +2.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'thruster', name: 'Thruster', cat: 'Movilidad', effect: 'Movilidad +25.', status: 'Verified', source: 'Manual GBA / Alpha / GBA', games: ['og1', 'og2', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'bio-sensor', name: 'Bio Sensor', cat: 'Movilidad', effect: 'Movilidad +20.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'servo-motor', name: 'Servo Motor', cat: 'Movilidad', effect: 'Movilidad +5.', status: 'Verified', source: 'Manual GBA / Alpha / GBA', games: ['og1', 'og2', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'apogee-motor', name: 'Apogee Motor', cat: 'Movilidad', effect: 'Movimiento +1, Movilidad +5.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'tesla-drive', name: 'Tesla Drive / Minovsky Craft', cat: 'Terreno', effect: 'Habilita vuelo; cambia rendimiento en Aire de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA / Saturn-PS1-GBA', games: ['og1', 'og2', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'thruster-set', name: 'Thruster Set / Vernier', cat: 'Terreno', effect: 'Cambia rendimiento en Espacio de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA / Saturn-PS1-GBA', games: ['og1', 'og2', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'dustproof', name: 'Dustproof', cat: 'Terreno', effect: 'Cambia rendimiento en Tierra de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA / Alpha / GBA', games: ['og1', 'og2', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'water-jet', name: 'Water Jet', cat: 'Terreno', effect: 'Cambia rendimiento en Agua de unidad y armas a "A".', status: 'Verified', source: 'Manual GBA / Alpha / GBA', games: ['og1', 'og2', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'radar-module', name: 'Radar Module / High-Perf Radar', cat: 'Sensores', effect: 'Aumenta el rango de todas las armas en +1 (excepto MAP y Rango 1).', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'custom-hud', name: 'Custom Head-Up Display / V-UP', cat: 'Sensores', effect: 'Precisión de todas las armas +30%.', status: 'Verified', source: 'Manual GBA / Alpha / GBA', games: ['og1', 'og2', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'multisensor', name: 'Multisensor', cat: 'Sensores', effect: 'Precisión de todas las armas +20%.', status: 'Verified', source: 'Manual GBA / Saturn-PS1-GBA', games: ['og1', 'og2', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'dual-sensor', name: 'Dual Sensor', cat: 'Sensores', effect: 'Precisión de todas las armas +10%.', status: 'Verified', source: 'Manual GBA / Saturn-PS1-GBA', games: ['og1', 'og2', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'chobham-armor', name: 'Chobham Armor', cat: 'Blindaje', effect: 'HP Máx +500, Armadura +100.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'hybrid-armor', name: 'Hybrid Armor', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +150.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'orichalconium', name: 'Orichalconium / Super Alloy Z', cat: 'Blindaje', effect: 'HP Máx +1000, Armadura +200.', status: 'Verified', source: 'Manual GBA / Saturn-PS1-GBA', games: ['og1', 'og2', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'zo-armor', name: 'Z.O. Armor / Super Alloy New Z', cat: 'Blindaje', effect: 'HP Máx +1500, Armadura +250.', status: 'Verified', source: 'Manual GBA / Alpha / GBA', games: ['og1', 'og2', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'generator', name: 'Generator', cat: 'Energía', effect: 'EN Máx +50.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'large-generator', name: 'Large Generator', cat: 'Energía', effect: 'EN Máx +100.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'solar-panel', name: 'Solar Panel', cat: 'Energía', effect: 'Restaura 10% del EN máximo al inicio de cada turno.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'beam-coat', name: 'Beam Coat', cat: 'Barreras', effect: 'Añade la habilidad especial Beam Coat (reduce daño de armas de haz).', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
       { id: 'ab-field', name: 'AB Field', cat: 'Barreras', effect: 'Añade la habilidad especial AB Field (barrera anti-haz avanzada).', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
       { id: 'g-wall', name: 'G Wall', cat: 'Barreras', effect: 'Añade la habilidad especial G Wall (barrera gravitatoria).', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2'] },
-      { id: 'cartridge', name: 'Cartridge', cat: 'Consumible', effect: 'Restaura toda la munición de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'fuel-tank', name: 'Fuel Tank', cat: 'Consumible', effect: 'Restaura todo el EN de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'repair-kit', name: 'Repair Kit', cat: 'Consumible', effect: 'Restaura todo el HP de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA p.57 / SRW 3-EX-4-A', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwa'] },
-      { id: 'sp-drink', name: 'SP Drink', cat: 'Consumible', effect: 'Restaura 50 Spirit Points (SP) del piloto. Consumible.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srwa'] },
-      { id: 'emblem', name: 'Emblem', cat: 'Moral', effect: 'Moral (Will) inicial +5 al desplegarse.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srwa'] },
-      { id: 'medal', name: 'Medal', cat: 'Moral', effect: 'Moral (Will) inicial +10 al desplegarse.', status: 'Verified', source: 'Manual GBA p.57', games: ['og1', 'og2', 'srwa'] },
-      { id: 'heros-mark', name: "Hero's Mark", cat: 'Élite (Secreta)', effect: 'Armadura +200, Movilidad +25, Precisión +25 (Secreta Ep. 34 en OG1 GBA).', status: 'Secondary Source', source: 'Akurasu OG1 / GameFAQs #52617', games: ['og1', 'og2', 'srwa'] },
-      { id: 'steel-soul', name: 'Steel Soul', cat: 'Élite (Secreta)', effect: 'Armadura +250, Movilidad +30, Precisión +30 (Secreta Ep. 37 en OG1 GBA).', status: 'Secondary Source', source: 'Akurasu OG1 / GameFAQs #52617', games: ['og1', 'og2', 'srwa'] }
+      { id: 'cartridge', name: 'Cartridge', cat: 'Consumible', effect: 'Restaura toda la munición de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'fuel-tank', name: 'Fuel Tank / Propellant Tank', cat: 'Consumible', effect: 'Restaura todo el EN de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'repair-kit', name: 'Repair Kit', cat: 'Consumible', effect: 'Restaura todo el HP de la unidad. Consumible.', status: 'Verified', source: 'Manual GBA / Clásicos Saturn-PS1-GBA', games: ['og1', 'og2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'sp-drink', name: 'SP Drink / Pro-Pack', cat: 'Consumible', effect: 'Restaura 50 Spirit Points (SP) del piloto. Consumible.', status: 'Verified', source: 'Manual GBA / Alpha / GBA', games: ['og1', 'og2', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'emblem', name: 'Emblem', cat: 'Moral', effect: 'Moral (Will) inicial +5 al desplegarse.', status: 'Verified', source: 'Manual GBA / Alpha / GBA', games: ['og1', 'og2', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'medal', name: 'Medal', cat: 'Moral', effect: 'Moral (Will) inicial +10 al desplegarse.', status: 'Verified', source: 'Manual GBA / Alpha / GBA', games: ['og1', 'og2', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'heros-mark', name: "Hero's Mark (Yuusha no Shirushi)", cat: 'Élite (Secreta)', effect: 'Armadura +200, Movilidad +25, Precisión +25 (Parte secreta legendaria).', status: 'Secondary Source', source: 'Akurasu / Saturn-PS1-GBA', games: ['og1', 'og2', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] },
+      { id: 'steel-soul', name: 'Steel Soul (Hagane no Tamashii)', cat: 'Élite (Secreta)', effect: 'Armadura +250, Movilidad +30, Precisión +30 (Parte secreta suprema).', status: 'Secondary Source', source: 'Akurasu / Saturn-PS1-GBA', games: ['og1', 'og2', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj'] }
     ],
 
     skills: [
@@ -284,6 +284,128 @@
           req: 'Solo si desbloqueaste a Master Asia secreto; God Gundam y Master Gundam adyacentes con Moral >= 130.',
           desc: 'Técnica secreta exclusiva de la escuela Touhou Fuhai ejecutada por Domon Kasshu junto a su maestro.',
           status: 'Verified', source: 'SRW Advance (GBA 2001) Secrets'
+        }
+      ],
+      srwalpha: [
+        {
+          id: 'ca-alpha-choudenji', name: 'Choudenji Spin V-no-Ji Giri', atk: 6100, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '60 EN', will: '135',
+          participants: [{ unitId: 'combattler-v-alpha', pilotId: 'hyouma-alpha' }, { unitId: 'voltes-v-alpha', pilotId: 'kenichi-alpha' }],
+          req: 'Combattler V y Voltes V adyacentes con Moral >= 135.',
+          desc: 'El sueño histórico de los fans de Nagahama hecho realidad en PS1: Choudenji Spin y Tenkuuken V-no-Ji Giri ejecutados al unísono.',
+          status: 'Verified', source: 'SRW Alpha (PS1, 2000)'
+        },
+        {
+          id: 'ca-alpha-htb', name: 'Hyper Tronium Buster Cannon (Alpha)', atk: 6800, range: '2-8', tags: ['R', 'COMB', 'B'], cost: '100 EN', will: '140',
+          participants: [{ unitId: 'srx-alpha', pilotId: 'ryusei-alpha' }],
+          req: 'SRX formado y R-GUN Powered adyacentes con Moral >= 140.',
+          desc: 'Primera versión 100% animada en 2D del cañón supremo del Proyecto SRX contra Euzeth Gozzo.',
+          status: 'Verified', source: 'SRW Alpha (PS1, 2000)'
+        },
+        {
+          id: 'ca-alpha-unison', name: 'Unison Kick (EVA-01 & EVA-02)', atk: 4950, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '45 EN', will: '125',
+          participants: [{ unitId: 'eva-01-alpha', pilotId: 'shinji-alpha' }],
+          req: 'Evangelion Unit-01 y Unit-02 adyacentes tras superar el episodio de entrenamiento sincronizado.',
+          desc: 'La famosa patada aérea sincronizada de Shinji y Asuka animada con coreografía completa.',
+          status: 'Verified', source: 'SRW Alpha (PS1, 2000)'
+        },
+        {
+          id: 'ca-alpha-fds', name: 'Final Dynamic Special (Alpha)', atk: 6600, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '75 EN', will: '135',
+          participants: [{ unitId: 'mazinkaiser-alpha', pilotId: 'koji-alpha' }, { unitId: 'shin-getter-alpha', pilotId: 'ryoma-alpha' }],
+          req: 'Mazinkaiser (o Mazinger Z), Great Mazinger y Shin Getter-1 adyacentes con Moral >= 135.',
+          desc: 'Descarga conjunta de Fire Blaster y Stoner Sunshine contra los comandantes Balmar.',
+          status: 'Verified', source: 'SRW Alpha (PS1, 2000)'
+        }
+      ],
+      srwag: [
+        {
+          id: 'ca-ag-fds', name: 'Final Dynamic Special (α Gaiden)', atk: 6700, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '75 EN', will: '135',
+          participants: [{ unitId: 'mazinkaiser-srwag', pilotId: 'koji-srwag' }, { unitId: 'shin-getter-srwag', pilotId: 'ryoma-srwag' }],
+          req: 'Mazinkaiser, Great Mazinger y Shin Getter-1 adyacentes en el futuro post-apocalíptico.',
+          desc: 'El asalto definitivo de Go Nagai para perforar la regeneración extrema de Magus y Thrudgelmir en Ruta Hard.',
+          status: 'Verified', source: 'SRW Alpha Gaiden (PS1, 2001)'
+        },
+        {
+          id: 'ca-ag-gfalcon', name: 'Twin Satellite Cannon (Acoplado G-Falcon)', atk: 6200, range: '1-10', tags: ['R', 'MAP', 'COMB', 'B'], cost: 'Carga Lunar', will: '125',
+          participants: [{ unitId: 'gundam-dx-srwag', pilotId: 'garrod-srwag' }],
+          req: 'Gundam Double X acoplado con el G-Falcon (secreto de Bazar/Freeden) bajo luz lunar.',
+          desc: 'Potencia aérea y de disparo duplicada para barrer formaciones completas de Ancestors.',
+          status: 'Verified', source: 'SRW Alpha Gaiden (PS1, 2001)'
+        },
+        {
+          id: 'ca-ag-masou', name: 'Doble Ráfaga Elemental (Cyflash + Psy-Blaster)', atk: 5400, range: '1-5', tags: ['R', 'COMB'], cost: '55 EN', will: '125',
+          participants: [{ unitId: 'cybuster-srwag', pilotId: 'masaki-srwag' }, { unitId: 'valsione-r-srwag', pilotId: 'lune-srwag' }],
+          req: 'Cybuster y Valsione R adyacentes aprovechando el nuevo sistema Support Attack de Alpha Gaiden.',
+          desc: 'Coordinación letal de los guerreros de La Gias desplazados en el tiempo.',
+          status: 'Secondary Source', source: 'SRW Alpha Gaiden (PS1, 2001)'
+        }
+      ],
+      srwr: [
+        {
+          id: 'ca-srwr-choudenji', name: 'Choudenji Spin V-no-Ji Giri (SRW R)', atk: 5800, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '60 EN', will: '130',
+          participants: [{ unitId: 'combattler-v-srwr', pilotId: 'hyouma-srwr' }, { unitId: 'voltes-v-srwr', pilotId: 'kenichi-srwr' }],
+          req: 'Combattler V y Voltes V adyacentes con Moral >= 130.',
+          desc: 'Asalto electromagnético definitivo entre los dos titanes de 5 pilotos en Game Boy Advance.',
+          status: 'Verified', source: 'SRW Reversal (GBA, 2002)'
+        },
+        {
+          id: 'ca-srwr-sunmoon', name: 'Combination Assault (Daitarn 3 + Zambot 3)', atk: 5900, range: '1-4', tags: ['R', 'COMB', 'B'], cost: '60 EN', will: '130',
+          participants: [{ unitId: 'daitarn-3-srwr', pilotId: 'banjo-srwr' }, { unitId: 'zambot-3-srwr', pilotId: 'kappei-srwr' }],
+          req: 'Daitarn 3 y Zambot 3 adyacentes con Moral >= 130.',
+          desc: 'Unión del Sun Attack y el Zambot Moon Attack en un doble impacto solar-lunar.',
+          status: 'Verified', source: 'SRW Reversal (GBA, 2002)'
+        },
+        {
+          id: 'ca-srwr-sekiha', name: 'Choukyuu Haou Deneidan (Domon & Master Asia)', atk: 6000, range: '1-4', tags: ['M', 'P', 'COMB', 'B'], cost: '60 EN', will: '135',
+          participants: [{ unitId: 'god-gundam-srwr', pilotId: 'domon-srwr' }, { unitId: 'master-gundam-srwr', pilotId: 'master-asia-srwr' }],
+          req: 'Master Asia reclutado en la ruta temporal; God Gundam y Master Gundam adyacentes.',
+          desc: 'Técnica suprema de la Escuela del Este Invencible desatada por maestro y discípulo.',
+          status: 'Verified', source: 'SRW Reversal (GBA, 2002)'
+        }
+      ],
+      srwd: [
+        {
+          id: 'ca-srwd-doublefunnel', name: 'Double Funnel Attack (Amuro & Char)', atk: 5600, range: '1-7', tags: ['R', 'COMB', 'B'], cost: '45 EN', will: '130',
+          participants: [{ unitId: 'nu-srwd', pilotId: 'amuro-srwd' }, { unitId: 'sazabi-srwd', pilotId: 'char-srwd' }],
+          req: 'Nu Gundam y Sazabi adyacentes con Moral >= 130 (Char es aliado permanente en SRW D!).',
+          desc: 'El sueño de todo fan de Universal Century: Fin Funnels y Funnels rodeando al objetivo en perfecta sincronía Newtype.',
+          status: 'Verified', source: 'SRW Destiny (GBA, 2003)'
+        },
+        {
+          id: 'ca-srwd-twin-chevalier', name: 'Resonance Twin Slash (Joshua & Rim)', atk: 5400, range: '1-3', tags: ['M', 'P', 'COMB', 'B'], cost: '50 EN', will: '130',
+          participants: [{ unitId: 'aile-chevalier-srwd', pilotId: 'joshua-srwd' }, { unitId: 'blanche-neige-srwd', pilotId: 'rim-srwd' }],
+          req: 'Aile Chevalier y Blanche Neige adyacentes con Moral >= 130.',
+          desc: 'Ofensiva sincronizada de los hermanos Radcliff que preludia la fusión definitiva Forte Gigas.',
+          status: 'Verified', source: 'SRW Destiny (GBA, 2003)'
+        },
+        {
+          id: 'ca-srwd-fds', name: 'Final Dynamic Special (SRW D)', atk: 6500, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '70 EN', will: '135',
+          participants: [{ unitId: 'mazinger-z-srwd', pilotId: 'koji-srwd' }, { unitId: 'shin-getter-arm-srwd', pilotId: 'ryoma-srwd' }],
+          req: 'Mazinger Z, Great Mazinger, Grendizer y Shin Getter Armageddon adyacentes.',
+          desc: 'El asalto conjunto definitivo de Go Nagai contra la desesperación de Perfectio.',
+          status: 'Verified', source: 'SRW Destiny (GBA, 2003)'
+        }
+      ],
+      srwj: [
+        {
+          id: 'ca-srwj-seed', name: 'Combination Assault (Freedom & Justice)', atk: 5850, range: '1-5', tags: ['R', 'COMB', 'B'], cost: '55 EN', will: '130',
+          participants: [{ unitId: 'freedom-srwj', pilotId: 'kira-srwj' }, { unitId: 'justice-srwj', pilotId: 'athrun-srwj' }],
+          req: 'Freedom Gundam y Justice Gundam adyacentes con SEED Mode / Moral >= 130.',
+          desc: 'Kira Yamato y Athrun Zala ejecutan un asalto coordinado a máxima velocidad con sables y cañones de plasma.',
+          status: 'Verified', source: 'SRW Judgement (GBA, 2005)'
+        },
+        {
+          id: 'ca-srwj-choudenji', name: 'Choudenji Spin V-no-Ji Giri (SRW J)', atk: 6100, range: '1', tags: ['M', 'P', 'COMB', 'B'], cost: '60 EN', will: '135',
+          participants: [{ unitId: 'combattler-v-srwj', pilotId: 'hyouma-srwj' }, { unitId: 'voltes-v-srwj', pilotId: 'kenichi-srwj' }],
+          req: 'Combattler V y Voltes V adyacentes con Moral >= 135.',
+          desc: 'Versión visualmente remasterizada para la cumbre gráfica de Game Boy Advance.',
+          status: 'Verified', source: 'SRW Judgement (GBA, 2005)'
+        },
+        {
+          id: 'ca-srwj-orgone', name: 'Orgone Synchronized Burst (Touya & Calvina)', atk: 6000, range: '1-4', tags: ['M', 'P', 'COMB', 'B'], cost: '60 EN', will: '135',
+          participants: [{ unitId: 'granteed-srwj', pilotId: 'touya-srwj' }, { unitId: 'bellzelute-srwj', pilotId: 'calvina-srwj' }],
+          req: 'Granteed y Bellzelute desplegados juntos en la ofensiva lunar contra los Fury.',
+          desc: 'Convergencia de la energía Orgone de las dos máquinas protagonistas de SRW J.',
+          status: 'Secondary Source', source: 'SRW Judgement (GBA, 2005)'
         }
       ]
     }
