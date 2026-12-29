@@ -13,6 +13,7 @@
   var GAMES_DB = NS.GAMES_DB || {};
   var COMBAT_DB = NS.COMBAT_DB || { parts: [], skills: [], spirits: [], specialWeaponEffects: [], wGaugeWeapons: [], combinedAttacks: { og1: [], og2: [] } };
   var LORE_DB = NS.LORE_DB || { storyActs: { og1: [], og2: [] }, keyCharacters: { og1: [], og2: [] }, factions: { og1: [], og2: [] }, chronology: { og1: [], og2: [] }, glossary: [], evolution: [] };
+  var GUIDES_DB = NS.GUIDES_DB || {};
   var SECRETS_DB = NS.SECRETS_DB || { og1: [], og2: [] };
   var UNIT_REC = NS.UNIT_RECOMMENDATIONS || {};
   var PILOT_REC = NS.PILOT_RECOMMENDATIONS || {};
@@ -189,6 +190,8 @@
     loreTab: 'story',
     loreSearch: '',
     loreRoleFilter: 'Todos',
+    guideTab: 'meta',
+    guideChecked: safeParseJSON(safeStorageGet('srw_v3_guide_chk', '{}'), {}),
     combatTab: 'weapons',
     combatWeaponFilter: 'all',
     combatPartCat: 'Todos',
@@ -781,6 +784,7 @@
     { id: 'scenarios', label: 'Escenarios y BM', icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7' },
     { id: 'secrets', label: 'Secretos y Checklist', icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z' },
     { id: 'lore', label: 'Historia y Lore', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
+    { id: 'walkthrough', label: 'Guía Maestra', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01' },
     { id: 'ngplus', label: 'Nuevo Juego +', icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15' },
     { id: 'platinum', label: 'Platino y RA', icon: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z' },
     { id: 'compare', label: 'Herramientas Tácticas', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z' },
@@ -2260,20 +2264,28 @@
   function renderLoreView() {
     var g = getGame();
     var q = state.loreSearch.trim().toLowerCase();
+    var allActs = LORE_DB.storyActs[g.id] || [];
+    var allChars = LORE_DB.keyCharacters[g.id] || [];
+    var allFacs = LORE_DB.factions[g.id] || [];
+    var allCh = LORE_DB.chronology[g.id] || [];
+    var allGls = (LORE_DB.glossary || []).filter(function (x) {
+      return !x.games || x.games.indexOf(g.id) !== -1 || x.games.indexOf('all') !== -1;
+    });
+
     var tabs = [
-      { id: 'story', label: 'Historia Completa' },
-      { id: 'characters', label: 'Personajes Clave' },
-      { id: 'factions', label: 'Facciones' },
-      { id: 'chronology', label: 'Cronología' },
-      { id: 'glossary', label: 'Glosario' }
+      { id: 'story', label: 'Historia Completa (' + allActs.length + ')' },
+      { id: 'characters', label: 'Personajes Clave (' + allChars.length + ')' },
+      { id: 'factions', label: 'Facciones (' + allFacs.length + ')' },
+      { id: 'chronology', label: 'Cronología (' + allCh.length + ')' },
+      { id: 'glossary', label: 'Glosario (' + allGls.length + ')' }
     ];
     if (isOgAuditGame()) tabs.push({ id: 'evolution', label: 'Evolución OG1 ↔ OG2' });
     if (!tabs.some(function (t) { return t.id === state.loreTab; })) state.loreTab = 'story';
 
     var body = '';
     if (state.loreTab === 'story') {
-      var acts = (LORE_DB.storyActs[g.id] || []).filter(function (a) {
-        return !q || (a.title + ' ' + a.summary).toLowerCase().indexOf(q) !== -1;
+      var acts = allActs.filter(function (a) {
+        return !q || (a.act + ' ' + a.title + ' ' + a.summary + ' ' + (a.highlights || []).join(' ')).toLowerCase().indexOf(q) !== -1;
       });
       body = '<div class="space-y-4">' + acts.map(function (a) {
         return (
@@ -2282,17 +2294,17 @@
             '<h3 class="text-xl font-bold text-slate-100">' + escHtml(a.title) + '</h3>' +
             '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escHtml(a.summary) + '</p>' +
             ((a.highlights && a.highlights.length) ? '<ul class="space-y-1 text-xs text-slate-300 font-body list-disc pl-5">' + a.highlights.map(function (h) { return '<li>' + escHtml(h) + '</li>'; }).join('') + '</ul>' : '') +
-            (a.gbaNote ? '<div class="text-[11px] font-mono text-amber-300/90">' + escHtml(a.gbaNote) + '</div>' : '') +
+            (a.gbaNote ? '<div class="text-[11px] font-mono text-amber-300/90 border-t border-hangar-border/60 pt-2">' + escHtml(a.gbaNote) + '</div>' : '') +
           '</article>'
         );
       }).join('') + '</div>';
     } else if (state.loreTab === 'characters') {
-      var chars = (LORE_DB.keyCharacters[g.id] || []).filter(function (c) {
+      var chars = allChars.filter(function (c) {
         if (state.loreRoleFilter !== 'Todos' && c.role !== state.loreRoleFilter) return false;
-        return !q || (c.name + ' ' + (c.importance || c.desc || '') + ' ' + (c.faction || '')).toLowerCase().indexOf(q) !== -1;
+        return !q || (c.name + ' ' + (c.importance || c.desc || '') + ' ' + (c.faction || '') + ' ' + (c.relations || '')).toLowerCase().indexOf(q) !== -1;
       });
       body =
-        '<div class="flex gap-2 mb-3">' + ['Todos', 'Protagonista', 'Aliado Clave', 'Antagonista'].map(function (r) {
+        '<div class="flex flex-wrap gap-2 mb-3">' + ['Todos', 'Protagonista', 'Aliado Clave', 'Antagonista'].map(function (r) {
           var cls = state.loreRoleFilter === r ? 'bg-violet-500/20 text-violet-200 border-violet-400/60' : 'bg-hangar-panel text-slate-400 border-hangar-border';
           return '<button onclick="state.loreRoleFilter=\'' + r + '\'; render();" class="px-3 py-1 rounded font-mono text-xs border ' + cls + '">' + r + '</button>';
         }).join('') + '</div>' +
@@ -2311,19 +2323,30 @@
           );
         }).join('') + '</div>';
     } else if (state.loreTab === 'factions') {
-      var facs = LORE_DB.factions[g.id] || [];
+      var facs = allFacs.filter(function (f) {
+        return !q || (f.name + ' ' + (f.summary || f.desc || '') + ' ' + (f.type || '') + ' ' + (f.members || []).join(' ')).toLowerCase().indexOf(q) !== -1;
+      });
       body = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + facs.map(function (f) {
-        return '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2"><div class="flex justify-between"><span class="font-mono text-[10px] text-sky-400">' + escHtml(f.type || 'FACCIÓN') + '</span>' + getVerificationBadgeHtml(f.status) + '</div><h3 class="text-lg font-bold">' + escHtml(f.name) + '</h3><p class="text-xs text-slate-300 font-body">' + escHtml(f.summary || f.desc || '') + '</p>' + (f.note ? '<div class="text-[11px] font-mono text-amber-300">' + escHtml(f.note) + '</div>' : '') + '</article>';
+        var memHtml = (f.members && f.members.length)
+          ? '<div class="flex flex-wrap gap-1.5 pt-1">' + f.members.map(function (m) {
+              return '<span class="px-2 py-0.5 rounded bg-[#090d14] border border-hangar-border font-mono text-[10px] text-slate-300">' + escHtml(m) + '</span>';
+            }).join('') + '</div>'
+          : '';
+        return '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2.5"><div class="flex justify-between"><span class="font-mono text-[10px] text-sky-400 uppercase">' + escHtml(f.type || 'FACCIÓN') + '</span>' + getVerificationBadgeHtml(f.status) + '</div><h3 class="text-lg font-bold text-slate-100">' + escHtml(f.name) + '</h3><p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(f.summary || f.desc || '') + '</p>' + memHtml + (f.note ? '<div class="text-[11px] font-mono text-amber-300/90 border-t border-hangar-border/60 pt-2">' + escHtml(f.note) + '</div>' : '') + '</article>';
       }).join('') + '</div>';
     } else if (state.loreTab === 'chronology') {
-      var ch = LORE_DB.chronology[g.id] || [];
+      var ch = allCh.filter(function (c) {
+        return !q || ((c.era || c.year || '') + ' ' + (c.title || c.event || '') + ' ' + (c.desc || '')).toLowerCase().indexOf(q) !== -1;
+      });
       body = '<div class="space-y-3 border-l-2 border-sky-500/40 pl-4 ml-2">' + ch.map(function (c) {
-        return '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-4"><div class="font-mono text-xs text-amber-400 font-bold">' + escHtml(c.era || c.year || '') + '</div><h3 class="text-base font-bold mt-0.5">' + escHtml(c.title || c.event || '') + '</h3>' + (c.desc ? '<p class="text-xs text-slate-300 font-body mt-1">' + escHtml(c.desc) + '</p>' : '') + '</article>';
+        return '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-4"><div class="font-mono text-xs text-amber-400 font-bold">' + escHtml(c.era || c.year || '') + '</div><h3 class="text-base font-bold text-slate-100 mt-0.5">' + escHtml(c.title || c.event || '') + '</h3>' + (c.desc ? '<p class="text-xs text-slate-300 font-body mt-1 leading-relaxed">' + escHtml(c.desc) + '</p>' : '') + '</article>';
       }).join('') + '</div>';
     } else if (state.loreTab === 'glossary') {
-      var gls = LORE_DB.glossary.filter(function (x) { return x.games.indexOf(g.id) !== -1; });
+      var gls = allGls.filter(function (x) {
+        return !q || (x.term + ' ' + x.def + ' ' + (x.category || '')).toLowerCase().indexOf(q) !== -1;
+      });
       body = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + gls.map(function (x) {
-        return '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-4"><h4 class="font-bold text-sky-300">' + escHtml(x.term) + '</h4><p class="text-xs text-slate-300 font-body mt-1">' + escHtml(x.def) + '</p></div>';
+        return '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-4 space-y-1.5"><div class="flex items-center justify-between gap-2"><h4 class="font-bold text-sky-300">' + escHtml(x.term) + '</h4>' + (x.category ? '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#090d14] border border-hangar-border text-amber-300">' + escHtml(x.category) + '</span>' : '') + '</div><p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(x.def) + '</p></div>';
       }).join('') + '</div>';
     } else {
       body = '<div class="space-y-3">' + LORE_DB.evolution.map(function (ev) {
@@ -2335,13 +2358,150 @@
 
     return (
       '<div class="space-y-5">' +
-        '<div><div class="font-mono text-[11px] text-sky-400">' + g.shortCode + ' ' + escHtml(g.platform).toUpperCase() + ' // LORE ARCHIVE</div><h2 class="text-2xl font-bold">' + (getGameFeatures(g).wGauge ? 'Historia Completa, Lore y Evolución OG1 ↔ OG2' : ('Historia Completa y Archivo Lore — ' + escHtml(g.shortCode))) + '</h2></div>' +
+        '<div class="flex flex-wrap items-end justify-between gap-3">' +
+          '<div><div class="font-mono text-[11px] text-sky-400">' + g.shortCode + ' ' + escHtml(g.platform).toUpperCase() + ' // LORE ARCHIVE COMPLETO</div><h2 class="text-2xl font-bold">' + (getGameFeatures(g).wGauge ? 'Historia Completa, Lore y Evolución OG1 ↔ OG2' : ('Historia Completa y Archivo Lore — ' + escHtml(g.shortCode))) + '</h2></div>' +
+          '<button onclick="navigate(\'walkthrough\')" class="px-3.5 py-2 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/60 text-amber-200 font-mono text-xs font-bold transition">GUÍA MAESTRA / WALKTHROUGH →</button>' +
+        '</div>' +
         '<div class="flex flex-wrap gap-2">' + tabs.map(function (t) {
           var cls = state.loreTab === t.id ? 'bg-sky-500/20 text-sky-300 border-sky-400/60' : 'bg-hangar-panel text-slate-400 border-hangar-border';
           return '<button onclick="state.loreTab=\'' + t.id + '\'; render();" class="px-3 py-1.5 rounded font-mono text-xs font-bold border ' + cls + '">' + escHtml(t.label) + '</button>';
         }).join('') + '</div>' +
-        '<input type="text" value="' + escAttr(state.loreSearch) + '" oninput="state.loreSearch=this.value; render();" placeholder="Buscar en historia, personajes, facciones..." class="w-full bg-hangar-panel border border-hangar-border rounded px-3 py-2 text-sm outline-none"/>' +
+        '<input type="text" value="' + escAttr(state.loreSearch) + '" oninput="state.loreSearch=this.value; render();" placeholder="Buscar en historia, personajes, facciones, cronología o glosario..." class="w-full bg-hangar-panel border border-hangar-border rounded px-3 py-2 text-sm outline-none"/>' +
         body +
+      '</div>'
+    );
+  }
+
+  function toggleGuideCheck(key) {
+    state.guideChecked[key] = !state.guideChecked[key];
+    safeStorageSet('srw_v3_guide_chk', JSON.stringify(state.guideChecked));
+    render();
+  }
+
+  function renderWalkthroughView() {
+    var g = getGame();
+    var gd = GUIDES_DB[g.id];
+    if (!gd) {
+      return '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-6 font-mono text-xs text-slate-400">Guía Maestra en preparación para ' + escHtml(g.title) + '.</div>';
+    }
+    var missList = gd.missables || [];
+    var missDone = missList.filter(function (m, idx) { return !!state.guideChecked[g.id + ':miss:' + idx]; }).length;
+    var tabs = [
+      { id: 'meta', label: 'Meta y Sistemas' },
+      { id: 'routes', label: 'Rutas y Campaña (' + (gd.routeGuide || []).length + ')' },
+      { id: 'upgrades', label: 'Economía y Mejoras' },
+      { id: 'squad', label: 'Escuadrón Tier S (' + (gd.squadTierS || []).length + ')' },
+      { id: 'missables', label: 'Anti-Errores (' + missDone + '/' + missList.length + ')' }
+    ];
+    if (!tabs.some(function (t) { return t.id === state.guideTab; })) state.guideTab = 'meta';
+
+    var body = '';
+    if (state.guideTab === 'meta') {
+      var m = gd.meta || {};
+      body =
+        '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' +
+          '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-4"><div class="font-mono text-[10px] text-sky-400 uppercase">DIFICULTAD / PERFIL</div><div class="text-base font-bold text-slate-100 mt-1">' + escHtml(m.difficulty || 'Estándar') + '</div></div>' +
+          '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-4"><div class="font-mono text-[10px] text-amber-400 uppercase">DURACIÓN ESTIMADA</div><div class="text-base font-bold text-slate-100 mt-1">' + escHtml(m.playtime || '40–60 horas') + '</div></div>' +
+          '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-4"><div class="font-mono text-[10px] text-emerald-400 uppercase">MECÁNICA DOMINANTE</div><div class="text-base font-bold text-slate-100 mt-1">' + escHtml(m.coreMechanic || '') + '</div></div>' +
+        '</div>' +
+        '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-3">' +
+          '<h3 class="text-lg font-bold text-sky-300">Análisis Estratégico (Cómo Romper el Juego)</h3>' +
+          '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escHtml(m.overview || '') + '</p>' +
+          '<div class="bg-[#090d14] border-l-2 border-amber-400 p-3.5 rounded-r space-y-1.5">' +
+            '<div class="font-mono text-[11px] font-bold text-amber-300 uppercase">REGLAS DE ORO (GAMEFAQS / GUÍA OFICIAL)</div>' +
+            '<ul class="space-y-1.5 text-xs text-slate-200 font-body list-disc pl-5">' +
+              (m.goldenRules || []).map(function (r) { return '<li>' + escHtml(r) + '</li>'; }).join('') +
+            '</ul>' +
+          '</div>' +
+        '</section>';
+    } else if (state.guideTab === 'routes') {
+      body = '<div class="space-y-4">' + (gd.routeGuide || []).map(function (rg) {
+        return (
+          '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2.5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="font-mono text-xs font-bold text-sky-400 uppercase">' + escHtml(rg.phase) + '</span>' +
+              (rg.recommended ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/50 font-mono text-[10px] text-emerald-300">' + escHtml(rg.recommended) + '</span>' : '') +
+            '</div>' +
+            '<h3 class="text-lg font-bold text-slate-100">' + escHtml(rg.title) + '</h3>' +
+            '<p class="text-xs text-slate-200 font-body leading-relaxed">' + escHtml(rg.strategy) + '</p>' +
+            (rg.warning ? '<div class="text-xs font-mono text-rose-300 bg-rose-950/20 border border-rose-500/30 rounded px-3 py-2">⚠ ' + escHtml(rg.warning) + '</div>' : '') +
+          '</article>'
+        );
+      }).join('') + '</div>';
+    } else if (state.guideTab === 'upgrades') {
+      var up = gd.upgradePriority || {};
+      body =
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+          '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2.5">' +
+            '<div class="font-mono text-[10px] text-sky-400 uppercase">PRIORIDAD DE MEJORAS DE MECHA</div>' +
+            '<h3 class="text-lg font-bold text-slate-100">Inversión de Dinero / Barras</h3>' +
+            '<ul class="space-y-2 text-xs text-slate-200 font-body list-disc pl-5">' +
+              (up.mechaOrder || []).map(function (x) { return '<li>' + escHtml(x) + '</li>'; }).join('') +
+            '</ul>' +
+          '</section>' +
+          '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2.5">' +
+            '<div class="font-mono text-[10px] text-violet-300 uppercase">DESARROLLO DE PILOTOS &amp; RECURSOS</div>' +
+            '<h3 class="text-lg font-bold text-slate-100">Habilidades, PP / TacP y Economía</h3>' +
+            '<ul class="space-y-2 text-xs text-slate-200 font-body list-disc pl-5">' +
+              (up.pilotOrder || []).map(function (x) { return '<li>' + escHtml(x) + '</li>'; }).join('') +
+            '</ul>' +
+          '</section>' +
+        '</div>' +
+        (up.economyTip ? '<section class="bg-[#090d14] border border-emerald-500/40 rounded-lg p-4 text-xs text-emerald-200 font-body"><strong class="font-mono text-emerald-400">TRUCO DE ECONOMÍA: </strong>' + escHtml(up.economyTip) + '</section>' : '');
+    } else if (state.guideTab === 'squad') {
+      body = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + (gd.squadTierS || []).map(function (sq) {
+        var hasUnit = sq.unitId && g.units.some(function (u) { return u.id === sq.unitId; });
+        return (
+          '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 font-mono text-[10px] font-bold text-amber-300">' + escHtml(sq.tier || 'TIER S') + '</span>' +
+              '<span class="font-mono text-[10px] text-sky-400 uppercase">' + escHtml(sq.role || '') + '</span>' +
+            '</div>' +
+            '<h3 class="text-lg font-bold text-slate-100">' + escHtml(sq.unit) + '</h3>' +
+            '<p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(sq.why) + '</p>' +
+            '<div class="bg-[#090d14] border border-hangar-border rounded p-2.5 text-[11px] font-mono text-sky-200">BUILD: ' + escHtml(sq.build) + '</div>' +
+            (hasUnit ? '<button onclick="navigate(\'unit-detail\', \'' + sq.unitId + '\')" class="font-mono text-xs text-emerald-400 hover:underline">ABRIR FICHA DEL MECHA →</button>' : '') +
+          '</article>'
+        );
+      }).join('') + '</div>';
+    } else {
+      body =
+        '<div class="space-y-3">' +
+          missList.map(function (ms, idx) {
+            var key = g.id + ':miss:' + idx;
+            var chk = !!state.guideChecked[key];
+            return (
+              '<label class="flex items-start gap-3 bg-hangar-panel border ' + (chk ? 'border-emerald-500/50 bg-emerald-950/10' : 'border-hangar-border') + ' rounded-lg p-4 cursor-pointer">' +
+                '<input type="checkbox" ' + (chk ? 'checked' : '') + ' onchange="toggleGuideCheck(\'' + key + '\')" class="mt-1 w-4 h-4 accent-emerald-400 shrink-0"/>' +
+                '<div class="space-y-1 flex-1">' +
+                  '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm text-slate-100">' + escHtml(ms.title) + '</span><span class="font-mono text-[10px] text-amber-300">' + escHtml(ms.when) + '</span></div>' +
+                  '<p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(ms.detail) + '</p>' +
+                '</div>' +
+              '</label>'
+            );
+          }).join('') +
+        '</div>';
+    }
+
+    var srcHtml = (gd.sources && gd.sources.length)
+      ? '<section class="bg-[#0b101b] border border-hangar-border rounded-lg p-4 flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400"><span class="text-sky-400 font-bold">FUENTES DE GUÍA:</span>' + gd.sources.map(function (s) { return '<span class="px-2 py-0.5 rounded bg-hangar-panel border border-hangar-border text-slate-300">' + escHtml(s) + '</span>'; }).join('') + '</section>'
+      : '';
+
+    return (
+      '<div class="space-y-5">' +
+        '<div class="flex flex-wrap items-end justify-between gap-3">' +
+          '<div><div class="font-mono text-[11px] text-amber-400">' + escHtml(g.shortCode + ' · ' + g.platform.toUpperCase()) + ' // GUÍA MAESTRA &amp; WALKTHROUGH TÁCTICO</div><h2 class="text-2xl font-bold">Guía Completa de Optimización — ' + escHtml(g.title) + '</h2></div>' +
+          '<div class="flex gap-2">' +
+            '<button onclick="navigate(\'secrets\')" class="px-3 py-1.5 rounded bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-mono text-xs font-bold">SECRETOS →</button>' +
+            '<button onclick="navigate(\'lore\')" class="px-3 py-1.5 rounded bg-sky-500/15 border border-sky-400/50 text-sky-300 font-mono text-xs font-bold">LORE →</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex flex-wrap gap-2">' + tabs.map(function (t) {
+          var cls = state.guideTab === t.id ? 'bg-amber-500/20 text-amber-200 border-amber-400/60' : 'bg-hangar-panel text-slate-400 border-hangar-border';
+          return '<button onclick="state.guideTab=\'' + t.id + '\'; render();" class="px-3 py-1.5 rounded font-mono text-xs font-bold border ' + cls + '">' + escHtml(t.label) + '</button>';
+        }).join('') + '</div>' +
+        body +
+        srcHtml +
       '</div>'
     );
   }
@@ -3323,6 +3483,7 @@
         case 'scenarios': container.innerHTML = renderScenarios(); break;
         case 'secrets': container.innerHTML = renderSecretsView(); break;
         case 'lore': container.innerHTML = renderLoreView(); break;
+        case 'walkthrough': container.innerHTML = renderWalkthroughView(); break;
         case 'ngplus': container.innerHTML = renderNGPlus(); break;
         case 'platinum': container.innerHTML = renderPlatinum(); break;
         case 'compare': container.innerHTML = renderToolsView(); break;
@@ -3347,6 +3508,7 @@
   root.toggleNg = toggleNg;
   root.toggleAch = toggleAch;
   root.toggleSecret = toggleSecret;
+  root.toggleGuideCheck = toggleGuideCheck;
   root.toggleFavorite = toggleFavorite;
   root.saveRaCfg = saveRaCfg;
   root.toggleWGaugeWeapon = toggleWGaugeWeapon;
