@@ -15,6 +15,7 @@
   var LORE_DB = NS.LORE_DB || { storyActs: { og1: [], og2: [] }, keyCharacters: { og1: [], og2: [] }, factions: { og1: [], og2: [] }, chronology: { og1: [], og2: [] }, glossary: [], evolution: [] };
   var GUIDES_DB = NS.GUIDES_DB || {};
   var SECRETS_DB = NS.SECRETS_DB || { og1: [], og2: [] };
+  var SECRETS_ROUTES = NS.SECRETS_ROUTES || {};
   var UNIT_REC = NS.UNIT_RECOMMENDATIONS || {};
   var PILOT_REC = NS.PILOT_RECOMMENDATIONS || {};
   var UNIT_HISTORY = NS.UNIT_HISTORY || {};
@@ -189,6 +190,8 @@
     secretsChecked: safeParseJSON(safeStorageGet('srw_v3_secrets', '{}'), {}),
     secretsFilter: 'all',
     secretsCat: 'Todos',
+    secretsRoute: 'all',
+    secretsViewMode: 'chapter',
     favorites: safeParseJSON(safeStorageGet('srw_v3_favs', '{}'), {}),
     ppPlanner: safeParseJSON(safeStorageGet('srw_v3_pp', '{}'), {}),
     loreTab: 'story',
@@ -1184,6 +1187,7 @@
   function switchGame(gameId, opts) {
     if (!GAMES_DB[gameId] || state.activeGame === gameId) return;
     state.activeGame = gameId;
+    state.secretsRoute = 'all';
     safeStorageSet('srw_wod_active_game', gameId);
     var g = getGame();
     syncGameDerivedState(g);
@@ -2769,61 +2773,190 @@
 
   function renderSecretsView() {
     var g = getGame();
-    var list = SECRETS_DB[g.id] || [];
+    var list = (SECRETS_DB[g.id] || []).slice().sort(function (a, b) {
+      return (a.chapterNum || 999) - (b.chapterNum || 999);
+    });
+    var routes = SECRETS_ROUTES[g.id] || [{ id: 'all', label: 'Todas las Rutas' }];
+    if (!routes.some(function (r) { return r.id === state.secretsRoute; })) state.secretsRoute = 'all';
+
     var done = list.filter(function (s) { return !!state.secretsChecked[g.id + ':' + s.id]; }).length;
-    var cats = ['Todos', 'Unidad', 'Arma', 'Parte', 'Escenario', 'Modo Secreto'];
+    var cats = ['Todos', 'Unidad', 'Piloto', 'Arma', 'Parte', 'Escenario', 'Modo Secreto'];
+
+    function secretMatchesRoute(s, routeId) {
+      if (routeId === 'all') return true;
+      if (s.routeId === routeId) return true;
+      if (s.routeId === 'common' && routeId !== 'postgame') return true;
+      if (s.steps && s.steps.some(function (st) { return st.routeId === routeId; })) return true;
+      return false;
+    }
+
     var filtered = list.filter(function (s) {
       var isDone = !!state.secretsChecked[g.id + ':' + s.id];
       if (state.secretsFilter === 'pending' && isDone) return false;
       if (state.secretsFilter === 'done' && !isDone) return false;
       if (state.secretsCat !== 'Todos' && s.category !== state.secretsCat) return false;
+      if (!secretMatchesRoute(s, state.secretsRoute)) return false;
       return true;
     });
 
-    var cards = filtered.map(function (s) {
-      var key = g.id + ':' + s.id;
-      var isDone = !!state.secretsChecked[key];
-      var condText = s.conditions || s.req || 'Cumplir evento en campaña.';
-      var rewardOrMiss = s.missConsequence
-        ? '<div><strong class="font-mono text-rose-400">SI FALLAS:</strong> ' + escHtml(s.missConsequence) + '</div>'
-        : (s.reward ? '<div><strong class="font-mono text-emerald-400">RECOMPENSA:</strong> ' + escHtml(s.reward) + '</div>' : '');
-      return (
-        '<article class="bg-hangar-panel border ' + (isDone ? 'border-emerald-500/60 bg-emerald-950/10' : 'border-hangar-border') + ' rounded-lg p-5 space-y-3">' +
-          '<div class="flex items-start justify-between gap-3">' +
-            '<label class="flex items-start gap-3 cursor-pointer flex-1">' +
-              '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="toggleSecret(\'' + key + '\')" class="mt-1 w-4 h-4 accent-emerald-400"/>' +
-              '<div><div class="flex flex-wrap gap-1.5 items-center"><span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300">' + escHtml(s.category || 'Secreto') + '</span>' + (s.route ? '<span class="font-mono text-[10px] text-sky-300">' + escHtml(s.route) + '</span>' : '') + getVerificationBadgeHtml(s.status) + '</div><h3 class="text-lg font-bold mt-1 ' + (isDone ? 'line-through text-slate-400' : 'text-slate-100') + '">' + escHtml(s.name) + '</h3></div>' +
-            '</label>' +
-            (s.unitId && g.units.some(function (u) { return u.id === s.unitId; }) ? '<button onclick="navigate(\'unit-detail\', \'' + s.unitId + '\')" class="font-mono text-xs text-sky-400 hover:underline shrink-0">MECHA →</button>' : '') +
-          '</div>' +
-          '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-body">' +
-            '<div class="bg-[#0b101b] border border-hangar-border rounded p-3 space-y-1">' +
-              (s.triggerStage ? '<div><strong class="font-mono text-sky-400">ACTIVACIÓN:</strong> ' + escHtml(s.triggerStage) + '</div>' : '') +
-              (s.obtainStage ? '<div><strong class="font-mono text-emerald-400">OBTENCIÓN:</strong> ' + escHtml(s.obtainStage) + '</div>' : '') +
-              (s.prereqs ? '<div><strong class="font-mono text-violet-300">PRE-REQ:</strong> ' + escHtml(s.prereqs) + '</div>' : '') +
+    var contentHtml = '';
+    if (state.secretsViewMode === 'chapter') {
+      // Agrupar pasos cronológicamente por número de capítulo (estilo Akurasu por Ruta & Capítulo)
+      var chapterMap = {};
+      var chapterOrder = [];
+      filtered.forEach(function (s) {
+        var steps = (s.steps && s.steps.length) ? s.steps : [{
+          cap: s.chapterNum || 99,
+          capLabel: s.chapterLabel || s.triggerStage || 'Campaña',
+          routeId: s.routeId || 'common',
+          kind: 'trigger',
+          action: s.conditions || s.req || 'Cumplir condición en campaña.'
+        }];
+        steps.forEach(function (st) {
+          if (state.secretsRoute !== 'all' && st.routeId && st.routeId !== 'common' && st.routeId !== state.secretsRoute) return;
+          var capNum = typeof st.cap === 'number' ? st.cap : (s.chapterNum || 99);
+          var capKey = String(capNum);
+          if (!chapterMap[capKey]) {
+            chapterMap[capKey] = { capNum: capNum, label: st.capLabel || ('Cap. ' + capNum), items: [] };
+            chapterOrder.push(capKey);
+          }
+          chapterMap[capKey].items.push({ secret: s, step: st });
+        });
+      });
+
+      chapterOrder.sort(function (a, b) { return Number(a) - Number(b); });
+
+      contentHtml = chapterOrder.length ? chapterOrder.map(function (capKey) {
+        var grp = chapterMap[capKey];
+        var headerTitle = grp.capNum >= 99 ? 'POST-GAME / NEW GAME+ / EXTRAS' : ('CAPÍTULO ' + String(grp.capNum).padStart(2, '0'));
+        var rows = grp.items.map(function (entry) {
+          var s = entry.secret;
+          var st = entry.step;
+          var key = g.id + ':' + s.id;
+          var isDone = !!state.secretsChecked[key];
+          var isObtain = st.kind === 'obtain';
+          var kindBadge = isObtain
+            ? '<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-bold">OBTENCIÓN</span>'
+            : '<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/50 text-amber-300 font-bold">ACTIVACIÓN / HITO</span>';
+          var unitBtn = (s.unitId && g.units.some(function (u) { return u.id === s.unitId; }))
+            ? '<button onclick="navigate(\'unit-detail\', \'' + s.unitId + '\')" class="font-mono text-[10px] text-sky-400 hover:underline shrink-0">VER MECHA →</button>'
+            : '';
+          return (
+            '<div class="bg-[#0b101b] border ' + (isDone ? 'border-emerald-500/45 opacity-80' : 'border-hangar-border') + ' rounded-md p-3.5 flex flex-col gap-2">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">' +
+                  '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="toggleSecret(\'' + key + '\')" class="mt-0.5 w-4 h-4 accent-emerald-400 shrink-0"/>' +
+                  '<div class="min-w-0">' +
+                    '<div class="flex flex-wrap items-center gap-1.5">' +
+                      kindBadge +
+                      '<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#d4b46a]/15 border border-[#d4b46a]/45 text-[#f3dfad]">' + escHtml(st.capLabel || s.chapterLabel || '') + '</span>' +
+                      '<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-sky-500/12 border border-sky-400/35 text-sky-300">' + escHtml(s.route || 'Común') + '</span>' +
+                      '<span class="font-mono text-[9px] text-slate-400">[' + escHtml(s.category || 'Secreto') + ']</span>' +
+                    '</div>' +
+                    '<div class="font-bold text-sm mt-1 ' + (isDone ? 'line-through text-slate-400' : 'text-slate-100') + '">' + escHtml(s.name) + '</div>' +
+                  '</div>' +
+                '</label>' +
+                unitBtn +
+              '</div>' +
+              '<p class="text-xs font-body text-slate-200 leading-relaxed pl-6">' + escHtml(st.action) + '</p>' +
+              (s.tacticalTips && !isObtain ? '<div class="text-[11px] font-body text-emerald-200/90 pl-6 border-l-2 border-emerald-500/50 ml-6 py-0.5"><strong class="font-mono text-[10px] text-emerald-400">TIP:</strong> ' + escHtml(s.tacticalTips) + '</div>' : '') +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-4 sm:p-5 space-y-3">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-hangar-border/70 pb-2.5">' +
+              '<div class="flex items-center gap-2.5">' +
+                '<span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#d4b46a]/18 border border-[#d4b46a]/60 text-[#f3dfad]">' + headerTitle + '</span>' +
+                '<span class="font-mono text-[11px] text-slate-400">' + grp.items.length + (grp.items.length === 1 ? ' hito secreto' : ' hitos secretos') + '</span>' +
+              '</div>' +
             '</div>' +
-            '<div class="bg-[#0b101b] border border-hangar-border rounded p-3 space-y-1"><div><strong class="font-mono text-amber-400">CONDICIONES:</strong> ' + escHtml(condText) + '</div>' + rewardOrMiss + '</div>' +
-          '</div>' +
-          (s.tacticalTips ? '<div class="text-xs font-body bg-emerald-950/20 border-l-2 border-emerald-400 pl-3 py-2 text-emerald-100"><strong class="font-mono text-emerald-400">CONSEJO TÁCTICO:</strong> ' + escHtml(s.tacticalTips) + '</div>' : '') +
-          (s.gbaVsPs2Note ? '<div class="text-xs font-body bg-[#090d14] border-l-2 border-rose-400 pl-3 py-2 text-slate-300"><strong class="font-mono text-rose-300">' + (isOgAuditGame() ? 'GBA vs PS2:' : 'NOTA HISTÓRICA:') + '</strong> ' + escHtml(s.gbaVsPs2Note) + (s.source ? ' <span class="font-mono text-[10px] text-slate-500">(' + escHtml(s.source) + ')</span>' : '') + '</div>' : '') +
-        '</article>'
-      );
-    }).join('');
+            '<div class="space-y-2.5">' + rows + '</div>' +
+          '</section>'
+        );
+      }).join('') : '<div class="text-xs font-mono text-slate-500 p-6 bg-hangar-panel border border-hangar-border rounded-lg">Sin hitos secretos para esta ruta y filtro.</div>';
+    } else {
+      // Vista completa por Secreto / Recompensa (con hoja de ruta paso a paso)
+      contentHtml = filtered.length ? filtered.map(function (s) {
+        var key = g.id + ':' + s.id;
+        var isDone = !!state.secretsChecked[key];
+        var condText = s.conditions || s.req || 'Cumplir evento en campaña.';
+        var rewardOrMiss = s.missConsequence
+          ? '<div><strong class="font-mono text-rose-400">SI FALLAS:</strong> ' + escHtml(s.missConsequence) + '</div>'
+          : (s.reward ? '<div><strong class="font-mono text-emerald-400">RECOMPENSA:</strong> ' + escHtml(s.reward) + '</div>' : '');
+        var stepsHtml = (s.steps && s.steps.length) ? (
+          '<div class="bg-[#090d14] border border-hangar-border/80 rounded p-3 space-y-1.5">' +
+            '<div class="font-mono text-[10px] text-[#d4b46a] uppercase tracking-wider font-bold">HOJA DE RUTA POR CAPÍTULO</div>' +
+            s.steps.map(function (st, idx) {
+              return '<div class="text-xs font-body text-slate-200 flex items-start gap-2"><span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#141926] border border-[#d4b46a]/40 text-[#f3dfad] shrink-0">' + (idx + 1) + '. ' + escHtml(st.capLabel) + '</span><span>' + escHtml(st.action) + '</span></div>';
+            }).join('') +
+          '</div>'
+        ) : '';
+        return (
+          '<article class="bg-hangar-panel border ' + (isDone ? 'border-emerald-500/60 bg-emerald-950/10' : 'border-hangar-border') + ' rounded-lg p-5 space-y-3">' +
+            '<div class="flex items-start justify-between gap-3">' +
+              '<label class="flex items-start gap-3 cursor-pointer flex-1">' +
+                '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="toggleSecret(\'' + key + '\')" class="mt-1 w-4 h-4 accent-emerald-400"/>' +
+                '<div><div class="flex flex-wrap gap-1.5 items-center">' +
+                  (s.chapterLabel ? '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#d4b46a]/18 border border-[#d4b46a]/55 text-[#f3dfad] font-bold">' + escHtml(s.chapterLabel) + '</span>' : '') +
+                  '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300">' + escHtml(s.category || 'Secreto') + '</span>' +
+                  (s.route ? '<span class="font-mono text-[10px] text-sky-300">' + escHtml(s.route) + '</span>' : '') +
+                  getVerificationBadgeHtml(s.status) +
+                '</div><h3 class="text-lg font-bold mt-1 ' + (isDone ? 'line-through text-slate-400' : 'text-slate-100') + '">' + escHtml(s.name) + '</h3></div>' +
+              '</label>' +
+              (s.unitId && g.units.some(function (u) { return u.id === s.unitId; }) ? '<button onclick="navigate(\'unit-detail\', \'' + s.unitId + '\')" class="font-mono text-xs text-sky-400 hover:underline shrink-0">MECHA →</button>' : '') +
+            '</div>' +
+            stepsHtml +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-body">' +
+              '<div class="bg-[#0b101b] border border-hangar-border rounded p-3 space-y-1">' +
+                (s.triggerStage ? '<div><strong class="font-mono text-sky-400">ACTIVACIÓN:</strong> ' + escHtml(s.triggerStage) + '</div>' : '') +
+                (s.obtainStage ? '<div><strong class="font-mono text-emerald-400">OBTENCIÓN:</strong> ' + escHtml(s.obtainStage) + '</div>' : '') +
+                (s.prereqs ? '<div><strong class="font-mono text-violet-300">PRE-REQ:</strong> ' + escHtml(s.prereqs) + '</div>' : '') +
+              '</div>' +
+              '<div class="bg-[#0b101b] border border-hangar-border rounded p-3 space-y-1"><div><strong class="font-mono text-amber-400">CONDICIONES:</strong> ' + escHtml(condText) + '</div>' + rewardOrMiss + '</div>' +
+            '</div>' +
+            (s.tacticalTips ? '<div class="text-xs font-body bg-emerald-950/20 border-l-2 border-emerald-400 pl-3 py-2 text-emerald-100"><strong class="font-mono text-emerald-400">CONSEJO TÁCTICO:</strong> ' + escHtml(s.tacticalTips) + '</div>' : '') +
+            (s.gbaVsPs2Note ? '<div class="text-xs font-body bg-[#090d14] border-l-2 border-rose-400 pl-3 py-2 text-slate-300"><strong class="font-mono text-rose-300">' + (isOgAuditGame() ? 'GBA vs PS2:' : 'NOTA HISTÓRICA:') + '</strong> ' + escHtml(s.gbaVsPs2Note) + (s.source ? ' <span class="font-mono text-[10px] text-slate-500">(' + escHtml(s.source) + ')</span>' : '') + '</div>' : '') +
+          '</article>'
+        );
+      }).join('') : '<div class="text-xs font-mono text-slate-500 p-6 bg-hangar-panel border border-hangar-border rounded-lg">Sin secretos en este filtro.</div>';
+    }
 
     return (
       '<div class="space-y-5">' +
-        '<div><div class="font-mono text-[11px] text-amber-400">' + g.shortCode + ' ' + escHtml(g.platform).toUpperCase() + ' // CHECKLIST</div><h2 class="text-2xl font-bold">Secretos y Desbloqueables (' + done + '/' + list.length + ')</h2></div>' +
-        '<div class="flex flex-wrap justify-between gap-2 bg-hangar-panel border border-hangar-border rounded-lg p-3">' +
-          '<div class="flex flex-wrap gap-1.5">' + cats.map(function (c) {
-            var cls = state.secretsCat === c ? 'bg-sky-500/20 text-sky-300 border-sky-400/60' : 'bg-[#090d14] text-slate-400 border-hangar-border';
-            return '<button onclick="state.secretsCat=\'' + c + '\'; render();" class="px-2.5 py-1 rounded font-mono text-xs border ' + cls + '">' + c + '</button>';
-          }).join('') + '</div>' +
-          '<div class="flex gap-1.5">' + ['all', 'pending', 'done'].map(function (f) {
-            var cls = state.secretsFilter === f ? 'bg-amber-500/20 text-amber-300 border-amber-400/60' : 'bg-[#090d14] text-slate-400 border-hangar-border';
-            return '<button onclick="state.secretsFilter=\'' + f + '\'; render();" class="px-2.5 py-1 rounded font-mono text-xs border ' + cls + '">' + f.toUpperCase() + '</button>';
-          }).join('') + '</div>' +
+        '<div class="flex flex-wrap items-end justify-between gap-3">' +
+          '<div>' +
+            '<div class="font-mono text-[11px] text-[#d4b46a] tracking-widest uppercase">' + g.shortCode + ' ' + escHtml(g.platform).toUpperCase() + ' // ARCHIVO DE SECRETOS POR RUTA Y CAPÍTULO</div>' +
+            '<h2 class="text-2xl font-bold">Secretos y Desbloqueables (' + done + '/' + list.length + ')</h2>' +
+          '</div>' +
+          '<div class="inline-flex rounded border border-[#d4b46a]/65 overflow-hidden font-mono text-[10px]">' +
+            '<button onclick="state.secretsViewMode=\'chapter\'; render();" class="px-3 py-1.5 font-bold transition ' + (state.secretsViewMode === 'chapter' ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#0b101b] text-[#e8ce8a] hover:text-white') + '">POR CAPÍTULO (CRONOLÓGICO)</button>' +
+            '<button onclick="state.secretsViewMode=\'secret\'; render();" class="px-3 py-1.5 font-bold transition ' + (state.secretsViewMode === 'secret' ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#0b101b] text-slate-300 hover:text-white') + '">POR SECRETO (FICHA)</button>' +
+          '</div>' +
         '</div>' +
-        '<div class="space-y-3.5">' + (cards || '<div class="text-xs font-mono text-slate-500">Sin secretos en este filtro</div>') + '</div>' +
+
+        '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-3 space-y-3">' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<span class="font-mono text-[10px] text-slate-500 uppercase mr-1">RUTA:</span>' +
+            routes.map(function (r) {
+              var active = state.secretsRoute === r.id;
+              return '<button onclick="state.secretsRoute=\'' + r.id + '\'; render();" class="px-2.5 py-1 rounded font-mono text-xs border transition ' + (active ? 'bg-[#d4b46a]/20 text-[#f3dfad] border-[#d4b46a]/70 font-bold' : 'bg-[#090d14] text-slate-400 border-hangar-border hover:text-slate-200') + '">' + escHtml(r.label) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="flex flex-wrap justify-between gap-2 pt-2 border-t border-hangar-border/60">' +
+            '<div class="flex flex-wrap gap-1.5">' + cats.map(function (c) {
+              var cls = state.secretsCat === c ? 'bg-sky-500/20 text-sky-300 border-sky-400/60' : 'bg-[#090d14] text-slate-400 border-hangar-border';
+              return '<button onclick="state.secretsCat=\'' + c + '\'; render();" class="px-2.5 py-1 rounded font-mono text-xs border ' + cls + '">' + c + '</button>';
+            }).join('') + '</div>' +
+            '<div class="flex gap-1.5">' + ['all', 'pending', 'done'].map(function (f) {
+              var cls = state.secretsFilter === f ? 'bg-amber-500/20 text-amber-300 border-amber-400/60' : 'bg-[#090d14] text-slate-400 border-hangar-border';
+              return '<button onclick="state.secretsFilter=\'' + f + '\'; render();" class="px-2.5 py-1 rounded font-mono text-xs border ' + cls + '">' + f.toUpperCase() + '</button>';
+            }).join('') + '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="space-y-3.5">' + contentHtml + '</div>' +
       '</div>'
     );
   }
@@ -3076,6 +3209,7 @@
   function jumpCross(gameId, view, id) {
     if (!GAMES_DB[gameId]) return;
     state.activeGame = gameId;
+    state.secretsRoute = 'all';
     safeStorageSet('srw_wod_active_game', gameId);
     navigate(view, id);
   }
