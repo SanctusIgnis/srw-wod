@@ -169,6 +169,36 @@
     .mecha-card-hover img {
       transition: transform 420ms var(--ease-editorial);
     }
+    /* Vitrina Interactiva de Cartuchos / Cajas Físicas (25 Volúmenes) */
+    .opf-cartridge-card {
+      position: relative;
+      background: linear-gradient(165deg, #101522 0%, #090c14 100%);
+      border: 1px solid rgba(226, 232, 240, 0.10);
+      transition: transform 320ms var(--ease-editorial), border-color 260ms var(--ease-editorial), box-shadow 320ms var(--ease-editorial);
+      transform-style: preserve-3d;
+    }
+    .opf-cartridge-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: rgba(212, 180, 106, 0.72);
+      box-shadow: 0 28px 50px -22px rgba(212, 180, 106, 0.35), 0 0 0 1px rgba(212, 180, 106, 0.25);
+    }
+    .opf-cartridge-card.is-active-vol {
+      border-color: rgba(212, 180, 106, 0.90);
+      box-shadow: 0 24px 48px -20px rgba(212, 180, 106, 0.42), inset 0 1px 0 rgba(243, 223, 173, 0.28);
+    }
+    .opf-cartridge-stage {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(243, 223, 173, 0.11) 0%, rgba(212, 180, 106, 0.04) 42%, transparent 74%),
+        linear-gradient(180deg, #06080e 0%, #0b0f19 100%);
+    }
+    .opf-cartridge-card:hover .opf-cartridge-img {
+      transform: translateY(-4px) scale(1.06) rotate(-1deg);
+      filter: drop-shadow(0 22px 24px rgba(0, 0, 0, 0.88));
+    }
+    .opf-cartridge-img {
+      transition: transform 380ms var(--ease-editorial), filter 380ms var(--ease-editorial);
+      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.75));
+    }
     @keyframes opfFadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }

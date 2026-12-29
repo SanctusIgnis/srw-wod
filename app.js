@@ -195,6 +195,7 @@
     loreSearch: '',
     loreRoleFilter: 'Todos',
     homeEraFilter: 'all',
+    homeSagaView: 'cartridges',
     guideTab: 'meta',
     guideChecked: safeParseJSON(safeStorageGet('srw_v3_guide_chk', '{}'), {}),
     combatTab: 'weapons',
@@ -542,7 +543,7 @@
     'mazinkaiser-srwj': { bgm: 'Time to Come', quote: '¡Final Kaiser Blade desenvainada en la cumbre visual de GBA!' }
   };
 
-  // Catálogo verificado de pistas OST oficiales de SRW (YouTube Embed Verificados)
+  // Catálogo verificado de pistas OST oficiales de SRW (87 temas canónicos)
   var BGM_YOUTUBE_MAP = {
     'Steel Beowulf': { ytId: 'oBKhqPwbxCg', label: 'SRW OGs — Steel Beowulf' },
     'Flapper Girl': { ytId: 'L4Edjta_CDo', label: 'SRW OGs — Flapper Girl' },
@@ -571,28 +572,285 @@
     'Marionette Messiah': { ytId: 'SxD1DiqjcJA', label: 'SRW OG2 (GBA) — Marionette Messiah' },
     'Steel Behemoth': { ytId: 'XfWRAM8khDE', label: 'SRW OG — Ace Attacker / Hagane Theme' },
     'Ace Attacker': { ytId: 'XfWRAM8khDE', label: 'SRW OG — Ace Attacker (Ver.W)' },
-    'Tobe! Gundam': { ytId: 'ENa_NutxB48', label: 'SRW HD — Tobe! Gundam BGM' },
-    'Getter Robo!': { ytId: 'K-PgAaxi-fI', label: 'SRW HD — Getter Robo BGM' },
-    'Combattler V': { ytId: 'WzRTeO9SsCQ', label: 'SRW — Combattler V No Theme' },
-    'Come Here! Daitarn 3': { ytId: 'PpWe089urRQ', label: 'SRW — Come Here! Daitarn 3' }
+    'Tobe! Gundam': { ytId: 'ENa_NutxB48', label: 'SRW — Tobe! Gundam (RX-78-2)' },
+    'Z Toki wo Koete': { ytId: 'Gc5gs2Y4ypo', label: 'SRW — Zeta Gundam: Toki wo Koete' },
+    'Anime ja Nai': { ytId: 'DiiK5YABzmU', label: 'SRW — ZZ Gundam: Anime ja Nai' },
+    'Beyond the Time': { ytId: 'oKJ-10d1Ufk', label: 'SRW — Char’s Counterattack: Beyond the Time' },
+    'Stand Up to the Victory': { ytId: 'x3vufUXH5Wg', label: 'SRW — Victory Gundam: Stand Up to the Victory' },
+    'Crossbone Gundam': { ytId: '9ppBqWcZICI', label: 'SRW — Crossbone Gundam Theme' },
+    'Unicorn Gundam': { ytId: 'JFpSqAwckyY', label: 'SRW V — Mobile Suit Gundam Unicorn' },
+    'Flying in the Sky': { ytId: 'nbzbL4pA-6g', label: 'SRW — G Gundam: Flying in the Sky' },
+    'Rhythm Emotion': { ytId: 'HqeEcIYPBPY', label: 'SRW — Gundam Wing: Rhythm Emotion' },
+    'White Reflection': { ytId: 'fm4dIjk-Yek', label: 'SRW — Gundam Wing EW: White Reflection' },
+    'Dreams (Gundam X)': { ytId: 'Uo57rcvFexc', label: 'SRW — Gundam X: Dreams' },
+    'Turn A Turn': { ytId: 'PtcriZZUCbE', label: 'SRW — Turn A Gundam: Turn A Turn' },
+    'Invoke / Meteor (SEED)': { ytId: 'oZNUHEBflhE', label: 'SRW — Gundam SEED: Meteor / Invoke' },
+    'Trans-Am Raiser (Gundam 00)': { ytId: 'Bvb4XEOLC4w', label: 'SRW — Gundam 00: Trans-Am Raiser' },
+    'Shukufuku (G-Witch)': { ytId: 'KqDnwAGZOEU', label: 'SRW Y — G-Witch: Shukufuku (The Blessing)' },
+    'Mazinger Z': { ytId: 'XV80_FPQMWk', label: 'SRW — Mazinger Z Theme' },
+    'Ore wa Great Mazinger': { ytId: 'jWA_WUjMBro', label: 'SRW — Ore wa Great Mazinger' },
+    'Mazinkaiser': { ytId: 'mJ1d7drC6xQ', label: 'SRW — Mazinkaiser (Fire Wars)' },
+    'Getter Robo!': { ytId: 'K-PgAaxi-fI', label: 'SRW — Getter Robo! Theme' },
+    'Heats (Shin Getter)': { ytId: '6nsEEAAxlcY', label: 'SRW — Shin Getter Robo: HEATS' },
+    'Bloodlines (Getter Arc)': { ytId: '8SS2NIxmy1A', label: 'SRW Y — Getter Robo Arc: Bloodlines' },
+    'Combattler V': { ytId: 'WzRTeO9SsCQ', label: 'SRW — Combattler V no Theme' },
+    'Voltes V no Uta': { ytId: 'KXb-X_tCvhQ', label: 'SRW — Voltes V no Uta' },
+    'Tate! Toushou Daimos': { ytId: '5MaBK2kWZps', label: 'SRW — Tate! Toushou Daimos' },
+    'Tobe! Grendizer': { ytId: '0MHnpDCFp-U', label: 'SRW — Tobe! Grendizer' },
+    'Come Here! Daitarn 3': { ytId: 'PpWe089urRQ', label: 'SRW — Come Here! Daitarn 3' },
+    'Reideen': { ytId: 'rccAVV7ehco', label: 'SRW — Yuusha Raideen Theme' },
+    'Zambot 3': { ytId: 'IsD6OFyQrBs', label: 'SRW — Muteki Choujin Zambot 3' },
+    'Ai yo Faraway (Dancouga)': { ytId: 'K9KoPLajUQQ', label: 'SRW — Dancouga: Ai yo Faraway' },
+    'Dunbine Tobu': { ytId: 'IOnLJGMc-8c', label: 'SRW — Aura Battler Dunbine: Dunbine Tobu' },
+    'L-Gaim (Time for L-Gaim)': { ytId: 'o1L9uOhaTxc', label: 'SRW — Heavy Metal L-Gaim: Time for L-Gaim' },
+    'Cruel Angel Thesis': { ytId: '9B-471975os', label: 'SRW — Evangelion: A Cruel Angel’s Thesis' },
+    'Top wo Nerae! (Gunbuster)': { ytId: 'dx98DtOns2I', label: 'SRW — Gunbuster: Top wo Nerae! ~Fly High~' },
+    'Ai Oboete Imasu ka': { ytId: '1CTsSfMfx7M', label: 'SRW — Macross: Ai Oboete Imasu ka' },
+    'Totsugeki Love Heart': { ytId: 'L_rdVaM57bI', label: 'SRW — Macross 7: Totsugeki Love Heart' },
+    'Lion (Macross F)': { ytId: 'wcFEuMExZlE', label: 'SRW — Macross Frontier: Lion' },
+    'Ikenai Borderline': { ytId: '9XZW3qqeiU4', label: 'SRW Y — Macross Delta: Ikenai Borderline' },
+    'Yuusha-Oh Tanjou!': { ytId: 'TAg1k413GYs', label: 'SRW — GaoGaiGar: Yuusha-Oh Tanjou!' },
+    'The Big O!': { ytId: 'AstT7p0x5oI', label: 'SRW D — The Big O! Showtime' },
+    'Tomorrow (FMP!)': { ytId: '9WUtB7LkGqw', label: 'SRW — Full Metal Panic!: Tomorrow' },
+    'Reason (Tekkaman Blade)': { ytId: 'kp1B1uTELbo', label: 'SRW — Tekkaman Blade: Reason' },
+    'Kakusei Zeorymer': { ytId: 'dvruc820lu4', label: 'SRW J — Hades Project Zeorymer: Kakusei' },
+    'Sousei no Aquarion': { ytId: 'RCi7yKtqIDU', label: 'SRW Z — Sousei no Aquarion' },
+    'Days (Eureka Seven)': { ytId: 'Dh9L5s2yVTw', label: 'SRW Z — Eureka Seven: Days' },
+    'Sorairo Days': { ytId: 'QhrJqOCtU30', label: 'SRW Z2 — Gurren Lagann: Sorairo Days' },
+    'Colors (Code Geass)': { ytId: 'gUEK7Wbf5Fg', label: 'SRW — Code Geass: COLORS' },
+    'Shangri-La (Fafner)': { ytId: 'Z8-jzIBiXRk', label: 'SRW UX — Fafner in the Azure: Shangri-La' },
+    'Uchuu Senkan Yamato': { ytId: 'euRa_DOcFXY', label: 'SRW V — Uchuu Senkan Yamato 2199' },
+    'Kindan no Resistance (Cross Ange)': { ytId: 'h6TzdNf3vok', label: 'SRW V — Cross Ange: Kindan no Resistance' },
+    'Mashin Hero Wataru': { ytId: 'Po3j1syO10g', label: 'SRW X — Mashin Hero Wataru: STEP' },
+    'Tank! (Cowboy Bebop)': { ytId: 'skocsWTaTNY', label: 'SRW T — Cowboy Bebop: Tank!' },
+    'Yuzurenai Negai': { ytId: 'zSUn1Nbbgns', label: 'SRW T — Magic Knight Rayearth: Yuzurenai Negai' },
+    'UNION (Gridman)': { ytId: 'qvrVacan11s', label: 'SRW 30 — SSSS.GRIDMAN: UNION' },
+    'Ikaruga (Knights & Magic)': { ytId: 'lKXOK1Di0lM', label: 'SRW 30 — Knight’s & Magic: Hello! My World!!' },
+    'Majestic Prince (Red Five)': { ytId: 'O2RfaeHfO0g', label: 'SRW 30 — Majestic Prince: Watashi wa Souzousuru' },
+    'Imperfect (Dynazenon)': { ytId: 'zQb1OCvUn20', label: 'SRW Y — SSSS.DYNAZENON: Imperfect' },
+    'Valzacard (SRW W)': { ytId: 'ZfUmY75c9qs', label: 'SRW W — Valzacard / Valstork Family Theme' },
+    'Gunleon (SRW Z)': { ytId: 'bBYqjzymo1I', label: 'SRW Z — Land Crasher (Gunleon)' },
+    'Brasta (SRW Z2)': { ytId: 'DQzaLOZwnMI', label: 'SRW Z2 — Brasta (Crowe Broust)' },
+    'Huckebein 30 (SRW 30)': { ytId: 'fIpHg-oCBEs', label: 'SRW 30 — Huckebein 30 Theme' }
   };
 
   function resolveEntityBgm(entityId, entityName) {
-    if (BGM_QUOTES[entityId]) return BGM_QUOTES[entityId];
     var low = String(entityId + ' ' + (entityName || '')).toLowerCase();
-    if (low.indexOf('gundam') !== -1 || low.indexOf('zeta') !== -1 || low.indexOf('sazabi') !== -1 || low.indexOf('zeong') !== -1 || low.indexOf('hyaku') !== -1 || low.indexOf('white-base') !== -1 || low.indexOf('kamille') !== -1 || low.indexOf('judau') !== -1 || low.indexOf('quattro') !== -1 || low.indexOf('seabook') !== -1 || low.indexOf('bright') !== -1 || low.indexOf('kou') !== -1 || low.indexOf('four') !== -1) {
-      return { bgm: 'Tobe! Gundam', quote: 'Tema de combate Universal Century — Archivo Musical SRW.' };
+    var direct = BGM_QUOTES[entityId];
+    // 1. Originales SRW / OG exactos (siempre prioritarios)
+    if (low.indexOf('cybuster') !== -1 || low.indexOf('masaki') !== -1 || low.indexOf('granveil') !== -1 || low.indexOf('gaddes') !== -1 || low.indexOf('zamzeed') !== -1) {
+      return { bgm: 'Neppu! Shippu! Cybuster', quote: (direct && direct.quote) || '¡Viento de La Gias, barre el campo de batalla! ¡Cyflash!' };
     }
-    if (low.indexOf('getter') !== -1 || low.indexOf('texas') !== -1 || low.indexOf('ryoma') !== -1) {
-      return { bgm: 'Getter Robo!', quote: 'Tema clásico de la línea Getter Robo en Super Robot Wars.' };
+    if (low.indexOf('dygenguar') !== -1 || low.indexOf('sanger') !== -1 || low.indexOf('grungust-type0') !== -1 || low.indexOf('grungust-type3') !== -1 || low.indexOf('thrud') !== -1 || low.indexOf('wodan') !== -1) {
+      return { bgm: 'The Sword That Cleaves Evil', quote: (direct && direct.quote) || '¡Soy Sanger Zonvolt, la Espada que Corta el Mal! ¡Zankantou!' };
     }
-    if (low.indexOf('mazinger') !== -1 || low.indexOf('aphrodite') !== -1 || low.indexOf('minerva') !== -1 || low.indexOf('boss') !== -1 || low.indexOf('koji') !== -1 || low.indexOf('tetsuya') !== -1) {
-      return { bgm: 'Combattler V', quote: 'Tema clásico Super Robot — Archivo Musical SRW.' };
+    if (low.indexOf('aussenseiter') !== -1 || low.indexOf('trombe') !== -1 || low.indexOf('elzam') !== -1 || low.indexOf('ratsel') !== -1) {
+      return { bgm: 'Trombe!', quote: (direct && direct.quote) || '¡Mi música y mi velocidad jamás ceden el paso a nadie!' };
     }
-    if (low.indexOf('reideen') !== -1 || low.indexOf('akira') !== -1) {
-      return { bgm: 'Come Here! Daitarn 3', quote: 'Tema épico Super Robot clásico de 3rd Super Robot Wars.' };
+    if (low.indexOf('alteisen') !== -1 || low.indexOf('kyosuke') !== -1) {
+      return { bgm: 'Steel Beowulf', quote: (direct && direct.quote) || 'Si el blindaje enemigo es demasiado grueso, solo hay que perforarlo de frente.' };
     }
-    return { bgm: 'Ace Attacker', quote: 'Tema táctico estándar de la Federación Terrestre en Super Robot Wars OG.' };
+    if (low.indexOf('weissritter') !== -1 || low.indexOf('excellen') !== -1 || low.indexOf('valsione') !== -1 || low.indexOf('lune') !== -1) {
+      return { bgm: 'Flapper Girl', quote: (direct && direct.quote) || '¡Apunta, dispara y sonríe! ¡Nadie detiene este ritmo!' };
+    }
+    if (low.indexOf('srx') !== -1 || low.indexOf('ryusei') !== -1 || low.indexOf('r-1') !== -1) {
+      return { bgm: 'Variable Formation', quote: (direct && direct.quote) || '¡VARIABLE FORMATION! ¡El arma definitiva de la humanidad ha despertado!' };
+    }
+    if (low.indexOf('ryukooh') !== -1 || low.indexOf('koryuoh') !== -1 || low.indexOf('kusuha') !== -1) {
+      return { bgm: 'Ware ni Teki Nashi', quote: (direct && direct.quote) || '¡Dragón y Tigre unidos en un solo espíritu! ¡Ryuo Haouken!' };
+    }
+    if (low.indexOf('granzon') !== -1 || low.indexOf('shu') !== -1) {
+      return { bgm: 'Dark Prison', quote: (direct && direct.quote) || 'La gravedad y el vacío deciden quién merece sobrevivir. ¡Black Hole Cluster!' };
+    }
+    if (low.indexOf('astranagant') !== -1 || low.indexOf('cobray') !== -1 || low.indexOf('ingram') !== -1 || low.indexOf('r-gun-rivale') !== -1) {
+      return { bgm: 'Time Diver', quote: (direct && direct.quote) || 'El tiempo y el vacío convergen en un solo punto. ¡Infinity Cylinder!' };
+    }
+    if (low.indexOf('valzacard') !== -1 || low.indexOf('kazuma') !== -1) {
+      return { bgm: 'Valzacard (SRW W)', quote: '¡La familia Ardygun unida en seis corazones! ¡Exa Nova Shoot!' };
+    }
+    if (low.indexOf('gunleon') !== -1 || low.indexOf('rand') !== -1 || low.indexOf('balgora') !== -1 || low.indexOf('setsuko') !== -1) {
+      return { bgm: 'Gunleon (SRW Z)', quote: '¡Magna Mode activado! ¡No hay herida ni esfera que doblegue a ZEUTH!' };
+    }
+    if (low.indexOf('brasta') !== -1 || low.indexOf('crowe') !== -1) {
+      return { bgm: 'Brasta (SRW Z2)', quote: '¡Por mi deuda y por ZEXIS! ¡Clutch Sniper a máxima potencia!' };
+    }
+    if (low.indexOf('huckebein-30') !== -1 || low.indexOf('dreistrager') !== -1 || low.indexOf('edge-30') !== -1 || low.indexOf('mitsuba') !== -1) {
+      return { bgm: 'Huckebein 30 (SRW 30)', quote: '¡Treinta años de legado en un solo disparo! ¡Black Hole Cannon!' };
+    }
+    if (low.indexOf('lunedrache') !== -1 || low.indexOf('aadvent') !== -1 || low.indexOf('cross-y') !== -1 || low.indexOf('echika') !== -1) {
+      return { bgm: 'Huckebein 30 (SRW 30)', quote: '¡A.Advent y Lunedrache en formación! ¡La nueva generación avanza!' };
+    }
+    // 2. Franquicias Anime Canónicas (100% precisas por serie)
+    if (low.indexOf('aerial') !== -1 || low.indexOf('suletta') !== -1) {
+      return { bgm: 'Shukufuku (G-Witch)', quote: 'Si huyes, ganas uno; si avanzas, ganas dos. ¡GUND-BITs desplegados!' };
+    }
+    if (low.indexOf('dynazenon') !== -1 || low.indexOf('yomogi') !== -1) {
+      return { bgm: 'Imperfect (Dynazenon)', quote: '¡Combinación de batalla, DYNAZENON! ¡Rex Roar!' };
+    }
+    if (low.indexOf('gridman') !== -1 || low.indexOf('yuta') !== -1) {
+      return { bgm: 'UNION (Gridman)', quote: '¡ACCESS FLASH! ¡Full Powered Gridman ilumina la batalla!' };
+    }
+    if (low.indexOf('ikaruga') !== -1 || low.indexOf('ernesti') !== -1) {
+      return { bgm: 'Ikaruga (Knights & Magic)', quote: '¡Mi obra maestra Ikaruga desplegada! ¡La pasión por los robots no tiene límites!' };
+    }
+    if (low.indexOf('red-five') !== -1 || low.indexOf('izuru') !== -1) {
+      return { bgm: 'Majestic Prince (Red Five)', quote: '¡Modo Full Burst activado! ¡El Equipo Rabbits no retrocederá!' };
+    }
+    if (low.indexOf('getter-arc') !== -1 || low.indexOf('takuma') !== -1) {
+      return { bgm: 'Bloodlines (Getter Arc)', quote: '¡La sangre de los Rayos Getter arde en una nueva era! ¡Thunder Bomber!' };
+    }
+    if (low.indexOf('shin-getter') !== -1 || low.indexOf('black-getter') !== -1) {
+      return { bgm: 'Heats (Shin Getter)', quote: (direct && direct.quote) || '¡Abre los cielos, Shin Getter! ¡STONER SUNSHINE!' };
+    }
+    if (low.indexOf('getter') !== -1 || low.indexOf('ryoma') !== -1 || low.indexOf('texas') !== -1) {
+      return { bgm: 'Getter Robo!', quote: (direct && direct.quote) || '¡Change Getter-1! ¡Getter Beam a máxima potencia!' };
+    }
+    if (low.indexOf('mazinkaiser') !== -1 || low.indexOf('mazinger-zero') !== -1 || low.indexOf('emperor-g') !== -1 || low.indexOf('mazinger-inf') !== -1) {
+      return { bgm: 'Mazinkaiser', quote: (direct && direct.quote) || '¡Con este poder puedes ser un dios o un demonio! ¡Fire Blaster!' };
+    }
+    if (low.indexOf('great-mazinger') !== -1 || low.indexOf('tetsuya') !== -1) {
+      return { bgm: 'Ore wa Great Mazinger', quote: (direct && direct.quote) || '¡Soy Great Mazinger, el héroe de la batalla! ¡Thunder Break!' };
+    }
+    if (low.indexOf('mazinger') !== -1 || low.indexOf('koji') !== -1 || low.indexOf('aphrodite') !== -1 || low.indexOf('minerva') !== -1 || low.indexOf('boss') !== -1) {
+      return { bgm: 'Mazinger Z', quote: (direct && direct.quote) || '¡Pilder On! ¡Rocket Punch y Breast Fire a máxima potencia!' };
+    }
+    if (low.indexOf('grendizer') !== -1 || low.indexOf('duke') !== -1) {
+      return { bgm: 'Tobe! Grendizer', quote: (direct && direct.quote) || '¡Space Thunder! ¡El Príncipe de Fleed protege la Tierra!' };
+    }
+    if (low.indexOf('god-gundam') !== -1 || low.indexOf('master-gundam') !== -1 || low.indexOf('domon') !== -1 || low.indexOf('master-asia') !== -1) {
+      return { bgm: 'Flying in the Sky', quote: (direct && direct.quote) || '¡Esta mano mía arde con un rojo incandescente! ¡Bakunetsu God Finger!' };
+    }
+    if (low.indexOf('wing-zero-ew') !== -1) {
+      return { bgm: 'White Reflection', quote: (direct && direct.quote) || 'El Sistema ZERO apunta hacia la paz. ¡Twin Buster Rifle, disparo!' };
+    }
+    if (low.indexOf('wing-zero') !== -1 || low.indexOf('deathscythe') !== -1 || low.indexOf('heero') !== -1 || low.indexOf('duo') !== -1) {
+      return { bgm: 'Rhythm Emotion', quote: (direct && direct.quote) || 'Misión aceptada. Objetivo fijado por el Sistema ZERO.' };
+    }
+    if (low.indexOf('gundam-dx') !== -1 || low.indexOf('garrod') !== -1) {
+      return { bgm: 'Dreams (Gundam X)', quote: (direct && direct.quote) || '¿La Luna está afuera? ¡TWIN SATELLITE CANNON, FUEGO!' };
+    }
+    if (low.indexOf('turn-a') !== -1 || low.indexOf('turn-x') !== -1 || low.indexOf('loran') !== -1 || low.indexOf('gym') !== -1) {
+      return { bgm: 'Turn A Turn', quote: (direct && direct.quote) || '¡El Muñeco Blanco protegerá la paz de este mundo! ¡Moonlight Butterfly!' };
+    }
+    if (low.indexOf('freedom') !== -1 || low.indexOf('justice') !== -1 || low.indexOf('destiny') !== -1 || low.indexOf('astray') !== -1 || low.indexOf('kira') !== -1 || low.indexOf('athrun') !== -1 || low.indexOf('shinn') !== -1 || low.indexOf('lowe') !== -1) {
+      return { bgm: 'Invoke / Meteor (SEED)', quote: (direct && direct.quote) || '¡Modo SEED activo! ¡HiMAT Full Burst fijando todos los objetivos!' };
+    }
+    if (low.indexOf('oo-raiser') !== -1 || low.indexOf('oo-qant') !== -1 || low.indexOf('setsuna') !== -1) {
+      return { bgm: 'Trans-Am Raiser (Gundam 00)', quote: '¡Trans-Am Raiser! ¡Abriendo camino hacia el diálogo del mañana!' };
+    }
+    if (low.indexOf('unicorn') !== -1 || low.indexOf('banagher') !== -1 || low.indexOf('narrative') !== -1 || low.indexOf('jona') !== -1) {
+      return { bgm: 'Unicorn Gundam', quote: '¡Modo NT-D activado! ¡La luz de la posibilidad brilla en el Psycoframe!' };
+    }
+    if (low.indexOf('crossbone') !== -1 || low.indexOf('kincade') !== -1) {
+      return { bgm: 'Crossbone Gundam', quote: '¡Crossbone Vanguard al abordaje! ¡Peacock Smasher listo!' };
+    }
+    if (low.indexOf('v2-') !== -1 || low.indexOf('uso') !== -1) {
+      return { bgm: 'Stand Up to the Victory', quote: (direct && direct.quote) || '¡Alas de Luz desplegadas! ¡V2 Assault Buster rompe el asedio!' };
+    }
+    if (low.indexOf('zeta') !== -1 || low.indexOf('kamille') !== -1 || low.indexOf('hyaku') !== -1 || low.indexOf('quattro') !== -1 || low.indexOf('four') !== -1) {
+      return { bgm: 'Z Toki wo Koete', quote: (direct && direct.quote) || '¡Zeta Gundam atravesando las estrellas con el Waverider Crash!' };
+    }
+    if (low.indexOf('zz') !== -1 || low.indexOf('judau') !== -1) {
+      return { bgm: 'Anime ja Nai', quote: (direct && direct.quote) || '¡Esto no es un anime! ¡High Mega Cannon a potencia total!' };
+    }
+    if (low.indexOf('nu-') !== -1 || low.indexOf('hi-nu') !== -1 || low.indexOf('sazabi') !== -1 || low.indexOf('amuro') !== -1) {
+      return { bgm: 'Beyond the Time', quote: (direct && direct.quote) || '¡El Nu Gundam no es solo para exhibición! ¡Fin Funnels desplegados!' };
+    }
+    if (low.indexOf('gundam') !== -1 || low.indexOf('gp03') !== -1 || low.indexOf('f91') !== -1 || low.indexOf('zeong') !== -1 || low.indexOf('white-base') !== -1 || low.indexOf('kou') !== -1 || low.indexOf('seabook') !== -1 || low.indexOf('bright') !== -1) {
+      return { bgm: 'Tobe! Gundam', quote: (direct && direct.quote) || '¡Despegue autorizado! ¡La leyenda Universal Century entra en combate!' };
+    }
+    if (low.indexOf('gaogaigar') !== -1 || low.indexOf('guy') !== -1 || low.indexOf('j-decker') !== -1 || low.indexOf('deckerd') !== -1 || low.indexOf('might-gaine') !== -1 || low.indexOf('maito') !== -1) {
+      return { bgm: 'Yuusha-Oh Tanjou!', quote: '¡FINAL FUSION APROBADA! ¡Que el coraje ilumine la victoria! ¡Goldion Hammer!' };
+    }
+    if (low.indexOf('eva-') !== -1 || low.indexOf('shinji') !== -1 || low.indexOf('asuka') !== -1 || low.indexOf('rei') !== -1) {
+      return { bgm: 'Cruel Angel Thesis', quote: (direct && direct.quote) || '¡Sincronización al máximo! ¡A-T Field desplegado!' };
+    }
+    if (low.indexOf('gunbuster') !== -1 || low.indexOf('noriko') !== -1) {
+      return { bgm: 'Top wo Nerae! (Gunbuster)', quote: (direct && direct.quote) || '¡Con esfuerzo y coraje lo lograremos! ¡SUPER INAZUMA KICK!' };
+    }
+    if (low.indexOf('vf31') !== -1 || low.indexOf('hayate') !== -1) {
+      return { bgm: 'Ikenai Borderline', quote: '¡Walküre en el aire! ¡VF-31J Siegfried danzando entre el fuego!' };
+    }
+    if (low.indexOf('vf25') !== -1 || low.indexOf('alto') !== -1) {
+      return { bgm: 'Lion (Macross F)', quote: '¡VF-25F Super Messiah en formación! ¡Escuchen la canción de Frontier!' };
+    }
+    if (low.indexOf('fire-valkyrie') !== -1 || low.indexOf('basara') !== -1) {
+      return { bgm: 'Totsugeki Love Heart', quote: (direct && direct.quote) || '¡DEJEN DE PELEAR Y ESCUCHEN MI CANCIÓN! ¡Totsugeki Love Heart!' };
+    }
+    if (low.indexOf('vf1') !== -1 || low.indexOf('vf19') !== -1 || low.indexOf('hikaru') !== -1 || low.indexOf('isamu') !== -1) {
+      return { bgm: 'Ai Oboete Imasu ka', quote: (direct && direct.quote) || '¡Escuadrón Skull despegando! ¡El cielo pertenece a los Valkyries!' };
+    }
+    if (low.indexOf('gurren') !== -1 || low.indexOf('simon') !== -1) {
+      return { bgm: 'Sorairo Days', quote: '¡Mi taladro es el taladro que perforará los cielos! ¡Giga Drill Break!' };
+    }
+    if (low.indexOf('shinkiro') !== -1 || low.indexOf('lancelot') !== -1 || low.indexOf('guren') !== -1 || low.indexOf('lelouch') !== -1 || low.indexOf('kallen') !== -1 || low.indexOf('suzaku') !== -1) {
+      return { bgm: 'Colors (Code Geass)', quote: '¡Orden Táctica de Zero activada! ¡Jaque mate al enemigo!' };
+    }
+    if (low.indexOf('yamato') !== -1 || low.indexOf('okita') !== -1) {
+      return { bgm: 'Uchuu Senkan Yamato', quote: '¡Toda la tripulación en puestos de combate! ¡Wave Motion Gun, FUEGO!' };
+    }
+    if (low.indexOf('villkiss') !== -1 || low.indexOf('ange') !== -1) {
+      return { bgm: 'Kindan no Resistance (Cross Ange)', quote: '¡No voy a morir ni a rendirme! ¡Villkiss, Dischord Phaser!' };
+    }
+    if (low.indexOf('ryujinmaru') !== -1 || low.indexOf('wataru') !== -1) {
+      return { bgm: 'Mashin Hero Wataru', quote: '¡Hissatsu Touryuuken! ¡Wataru y Ryujinmaru salvan Al-Warth!' };
+    }
+    if (low.indexOf('swordfish') !== -1 || low.indexOf('spike') !== -1) {
+      return { bgm: 'Tank! (Cowboy Bebop)', quote: '3, 2, 1… Let’s jam. Un cazarrecompensas nunca falla su tiro.' };
+    }
+    if (low.indexOf('rayearth') !== -1 || low.indexOf('hikaru-t') !== -1) {
+      return { bgm: 'Yuzurenai Negai', quote: '¡Por un deseo al que jamás renunciaremos! ¡Rayearth, Espada de Fuego!' };
+    }
+    if (low.indexOf('mark-sein') !== -1 || low.indexOf('kazuki-ux') !== -1) {
+      return { bgm: 'Shangri-La (Fafner)', quote: '¿Estás ahí? ¡Mark Sein neutraliza la asimilación Festum!' };
+    }
+    if (low.indexOf('aquarion') !== -1 || low.indexOf('apollo') !== -1) {
+      return { bgm: 'Sousei no Aquarion', quote: '¡Desde hace doce mil años! ¡MUGEN PUNCH!' };
+    }
+    if (low.indexOf('nirvash') !== -1 || low.indexOf('renton') !== -1) {
+      return { bgm: 'Days (Eureka Seven)', quote: '¡Surfeando las ondas Trapar junto a Eureka! ¡Seven Swell!' };
+    }
+    if (low.indexOf('arbalest') !== -1 || low.indexOf('laevatein') !== -1 || low.indexOf('sousuke') !== -1) {
+      return { bgm: 'Tomorrow (FMP!)', quote: (direct && direct.quote) || '¡Lambda Driver activado! ¡Sargento Sousuke Sagara en posición!' };
+    }
+    if (low.indexOf('tekkaman') !== -1 || low.indexOf('dboy') !== -1) {
+      return { bgm: 'Reason (Tekkaman Blade)', quote: (direct && direct.quote) || '¡TEK SETTER! ¡VOLTEKKA A MÁXIMA POTENCIA!' };
+    }
+    if (low.indexOf('zeorymer') !== -1 || low.indexOf('masato') !== -1) {
+      return { bgm: 'Kakusei Zeorymer', quote: (direct && direct.quote) || '¡Contemplen el poder absoluto del Rey de los Cielos! ¡MEIOU ATTACK!' };
+    }
+    if (low.indexOf('big-o') !== -1 || low.indexOf('roger') !== -1) {
+      return { bgm: 'The Big O!', quote: (direct && direct.quote) || 'Cast in the name of God, ye not guilty… ¡BIG O, SHOWTIME!' };
+    }
+    if (low.indexOf('dunbine') !== -1 || low.indexOf('billbine') !== -1 || low.indexOf('shou') !== -1) {
+      return { bgm: 'Dunbine Tobu', quote: (direct && direct.quote) || '¡El poder del Aura arde en la espada de Byston Well! ¡Hyper Aura Slash!' };
+    }
+    if (low.indexOf('dancouga') !== -1 || low.indexOf('shinobu') !== -1) {
+      return { bgm: 'Ai yo Faraway (Dancouga)', quote: (direct && direct.quote) || '¡Yatte yaruze! ¡Dankuuken parte al enemigo en dos!' };
+    }
+    if (low.indexOf('daimos') !== -1 || low.indexOf('kazuya') !== -1) {
+      return { bgm: 'Tate! Toushou Daimos', quote: (direct && direct.quote) || '¡Hissatsu Reppuu Seikenzuki! ¡Por la paz entre la Tierra y Baam!' };
+    }
+    if (low.indexOf('voltes') !== -1) {
+      return { bgm: 'Voltes V no Uta', quote: (direct && direct.quote) || '¡Let’s Volt In! ¡Tenkuuken V-no-Ji Giri!' };
+    }
+    if (low.indexOf('combattler') !== -1 || low.indexOf('hyouma') !== -1) {
+      return { bgm: 'Combattler V', quote: (direct && direct.quote) || '¡Let’s Combine! ¡Choudenji Spin!' };
+    }
+    if (low.indexOf('reideen') !== -1 || low.indexOf('akira-srw3') !== -1) {
+      return { bgm: 'Reideen', quote: '¡Fade In! ¡God Bird a máxima velocidad!' };
+    }
+    if (low.indexOf('zambot') !== -1 || low.indexOf('kappei') !== -1) {
+      return { bgm: 'Zambot 3', quote: (direct && direct.quote) || '¡Moon Attack cargado! ¡La familia Jin no retrocederá jamás!' };
+    }
+    if (low.indexOf('lgaim') !== -1 || low.indexOf('daba') !== -1) {
+      return { bgm: 'L-Gaim (Time for L-Gaim)', quote: (direct && direct.quote) || '¡Buster Launcher a potencia total! ¡La rebelión de Pentagona avanza!' };
+    }
+    if (low.indexOf('daitarn') !== -1 || low.indexOf('banjo') !== -1) {
+      return { bgm: 'Come Here! Daitarn 3', quote: (direct && direct.quote) || '¡Si no temen a la luz del sol, vengan por Daitarn 3! ¡Sun Attack!' };
+    }
+    if (direct) return direct;
+    return { bgm: 'Ace Attacker', quote: 'Tema táctico de combate — Archivo Musical Super Robot Wars.' };
   }
 
   function playBgmTrack(trackName, entityLabel) {
@@ -1239,42 +1497,117 @@
     var allChronoIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'];
     var activeVolNum = String(Math.max(1, allChronoIds.indexOf(g.id) + 1)).padStart(2, '0');
 
+    // Mapa físico oficial (Portada real + formato físico + vínculo al Museo) para los 25 Volúmenes
+    var VOLUME_MEDIA_MAP = {
+      srw1:      { colId: 'srw-1-gb',         media: 'CARTUCHO GB' },
+      srw2:      { colId: 'srw-2-nes',        media: 'CARTUCHO NES' },
+      srw3:      { colId: null,               media: 'CARTUCHO SNES', fallbackCover: 'https://static.wikia.nocookie.net/superrobotwars/images/4/42/3rd_Super_Robot_Wars.png/revision/latest?cb=20180116184715' },
+      srwex:     { colId: null,               media: 'CARTUCHO SNES', fallbackCover: 'https://static.wikia.nocookie.net/superrobotwars/images/c/cf/SFCSRWEX.jpg/revision/latest?cb=20110211235421' },
+      srw4:      { colId: 'srw-4-snes',       media: 'CARTUCHO SNES' },
+      srwf:      { colId: 'srw-f-saturn',     media: 'DISCO SATURN' },
+      srwalpha:  { colId: 'srw-alpha-ps1',    media: 'CD-ROM PS1' },
+      srwag:     { colId: 'srw-alpha-gaiden', media: 'CD-ROM PS1' },
+      srwa:      { colId: 'srw-a-gba',        media: 'CARTUCHO GBA' },
+      srwr:      { colId: 'srw-r-gba',        media: 'CARTUCHO GBA' },
+      og1:       { colId: 'srw-og1-gba',      media: 'CARTUCHO GBA' },
+      srwd:      { colId: 'srw-d-gba',        media: 'CARTUCHO GBA' },
+      og2:       { colId: 'srw-og2-gba',      media: 'CARTUCHO GBA' },
+      srwj:      { colId: 'srw-j-gba',        media: 'CARTUCHO GBA' },
+      srwalpha2: { colId: 'srw-alpha2-ps2',   media: 'DVD-ROM PS2' },
+      srwalpha3: { colId: 'srw-alpha3-ps2',   media: 'DVD-ROM PS2' },
+      srww:      { colId: 'srw-w-ds',         media: 'TARJETA NDS' },
+      srwz:      { colId: 'srw-z-ps2',        media: 'DVD-ROM PS2' },
+      srwz2:     { colId: 'srw-z2-psp',       media: 'UMD PSP' },
+      srwux:     { colId: 'srw-ux-3ds',       media: 'CARTUCHO 3DS' },
+      srwv:      { colId: 'srw-v-ps4',        media: 'EDICIÓN HD' },
+      srwx:      { colId: 'srw-x-ps4',        media: 'EDICIÓN HD' },
+      srwt:      { colId: 'srw-t-ps4',        media: 'EDICIÓN HD' },
+      srw30:     { colId: 'srw-30-modern',    media: 'EDICIÓN 30º ANIV.' },
+      srwy:      { colId: 'srw-y-modern',     media: 'EDICIÓN PS5 / SW' }
+    };
+
+    var colById = {};
+    (COLLECTION_DB.games || []).forEach(function (cg) { colById[cg.id] = cg; });
+
     var eraFilterBtns = [{ num: 'all', label: 'Todas (25)' }].concat(eraGroups.map(function (e) {
       return { num: e.num, label: e.num + '. ' + e.label.split(' · ')[0] };
     })).map(function (b) {
       var isAct = state.homeEraFilter === b.num;
-      return '<button onclick="state.homeEraFilter=\'' + b.num + '\'; render();" class="px-3 py-1 rounded-sm font-mono text-[10px] tracking-[0.12em] uppercase border transition ' + (isAct ? 'bg-[#d4b46a]/15 text-[#f3dfad] border-[#d4b46a]/70 font-bold' : 'bg-transparent text-slate-400 border-slate-800 hover:border-slate-600 hover:text-slate-200') + '">' + escHtml(b.label) + '</button>';
+      return '<button onclick="state.homeEraFilter=\'' + b.num + '\'; render();" class="px-3 py-1.5 rounded-sm font-mono text-[10px] tracking-[0.12em] uppercase border transition ' + (isAct ? 'bg-[#d4b46a]/15 text-[#f3dfad] border-[#d4b46a]/70 font-bold' : 'bg-transparent text-slate-400 border-slate-800 hover:border-slate-600 hover:text-slate-200') + '">' + escHtml(b.label) + '</button>';
     }).join('');
 
     var visibleEras = state.homeEraFilter === 'all'
       ? eraGroups
       : eraGroups.filter(function (e) { return e.num === state.homeEraFilter; });
 
+    var isCartridgeView = state.homeSagaView !== 'compact';
     var erasHtml = visibleEras.map(function (era) {
       return (
-        '<div class="space-y-2.5">' +
-          '<div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-1.5">' +
-            '<div class="flex items-center gap-2">' +
-              '<span class="font-editorial text-xs font-bold text-[#d4b46a]">' + era.num + '.</span>' +
-              '<span class="font-mono text-[11px] font-semibold text-slate-200 uppercase tracking-[0.14em]">' + era.label + '</span>' +
+        '<div class="space-y-4">' +
+          '<div class="flex items-center justify-between gap-2 border-b border-[#d4b46a]/20 pb-2">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<span class="font-editorial text-sm font-bold text-[#d4b46a]">' + era.num + '.</span>' +
+              '<span class="font-mono text-xs font-semibold text-slate-100 uppercase tracking-[0.16em]">' + era.label + '</span>' +
             '</div>' +
             '<span class="font-mono text-[10px] text-slate-500 tabular-nums">' + era.years + '</span>' +
           '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">' +
-            era.items.map(function (t) {
-              var active = g.id === t.id;
-              var cls = active
-                ? 'bg-[#141a28] border-[#d4b46a] shadow-[0_0_24px_-12px_rgba(212,180,106,0.55)]'
-                : 'bg-[#090c14] border-slate-800/80 hover:border-[#d4b46a]/55 hover:bg-[#101522]';
-              return (
-                '<button onclick="switchGame(\'' + t.id + '\')" class="text-left px-3 py-2.5 border rounded-sm transition flex flex-col gap-0.5 ' + cls + '">' +
-                  '<span class="font-mono text-[9px] font-medium tabular-nums tracking-wider ' + (active ? 'text-[#d4b46a]' : 'text-slate-500') + '">' + t.year + '</span>' +
-                  '<span class="text-sm font-bold leading-tight ' + (active ? 'text-[#f3dfad]' : 'text-slate-100') + '">' + t.code + (active ? ' ◆' : '') + '</span>' +
-                  '<span class="text-[11px] text-slate-400 font-body truncate">' + t.sub + '</span>' +
-                '</button>'
-              );
-            }).join('') +
-          '</div>' +
+          (isCartridgeView
+            ? '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">' +
+                era.items.map(function (t) {
+                  var active = g.id === t.id;
+                  var volNum = String(Math.max(1, allChronoIds.indexOf(t.id) + 1)).padStart(2, '0');
+                  var meta = VOLUME_MEDIA_MAP[t.id] || { colId: null, media: 'ARCHIVO SRW' };
+                  var colObj = meta.colId ? colById[meta.colId] : null;
+                  var coverUrl = (colObj && colObj.images && colObj.images[0]) ? colObj.images[0].url : (meta.fallbackCover || '');
+                  var gmRef = GAMES_DB[t.id];
+                  var unitCnt = gmRef ? gmRef.units.length : 0;
+                  var pilotCnt = gmRef ? gmRef.pilots.length : 0;
+                  return (
+                    '<article class="opf-cartridge-card rounded-sm overflow-hidden flex flex-col justify-between ' + (active ? 'is-active-vol' : '') + '">' +
+                      '<button onclick="switchGame(\'' + t.id + '\')" class="text-left flex-1 flex flex-col focus:outline-none group">' +
+                        '<div class="px-3.5 py-2 flex items-center justify-between gap-2 border-b border-slate-800/80 bg-[#070a11]/90">' +
+                          '<span class="font-mono text-[10px] font-bold tracking-[0.16em] tabular-nums ' + (active ? 'text-[#f3dfad]' : 'text-[#d4b46a]/85') + '">VOL. ' + volNum + (active ? ' ◆ ACTIVO' : '') + '</span>' +
+                          '<span class="font-mono text-[9px] tracking-[0.12em] px-1.5 py-0.5 bg-[#0e131f] border border-slate-700/80 text-slate-300">' + escHtml(meta.media) + '</span>' +
+                        '</div>' +
+                        '<div class="h-56 w-full opf-cartridge-stage flex items-center justify-center p-4 relative overflow-hidden">' +
+                          (coverUrl
+                            ? '<img src="' + escAttr(coverUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(t.code) + '" class="opf-cartridge-img max-h-48 max-w-[88%] object-contain"/>'
+                            : '<span class="font-editorial text-lg text-[#d4b46a]">' + escHtml(t.code) + '</span>') +
+                          '<div class="absolute bottom-2.5 w-36 h-3 opf-pedestal-shadow pointer-events-none"></div>' +
+                        '</div>' +
+                        '<div class="p-4 space-y-1 flex-1">' +
+                          '<div class="flex items-center justify-between gap-2 font-mono text-[10px] text-slate-400 tabular-nums">' +
+                            '<span>' + escHtml(t.year) + '</span>' +
+                            '<span class="text-slate-500">' + unitCnt + 'U · ' + pilotCnt + 'P</span>' +
+                          '</div>' +
+                          '<div class="font-editorial text-lg font-bold leading-snug ' + (active ? 'text-[#f3dfad]' : 'text-slate-100 group-hover:text-[#f3dfad]') + ' transition">' + escHtml(t.code) + '</div>' +
+                          '<div class="text-xs text-slate-400 font-body line-clamp-1">' + escHtml(t.sub) + '</div>' +
+                        '</div>' +
+                      '</button>' +
+                      '<div class="px-3.5 pb-3.5 pt-1 flex items-center gap-2">' +
+                        '<button onclick="switchGame(\'' + t.id + '\')" class="flex-1 py-2 rounded-sm font-mono text-[10px] font-bold tracking-[0.14em] transition ' + (active ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#121826] hover:bg-[#d4b46a] text-slate-200 hover:text-[#141006] border border-slate-700/80 hover:border-[#d4b46a]') + '">' + (active ? 'EN PANTALLA ◆' : 'CARGAR VOLUMEN →') + '</button>' +
+                        (colObj ? '<button onclick="navigate(\'collection-detail\', \'' + colObj.id + '\')" title="Ver ficha física y ediciones en el Museo" class="px-2.5 py-2 rounded-sm bg-[#090d16] hover:border-[#d4b46a] border border-slate-800 text-[#d4b46a] font-mono text-[10px] font-semibold transition">CAJA</button>' : '') +
+                      '</div>' +
+                    '</article>'
+                  );
+                }).join('') +
+              '</div>'
+            : '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">' +
+                era.items.map(function (t) {
+                  var active = g.id === t.id;
+                  var cls = active
+                    ? 'bg-[#141a28] border-[#d4b46a] shadow-[0_0_24px_-12px_rgba(212,180,106,0.55)]'
+                    : 'bg-[#090c14] border-slate-800/80 hover:border-[#d4b46a]/55 hover:bg-[#101522]';
+                  return (
+                    '<button onclick="switchGame(\'' + t.id + '\')" class="text-left px-3 py-2.5 border rounded-sm transition flex flex-col gap-0.5 ' + cls + '">' +
+                      '<span class="font-mono text-[9px] font-medium tabular-nums tracking-wider ' + (active ? 'text-[#d4b46a]' : 'text-slate-500') + '">' + t.year + '</span>' +
+                      '<span class="text-sm font-bold leading-tight ' + (active ? 'text-[#f3dfad]' : 'text-slate-100') + '">' + t.code + (active ? ' ◆' : '') + '</span>' +
+                      '<span class="text-[11px] text-slate-400 font-body truncate">' + t.sub + '</span>' +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>'
+          ) +
         '</div>'
       );
     }).join('');
@@ -1472,7 +1805,13 @@
             '</div>' +
             '<button onclick="navigate(\'collection\')" class="px-3.5 py-1.5 bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ' TÍTULOS)</button>' +
           '</div>' +
-          '<div class="flex flex-wrap items-center gap-2">' + eraFilterBtns + '</div>' +
+          '<div class="flex flex-wrap items-center justify-between gap-3">' +
+            '<div class="flex flex-wrap items-center gap-2">' + eraFilterBtns + '</div>' +
+            '<div class="inline-flex rounded-sm border border-slate-800 bg-[#070a11] p-0.5 font-mono text-[10px]">' +
+              '<button onclick="state.homeSagaView=\'cartridges\'; render();" class="px-2.5 py-1 rounded-sm transition ' + (isCartridgeView ? 'bg-[#d4b46a] text-[#141006] font-bold' : 'text-slate-400 hover:text-slate-100') + '">CARTUCHOS</button>' +
+              '<button onclick="state.homeSagaView=\'compact\'; render();" class="px-2.5 py-1 rounded-sm transition ' + (!isCartridgeView ? 'bg-[#d4b46a] text-[#141006] font-bold' : 'text-slate-400 hover:text-slate-100') + '">COMPACTA</button>' +
+            '</div>' +
+          '</div>' +
           '<div class="space-y-6">' + erasHtml + '</div>' +
         '</section>' +
 
