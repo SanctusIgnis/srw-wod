@@ -1070,7 +1070,7 @@
     { id: 'home', label: 'Inicio / Terminal', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
     { id: 'units', label: 'Unidades / Mechas', icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z' },
     { id: 'pilots', label: 'Pilotos', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
-    { id: 'combat', label: 'Enciclopedia Combate', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
+    { id: 'combat', label: 'Armas y Partes', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
     { id: 'scenarios', label: 'Escenarios y BM', icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7' },
     { id: 'secrets', label: 'Secretos y Checklist', icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z' },
     { id: 'lore', label: 'Historia y Lore', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
@@ -2674,7 +2674,7 @@
     var q = state.combatSearch.trim().toLowerCase();
     var tabs = [];
     if (feat.wGauge) tabs.push({ id: 'weapons', label: 'Armas W-Gauge (' + COMBAT_DB.wGaugeWeapons.filter(function (w) { return w.games.indexOf(g.id) !== -1; }).length + ')' });
-    if (feat.parts) tabs.push({ id: 'parts', label: 'Partes (' + COMBAT_DB.parts.filter(function (p) { return p.games.indexOf(g.id) !== -1; }).length + ')' });
+    if (feat.parts) tabs.push({ id: 'parts', label: 'Partes Equipables (' + COMBAT_DB.parts.filter(function (p) { return p.games.indexOf(g.id) !== -1; }).length + ')' });
     if (feat.pp) tabs.push({ id: 'skills', label: 'Habilidades PP (' + COMBAT_DB.skills.length + ')' });
     tabs.push({ id: 'spirits', label: 'Spirit Commands (' + COMBAT_DB.spirits.length + ')' });
     if (feat.combos) tabs.push({ id: 'combined', label: 'Combos (' + (COMBAT_DB.combinedAttacks[g.id] || []).length + ')' });
@@ -2702,12 +2702,66 @@
           }).join('') +
         '</div>';
     } else if (state.combatTab === 'parts') {
-      var pts = COMBAT_DB.parts.filter(function (p) {
-        return p.games.indexOf(g.id) !== -1 && (!q || (p.name + ' ' + p.cat + ' ' + p.effect).toLowerCase().indexOf(q) !== -1);
+      var gameParts = COMBAT_DB.parts.filter(function (p) { return p.games.indexOf(g.id) !== -1; });
+      var partCats = ['Todos'];
+      gameParts.forEach(function (p) { if (partCats.indexOf(p.cat) === -1) partCats.push(p.cat); });
+      if (partCats.indexOf(state.combatPartCat) === -1) state.combatPartCat = 'Todos';
+
+      var pts = gameParts.filter(function (p) {
+        if (state.combatPartCat !== 'Todos' && p.cat !== state.combatPartCat) return false;
+        if (!q) return true;
+        var hay = (p.name + ' ' + (p.jp || '') + ' ' + p.cat + ' ' + p.effect + ' ' + (p.details || '') + ' ' + (p.synergy || '') + ' ' + (p.obtain || '')).toLowerCase();
+        return hay.indexOf(q) !== -1;
       });
-      body = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' + pts.map(function (p) {
-        return '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-4 space-y-1"><div class="flex justify-between"><span class="font-mono text-[10px] text-sky-400">' + escHtml(p.cat) + '</span>' + getVerificationBadgeHtml(p.status) + '</div><div class="font-bold text-base text-slate-100">' + escHtml(p.name) + '</div><p class="text-xs text-slate-300 font-body">' + escHtml(p.effect) + '</p></div>';
-      }).join('') + '</div>';
+
+      var catBar =
+        '<div class="flex flex-wrap items-center gap-1.5 bg-hangar-panel border border-hangar-border rounded-lg p-3">' +
+          '<span class="font-mono text-[10px] text-slate-500 uppercase mr-1">CATEGORÍA:</span>' +
+          partCats.map(function (c) {
+            var active = state.combatPartCat === c;
+            var cnt = c === 'Todos' ? gameParts.length : gameParts.filter(function (p) { return p.cat === c; }).length;
+            return '<button onclick="state.combatPartCat=\'' + escAttr(c) + '\'; render();" class="px-2.5 py-1 rounded font-mono text-xs border transition ' + (active ? 'bg-[#d4b46a]/20 text-[#f3dfad] border-[#d4b46a]/70 font-bold' : 'bg-[#090d14] text-slate-400 border-hangar-border hover:text-slate-200') + '">' + escHtml(c) + ' (' + cnt + ')</button>';
+          }).join('') +
+        '</div>';
+
+      var partCards = pts.length ? pts.map(function (p) {
+        var isCons = p.kind && p.kind.indexOf('Consumible') !== -1;
+        var isElite = p.cat && p.cat.indexOf('Élite') !== -1;
+        return (
+          '<article class="bg-hangar-panel border ' + (isElite ? 'border-[#d4b46a]/50' : 'border-hangar-border') + ' rounded-lg p-4 sm:p-5 space-y-3 flex flex-col justify-between">' +
+            '<div class="space-y-2.5">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  '<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/40 text-sky-300 font-bold">' + escHtml(p.cat) + '</span>' +
+                  '<span class="font-mono text-[10px] px-2 py-0.5 rounded ' + (isCons ? 'bg-amber-500/15 border-amber-400/45 text-amber-300' : 'bg-emerald-500/12 border-emerald-400/35 text-emerald-300') + ' border">' + escHtml(p.kind || 'Pasiva') + '</span>' +
+                  (p.stackable ? '<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#090d14] border border-hangar-border text-slate-300">Apilable: ' + escHtml(p.stackable) + '</span>' : '') +
+                '</div>' +
+                getVerificationBadgeHtml(p.status) +
+              '</div>' +
+              '<div>' +
+                '<h3 class="text-lg font-bold text-slate-100 leading-snug">' + escHtml(p.name) + '</h3>' +
+                (p.jp ? '<div class="font-mono text-[11px] text-slate-400">' + escHtml(p.jp) + '</div>' : '') +
+              '</div>' +
+              '<div class="bg-[#0b101b] border-l-2 border-[#d4b46a] rounded-r px-3 py-2">' +
+                '<div class="font-mono text-[9px] text-[#d4b46a] uppercase tracking-wider font-bold">EFECTO EXACTO</div>' +
+                '<div class="text-sm font-semibold text-[#f6e3b4] mt-0.5">' + escHtml(p.effect) + '</div>' +
+              '</div>' +
+              (p.details ? '<p class="text-xs text-slate-200 font-body leading-relaxed">' + escHtml(p.details) + '</p>' : '') +
+            '</div>' +
+            '<div class="space-y-2 pt-1">' +
+              ((p.obtain || p.synergy) ? (
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-body">' +
+                  (p.obtain ? '<div class="bg-[#090d14] border border-hangar-border/80 rounded p-2.5"><div class="font-mono text-[9px] text-sky-400 uppercase font-bold">OBTENCIÓN</div><div class="text-slate-300 mt-0.5">' + escHtml(p.obtain) + '</div></div>' : '') +
+                  (p.synergy ? '<div class="bg-[#090d14] border border-hangar-border/80 rounded p-2.5"><div class="font-mono text-[9px] text-emerald-400 uppercase font-bold">SINERGIA RECOMENDADA</div><div class="text-slate-300 mt-0.5">' + escHtml(p.synergy) + '</div></div>' : '') +
+                '</div>'
+              ) : '') +
+              (p.source ? '<div class="font-mono text-[10px] text-slate-500 text-right">Fuente: ' + escHtml(p.source) + '</div>' : '') +
+            '</div>' +
+          '</article>'
+        );
+      }).join('') : '<div class="text-xs font-mono text-slate-500 p-6 bg-hangar-panel border border-hangar-border rounded-lg">Sin partes equipables que coincidan con este filtro.</div>';
+
+      body = '<div class="space-y-4">' + catBar + '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">' + partCards + '</div></div>';
     } else if (state.combatTab === 'skills') {
       var sks = COMBAT_DB.skills.filter(function (s) { return !q || (s.name + ' ' + s.effect).toLowerCase().indexOf(q) !== -1; });
       body = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + sks.map(function (s) {
@@ -2727,12 +2781,13 @@
 
     return (
       '<div class="space-y-5">' +
-        '<div><div class="font-mono text-[11px] text-sky-400">' + escHtml(g.shortCode + ' · ' + g.platform.toUpperCase()) + ' // COMBAT ENCYCLOPEDIA</div><h2 class="text-2xl font-bold">' + (feat.wGauge ? 'Enciclopedia de Combate' : 'Sistemas y Spirit Commands') + '</h2></div>' +
+        '<div><div class="font-mono text-[11px] text-[#d4b46a] tracking-widest uppercase">' + escHtml(g.shortCode + ' · ' + g.platform.toUpperCase()) + ' // ARMAS, PARTES EQUIPABLES Y SISTEMAS</div><h2 class="text-2xl font-bold">' + (feat.wGauge ? 'Armas W-Gauge, Partes Equipables y Sistemas' : (feat.parts ? 'Partes Equipables y Sistemas de Combate' : 'Sistemas y Spirit Commands')) + '</h2></div>' +
+        (!feat.parts ? '<div class="bg-hangar-panel border border-[#d4b46a]/45 rounded-lg p-3.5 text-xs font-body text-slate-200"><strong class="font-mono text-[#d4b46a]">NOTA HISTÓRICA:</strong> ' + escHtml(g.shortCode) + ' (' + g.year + ') aún no contaba con sistema de Partes Equipables (Power Parts). Las partes equipables debutaron en <strong>SRW 3 (SNES, 1993)</strong>.</div>' : '') +
         '<div class="flex flex-wrap gap-2">' + tabs.map(function (t) {
-          var cls = state.combatTab === t.id ? 'bg-sky-500/20 text-sky-300 border-sky-400/60' : 'bg-hangar-panel text-slate-400 border-hangar-border';
-          return '<button onclick="state.combatTab=\'' + t.id + '\'; render();" class="px-3 py-1.5 rounded font-mono text-xs font-bold border ' + cls + '">' + escHtml(t.label) + '</button>';
+          var cls = state.combatTab === t.id ? 'bg-[#d4b46a]/20 text-[#f3dfad] border-[#d4b46a]/70' : 'bg-hangar-panel text-slate-400 border-hangar-border hover:text-slate-200';
+          return '<button onclick="state.combatTab=\'' + t.id + '\'; render();" class="px-3 py-1.5 rounded font-mono text-xs font-bold border transition ' + cls + '">' + escHtml(t.label) + '</button>';
         }).join('') + '</div>' +
-        '<input type="text" value="' + escAttr(state.combatSearch) + '" oninput="state.combatSearch=this.value; render();" placeholder="Filtrar..." class="w-full bg-hangar-panel border border-hangar-border rounded px-3 py-2 text-sm outline-none"/>' +
+        '<input type="text" value="' + escAttr(state.combatSearch) + '" oninput="state.combatSearch=this.value; render();" placeholder="Buscar por nombre, efecto, JP, sinergia o categoría..." class="w-full bg-hangar-panel border border-hangar-border focus:border-[#d4b46a] rounded px-3 py-2 text-sm outline-none"/>' +
         body +
       '</div>'
     );
