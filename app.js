@@ -2685,14 +2685,28 @@
       var list = COMBAT_DB.wGaugeWeapons.filter(function (w) {
         if (w.games.indexOf(g.id) === -1) return false;
         if (state.combatWeaponFilter === 'secret' && !w.secret) return false;
-        return !q || (w.name + ' ' + w.source).toLowerCase().indexOf(q) !== -1;
+        if (state.combatWeaponFilter === 'standard' && w.secret) return false;
+        return !q || (w.name + ' ' + w.source + ' ' + (w.tags || []).join(' ')).toLowerCase().indexOf(q) !== -1;
       });
       body =
+        '<div class="flex flex-wrap items-center justify-between gap-2 bg-hangar-panel border border-hangar-border rounded-lg p-3">' +
+          '<div class="flex flex-wrap gap-1.5">' +
+            [['all', 'Todas'], ['standard', 'Estándar'], ['secret', 'Solo Secretas']].map(function (f) {
+              var active = state.combatWeaponFilter === f[0];
+              return '<button onclick="state.combatWeaponFilter=\'' + f[0] + '\'; render();" class="px-2.5 py-1 rounded font-mono text-xs border transition ' + (active ? 'bg-[#d4b46a]/20 text-[#f3dfad] border-[#d4b46a]/70 font-bold' : 'bg-[#090d14] text-slate-400 border-hangar-border hover:text-slate-200') + '">' + f[1] + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="font-mono text-[10px] text-slate-400">TAGS: <span class="text-sky-300">M</span> Melee · <span class="text-sky-300">R</span> Ranged · <span class="text-emerald-300">P</span> Post-Mov · <span class="text-amber-300">B</span> Rompe Barrera · <span class="text-rose-300">MAP</span> Área</div>' +
+        '</div>' +
         '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-4 overflow-x-auto">' +
-          '<table class="w-full text-left min-w-[540px] font-mono text-xs tabular-nums">' +
-            '<thead><tr class="border-b border-hangar-border text-[10px] text-slate-400"><th class="pb-2">ARMA</th><th class="pb-2">W-SIZE</th><th class="pb-2">ATK</th><th class="pb-2">RANGO</th><th class="pb-2">COSTE</th><th class="pb-2">ESTADO</th></tr></thead>' +
+          '<table class="w-full text-left min-w-[680px] font-mono text-xs tabular-nums">' +
+            '<thead><tr class="border-b border-hangar-border text-[10px] text-slate-400"><th class="pb-2">ARMA</th><th class="pb-2">TAGS</th><th class="pb-2">W-SIZE</th><th class="pb-2">ATK</th><th class="pb-2">RANGO</th><th class="pb-2">HIT / CRIT</th><th class="pb-2">COSTE</th><th class="pb-2">MORAL</th><th class="pb-2">ESTADO</th></tr></thead>' +
             '<tbody>' + list.map(function (w) {
-              return '<tr class="border-b border-hangar-border/50"><td class="py-2 font-sans font-bold text-slate-100">' + escHtml(w.name) + (w.secret ? ' <span class="text-amber-400 text-[10px]">[SECRETA]</span>' : '') + '</td><td class="py-2 text-sky-300">' + w.wSize + '</td><td class="py-2 text-amber-300">' + w.atk + '</td><td class="py-2">' + escHtml(w.range) + '</td><td class="py-2">' + escHtml(w.cost) + '</td><td class="py-2">' + getVerificationBadgeHtml(w.status) + '</td></tr>';
+              var tagHtml = (w.tags || []).map(function (t) {
+                var cls = t === 'MAP' ? 'bg-rose-500/20 text-rose-300 border-rose-400/40' : (t === 'B' ? 'bg-amber-500/20 text-amber-300 border-amber-400/40' : (t === 'P' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40' : 'bg-sky-500/15 text-sky-300 border-sky-400/40'));
+                return '<span class="px-1 py-0.5 rounded border text-[9px] mr-1 ' + cls + '">' + escHtml(t) + '</span>';
+              }).join('');
+              return '<tr class="border-b border-hangar-border/50"><td class="py-2 font-sans font-bold text-slate-100">' + escHtml(w.name) + (w.secret ? ' <span class="text-amber-400 text-[10px]">[SECRETA]</span>' : '') + '</td><td class="py-2">' + tagHtml + '</td><td class="py-2 text-sky-300">' + w.wSize + '</td><td class="py-2 text-amber-300 font-bold">' + w.atk + '</td><td class="py-2">' + escHtml(w.range) + '</td><td class="py-2 text-slate-300">' + escHtml(w.hit || '-') + ' / ' + escHtml(w.crit || '-') + '</td><td class="py-2">' + escHtml(w.cost) + '</td><td class="py-2 text-slate-300">' + escHtml(w.will || '-') + '</td><td class="py-2">' + getVerificationBadgeHtml(w.status) + '</td></tr>';
             }).join('') + '</tbody>' +
           '</table>' +
         '</div>' +
