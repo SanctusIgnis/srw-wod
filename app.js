@@ -1055,23 +1055,43 @@
     { id: 'audit', label: 'Auditoría y Backup', icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z' }
   ];
 
-  function navigate(view, selectedId) {
-    state.view = view;
-    state.selectedId = selectedId || null;
-    if (view === 'unit-detail' && selectedId) {
-      state.upgradeBars = { hp: 0, en: 0, armor: 0, mob: 0, weapon: 0 };
-      state.inspectHotspotId = null;
-    }
-    toggleMobileSidebar(false);
-    render();
-    root.scrollTo({ top: 0, behavior: 'smooth' });
+  function buildHistorySnapshot() {
+    return {
+      srwWodNav: true,
+      activeGame: state.activeGame,
+      view: state.view,
+      selectedId: state.selectedId || null,
+      loreTab: state.loreTab,
+      guideTab: state.guideTab,
+      combatTab: state.combatTab,
+      collectionConsole: state.collectionConsole
+    };
   }
 
-  function switchGame(gameId) {
-    if (!GAMES_DB[gameId] || state.activeGame === gameId) return;
-    state.activeGame = gameId;
-    safeStorageSet('srw_wod_active_game', gameId);
-    var g = getGame();
+  function buildHashFromSnapshot(snap) {
+    if (snap.view === 'collection') return '#collection';
+    if (snap.view === 'collection-detail' && snap.selectedId) return '#collection-detail/' + encodeURIComponent(snap.selectedId);
+    var base = '#' + encodeURIComponent(snap.activeGame) + '/' + encodeURIComponent(snap.view || 'home');
+    if (snap.selectedId) base += '/' + encodeURIComponent(snap.selectedId);
+    return base;
+  }
+
+  function pushAppHistory(replace) {
+    try {
+      if (!root.history || typeof root.history.pushState !== 'function') return;
+      var snap = buildHistorySnapshot();
+      var hash = buildHashFromSnapshot(snap);
+      if (replace) {
+        root.history.replaceState(snap, '', hash);
+      } else if (root.location.hash !== hash) {
+        root.history.pushState(snap, '', hash);
+      }
+    } catch (e) {
+      // Ignorar en entornos sin soporte de History API
+    }
+  }
+
+  function syncGameDerivedState(g) {
     state.scenarioArc = g.arcs[0].id;
     state.compareA = g.units[0].id;
     state.compareB = g.units[1] ? g.units[1].id : g.units[0].id;
@@ -1087,10 +1107,64 @@
     if (!feat.combos && state.combatTab === 'combined') state.combatTab = 'spirits';
     if (!feat.wGauge && state.compareTab === 'wgauge') state.compareTab = 'units';
     if (!feat.pp && state.compareTab === 'pp') state.compareTab = 'units';
+  }
+
+  function applyHistorySnapshot(snap) {
+    if (!snap) return;
+    if (state.mediaModalKey) closeMediaModal();
+    if (snap.activeGame && GAMES_DB[snap.activeGame] && snap.activeGame !== state.activeGame) {
+      state.activeGame = snap.activeGame;
+      safeStorageSet('srw_wod_active_game', snap.activeGame);
+      syncGameDerivedState(getGame());
+    }
+    state.view = snap.view || 'home';
+    state.selectedId = snap.selectedId || null;
+    if (snap.loreTab) state.loreTab = snap.loreTab;
+    if (snap.guideTab) state.guideTab = snap.guideTab;
+    if (snap.combatTab) state.combatTab = snap.combatTab;
+    if (snap.collectionConsole) state.collectionConsole = snap.collectionConsole;
+    state.inspectOpen = false;
+    toggleMobileSidebar(false);
+    render();
+    root.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function parseInitialHash() {
+    var raw = String((root.location && root.location.hash) || '').replace(/^#\/?/, '').trim();
+    if (!raw) return null;
+    var parts = raw.split('/').map(function (p) { try { return decodeURIComponent(p); } catch (e) { return p; } });
+    if (parts[0] === 'collection') return { view: 'collection', selectedId: null };
+    if (parts[0] === 'collection-detail' && parts[1]) return { view: 'collection-detail', selectedId: parts[1] };
+    if (GAMES_DB[parts[0]]) {
+      return { activeGame: parts[0], view: parts[1] || 'home', selectedId: parts[2] || null };
+    }
+    return null;
+  }
+
+  function navigate(view, selectedId, opts) {
+    state.view = view;
+    state.selectedId = selectedId || null;
+    if (view === 'unit-detail' && selectedId) {
+      state.upgradeBars = { hp: 0, en: 0, armor: 0, mob: 0, weapon: 0 };
+      state.inspectHotspotId = null;
+    }
+    if (!opts || !opts.skipHistory) pushAppHistory(false);
+    toggleMobileSidebar(false);
+    render();
+    root.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchGame(gameId, opts) {
+    if (!GAMES_DB[gameId] || state.activeGame === gameId) return;
+    state.activeGame = gameId;
+    safeStorageSet('srw_wod_active_game', gameId);
+    var g = getGame();
+    syncGameDerivedState(g);
     if (state.view === 'unit-detail' || state.view === 'pilot-detail') {
       state.view = 'home';
       state.selectedId = null;
     }
+    if (!opts || !opts.skipHistory) pushAppHistory(false);
     showToast('Juego activo: ' + g.shortCode + ' (' + g.platform + ', ' + g.year + ')');
     render();
   }
@@ -4016,7 +4090,28 @@
   root.render = render;
   root.state = state;
 
-  // Inicialización
+  // Inicialización + Historial SPA (Botón Atrás / Adelante del navegador)
+  var initSnap = parseInitialHash();
+  if (initSnap) {
+    if (initSnap.activeGame && GAMES_DB[initSnap.activeGame]) {
+      state.activeGame = initSnap.activeGame;
+      safeStorageSet('srw_wod_active_game', initSnap.activeGame);
+      syncGameDerivedState(getGame());
+    }
+    state.view = initSnap.view || 'home';
+    state.selectedId = initSnap.selectedId || null;
+  }
+  pushAppHistory(true);
+  root.addEventListener('popstate', function (e) {
+    if (e.state && e.state.srwWodNav) {
+      applyHistorySnapshot(e.state);
+    } else {
+      var parsed = parseInitialHash();
+      if (parsed) applyHistorySnapshot(parsed);
+      else applyHistorySnapshot({ activeGame: state.activeGame, view: 'home', selectedId: null });
+    }
+  });
+
   setupGlobalSearch();
   idbGetAllAssets().then(function (map) {
     state.assetsMap = map || {};
