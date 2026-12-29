@@ -237,6 +237,7 @@
     raError: '',
     lastBackupReport: '',
     artMode: safeStorageGet('srw_wod_art_mode', 'official'),
+    pilotArtMode: 'portrait',
     bgmCurrent: null,
     bgmExpanded: true,
     bgmLocalUrl: null,
@@ -253,6 +254,15 @@
       : (state.artMode === 'real' ? 'official' : 'real');
     safeStorageSet('srw_wod_art_mode', state.artMode);
     showToast(state.artMode === 'real' ? 'Modo de arte: Real-Scale (Versión Alterna)' : 'Modo de arte: Oficial (Predeterminado)');
+    render();
+    if (state.mediaModalKey) renderMediaModal();
+  }
+
+  function togglePilotArtMode(nextMode) {
+    state.pilotArtMode = (nextMode === 'portrait' || nextMode === 'full')
+      ? nextMode
+      : (state.pilotArtMode === 'full' ? 'portrait' : 'full');
+    showToast(state.pilotArtMode === 'full' ? 'Vista de piloto: Arte Completo Oficial (Secundaria)' : 'Vista de piloto: Retrato HD GBA (Principal)');
     render();
     if (state.mediaModalKey) renderMediaModal();
   }
@@ -301,6 +311,20 @@
         dataUrl: useReal ? rec.altRealUrl : rec.dataUrl,
         source: useReal ? (rec.altRealSource || 'SRW WoD Real-Scale Render') : rec.source,
         realScale: useReal
+      });
+    }
+    if (rec.secondaryUrl) {
+      var allowSecondary = state.view === 'pilot-detail' || !!state.mediaModalKey;
+      var useSecondary = allowSecondary && state.pilotArtMode === 'full';
+      return Object.assign({}, rec, {
+        hasSecondaryArt: true,
+        primaryUrl: rec.dataUrl,
+        primarySource: rec.source,
+        secondaryUrl: rec.secondaryUrl,
+        secondarySource: rec.secondarySource || 'SRW Wiki (Arte Completo Oficial)',
+        dataUrl: useSecondary ? rec.secondaryUrl : rec.dataUrl,
+        source: useSecondary ? (rec.secondarySource || 'SRW Wiki (Arte Completo Oficial)') : rec.source,
+        showingSecondary: useSecondary
       });
     }
     return rec;
@@ -1147,6 +1171,9 @@
     if (view === 'unit-detail' && selectedId) {
       state.upgradeBars = { hp: 0, en: 0, armor: 0, mob: 0, weapon: 0 };
       state.inspectHotspotId = null;
+    }
+    if (view === 'pilot-detail') {
+      state.pilotArtMode = 'portrait';
     }
     if (!opts || !opts.skipHistory) pushAppHistory(false);
     toggleMobileSidebar(false);
@@ -2601,7 +2628,17 @@
                 : '<div class="text-center space-y-1"><div class="font-mono text-xs text-emerald-300 border border-dashed border-emerald-500/40 px-3 py-1.5 rounded">RETRATO PENDIENTE</div><div class="font-mono text-[10px] text-slate-500">Sube PNG en Media DB Pro</div></div>') +
               (asset && asset.source ? '<span class="absolute bottom-2 left-2.5 font-mono text-[9px] text-slate-400/90 bg-[#090d14]/80 px-2 py-0.5 rounded border border-hangar-border/70">' + escHtml(asset.source) + '</span>' : '') +
             '</div>' +
-            (asset ? '<div class="flex justify-end"><button onclick="openMediaModal(\'' + favKey + '\')" class="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-mono text-[10px] font-bold">AMPLIAR [ZOOM]</button></div>' : '') +
+            (asset ? (
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                (asset.hasSecondaryArt ? (
+                  '<div class="inline-flex rounded border border-[#d4b46a]/65 overflow-hidden font-mono text-[10px]">' +
+                    '<button onclick="togglePilotArtMode(\'portrait\')" class="px-2.5 py-1 font-bold transition ' + (!asset.showingSecondary ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#0b101b] text-[#e8ce8a] hover:text-white') + '">RETRATO HD</button>' +
+                    '<button onclick="togglePilotArtMode(\'full\')" class="px-2.5 py-1 font-bold transition ' + (asset.showingSecondary ? 'bg-emerald-400 text-[#05121f]' : 'bg-[#0b101b] text-slate-300 hover:text-white') + '">ARTE COMPLETO</button>' +
+                  '</div>'
+                ) : '<span></span>') +
+                '<button onclick="openMediaModal(\'' + favKey + '\')" class="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-mono text-[10px] font-bold">AMPLIAR [ZOOM]</button>' +
+              '</div>'
+            ) : '') +
           '</div>' +
         '</section>' +
 
@@ -3495,6 +3532,12 @@
               '<button onclick="toggleArtMode(\'real\')" class="px-2 py-0.5 font-bold transition ' + (isReal ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#0b101b] text-[#e8ce8a] hover:text-white') + '">REAL-SCALE</button>' +
             '</div>'
           ) : '') +
+          (rec.hasSecondaryArt ? (
+            '<div class="inline-flex rounded border border-[#d4b46a]/70 overflow-hidden font-mono text-[10px] shrink-0">' +
+              '<button onclick="togglePilotArtMode(\'portrait\')" class="px-2 py-0.5 font-bold transition ' + (!rec.showingSecondary ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#0b101b] text-[#e8ce8a] hover:text-white') + '">RETRATO HD</button>' +
+              '<button onclick="togglePilotArtMode(\'full\')" class="px-2 py-0.5 font-bold transition ' + (rec.showingSecondary ? 'bg-emerald-400 text-[#05121f]' : 'bg-[#0b101b] text-slate-300 hover:text-white') + '">ARTE COMPLETO</button>' +
+            '</div>'
+          ) : '') +
           '<span id="media-modal-zoom-label" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#090d14] border border-hangar-border text-amber-300 tabular-nums shrink-0">' + zoomPct + '</span>' +
         '</div>' +
         '<div class="flex items-center gap-2 shrink-0">' +
@@ -4077,6 +4120,7 @@
   root.importFullBackupV3 = importFullBackupV3;
   root.jumpCross = jumpCross;
   root.toggleArtMode = toggleArtMode;
+  root.togglePilotArtMode = togglePilotArtMode;
   root.playBgmTrack = playBgmTrack;
   root.stopBgmPlayer = stopBgmPlayer;
   root.toggleBgmDockExpand = toggleBgmDockExpand;

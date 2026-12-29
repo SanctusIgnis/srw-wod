@@ -320,11 +320,13 @@
   },
   "og1:pilot:kyosuke": {
     "key": "og1:pilot:kyosuke",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/5/5f/Kyosuke.png/revision/latest?cb=20180311173941",
-    "width": 270,
-    "height": 616,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Kyousuke Nanbu)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/kyosuke.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Kyosuke Nanbu)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/5/5f/Kyosuke.png/revision/latest?cb=20180311173941",
+    "secondarySource": "SRW Wiki (Kyousuke Nanbu · Arte Completo Oficial)"
   },
   "og1:pilot:masaki": {
     "key": "og1:pilot:masaki",
@@ -424,19 +426,23 @@
   },
   "og1:pilot:leona": {
     "key": "og1:pilot:leona",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/9/9a/Leona.png/revision/latest?cb=20240628164407",
-    "width": 129,
-    "height": 340,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Leona Garstein)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/leona.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Leona Garstein)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/9/9a/Leona.png/revision/latest?cb=20240628164407",
+    "secondarySource": "SRW Wiki (Leona Garstein · Arte Completo Oficial)"
   },
   "og1:pilot:bullet": {
     "key": "og1:pilot:bullet",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/8/86/Srtog-brooklyn-luckfield.jpg/revision/latest?cb=20120829115611",
-    "width": 450,
-    "height": 1000,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Brooklyn Luckfield)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/bullet.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Brooklyn Luckfield)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/8/86/Srtog-brooklyn-luckfield.jpg/revision/latest?cb=20120829115611",
+    "secondarySource": "SRW Wiki (Brooklyn Luckfield · Arte Completo Oficial)"
   },
   "og1:pilot:ryoto": {
     "key": "og1:pilot:ryoto",
