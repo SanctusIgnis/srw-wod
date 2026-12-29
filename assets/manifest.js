@@ -1,6 +1,5 @@
-/* SRW WoD — Manifiesto de Artes Oficiales y Real-Scale (25 Enciclopedias Activas · 1991–2025) */
-(function (root) {
-  'use strict';
+/* SRW WoD — Static Official Assets Manifest (777 verified entries) */
+(function(root){
   root.SRW_WOD = root.SRW_WOD || {};
   root.SRW_WOD.STATIC_ASSETS = {
   "og1:unit:r-3-powered": {
@@ -6690,8 +6689,8 @@
     "mime": "image/png",
     "width": 400,
     "height": 400,
-    "source": "SRW OG1 (Oficial)",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/dc/GespenstMk-II_front.png/revision/latest?cb=20220622155542"
+    "source": "SRW OG Official Unit Reference",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/1a/GespenstMk-II_front.png/revision/latest"
   },
   "og1:pilot:russell": {
     "key": "og1:pilot:russell",
@@ -6704,8 +6703,8 @@
     "mime": "image/png",
     "width": 400,
     "height": 400,
-    "source": "SRW OG1 (Oficial)",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/dc/GespenstMk-II_front.png/revision/latest?cb=20220622155542"
+    "source": "SRW OG Official Unit Reference",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/1a/GespenstMk-II_front.png/revision/latest"
   },
   "og1:pilot:giada": {
     "key": "og1:pilot:giada",
@@ -6760,8 +6759,8 @@
     "mime": "image/png",
     "width": 1663,
     "height": 929,
-    "source": "SRW Oficial",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/2/28/Hagane_front.png/revision/latest?cb=20221220050807"
+    "source": "Super Robot Wars Wiki (Official Art)",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/f/fe/Dreisstrager.png/revision/latest?cb=20260515065526"
   },
   "srw30:unit:gridman-30": {
     "key": "srw30:unit:gridman-30",
@@ -7112,8 +7111,8 @@
     "mime": "image/png",
     "width": 1393,
     "height": 921,
-    "source": "SRW Oficial",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/6/65/HiryuuKai_front.png/revision/latest?cb=20230904021543"
+    "source": "Super Robot Wars Wiki (Official Art)",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/3/33/A_Advent.png/revision/latest?cb=20260520225019"
   },
   "srwy:unit:aerial-y": {
     "key": "srwy:unit:aerial-y",
@@ -7287,8 +7286,8 @@
     "mime": "image/png",
     "width": 1393,
     "height": 921,
-    "source": "SRW Oficial",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/6/65/HiryuuKai_front.png/revision/latest?cb=20230904021543"
+    "source": "Super Robot Wars Wiki (Official Art)",
+    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/e/eb/Echika_Y_Franburnett.png/revision/latest?cb=20261022040951"
   },
   "srwy:pilot:suletta-y": {
     "key": "srwy:pilot:suletta-y",

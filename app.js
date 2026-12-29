@@ -277,11 +277,11 @@
   function getGameAccent(g) {
     g = g || getGame();
     var map = {
-      sky: { badge: 'bg-sky-500/15 border-sky-400/50 text-sky-400', nav: 'bg-sky-500/15 text-sky-300 border-sky-400/50' },
-      violet: { badge: 'bg-violet-500/15 border-violet-400/50 text-violet-300', nav: 'bg-violet-500/15 text-violet-200 border-violet-400/50' },
-      amber: { badge: 'bg-amber-500/15 border-amber-400/50 text-amber-300', nav: 'bg-amber-500/15 text-amber-200 border-amber-400/50' },
-      emerald: { badge: 'bg-emerald-500/15 border-emerald-400/50 text-emerald-300', nav: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/50' },
-      rose: { badge: 'bg-rose-500/15 border-rose-400/50 text-rose-300', nav: 'bg-rose-500/15 text-rose-200 border-rose-400/50' }
+      sky: { badge: 'bg-[#d4b46a]/12 border-[#d4b46a]/55 text-[#e8ce8a]', nav: 'bg-[#141926] text-[#f6e3b4] border-[#d4b46a]/30 border-l-2 border-l-[#d4b46a]' },
+      violet: { badge: 'bg-violet-500/12 border-violet-400/50 text-violet-300', nav: 'bg-[#141926] text-[#f6e3b4] border-[#d4b46a]/30 border-l-2 border-l-[#d4b46a]' },
+      amber: { badge: 'bg-[#d4b46a]/15 border-[#d4b46a]/60 text-[#f6e3b4]', nav: 'bg-[#141926] text-[#f6e3b4] border-[#d4b46a]/30 border-l-2 border-l-[#d4b46a]' },
+      emerald: { badge: 'bg-emerald-500/12 border-emerald-400/50 text-emerald-300', nav: 'bg-[#141926] text-[#f6e3b4] border-[#d4b46a]/30 border-l-2 border-l-[#d4b46a]' },
+      rose: { badge: 'bg-rose-500/12 border-rose-400/50 text-rose-300', nav: 'bg-[#141926] text-[#f6e3b4] border-[#d4b46a]/30 border-l-2 border-l-[#d4b46a]' }
     };
     return map[g.accent] || map.sky;
   }
@@ -665,22 +665,22 @@
         '</div>';
     }
     dock.innerHTML =
-      '<div class="bg-[#0b101d]/95 backdrop-blur-md border-2 border-[#CC003C]/80 shadow-2xl overflow-hidden">' +
-        '<div class="px-3 py-2 flex items-center justify-between gap-2 bg-gradient-to-r from-[#CC003C]/25 via-[#131a2c] to-[#0b101d]">' +
+      '<div class="bg-[#0b101d]/95 backdrop-blur-md border-2 border-[#d4b46a]/80 shadow-2xl overflow-hidden">' +
+        '<div class="px-3 py-2 flex items-center justify-between gap-2 bg-gradient-to-r from-[#d4b46a]/25 via-[#131a2c] to-[#0b101d]">' +
           '<div class="flex items-center gap-2.5 min-w-0">' +
             '<div class="flex items-end gap-0.5 h-3.5 shrink-0">' +
-              '<span class="bgm-eq-bar bg-[#F0C84F]" style="animation-delay:0s"></span>' +
+              '<span class="bgm-eq-bar bg-[#d4b46a]" style="animation-delay:0s"></span>' +
               '<span class="bgm-eq-bar bg-sky-400" style="animation-delay:0.2s"></span>' +
-              '<span class="bgm-eq-bar bg-[#CC003C]" style="animation-delay:0.4s"></span>' +
+              '<span class="bgm-eq-bar bg-[#d4b46a]" style="animation-delay:0.4s"></span>' +
             '</div>' +
             '<div class="min-w-0">' +
-              '<div class="font-mono text-[11px] font-bold text-[#F0C84F] truncate">♪ ' + escHtml(cur.trackName) + '</div>' +
+              '<div class="font-mono text-[11px] font-bold text-[#d4b46a] truncate">♪ ' + escHtml(cur.trackName) + '</div>' +
               '<div class="font-mono text-[9px] text-slate-400 truncate">' + escHtml(cur.entityLabel) + '</div>' +
             '</div>' +
           '</div>' +
           '<div class="flex items-center gap-1 shrink-0 font-mono text-[10px]">' +
             (cur.ytId ? '<button onclick="toggleBgmDockExpand()" title="Minimizar / Expandir reproductor" class="px-1.5 py-1 bg-[#161f33] hover:bg-sky-400 text-slate-300 hover:text-[#05121f] border border-hangar-border transition">' + (state.bgmExpanded ? '—' : '▲') + '</button>' : '') +
-            '<button onclick="stopBgmPlayer()" title="Detener música" class="px-2 py-1 bg-[#CC003C] hover:bg-[#ff2b63] text-white font-bold transition">■</button>' +
+            '<button onclick="stopBgmPlayer()" title="Detener música" class="px-2 py-1 bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006] font-bold transition">■</button>' +
           '</div>' +
         '</div>' +
         playerBody +
@@ -731,9 +731,9 @@
     var safeTrack = escAttr(info.bgm).replace(/'/g, "\\'");
     var safeLabel = escAttr(entityName || entityId).replace(/'/g, "\\'");
     return (
-      '<div class="bg-[#090d14] border ' + (isPlayingThis ? 'border-[#CC003C] shadow-lg shadow-rose-600/15' : 'border-violet-500/35') + ' rounded-lg px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
+      '<div class="bg-[#090d14] border ' + (isPlayingThis ? 'border-[#d4b46a] shadow-lg shadow-rose-600/15' : 'border-violet-500/35') + ' rounded-lg px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
         '<div class="flex flex-wrap items-center gap-2.5 min-w-0">' +
-          '<button onclick="' + (isPlayingThis ? 'stopBgmPlayer()' : ('playBgmTrack(\'' + safeTrack + '\', \'' + safeLabel + '\')')) + '" class="px-3 py-1 rounded font-mono text-[11px] font-bold tracking-wider transition shrink-0 ' + (isPlayingThis ? 'bg-[#CC003C] hover:bg-[#a80031] text-white' : 'bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00]') + '">' + (isPlayingThis ? '■ DETENER BGM' : '▶ ESCUCHAR BGM') + '</button>' +
+          '<button onclick="' + (isPlayingThis ? 'stopBgmPlayer()' : ('playBgmTrack(\'' + safeTrack + '\', \'' + safeLabel + '\')')) + '" class="px-3 py-1 rounded font-mono text-[11px] font-bold tracking-wider transition shrink-0 ' + (isPlayingThis ? 'bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006]' : 'bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006]') + '">' + (isPlayingThis ? '■ DETENER BGM' : '▶ ESCUCHAR BGM') + '</button>' +
           '<div class="flex items-center gap-1.5 font-mono text-xs text-violet-200 shrink-0"><span class="text-amber-300">♪</span><strong>' + escHtml(info.bgm) + '</strong></div>' +
         '</div>' +
         '<div class="text-xs italic text-slate-300 font-body">“' + escHtml(info.quote) + '”</div>' +
@@ -1047,6 +1047,26 @@
         }
       });
 
+      (LORE_DB.glossary || []).forEach(function (gl) {
+        if ((!gl.games || gl.games.indexOf(g.id) !== -1 || gl.games.indexOf('all') !== -1) && (gl.term + ' ' + gl.def).toLowerCase().indexOf(q) !== -1) {
+          hits.push({ tag: 'GLOSARIO', cls: 'text-[#d4b46a]', title: gl.term, sub: gl.category || 'Glosario SRW', fn: function () { state.loreTab = 'glossary'; state.loreSearch = gl.term; navigate('lore'); } });
+        }
+      });
+
+      var curGuide = GUIDES_DB[g.id];
+      if (curGuide) {
+        (curGuide.squadTierS || []).forEach(function (sq) {
+          if ((sq.unit + ' ' + sq.why + ' ' + sq.build).toLowerCase().indexOf(q) !== -1) {
+            hits.push({ tag: 'GUÍA TIER S', cls: 'text-[#e8ce8a]', title: sq.unit, sub: (sq.tier || 'TIER S') + ' · ' + (sq.role || ''), fn: function () { state.guideTab = 'squad'; navigate('walkthrough'); } });
+          }
+        });
+        (curGuide.missables || []).forEach(function (ms) {
+          if ((ms.title + ' ' + ms.detail).toLowerCase().indexOf(q) !== -1) {
+            hits.push({ tag: 'GUÍA', cls: 'text-rose-300', title: ms.title, sub: ms.when || 'Anti-Errores', fn: function () { state.guideTab = 'missables'; navigate('walkthrough'); } });
+          }
+        });
+      }
+
       (COLLECTION_DB.games || []).forEach(function (gm) {
         var shortAlias = gm.title.replace(/super robot wars/i, 'srw');
         var hay = (gm.title + ' ' + shortAlias + ' ' + gm.id + ' ' + (gm.jpTitle || '') + ' ' + gm.console + ' ' + gm.year + ' ' + (gm.catalogCodes || []).join(' ')).toLowerCase();
@@ -1089,8 +1109,15 @@
       }
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && state.mediaModalKey) {
-        closeMediaModal();
+      if (e.key === 'Escape') {
+        if (state.mediaModalKey) { closeMediaModal(); return; }
+        if (state.inspectOpen) { state.inspectOpen = false; render(); return; }
+        if (!resultsBox.classList.contains('hidden')) { resultsBox.classList.add('hidden'); return; }
+      }
+      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/i.test((document.activeElement && document.activeElement.tagName) || '')) {
+        e.preventDefault();
+        input.focus();
+        input.select();
         return;
       }
       if (e.key === '/' && document.activeElement !== input) {
@@ -1455,11 +1482,11 @@
         ? '<img src="' + escAttr(asset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(u.name) + '" class="' + (isRealU ? 'w-full h-full object-cover object-top' : 'max-h-36 object-contain p-2') + '"/>'
         : '<span class="font-mono text-[10px] text-slate-500 border border-dashed border-hangar-border px-2 py-1 rounded">PLACEHOLDER</span>';
       return (
-        '<article class="mecha-card-hover bg-[#101625] border border-hangar-border border-b-2 hover:border-b-[#CC003C] hover:border-sky-400/60 p-4 flex flex-col justify-between gap-3">' +
+        '<article class="mecha-card-hover bg-[#101625] border border-hangar-border border-b-2 hover:border-b-[#d4b46a] hover:border-sky-400/60 p-4 flex flex-col justify-between gap-3">' +
           '<div>' +
             '<div class="flex items-center justify-between gap-2 mb-2">' +
               '<span class="font-mono text-[10px] text-sky-400">' + escHtml(u.code) + '</span>' +
-              '<div class="flex items-center gap-1.5">' + (has3dU ? '<span class="font-mono text-[9px] font-bold px-1.5 py-0.5 bg-sky-500/20 border border-sky-400/70 text-sky-300">3D 360°</span>' : '') + (isRealU ? '<span class="font-mono text-[9px] font-bold px-1.5 py-0.5 bg-[#CC003C] text-white">REAL-SCALE</span>' : (asset && asset.hasAltReal ? '<span class="font-mono text-[9px] font-bold px-1.5 py-0.5 bg-[#070b14] border border-[#CC003C]/70 text-[#FF7A96]">+ REAL-SCALE</span>' : getVerificationBadgeHtml(u.status))) + (fav ? '<span class="text-amber-400 text-xs">★</span>' : '') + '</div>' +
+              '<div class="flex items-center gap-1.5">' + (has3dU ? '<span class="font-mono text-[9px] font-bold px-1.5 py-0.5 bg-sky-500/20 border border-sky-400/70 text-sky-300">3D 360°</span>' : '') + (isRealU ? '<span class="font-mono text-[9px] font-bold px-1.5 py-0.5 bg-[#d4b46a] text-[#141006]">REAL-SCALE</span>' : (asset && asset.hasAltReal ? '<span class="font-mono text-[9px] font-bold px-1.5 py-0.5 bg-[#070b14] border border-[#d4b46a]/70 text-[#e8ce8a]">+ REAL-SCALE</span>' : getVerificationBadgeHtml(u.status))) + (fav ? '<span class="text-amber-400 text-xs">★</span>' : '') + '</div>' +
             '</div>' +
             '<div class="h-40 bg-radar-bay border border-hangar-border/70 flex items-center justify-center mb-3 overflow-hidden">' + visual + '</div>' +
             '<h3 class="text-lg font-bold text-slate-100">' + escHtml(u.name) + '</h3>' +
@@ -1598,8 +1625,8 @@
       var num = (i + 1) < 10 ? ('0' + (i + 1)) : String(i + 1);
       return (
         '<button onclick="selectInspectHotspot(\'' + h.id + '\')" title="' + escAttr(h.partName) + '" style="left:' + h.x + '%; top:' + h.y + '%; transform:translate(-50%,-50%);" class="absolute z-20 group focus:outline-none">' +
-          '<span class="weapon-hotspot-ring absolute inset-0 w-7 h-7 rounded-full border ' + (isAct ? 'border-[#CC003C]' : 'border-sky-400') + ' pointer-events-none" style="left:50%; top:50%;"></span>' +
-          '<span class="relative flex items-center justify-center w-7 h-7 rounded-full font-mono text-[10px] font-extrabold border-2 shadow-lg transition ' + (isAct ? 'bg-[#CC003C] border-white text-white scale-110' : 'bg-[#070b14]/90 border-sky-400 text-sky-300 group-hover:bg-sky-400 group-hover:text-[#05121f]') + '">' + num + '</span>' +
+          '<span class="weapon-hotspot-ring absolute inset-0 w-7 h-7 rounded-full border ' + (isAct ? 'border-[#d4b46a]' : 'border-sky-400') + ' pointer-events-none" style="left:50%; top:50%;"></span>' +
+          '<span class="relative flex items-center justify-center w-7 h-7 rounded-full font-mono text-[10px] font-extrabold border-2 shadow-lg transition ' + (isAct ? 'bg-[#d4b46a] border-white text-white scale-110' : 'bg-[#070b14]/90 border-sky-400 text-sky-300 group-hover:bg-sky-400 group-hover:text-[#05121f]') + '">' + num + '</span>' +
         '</button>'
       );
     }).join('');
@@ -1617,16 +1644,16 @@
           var isAct = activeHs && activeHs.id === h.id;
           var num = (i + 1) < 10 ? ('0' + (i + 1)) : String(i + 1);
           return (
-            '<button slot="hotspot-' + h.id + '" data-position="' + cfg.pos + '" data-normal="' + cfg.normal + '" onclick="selectInspectHotspot(\'' + h.id + '\')" title="' + escAttr(h.partName) + '" class="px-1.5 py-0.5 rounded-full font-mono text-[10px] font-extrabold border-2 shadow-lg transition cursor-pointer ' + (isAct ? 'bg-[#CC003C] border-white text-white scale-110' : 'bg-[#070b14]/90 border-sky-400 text-sky-300 hover:bg-sky-400 hover:text-[#05121f]') + '">' + num + '</button>'
+            '<button slot="hotspot-' + h.id + '" data-position="' + cfg.pos + '" data-normal="' + cfg.normal + '" onclick="selectInspectHotspot(\'' + h.id + '\')" title="' + escAttr(h.partName) + '" class="px-1.5 py-0.5 rounded-full font-mono text-[10px] font-extrabold border-2 shadow-lg transition cursor-pointer ' + (isAct ? 'bg-[#d4b46a] border-white text-white scale-110' : 'bg-[#070b14]/90 border-sky-400 text-sky-300 hover:bg-sky-400 hover:text-[#05121f]') + '">' + num + '</button>'
           );
         }).join('');
         viewportHtml =
           '<div class="h-[460px] lg:h-[520px] bg-[#060912] border border-sky-400/50 relative overflow-hidden">' +
             '<model-viewer id="srw-model-viewer" src="' + escAttr(glbUrl) + '" alt="' + escAttr(u.name) + ' 3D" camera-controls ' + (state.inspectAutoRotate && !active3d ? 'auto-rotate ' : '') + 'camera-orbit="' + mvOrbit + '" camera-target="' + mvTarget + '" shadow-intensity="1.1" exposure="1.25" interaction-prompt="auto">' + hs3dSlots + '</model-viewer>' +
             '<div class="absolute top-3 left-3 flex flex-wrap items-center gap-2 font-mono text-[10px] z-10">' +
-              '<span class="px-2 py-1 bg-[#CC003C] text-white font-bold">MODELO 3D PBR · ' + escHtml(modelMeta.author || 'LOCAL .GLB') + '</span>' +
+              '<span class="px-2 py-1 bg-[#d4b46a] text-[#141006] font-bold">MODELO 3D PBR · ' + escHtml(modelMeta.author || 'LOCAL .GLB') + '</span>' +
               '<button onclick="toggle3dAutoRotate()" class="px-2 py-1 bg-[#070b14]/90 border border-sky-400/50 text-sky-300 hover:text-white transition">AUTO-GIRO: ' + (state.inspectAutoRotate ? 'ON' : 'OFF') + '</button>' +
-              (active3d ? '<button onclick="selectInspectHotspot(null)" class="px-2.5 py-1 bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00] font-extrabold transition">VISTA GENERAL 3D</button>' : '') +
+              (active3d ? '<button onclick="selectInspectHotspot(null)" class="px-2.5 py-1 bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006] font-extrabold transition">VISTA GENERAL 3D</button>' : '') +
             '</div>' +
             '<div class="absolute bottom-3 left-3 font-mono text-[10px] text-slate-400 bg-[#070b14]/80 px-2 py-1 border border-hangar-border/70 z-10 hidden sm:block">Arrastra: rotar 360° · Rueda: zoom · Clic en número: enfocar arma</div>' +
             '<div class="absolute bottom-3 right-3 flex items-center gap-2 font-mono text-[10px] z-10">' +
@@ -1641,10 +1668,10 @@
               '<iframe id="srw-sketchfab-iframe" title="' + escAttr(modelMeta.title || u.name) + ' — Modelo 3D" class="w-full h-full" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/' + escAttr(sketchfabId) + '/embed?autostart=1&ui_theme=dark&ui_hint=2&dnt=1"></iframe>' +
             '</div>' +
             '<div class="px-3 py-2 bg-[#0b101d] border-t border-hangar-border flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">' +
-              '<div class="text-slate-300 truncate"><span class="text-sky-400 font-bold">3D 360°:</span> ' + escHtml(modelMeta.title || u.name) + ' · por <span class="text-[#F0C84F]">' + escHtml(modelMeta.author || 'Sketchfab') + '</span></div>' +
+              '<div class="text-slate-300 truncate"><span class="text-sky-400 font-bold">3D 360°:</span> ' + escHtml(modelMeta.title || u.name) + ' · por <span class="text-[#d4b46a]">' + escHtml(modelMeta.author || 'Sketchfab') + '</span></div>' +
               '<div class="flex items-center gap-2 shrink-0">' +
                 '<a href="' + escAttr(modelMeta.url || ('https://sketchfab.com/3d-models/' + sketchfabId)) + '" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-white">SKETCHFAB ↗</a>' +
-                '<label class="px-2 py-0.5 bg-[#161f33] hover:bg-[#CC003C] text-slate-200 hover:text-white border border-hangar-border cursor-pointer font-bold transition">+ .GLB LOCAL<input type="file" accept=".glb,.gltf" onchange="handleLocalGlbUpload(\'' + favKey + '\', this)" class="hidden"/></label>' +
+                '<label class="px-2 py-0.5 bg-[#161f33] hover:bg-[#d4b46a] text-slate-200 hover:text-white border border-hangar-border cursor-pointer font-bold transition">+ .GLB LOCAL<input type="file" accept=".glb,.gltf" onchange="handleLocalGlbUpload(\'' + favKey + '\', this)" class="hidden"/></label>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -1653,13 +1680,13 @@
           '<div class="h-[460px] lg:h-[520px] bg-radar-bay border border-dashed border-sky-400/50 flex flex-col items-center justify-center p-6 text-center space-y-4">' +
             '<div class="w-16 h-16 rounded-full bg-sky-500/10 border-2 border-sky-400/60 flex items-center justify-center font-mono text-xl font-extrabold text-sky-300">3D</div>' +
             '<div class="space-y-1.5 max-w-md">' +
-              '<div class="font-mono text-xs font-bold text-[#F0C84F] uppercase tracking-widest">HANGAR 3D LISTO PARA MODELOS .GLB (FASE 1)</div>' +
+              '<div class="font-mono text-xs font-bold text-[#d4b46a] uppercase tracking-widest">HANGAR 3D LISTO PARA MODELOS .GLB (FASE 1)</div>' +
               '<h4 class="text-xl font-extrabold text-white">Inspección 360° de ' + escHtml(u.name) + '</h4>' +
               '<p class="text-xs text-slate-300 font-body leading-relaxed">Aún no hay un archivo <code class="text-sky-300">.glb</code> asignado a esta unidad. Puedes cargar ahora mismo cualquier modelo 3D (<code class="text-sky-300">.glb / .gltf</code>) generado con Meshy, Tripo3D, Hunyuan3D o Blender para rotarlo 360° con iluminación PBR de hangar.</p>' +
             '</div>' +
             '<div class="flex flex-wrap items-center justify-center gap-2.5">' +
-              '<label class="px-4 py-2 bg-[#CC003C] hover:bg-sky-400 text-white hover:text-[#05121f] slash-pill font-mono text-xs font-extrabold cursor-pointer transition"><span class="block slash-pill-inner">+ CARGAR MODELO .GLB</span><input type="file" accept=".glb,.gltf" onchange="handleLocalGlbUpload(\'' + favKey + '\', this)" class="hidden"/></label>' +
-              '<button onclick="setInspectTab(\'hotspots\')" class="px-4 py-2 bg-[#161f33] hover:bg-sky-400 text-sky-300 hover:text-[#05121f] border border-sky-400/60 slash-pill font-mono text-xs font-bold transition"><span class="block slash-pill-inner">USAR INSPECCIÓN DE ARMAS →</span></button>' +
+              '<label class="px-4 py-2 bg-[#d4b46a] hover:bg-sky-400 text-white hover:text-[#05121f] rounded-sm font-mono text-xs font-extrabold cursor-pointer transition"><span class="block ">+ CARGAR MODELO .GLB</span><input type="file" accept=".glb,.gltf" onchange="handleLocalGlbUpload(\'' + favKey + '\', this)" class="hidden"/></label>' +
+              '<button onclick="setInspectTab(\'hotspots\')" class="px-4 py-2 bg-[#161f33] hover:bg-sky-400 text-sky-300 hover:text-[#05121f] border border-sky-400/60 rounded-sm font-mono text-xs font-bold transition"><span class="block ">USAR INSPECCIÓN DE ARMAS →</span></button>' +
             '</div>' +
             '<div class="font-mono text-[10px] text-slate-400 pt-2">Ruta local soportada: <span class="text-sky-300">assets/models/' + escHtml(u.id) + '.glb</span> · Fase 2: Integración Sketchfab 3D</div>' +
           '</div>';
@@ -1673,7 +1700,7 @@
           '</div>' +
           '<div class="absolute top-3 left-3 flex flex-wrap items-center gap-2 z-30 font-mono text-[10px]">' +
             '<span class="px-2 py-1 bg-[#070b14]/90 border border-sky-400/60 text-sky-300 font-bold">HOTSPOTS INTERACTIVOS (' + hotspots.length + ')</span>' +
-            (activeHs ? '<button onclick="selectInspectHotspot(null)" class="px-2.5 py-1 bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00] font-extrabold transition">VISTA GENERAL (1x)</button>' : '<span class="px-2 py-1 bg-[#070b14]/80 text-slate-400">Haz clic en un número para hacer zoom al arma</span>') +
+            (activeHs ? '<button onclick="selectInspectHotspot(null)" class="px-2.5 py-1 bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006] font-extrabold transition">VISTA GENERAL (1x)</button>' : '<span class="px-2 py-1 bg-[#070b14]/80 text-slate-400">Haz clic en un número para hacer zoom al arma</span>') +
           '</div>' +
         '</div>';
     }
@@ -1694,9 +1721,9 @@
     ) : '';
 
     var detailCardHtml = activeHs ? (
-      '<div class="bg-[#0b101d] border-l-4 border-[#CC003C] p-4 space-y-2.5">' +
+      '<div class="bg-[#0b101d] border-l-4 border-[#d4b46a] p-4 space-y-2.5">' +
         '<div class="flex items-center justify-between gap-2">' +
-          '<span class="font-mono text-[10px] font-bold text-[#FF7A96] uppercase tracking-wider">' + escHtml(activeHs.zone) + '</span>' +
+          '<span class="font-mono text-[10px] font-bold text-[#e8ce8a] uppercase tracking-wider">' + escHtml(activeHs.zone) + '</span>' +
           '<span class="font-mono text-[10px] text-sky-300">ZOOM ' + (activeHs.zoom || 2.1).toFixed(1) + 'x</span>' +
         '</div>' +
         '<h4 class="text-lg font-extrabold text-white leading-tight">' + escHtml(activeHs.partName) + '</h4>' +
@@ -1715,12 +1742,12 @@
       var isAct = activeHs && activeHs.id === h.id;
       var num = (i + 1) < 10 ? ('0' + (i + 1)) : String(i + 1);
       return (
-        '<button onclick="selectInspectHotspot(\'' + h.id + '\')" class="w-full text-left px-3 py-2 border transition flex items-center justify-between gap-2 ' + (isAct ? 'bg-[#CC003C]/20 border-[#CC003C] text-white' : 'bg-[#0b101d] border-hangar-border hover:border-sky-400/60 text-slate-300') + '">' +
+        '<button onclick="selectInspectHotspot(\'' + h.id + '\')" class="w-full text-left px-3 py-2 border transition flex items-center justify-between gap-2 ' + (isAct ? 'bg-[#d4b46a]/20 border-[#d4b46a] text-white' : 'bg-[#0b101d] border-hangar-border hover:border-sky-400/60 text-slate-300') + '">' +
           '<div class="flex items-center gap-2.5 min-w-0">' +
-            '<span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 ' + (isAct ? 'bg-[#CC003C] text-white' : 'bg-[#161f33] text-sky-300') + '">' + num + '</span>' +
+            '<span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 ' + (isAct ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#161f33] text-sky-300') + '">' + num + '</span>' +
             '<div class="min-w-0"><div class="text-xs font-bold truncate">' + escHtml(h.partName) + '</div><div class="font-mono text-[9px] text-slate-400 truncate">' + escHtml(h.zone) + '</div></div>' +
           '</div>' +
-          '<span class="font-mono text-[10px] ' + (isAct ? 'text-[#F0C84F]' : 'text-slate-500') + '">' + (isAct ? 'ACTIVO' : 'VER →') + '</span>' +
+          '<span class="font-mono text-[10px] ' + (isAct ? 'text-[#d4b46a]' : 'text-slate-500') + '">' + (isAct ? 'ACTIVO' : 'VER →') + '</span>' +
         '</button>'
       );
     }).join('');
@@ -1729,12 +1756,12 @@
       '<section class="bg-[#090d16] border-2 border-sky-400/50 p-5 space-y-4 shadow-2xl">' +
         '<div class="flex flex-wrap items-center justify-between gap-3 border-b border-hangar-border pb-3">' +
           '<div>' +
-            '<div class="font-mono text-[10px] font-bold text-[#F0C84F] uppercase tracking-widest">SUITE DE INSPECCIÓN TÁCTICA // ' + escHtml(u.code) + '</div>' +
+            '<div class="font-mono text-[10px] font-bold text-[#d4b46a] uppercase tracking-widest">SUITE DE INSPECCIÓN TÁCTICA // ' + escHtml(u.code) + '</div>' +
             '<h3 class="text-xl font-extrabold text-white">Inspección de Armamento y Visor 3D — ' + escHtml(u.name) + '</h3>' +
           '</div>' +
           '<div class="flex flex-wrap items-center gap-2 font-mono text-xs">' +
-            '<button onclick="setInspectTab(\'hotspots\')" class="px-3 py-1.5 border slash-pill font-bold transition ' + (state.inspectTab === 'hotspots' ? 'bg-sky-400 text-[#05121f] border-sky-300' : 'bg-[#131a2b] text-slate-300 border-hangar-border hover:border-sky-400') + '"><span class="block slash-pill-inner">ARMAS (HOTSPOTS)</span></button>' +
-            '<button onclick="setInspectTab(\'3d\')" class="px-3 py-1.5 border slash-pill font-bold transition ' + (state.inspectTab === '3d' ? 'bg-[#CC003C] text-white border-[#ff4d7d]' : 'bg-[#131a2b] text-slate-300 border-hangar-border hover:border-[#CC003C]') + '"><span class="block slash-pill-inner">' + (has3dReady ? '● VISOR 3D (360°)' : 'VISOR 3D (.GLB)') + '</span></button>' +
+            '<button onclick="setInspectTab(\'hotspots\')" class="px-3 py-1.5 border rounded-sm font-bold transition ' + (state.inspectTab === 'hotspots' ? 'bg-sky-400 text-[#05121f] border-sky-300' : 'bg-[#131a2b] text-slate-300 border-hangar-border hover:border-sky-400') + '"><span class="block ">ARMAS (HOTSPOTS)</span></button>' +
+            '<button onclick="setInspectTab(\'3d\')" class="px-3 py-1.5 border rounded-sm font-bold transition ' + (state.inspectTab === '3d' ? 'bg-[#d4b46a] text-[#141006] border-[#e5c983]' : 'bg-[#131a2b] text-slate-300 border-hangar-border hover:border-[#d4b46a]') + '"><span class="block ">' + (has3dReady ? '● VISOR 3D (360°)' : 'VISOR 3D (.GLB)') + '</span></button>' +
             '<button onclick="toggleInspectDeck()" class="px-2.5 py-1.5 bg-hangar-card border border-hangar-border text-slate-300 hover:text-white">CERRAR ✕</button>' +
           '</div>' +
         '</div>' +
@@ -1856,7 +1883,7 @@
         '<div class="flex flex-wrap items-center justify-between gap-2">' +
           '<button onclick="navigate(\'units\')" class="font-mono text-xs text-sky-400 hover:underline">← VOLVER AL HANGAR</button>' +
           '<div class="flex flex-wrap items-center gap-2">' +
-            '<button onclick="toggleInspectDeck(\'' + ((MODELS_3D_DB[favKey] || state.localGlbUrls[favKey]) ? '3d' : 'hotspots') + '\')" class="px-3.5 py-1.5 slash-pill font-mono text-xs font-extrabold transition ' + (state.inspectOpen ? 'bg-[#CC003C] text-white' : 'bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00]') + '"><span class="block slash-pill-inner">' + ((MODELS_3D_DB[favKey] || state.localGlbUrls[favKey]) ? '⚡ VER EN 3D 360° / ARMAS' : '⚡ INSPECCIÓN 3D / ARMAS') + '</span></button>' +
+            '<button onclick="toggleInspectDeck(\'' + ((MODELS_3D_DB[favKey] || state.localGlbUrls[favKey]) ? '3d' : 'hotspots') + '\')" class="px-3.5 py-1.5 rounded-sm font-mono text-xs font-extrabold transition ' + (state.inspectOpen ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006]') + '"><span class="block ">' + ((MODELS_3D_DB[favKey] || state.localGlbUrls[favKey]) ? '⚡ VER EN 3D 360° / ARMAS' : '⚡ INSPECCIÓN 3D / ARMAS') + '</span></button>' +
             pilotLink +
             '<button onclick="toggleFavorite(\'' + favKey + '\')" class="px-3 py-1.5 rounded border font-mono text-xs ' + (fav ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-hangar-panel border-hangar-border text-slate-300') + '">' + (fav ? '★ FAVORITO' : '☆ FAVORITO') + '</button>' +
           '</div>' +
@@ -1929,9 +1956,9 @@
               '</div>' +
               '<div class="flex items-center gap-1.5">' +
                 (asset && asset.hasAltReal ? (
-                  '<div class="inline-flex rounded border border-[#CC003C]/60 overflow-hidden">' +
+                  '<div class="inline-flex rounded border border-[#d4b46a]/60 overflow-hidden">' +
                     '<button onclick="toggleArtMode(\'official\')" class="px-2 py-1 font-bold transition ' + (!isRealDet ? 'bg-sky-400 text-[#05121f]' : 'bg-[#0b101b] text-slate-300 hover:text-white') + '">OFICIAL</button>' +
-                    '<button onclick="toggleArtMode(\'real\')" class="px-2 py-1 font-bold transition ' + (isRealDet ? 'bg-[#CC003C] text-white' : 'bg-[#0b101b] text-[#FF7A96] hover:text-white') + '">REAL-SCALE</button>' +
+                    '<button onclick="toggleArtMode(\'real\')" class="px-2 py-1 font-bold transition ' + (isRealDet ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#0b101b] text-[#e8ce8a] hover:text-white') + '">REAL-SCALE</button>' +
                   '</div>'
                 ) : '') +
                 (asset ? '<button onclick="openMediaModal(\'' + favKey + '\')" class="px-2.5 py-1 rounded bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-sky-300 font-bold">AMPLIAR [ZOOM]</button>' : '') +
@@ -3005,9 +3032,9 @@
         '<div class="flex items-center gap-2.5 min-w-0">' +
           '<span class="font-mono text-xs text-sky-300 truncate">' + escHtml(key) + '</span>' +
           (rec.hasAltReal ? (
-            '<div class="inline-flex rounded border border-[#CC003C]/70 overflow-hidden font-mono text-[10px] shrink-0">' +
+            '<div class="inline-flex rounded border border-[#d4b46a]/70 overflow-hidden font-mono text-[10px] shrink-0">' +
               '<button onclick="toggleArtMode(\'official\')" class="px-2 py-0.5 font-bold transition ' + (!isReal ? 'bg-sky-400 text-[#05121f]' : 'bg-[#0b101b] text-slate-300 hover:text-white') + '">OFICIAL</button>' +
-              '<button onclick="toggleArtMode(\'real\')" class="px-2 py-0.5 font-bold transition ' + (isReal ? 'bg-[#CC003C] text-white' : 'bg-[#0b101b] text-[#FF7A96] hover:text-white') + '">REAL-SCALE</button>' +
+              '<button onclick="toggleArtMode(\'real\')" class="px-2 py-0.5 font-bold transition ' + (isReal ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#0b101b] text-[#e8ce8a] hover:text-white') + '">REAL-SCALE</button>' +
             '</div>'
           ) : '') +
           '<span id="media-modal-zoom-label" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#090d14] border border-hangar-border text-amber-300 tabular-nums shrink-0">' + zoomPct + '</span>' +
@@ -3089,6 +3116,7 @@
       if (state.collectionStatus === 'owned' && !state.collectionOwned[gm.id]) return false;
       if (state.collectionStatus === 'missing' && state.collectionOwned[gm.id]) return false;
       if (state.collectionStatus === 'grail' && (gm.rarity || '').toLowerCase().indexOf('grial') === -1) return false;
+      if (state.collectionStatus === 'collector' && !(gm.specialEditions || []).length) return false;
       if (state.collectionStatus === 'editions' && !(gm.specialEditions || []).some(function (e) { return (e.images || []).length > 0; })) return false;
       if (!q) return true;
       var hay = [
@@ -3156,8 +3184,8 @@
         '<section class="bg-hangar-panel border border-amber-500/40 rounded-lg p-6 dossier-header-stripe space-y-4">' +
           '<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">' +
             '<div class="space-y-1.5">' +
-              '<div class="font-mono text-[11px] text-amber-400 tracking-widest uppercase">ARCHIVO HISTÓRICO DEL COLECCIONISTA // 1991–2021</div>' +
-              '<h1 class="text-3xl font-bold text-slate-100">Museo de Coleccionismo Super Robot Wars</h1>' +
+              '<div class="font-mono text-[11px] text-[#d4b46a] tracking-[0.2em] uppercase">ARCHIVO HISTÓRICO DEL COLECCIONISTA // 1991–2025</div>' +
+              '<h1 class="font-editorial text-3xl font-bold text-slate-100">Museo de Coleccionismo Super Robot Wars</h1>' +
               '<p class="text-sm text-slate-300 font-body max-w-2xl">Catálogo curado por consola con códigos de cartucho/disco, contenido CIB, ediciones limitadas, diferencias entre versiones y consejos anti-falsificación para preservar el legado físico de la saga.</p>' +
             '</div>' +
             '<div class="grid grid-cols-3 gap-2.5 font-mono text-center shrink-0">' +
@@ -3191,7 +3219,7 @@
             }).join('') +
             '<span class="text-slate-600 mx-1">|</span>' +
             '<span class="text-slate-500">FILTRO:</span>' +
-            [['all', 'Todos'], ['owned', 'En Mi Colección'], ['missing', 'Me Faltan'], ['grail', 'Santos Griales'], ['editions', 'Con Fotos Ed. Esp.']].map(function (st) {
+            [['all', 'Todos'], ['owned', 'En Mi Colección'], ['missing', 'Me Faltan'], ['grail', 'Santos Griales'], ['collector', 'Con Ed. Coleccionista'], ['editions', 'Con Fotos Ed. Esp.']].map(function (st) {
               var act = state.collectionStatus === st[0];
               return '<button onclick="state.collectionStatus=\'' + st[0] + '\'; render();" class="px-2 py-0.5 rounded border ' + (act ? 'bg-violet-500/20 border-violet-400 text-violet-200 font-bold' : 'bg-[#090d14] border-hangar-border text-slate-400 hover:text-white') + '">' + st[1] + '</button>';
             }).join('') +
@@ -3231,11 +3259,26 @@
       '</div>'
     ) : '';
 
+    var MUSEUM_TO_WIKI = {
+      'srw-1-gb': 'srw1', 'srw-2-nes': 'srw2', 'srw-3-snes': 'srw3', 'srw-ex-snes': 'srwex', 'srw-4-snes': 'srw4',
+      'srw-f-saturn': 'srwf', 'srw-f-final-saturn': 'srwf', 'srw-alpha-ps1': 'srwalpha', 'srw-alpha-gaiden': 'srwag',
+      'srw-a-gba': 'srwa', 'srw-a-portable-psp': 'srwa', 'srw-r-gba': 'srwr', 'srw-og1-gba': 'og1',
+      'srw-d-gba': 'srwd', 'srw-og2-gba': 'og2', 'srw-j-gba': 'srwj', 'srw-alpha2-ps2': 'srwalpha2',
+      'srw-alpha3-ps2': 'srwalpha3', 'srw-w-ds': 'srww', 'srw-z-ps2': 'srwz', 'srw-z2-hakai-psp': 'srwz2',
+      'srw-z2-saisei-psp': 'srwz2', 'srw-ux-3ds': 'srwux', 'srw-v-ps4': 'srwv', 'srw-x-ps4': 'srwx',
+      'srw-t-ps4': 'srwt', 'srw-30-modern': 'srw30', 'srw-y-modern': 'srwy'
+    };
+    var linkedWikiId = MUSEUM_TO_WIKI[gm.id] && GAMES_DB[MUSEUM_TO_WIKI[gm.id]] ? MUSEUM_TO_WIKI[gm.id] : null;
+
     return (
       '<div class="space-y-5">' +
         '<div class="flex flex-wrap items-center justify-between gap-2">' +
-          '<button onclick="navigate(\'collection\')" class="font-mono text-xs text-amber-400 hover:underline">← VOLVER AL MUSEO DE COLECCIONISMO</button>' +
-          '<button onclick="toggleOwnedGame(\'' + gm.id + '\')" class="px-3.5 py-1.5 rounded border font-mono text-xs font-bold transition ' + (owned ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-hangar-panel border-hangar-border text-slate-300 hover:text-white') + '">' + (owned ? '✓ EN MI COLECCIÓN' : '+ AÑADIR A MI COLECCIÓN') + '</button>' +
+          '<button onclick="navigate(\'collection\')" class="font-mono text-xs text-[#d4b46a] hover:underline">← VOLVER AL MUSEO DE COLECCIONISMO</button>' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            (linkedWikiId ? '<button onclick="jumpCross(\'' + linkedWikiId + '\', \'home\')" class="px-3.5 py-1.5 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] border border-[#d4b46a]/60 text-[#e8ce8a] hover:text-[#141006] font-mono text-xs font-bold transition">ENCICLOPEDIA ' + escHtml(GAMES_DB[linkedWikiId].shortCode) + ' →</button>' : '') +
+            (linkedWikiId ? '<button onclick="jumpCross(\'' + linkedWikiId + '\', \'walkthrough\')" class="px-3 py-1.5 rounded-sm bg-[#0e121b] hover:border-[#d4b46a] border border-slate-700 text-slate-200 hover:text-[#d4b46a] font-mono text-xs font-semibold transition">GUÍA MAESTRA →</button>' : '') +
+            '<button onclick="toggleOwnedGame(\'' + gm.id + '\')" class="px-3.5 py-1.5 rounded-sm border font-mono text-xs font-bold transition ' + (owned ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-hangar-panel border-hangar-border text-slate-300 hover:text-white') + '">' + (owned ? '✓ EN MI COLECCIÓN' : '+ AÑADIR A MI COLECCIÓN') + '</button>' +
+          '</div>' +
         '</div>' +
 
         '<section class="bg-hangar-panel border border-amber-500/35 rounded-lg p-6 dossier-header-stripe grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">' +
@@ -3418,7 +3461,8 @@
         bmChecked: state.bmChecked,
         ngChecked: state.ngChecked,
         achChecked: state.achChecked,
-        secretsChecked: state.secretsChecked
+        secretsChecked: state.secretsChecked,
+        guideChecked: state.guideChecked
       },
       personal: {
         favorites: state.favorites,
@@ -3459,6 +3503,7 @@
         if (prog.ngChecked) { state.ngChecked = Object.assign({}, state.ngChecked, prog.ngChecked); safeStorageSet('srw_v2_ng', JSON.stringify(state.ngChecked)); }
         if (prog.achChecked) { state.achChecked = Object.assign({}, state.achChecked, prog.achChecked); safeStorageSet('srw_v2_ach', JSON.stringify(state.achChecked)); }
         if (prog.secretsChecked) { state.secretsChecked = Object.assign({}, state.secretsChecked, prog.secretsChecked); safeStorageSet('srw_v3_secrets', JSON.stringify(state.secretsChecked)); }
+        if (prog.guideChecked) { state.guideChecked = Object.assign({}, state.guideChecked, prog.guideChecked); safeStorageSet('srw_v3_guide_chk', JSON.stringify(state.guideChecked)); }
 
         var pers = data.personal || {};
         if (pers.favorites) { state.favorites = Object.assign({}, state.favorites, pers.favorites); safeStorageSet('srw_v3_favs', JSON.stringify(state.favorites)); }
