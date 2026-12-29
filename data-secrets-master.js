@@ -187,7 +187,7 @@
       prereqs: 'Acumular ≥ 23 Battle Masteries (SR Points) hasta el Cap. 26.',
       conditions: 'Tener ≥ 23 Battle Masteries + Ruta Ryusei: Ryusei con ≥ 50 kills al terminar el Cap. 26 | Ruta Kyosuke: Kyosuke con ≥ 70 kills al terminar el Cap. 26.',
       missConsequence: 'Pierdes la mejor espada equipable W-Gauge del juego (4000 ATK, +40 Hit, +40 Crit, 10 EN).',
-      tacticalTips: 'En Ruta Kyosuke los 70 kills son exigentes: dale a Kyosuke la mayoría de remates con Alteisen desde el Cap. 1 y usa Zeal/Accel.',
+      tacticalTips: 'En Ruta Kyosuke los 70 kills son exigentes: dale a Kyosuke la mayoría de remates con Alteisen desde el Cap. 1 usando Accel, contraataques en fase enemiga y el ataque combinado Rampage Ghost.',
       gbaVsPs2Note: 'En OG1 GBA es la arma cuerpo a cuerpo más rentable para Bullet, Irm o Gespenst Mk-II S.',
       unitId: null, status: 'Verified', source: 'Akurasu OG1 (GBA) Secrets / GameFAQs #52617',
       steps: [
@@ -266,7 +266,7 @@
       prereqs: 'Acumular ≥ 27 Battle Masteries.',
       conditions: 'Tener ≥ 27 Battle Masteries + Ruta Ryusei: Capitán Daitetsu en Nivel ≥ 35 al fin del Cap. 34 | Ruta Kyosuke: Capitana Lefina en Nivel ≥ 35 al fin del Cap. 34.',
       missConsequence: 'Pierdes una de las mejores partes del juego (+200 Armor, +25 Mobility, +15% Crit, +15% Hit).',
-      tacticalTips: 'Usa el arma MAP del Hagane/Hiryu Custom o remata jefes con la nave usando Cheer para subir al capitán rápidamente a Nv. 35.',
+      tacticalTips: 'Debilita jefes y enemigos de nivel alto con tus mechas y deja que el Hagane (Tronium Buster Cannon / Impact Cannon) o el Hiryu Custom (Gravity Impact Cannon / Homing Missile) den el golpe final bajo el efecto de Cheer (Lefina/Garnet) para subir rápidamente a Nv. 35.',
       gbaVsPs2Note: 'Imprescindible para equipar en Alteisen, Cybuster o SRX en el tramo final.',
       unitId: null, status: 'Verified', source: 'Akurasu OG1 (GBA) Secrets / GameFAQs #52617',
       steps: [
