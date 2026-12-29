@@ -6689,8 +6689,8 @@
     "mime": "image/png",
     "width": 400,
     "height": 400,
-    "source": "SRW OG Official Unit Reference",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/1a/GespenstMk-II_front.png/revision/latest"
+    "source": "SRW WoD HD Portrait (Official Reference)",
+    "dataUrl": "./assets/portraits/kai-kitamura.jpg"
   },
   "og1:pilot:russell": {
     "key": "og1:pilot:russell",
@@ -6703,8 +6703,8 @@
     "mime": "image/png",
     "width": 400,
     "height": 400,
-    "source": "SRW OG Official Unit Reference",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/1a/GespenstMk-II_front.png/revision/latest"
+    "source": "SRW WoD HD Portrait (Official Reference)",
+    "dataUrl": "./assets/portraits/russell-bergman.jpg"
   },
   "og1:pilot:giada": {
     "key": "og1:pilot:giada",
@@ -6717,8 +6717,8 @@
     "mime": "image/png",
     "width": 400,
     "height": 400,
-    "source": "SRW OG1 (Oficial)",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/dc/GespenstMk-II_front.png/revision/latest?cb=20220622155542"
+    "source": "SRW WoD HD Portrait (Official Reference)",
+    "dataUrl": "./assets/portraits/giada-venerdi.jpg"
   },
   "og1:pilot:garnet": {
     "key": "og1:pilot:garnet",
@@ -6731,8 +6731,8 @@
     "mime": "image/png",
     "width": 400,
     "height": 400,
-    "source": "SRW OG1 (Oficial)",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/dc/GespenstMk-II_front.png/revision/latest?cb=20220622155542"
+    "source": "SRW WoD HD Portrait (Official Reference)",
+    "dataUrl": "./assets/portraits/garnet-sandi.jpg"
   },
   "srw30:unit:huckebein-30-30": {
     "key": "srw30:unit:huckebein-30-30",
@@ -6922,8 +6922,8 @@
     "mime": "image/png",
     "width": 267,
     "height": 400,
-    "source": "superrobotwars Wiki (Oficial)",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/5/51/Pt-xxxth.jpg/revision/latest?cb=20250108053218"
+    "source": "SRW 30 Official Character Art (HD)",
+    "dataUrl": "./assets/portraits/edge-sainklaus.png"
   },
   "srw30:pilot:mitsuba-30": {
     "key": "srw30:pilot:mitsuba-30",
