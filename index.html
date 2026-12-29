@@ -11,10 +11,10 @@
   <!-- Visor 3D interactivo (.glb / glTF PBR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
-  <!-- Tipografía Militar y Técnica: Rajdhani, Inter & JetBrains Mono -->
+  <!-- Tipografía Editorial de Lujo (Official Perfect File): Cinzel, Rajdhani, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     if (typeof tailwind !== 'undefined') {
@@ -23,20 +23,23 @@
         theme: {
           extend: {
             fontFamily: {
+              editorial: ['Cinzel', 'Georgia', 'serif'],
               sans: ['Rajdhani', 'Inter', 'system-ui', 'sans-serif'],
               body: ['Inter', 'system-ui', 'sans-serif'],
               mono: ['JetBrains Mono', 'monospace']
             },
             colors: {
               hangar: {
-                bg: '#090d14',
-                panel: '#111827',
-                card: '#161f30',
-                border: '#24324a',
+                bg: '#07090e',
+                panel: '#0e121b',
+                card: '#141926',
+                border: '#232a3a',
+                gold: '#d4b46a',
+                silver: '#cbd5e1',
                 cyan: '#38bdf8',
-                amber: '#f59e0b',
+                amber: '#d4b46a',
                 emerald: '#10b981',
-                crimson: '#ef4444',
+                crimson: '#e11d48',
                 violet: '#a855f7'
               }
             }
@@ -47,53 +50,51 @@
   </script>
 
   <style>
-    :root { color-scheme: dark; }
+    :root {
+      color-scheme: dark;
+      --opf-gold: #d4b46a;
+      --opf-gold-soft: rgba(212, 180, 106, 0.24);
+      --opf-silver-line: rgba(226, 232, 240, 0.10);
+    }
     body {
-      background-color: #090d14;
+      background-color: #07090e;
       color: #f1f5f9;
       font-family: 'Rajdhani', 'Inter', system-ui, sans-serif;
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    /* Grilla de hangar militar */
+    /* Papel oscuro mate de edición Official Perfect File */
     .bg-hangar-grid {
-      background-color: #090d14;
+      background-color: #07090e;
       background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-      background-size: 28px 28px;
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 180, 106, 0.065) 0%, transparent 60%),
+        radial-gradient(circle at 88% 18%, rgba(148, 163, 184, 0.04) 0%, transparent 45%);
     }
 
-    /* Fondos de inspección de sprites en Hangar Bay y Media DB */
+    /* Fondos de inspección de galería en Hangar Bay y Media DB */
     .bg-radar-bay {
-      background-color: #070b12;
+      background-color: #06080d;
       background-image:
-        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 65%),
-        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 20px 20px, 20px 20px;
+        radial-gradient(circle at 50% 45%, rgba(212, 180, 106, 0.09) 0%, transparent 62%),
+        linear-gradient(to right, rgba(226, 232, 240, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
     }
-    .bay-bg-dark { background-color: #05080f; }
+    .bay-bg-dark { background-color: #04060a; }
     .bay-bg-checker {
-      background-color: #111827;
+      background-color: #111622;
       background-image:
-        linear-gradient(45deg, #1e293b 25%, transparent 25%),
-        linear-gradient(-45deg, #1e293b 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #1e293b 75%),
-        linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+        linear-gradient(45deg, #1a2130 25%, transparent 25%),
+        linear-gradient(-45deg, #1a2130 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a2130 75%),
+        linear-gradient(-45deg, transparent 75%, #1a2130 75%);
       background-size: 16px 16px;
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
     }
 
-    /* Cinta diagonal de expedientes técnicos */
+    /* Encabezado sutil de expedientes */
     .dossier-header-stripe {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(56, 189, 248, 0.08),
-        rgba(56, 189, 248, 0.08) 6px,
-        transparent 6px,
-        transparent 12px
-      );
+      background-image: linear-gradient(90deg, rgba(212, 180, 106, 0.07) 0%, transparent 70%);
     }
 
     /* Preservación estricta de pixel art GBA */
@@ -102,55 +103,57 @@
       image-rendering: crisp-edges;
     }
 
-    /* Super Robot Spirits (Opción 3 — Portal Oficial Anime AAA) */
-    .slash-panel-right {
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    }
-    @media (min-width: 1024px) {
-      .slash-panel-right {
-        clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
-      }
-    }
-    .slash-cutin {
-      clip-path: polygon(2.5% 0, 100% 0, 97.5% 100%, 0 100%);
-    }
-    .slash-pill {
-      transform: skewX(-12deg);
-    }
-    .slash-pill-inner {
-      transform: skewX(12deg);
-    }
-    .spirits-hero-stage {
+    /* Official Perfect File — Estética de Revista de Arte Japonesa de Lujo */
+    .opf-hero-stage {
       background:
-        radial-gradient(circle at 78% 35%, rgba(204, 0, 60, 0.22) 0%, transparent 50%),
-        radial-gradient(circle at 22% 85%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
-        linear-gradient(125deg, #070a12 0%, #0e1424 52%, #090d18 100%);
+        radial-gradient(circle at 75% 42%, rgba(212, 180, 106, 0.13) 0%, transparent 52%),
+        radial-gradient(circle at 15% 85%, rgba(148, 163, 184, 0.07) 0%, transparent 48%),
+        linear-gradient(135deg, #090c14 0%, #0e131f 55%, #080b12 100%);
+      border: 1px solid rgba(212, 180, 106, 0.28);
+      box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(212, 180, 106, 0.18);
     }
-    .spirits-katakana {
-      font-family: 'Rajdhani', 'Inter', sans-serif;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.045);
+    .opf-gallery-pedestal {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(226, 232, 240, 0.09) 0%, rgba(212, 180, 106, 0.05) 35%, transparent 70%),
+        linear-gradient(180deg, #070a11 0%, #0b0f1a 100%);
+    }
+    .opf-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(212, 180, 106, 0.55) 0%, rgba(226, 232, 240, 0.14) 55%, transparent 100%);
+    }
+    .opf-watermark {
+      font-family: 'Cinzel', 'Rajdhani', serif;
+      letter-spacing: 0.26em;
+      color: rgba(212, 180, 106, 0.055);
       user-select: none;
       pointer-events: none;
     }
     .museum-gold-stage {
       background:
-        radial-gradient(circle at 90% 20%, rgba(240, 200, 79, 0.15) 0%, transparent 50%),
-        linear-gradient(135deg, #131826 0%, #0b0f1a 100%);
+        radial-gradient(circle at 92% 15%, rgba(212, 180, 106, 0.11) 0%, transparent 52%),
+        linear-gradient(135deg, #10141f 0%, #0a0d15 100%);
+      border-color: rgba(212, 180, 106, 0.30);
     }
     .mecha-card-hover {
-      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease, box-shadow 180ms ease;
+      transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), border-color 240ms ease, box-shadow 240ms ease;
     }
     .mecha-card-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px -12px rgba(204, 0, 60, 0.35);
+      transform: translateY(-3px);
+      border-color: rgba(212, 180, 106, 0.65);
+      box-shadow: 0 20px 38px -18px rgba(212, 180, 106, 0.28);
     }
     .mecha-card-hover:hover img {
-      transform: scale(1.06);
+      transform: scale(1.045);
     }
     .mecha-card-hover img {
-      transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+      transition: transform 360ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    @keyframes opfFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #app-content > * {
+      animation: opfFadeIn 220ms ease-out;
     }
 
     /* Ecualizador animado del reproductor táctico BGM */
@@ -200,15 +203,15 @@
     <!-- =================================================================== -->
     <!-- BARRA LATERAL PERSISTENTE + SELECTOR OG1 / OG2                      -->
     <!-- =================================================================== -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen bg-hangar-panel border-r border-hangar-border flex flex-col overflow-x-hidden transform -translate-x-full lg:translate-x-0 transition-all duration-200 ease-in-out shrink-0 w-64">
-      <div class="h-14 px-3.5 border-b border-hangar-border flex items-center justify-between gap-2">
-        <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0">
-          <div id="brand-badge" class="w-8 h-8 rounded bg-sky-500/15 border border-sky-400/50 flex items-center justify-center font-mono font-bold text-xs text-sky-400 shrink-0 group-hover:bg-sky-500/25 transition">
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen bg-[#0a0d14] border-r border-[#d4b46a]/15 flex flex-col overflow-x-hidden transform -translate-x-full lg:translate-x-0 transition-all duration-200 ease-in-out shrink-0 w-64">
+      <div class="h-16 px-4 border-b border-[#d4b46a]/15 flex items-center justify-between gap-2">
+        <button onclick="navigate('home')" class="flex items-center gap-3 text-left group focus:outline-none min-w-0">
+          <div id="brand-badge" class="w-8 h-8 rounded-sm bg-[#d4b46a]/10 border border-[#d4b46a]/50 flex items-center justify-center font-mono font-bold text-xs text-[#d4b46a] shrink-0 group-hover:bg-[#d4b46a]/20 transition">
             OG1
           </div>
           <div class="sidebar-label truncate">
-            <div class="text-base font-bold tracking-wider text-slate-100 leading-none group-hover:text-sky-400 transition">SRW WoD</div>
-            <div class="text-[10px] font-mono text-sky-400/80 uppercase tracking-widest mt-0.5">TACTICAL ARCHIVE</div>
+            <div class="font-editorial text-sm font-bold tracking-[0.16em] text-slate-100 leading-none group-hover:text-[#d4b46a] transition">SRW WoD</div>
+            <div class="text-[9px] font-mono text-[#d4b46a]/80 uppercase tracking-[0.12em] mt-1">OFFICIAL PERFECT FILE</div>
           </div>
         </button>
         <button onclick="toggleDesktopCollapse()" class="hidden lg:flex p-1.5 rounded text-slate-400 hover:text-sky-400 hover:bg-hangar-card transition" title="Colapsar / Expandir menú">
@@ -259,14 +262,14 @@
     <!-- ÁREA PRINCIPAL                                                      -->
     <!-- =================================================================== -->
     <div class="flex-1 flex flex-col min-w-0">
-      <!-- Barra superior cinética Super Robot Spirits + buscador global -->
-      <header class="sticky top-0 z-30 h-16 bg-[#080c16]/95 backdrop-blur-md border-b-2 border-[#CC003C]/80 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <!-- Barra superior editorial Official Perfect File -->
+      <header class="sticky top-0 z-30 h-16 bg-[#07090e]/92 backdrop-blur-md border-b border-[#d4b46a]/25 px-4 sm:px-7 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-1.5 rounded bg-hangar-card border border-hangar-border text-slate-300 hover:text-sky-400 transition" aria-label="Abrir menú">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-1.5 rounded-sm bg-[#101522] border border-[#d4b46a]/30 text-slate-300 hover:text-[#d4b46a] transition" aria-label="Abrir menú">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
-          <div id="topbar-game-pills" class="hidden xl:flex items-center gap-1.5"></div>
-          <div id="breadcrumb" class="hidden sm:flex xl:hidden items-center gap-1.5 text-xs font-mono text-slate-400 truncate"></div>
+          <div id="topbar-game-pills" class="hidden md:flex items-center gap-2"></div>
+          <div id="breadcrumb" class="hidden sm:flex md:hidden items-center gap-1.5 text-xs font-mono text-slate-400 truncate"></div>
         </div>
 
         <div class="flex items-center gap-3 flex-1 justify-end max-w-2xl">
@@ -288,12 +291,12 @@
             <div id="search-results" class="hidden absolute left-0 right-0 mt-1.5 bg-[#0d1321] border border-sky-500/50 rounded shadow-2xl overflow-hidden z-50 max-h-96 overflow-y-auto"></div>
           </div>
 
-          <button id="art-mode-toggle" onclick="toggleArtMode()" title="Alternar entre arte oficial y versión alterna Real-Scale" class="hidden sm:inline-flex items-center px-3 py-1.5 bg-[#131a2b] hover:border-sky-400 text-sky-300 border border-sky-400/50 slash-pill font-mono text-[11px] font-bold tracking-wider transition shrink-0">
-            <span class="slash-pill-inner">ARTE: OFICIAL</span>
+          <button id="art-mode-toggle" onclick="toggleArtMode()" title="Alternar entre arte oficial y versión alterna Real-Scale" class="hidden sm:inline-flex items-center px-3 py-1.5 bg-[#0e121b] hover:border-[#d4b46a] text-slate-200 hover:text-[#d4b46a] border border-slate-700/80 rounded-sm font-mono text-[10px] font-semibold tracking-[0.14em] transition shrink-0">
+            <span>ARTE: OFICIAL</span>
           </button>
 
-          <button onclick="navigate('collection')" class="hidden md:inline-flex items-center px-3.5 py-1.5 bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00] slash-pill font-mono text-xs font-bold tracking-wider transition shrink-0 shadow-lg shadow-amber-500/15">
-            <span class="slash-pill-inner flex items-center gap-1.5"><span>★</span><span>MUSEO 42</span></span>
+          <button onclick="navigate('collection')" class="hidden md:inline-flex items-center px-3.5 py-1.5 bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006] rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition shrink-0">
+            <span class="flex items-center gap-1.5"><span>◆</span><span>MUSEO 42</span></span>
           </button>
         </div>
       </header>

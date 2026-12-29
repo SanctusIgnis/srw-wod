@@ -75,6 +75,10 @@
     return escHtml(str);
   }
 
+  function escRich(str) {
+    return escHtml(str).replace(/\*\*([^*]+)\*\*/g, '<strong class="text-[#f6e3b4] font-semibold">$1</strong>');
+  }
+
   function showToast(msg) {
     var toast = document.getElementById('toast');
     var label = document.getElementById('toast-msg');
@@ -890,24 +894,24 @@
       platMeta.textContent = g.title;
     }
 
-    // Selector rápido cinético en la barra superior (25 entregas activas: 1991-2025)
+    // Navegador editorial de volumen en la barra superior (Official Perfect File)
     var topPills = document.getElementById('topbar-game-pills');
     if (topPills) {
       var pillOrder = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].filter(function (id) { return !!GAMES_DB[id]; });
-      var pillShort = { srw1: '1', srw2: '2', srw3: '3', srwex: 'EX', srw4: '4', srwf: 'F', srwalpha: 'α', srwag: 'αG', srwa: 'A', srwr: 'R', og1: 'OG1', srwalpha2: 'α2', srwd: 'D', og2: 'OG2', srwalpha3: 'α3', srwj: 'J', srww: 'W', srwz: 'Z', srwz2: 'Z2', srwux: 'UX', srwv: 'V', srwx: 'X', srwt: 'T', srw30: '30', srwy: 'Y' };
-      topPills.className = 'hidden xl:flex items-center gap-1';
-      topPills.innerHTML = pillOrder.map(function (id) {
-        var gm = GAMES_DB[id];
-        var isAct = gm.id === g.id;
-        var cls = isAct
-          ? 'bg-sky-400 text-[#05121f] border-sky-300 shadow-[0_0_14px_-2px_rgba(56,189,248,0.65)]'
-          : 'bg-[#131a2b] text-slate-300 border-hangar-border hover:border-sky-400/70 hover:text-white';
-        return (
-          '<button onclick="switchGame(\'' + gm.id + '\')" title="' + escAttr(gm.title + ' (' + gm.platform + ', ' + gm.year + ')') + '" class="px-1.5 py-1 border slash-pill font-mono text-[10px] font-bold transition shrink-0 ' + cls + '">' +
-            '<span class="block slash-pill-inner">' + escHtml(pillShort[gm.id] || gm.shortCode) + '</span>' +
-          '</button>'
-        );
-      }).join('');
+      var curIdx = pillOrder.indexOf(g.id);
+      if (curIdx < 0) curIdx = 0;
+      var prevId = pillOrder[(curIdx - 1 + pillOrder.length) % pillOrder.length];
+      var nextId = pillOrder[(curIdx + 1) % pillOrder.length];
+      var volStr = String(curIdx + 1).padStart(2, '0');
+      topPills.className = 'hidden md:flex items-center gap-2';
+      topPills.innerHTML =
+        '<button onclick="switchGame(\'' + prevId + '\')" title="Volumen anterior" class="w-7 h-7 flex items-center justify-center rounded-sm bg-[#0e121b] border border-slate-700/80 hover:border-[#d4b46a] text-slate-300 hover:text-[#d4b46a] font-mono text-xs transition">‹</button>' +
+        '<div class="flex items-center gap-2.5 px-3 py-1 rounded-sm bg-[#0e121b] border border-[#d4b46a]/30">' +
+          '<span class="font-mono text-[10px] font-bold text-[#d4b46a] tracking-[0.18em] tabular-nums">VOL. ' + volStr + '/' + pillOrder.length + '</span>' +
+          '<span class="text-slate-600">·</span>' +
+          '<span class="font-editorial text-xs font-semibold text-slate-100 tracking-wide truncate max-w-[200px] lg:max-w-[280px]">' + escHtml(g.shortCode + ' — ' + g.platform + ' (' + g.year + ')') + '</span>' +
+        '</div>' +
+        '<button onclick="switchGame(\'' + nextId + '\')" title="Volumen siguiente" class="w-7 h-7 flex items-center justify-center rounded-sm bg-[#0e121b] border border-slate-700/80 hover:border-[#d4b46a] text-slate-300 hover:text-[#d4b46a] font-mono text-xs transition">›</button>';
     }
 
     var globalColBtn = document.getElementById('nav-global-collection');
@@ -955,8 +959,8 @@
         artBtn.className = 'hidden';
       } else {
         var isRealMode = state.artMode === 'real';
-        artBtn.className = 'hidden sm:inline-flex items-center px-3 py-1.5 border slash-pill font-mono text-[11px] font-bold tracking-wider transition shrink-0 ' + (isRealMode ? 'bg-[#CC003C] text-white border-[#ff4d7d] shadow-lg shadow-rose-600/30' : 'bg-[#131a2b] hover:border-sky-400 text-sky-300 border-sky-400/50');
-        artBtn.innerHTML = '<span class="slash-pill-inner">' + (isRealMode ? 'ARTE: REAL-SCALE' : 'ARTE: OFICIAL') + '</span>';
+        artBtn.className = 'hidden sm:inline-flex items-center px-3 py-1.5 border rounded-sm font-mono text-[10px] font-semibold tracking-[0.14em] transition shrink-0 ' + (isRealMode ? 'bg-[#d4b46a]/15 text-[#e8ce8a] border-[#d4b46a]/70' : 'bg-[#0e121b] hover:border-[#d4b46a] text-slate-200 hover:text-[#d4b46a] border-slate-700/80');
+        artBtn.innerHTML = '<span>' + (isRealMode ? 'ARTE: REAL-SCALE' : 'ARTE: OFICIAL') + '</span>';
       }
     }
 
@@ -971,10 +975,11 @@
     if (bc) {
       var featBc = getGameFeatures(g);
       var labels = {
-        home: 'DASHBOARD', units: 'HANGAR', 'unit-detail': 'EXPEDIENTE_MECHA',
-        pilots: featBc.humanPilots ? 'PILOTOS' : 'ROBOTS_CONSCIENTES', 'pilot-detail': featBc.humanPilots ? 'EXPEDIENTE_PILOTO' : 'PERFIL_UNIDAD',
+        home: 'PORTADA', units: 'HANGAR', 'unit-detail': 'LAMINA_MECHA',
+        pilots: featBc.humanPilots ? 'PILOTOS' : 'ROBOTS_CONSCIENTES', 'pilot-detail': featBc.humanPilots ? 'DOSSIER_PILOTO' : 'PERFIL_UNIDAD',
         combat: featBc.wGauge ? 'COMBATE_GBA' : 'SISTEMAS_COMBATE',
         scenarios: featBc.bm ? 'ESCENARIOS_BM' : 'ESCENARIOS', secrets: 'SECRETOS', lore: 'HISTORIA_LORE',
+        walkthrough: 'GUIA_MAESTRA',
         ngplus: featBc.wGauge ? 'NG_PLUS' : 'REJUGABILIDAD', platinum: 'PLATINO_RA', compare: 'HERRAMIENTAS',
         collection: 'MUSEO_COLECCION', 'collection-detail': 'EDICION_COLECCIONISTA',
         assets: 'MEDIA_DB_PRO', audit: 'AUDITORIA_BACKUP'
@@ -1149,88 +1154,127 @@
       ? '<img src="' + escAttr(heroAsset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(heroUnit.name) + '" class="' + (heroIsReal ? 'w-full h-full object-cover object-top' : 'max-h-[420px] w-auto object-contain drop-shadow-[0_18px_36px_rgba(56,189,248,0.35)] p-6') + ' transition-transform duration-500 group-hover:scale-105"/>'
       : '<span class="font-mono text-xs text-slate-500">MECHA EN HANGAR</span>';
 
-    // Línea Temporal Cinética (1991 -> 2025: 25 Enciclopedias Activas + Museo Global = 26 tarjetas)
-    var timelineItems = [
-      { id: 'srw1', year: '1991 · GB', code: 'SRW1', sub: 'El Origen' },
-      { id: 'srw2', year: '1991 · NES', code: 'SRW2', sub: 'Pilotos & Cybuster' },
-      { id: 'srw3', year: '1993 · SNES', code: 'SRW3', sub: 'Neo Granzon' },
-      { id: 'srwex', year: '1994 · SNES', code: 'EX', sub: 'La Gias · 3 Rutas' },
-      { id: 'srw4', year: '1995 · SNES', code: 'SRW4', sub: 'Fin Guerra DC' },
-      { id: 'srwf', year: '1997–98 · SAT', code: 'SRW F', sub: 'Eva & Mazinkaiser' },
-      { id: 'srwalpha', year: '2000 · PS1', code: 'SRW α', sub: 'Macross & SRX' },
-      { id: 'srwag', year: '2001 · PS1', code: 'α GAID', sub: 'Turn A & Sanger' },
-      { id: 'srwa', year: '2001 · GBA', code: 'SRW A', sub: 'Shadow-Mirror' },
-      { id: 'srwr', year: '2002 · GBA', code: 'SRW R', sub: 'Excellence & Dendoh' },
-      { id: 'og1', year: '2002 · GBA', code: 'OG1', sub: 'Universo Original' },
-      { id: 'srwalpha2', year: '2003 · PS2', code: 'ALPHA 2', sub: 'Dygenguar & GGG' },
-      { id: 'srwd', year: '2003 · GBA', code: 'SRW D', sub: 'Macross 7 & Big O' },
-      { id: 'og2', year: '2005 · GBA', code: 'OG2', sub: 'Cumbre OG GBA' },
-      { id: 'srwalpha3', year: '2005 · PS2', code: 'ALPHA 3', sub: 'Dis Astranagant' },
-      { id: 'srwj', year: '2005 · GBA', code: 'SRW J', sub: 'SEED & Zeorymer' },
-      { id: 'srww', year: '2007 · NDS', code: 'SRW W', sub: 'Valzacard & Golion' },
-      { id: 'srwz', year: '2008 · PS2', code: 'SRW Z', sub: 'Tri-Battle & ZEUTH' },
-      { id: 'srwz2', year: '2011–12 · PSP', code: 'SRW Z2', sub: 'Gurren, Geass & 00' },
-      { id: 'srwux', year: '2013 · 3DS', code: 'SRW UX', sub: 'Fafner & Demonbane' },
-      { id: 'srwv', year: '2017 · HD', code: 'SRW V', sub: 'Yamato & ZERO' },
-      { id: 'srwx', year: '2018 · HD', code: 'SRW X', sub: 'Al-Warth & Wataru' },
-      { id: 'srwt', year: '2019 · HD', code: 'SRW T', sub: 'Bebop & Rayearth' },
-      { id: 'srw30', year: '2021 · 30º ANIV.', code: 'SRW 30', sub: 'Gridman & Huckebein 30' },
-      { id: 'srwy', year: '2025 · NUEVA ERA', code: 'SRW Y', sub: 'G-Witch, Godzilla & Arc' }
+    // Índice Cronológico Editorial por 5 Eras (Official Perfect File · 1991 → 2025)
+    var eraGroups = [
+      {
+        num: 'I', label: 'Era Clásica · 8 & 16-Bit', years: '1991–1995',
+        items: [
+          { id: 'srw1', year: '1991 · GB', code: 'SRW 1', sub: 'El Origen' },
+          { id: 'srw2', year: '1991 · NES', code: 'SRW 2', sub: 'Pilotos & Cybuster' },
+          { id: 'srw3', year: '1993 · SNES', code: 'SRW 3', sub: 'Neo Granzon' },
+          { id: 'srwex', year: '1994 · SNES', code: 'SRW EX', sub: 'La Gias · 3 Rutas' },
+          { id: 'srw4', year: '1995 · SNES', code: '4th SRW', sub: 'Fin Guerra DC' }
+        ]
+      },
+      {
+        num: 'II', label: 'Era 32-Bit · Revolución', years: '1997–2001',
+        items: [
+          { id: 'srwf', year: '1997–98 · SAT', code: 'SRW F / Final', sub: 'Eva & Mazinkaiser' },
+          { id: 'srwalpha', year: '2000 · PS1', code: 'SRW Alpha', sub: 'Macross & SRX' },
+          { id: 'srwag', year: '2001 · PS1', code: 'Alpha Gaiden', sub: 'Turn A & Sanger' }
+        ]
+      },
+      {
+        num: 'III', label: 'Era GBA & Original Generation', years: '2001–2005',
+        items: [
+          { id: 'srwa', year: '2001 · GBA', code: 'SRW A', sub: 'Shadow-Mirror' },
+          { id: 'srwr', year: '2002 · GBA', code: 'SRW R', sub: 'Excellence & Dendoh' },
+          { id: 'og1', year: '2002 · GBA', code: 'OG 1', sub: 'Universo Original' },
+          { id: 'srwd', year: '2003 · GBA', code: 'SRW D', sub: 'Macross 7 & Big O' },
+          { id: 'og2', year: '2005 · GBA', code: 'OG 2', sub: 'Cumbre OG GBA' },
+          { id: 'srwj', year: '2005 · GBA', code: 'SRW J', sub: 'SEED & Zeorymer' }
+        ]
+      },
+      {
+        num: 'IV', label: 'Era Dorada PS2 & Portátil', years: '2003–2013',
+        items: [
+          { id: 'srwalpha2', year: '2003 · PS2', code: '2nd Alpha', sub: 'Dygenguar & GGG' },
+          { id: 'srwalpha3', year: '2005 · PS2', code: '3rd Alpha', sub: 'Dis Astranagant' },
+          { id: 'srww', year: '2007 · NDS', code: 'SRW W', sub: 'Valzacard & Golion' },
+          { id: 'srwz', year: '2008 · PS2', code: 'SRW Z', sub: 'Tri-Battle & ZEUTH' },
+          { id: 'srwz2', year: '2011–12 · PSP', code: '2nd SRW Z', sub: 'Gurren, Geass & 00' },
+          { id: 'srwux', year: '2013 · 3DS', code: 'SRW UX', sub: 'Fafner & Demonbane' }
+        ]
+      },
+      {
+        num: 'V', label: 'Era HD Internacional & Nueva Gen', years: '2017–2025',
+        items: [
+          { id: 'srwv', year: '2017 · HD', code: 'SRW V', sub: 'Yamato & ZERO' },
+          { id: 'srwx', year: '2018 · HD', code: 'SRW X', sub: 'Al-Warth & Wataru' },
+          { id: 'srwt', year: '2019 · HD', code: 'SRW T', sub: 'Bebop & Rayearth' },
+          { id: 'srw30', year: '2021 · 30º ANIV.', code: 'SRW 30', sub: 'Gridman & Huckebein' },
+          { id: 'srwy', year: '2025 · NUEVA ERA', code: 'SRW Y', sub: 'G-Witch & Godzilla' }
+        ]
+      }
     ];
-    var timelineHtml = timelineItems.map(function (t) {
-      var active = g.id === t.id;
-      var cls = active
-        ? 'bg-[#1b2338] border-l-4 border-[#CC003C] shadow-[0_0_24px_-8px_rgba(204,0,60,0.65)]'
-        : 'bg-[#111726] border-l-4 border-slate-700 hover:border-sky-400 hover:bg-[#161f33]';
-      return (
-        '<button onclick="switchGame(\'' + t.id + '\')" class="text-left px-3 py-2.5 transition flex flex-col gap-0.5 ' + cls + '">' +
-          '<span class="font-mono text-[10px] font-bold tabular-nums ' + (active ? 'text-[#FF6B8B]' : 'text-slate-400') + '">' + t.year + '</span>' +
-          '<span class="text-sm font-bold text-slate-100 leading-tight">' + t.code + (active ? ' ●' : '') + '</span>' +
-          '<span class="text-[11px] text-slate-400 font-body truncate">' + t.sub + '</span>' +
-        '</button>'
-      );
-    }).join('') +
-    '<button onclick="navigate(\'collection\')" class="text-left px-3 py-2.5 bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00] transition flex flex-col justify-center gap-0.5">' +
-      '<span class="font-mono text-[10px] font-bold tabular-nums">1991–2025 · GLOBAL</span>' +
-      '<span class="text-sm font-extrabold leading-tight">★ MUSEO (' + COLLECTION_DB.games.length + ')</span>' +
-      '<span class="text-[11px] font-body font-semibold truncate">Ediciones Físicas →</span>' +
-    '</button>';
 
-    // Tarjetas Mecha Cut-In (Opción 3 — con soporte Real-Scale full-bleed)
-    var barColors = ['border-[#CC003C]', 'border-sky-400', 'border-emerald-400', 'border-[#F0C84F]'];
-    var labelColors = ['text-[#FF7A96]', 'text-sky-300', 'text-emerald-300', 'text-[#F0C84F]'];
+    var allChronoIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'];
+    var activeVolNum = String(Math.max(1, allChronoIds.indexOf(g.id) + 1)).padStart(2, '0');
+
+    var erasHtml = eraGroups.map(function (era) {
+      return (
+        '<div class="space-y-2">' +
+          '<div class="flex items-center justify-between gap-2 border-b border-slate-800/90 pb-1.5">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="font-editorial text-xs font-bold text-[#d4b46a]">' + era.num + '.</span>' +
+              '<span class="font-mono text-[11px] font-semibold text-slate-200 uppercase tracking-[0.14em]">' + era.label + '</span>' +
+            '</div>' +
+            '<span class="font-mono text-[10px] text-slate-500 tabular-nums">' + era.years + '</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">' +
+            era.items.map(function (t) {
+              var active = g.id === t.id;
+              var cls = active
+                ? 'bg-[#151a27] border-[#d4b46a] shadow-[0_0_20px_-10px_rgba(212,180,106,0.55)]'
+                : 'bg-[#0b0f18] border-slate-800/90 hover:border-[#d4b46a]/55 hover:bg-[#101522]';
+              return (
+                '<button onclick="switchGame(\'' + t.id + '\')" class="text-left px-3 py-2.5 border rounded-sm transition flex flex-col gap-0.5 ' + cls + '">' +
+                  '<span class="font-mono text-[9px] font-medium tabular-nums tracking-wider ' + (active ? 'text-[#d4b46a]' : 'text-slate-500') + '">' + t.year + '</span>' +
+                  '<span class="text-sm font-bold leading-tight ' + (active ? 'text-[#f6e3b4]' : 'text-slate-100') + '">' + t.code + (active ? ' ◆' : '') + '</span>' +
+                  '<span class="text-[11px] text-slate-400 font-body truncate">' + t.sub + '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    // Láminas Mecha (Official Perfect File Plates 01-04)
     var featuredHtml = featuredUnits.slice(0, 4).map(function (u, idx) {
       var asset = getAssetRecord(g.id, 'unit', u.id);
       var isReal = !!(asset && asset.realScale);
       var imgHtml = asset
-        ? '<img src="' + escAttr(asset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(u.name) + '" class="' + (isReal ? 'w-full h-full object-cover object-top' : 'max-h-48 w-auto object-contain p-3 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]') + '"/>'
-        : '<span class="font-mono text-[10px] text-slate-500">SPRITE PENDIENTE</span>';
+        ? '<img src="' + escAttr(asset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(u.name) + '" class="' + (isReal ? 'w-full h-full object-cover object-top' : 'max-h-56 w-auto object-contain p-4 drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]') + '"/>'
+        : '<span class="font-mono text-[10px] text-slate-500">LÁMINA PENDIENTE</span>';
       return (
-        '<button onclick="navigate(\'unit-detail\', \'' + u.id + '\')" class="mecha-card-hover group bg-[#101625] border border-hangar-border border-b-4 ' + barColors[idx % 4] + ' overflow-hidden text-left flex flex-col">' +
-          '<div class="h-56 w-full bg-[#070b14] flex items-center justify-center overflow-hidden relative">' +
+        '<button onclick="navigate(\'unit-detail\', \'' + u.id + '\')" class="mecha-card-hover group bg-[#0d111a] border border-slate-800/90 rounded-sm overflow-hidden text-left flex flex-col">' +
+          '<div class="h-64 w-full opf-gallery-pedestal flex items-center justify-center overflow-hidden relative border-b border-slate-800/80">' +
             imgHtml +
-            '<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#101625] via-[#101625]/40 to-transparent pointer-events-none"></div>' +
-            '<span class="absolute top-2 left-2 font-mono text-[9px] font-bold px-2 py-0.5 bg-[#070b14]/90 border border-hangar-border ' + labelColors[idx % 4] + '">' + escHtml(u.code) + '</span>' +
-            (isReal ? '<span class="absolute top-2 right-2 font-mono text-[9px] font-bold px-2 py-0.5 bg-[#CC003C]/90 text-white tracking-wider">REAL-SCALE</span>' : (asset && asset.hasAltReal ? '<span class="absolute top-2 right-2 font-mono text-[9px] font-bold px-2 py-0.5 bg-[#070b14]/90 border border-[#CC003C]/80 text-[#FF7A96] tracking-wider">REAL-SCALE DISP.</span>' : '')) +
+            '<span class="absolute top-2.5 left-2.5 font-mono text-[9px] tracking-[0.18em] px-2 py-0.5 bg-[#07090e]/85 border border-[#d4b46a]/30 text-[#d4b46a]">PLATE 0' + (idx + 1) + '</span>' +
+            (isReal ? '<span class="absolute top-2.5 right-2.5 font-mono text-[9px] font-semibold px-2 py-0.5 bg-[#d4b46a] text-[#141006] tracking-wider">REAL-SCALE</span>' : (asset && asset.hasAltReal ? '<span class="absolute top-2.5 right-2.5 font-mono text-[9px] px-2 py-0.5 bg-[#07090e]/85 border border-[#d4b46a]/45 text-[#e8ce8a] tracking-wider">REAL-SCALE</span>' : '')) +
           '</div>' +
-          '<div class="p-3.5 space-y-1">' +
-            '<div class="font-mono text-[10px] uppercase tracking-wider ' + labelColors[idx % 4] + ' truncate">' + escHtml(u.faction || u.type) + '</div>' +
-            '<div class="text-lg font-bold text-slate-100 leading-tight truncate">' + escHtml(u.name) + '</div>' +
-            '<div class="font-mono text-[10px] text-slate-400">HP ' + u.stats.hp + ' · ARM ' + u.stats.armor + '</div>' +
+          '<div class="p-4 space-y-1.5">' +
+            '<div class="flex items-center justify-between gap-2 font-mono text-[10px] tracking-wider">' +
+              '<span class="text-[#d4b46a]/90 truncate">' + escHtml(u.code) + '</span>' +
+              '<span class="text-slate-500 tabular-nums">HP ' + u.stats.hp + '</span>' +
+            '</div>' +
+            '<div class="text-lg font-bold text-slate-100 leading-tight truncate group-hover:text-[#f6e3b4] transition">' + escHtml(u.name) + '</div>' +
+            '<div class="text-[11px] text-slate-400 font-body truncate">' + escHtml(u.faction || u.type) + '</div>' +
           '</div>' +
         '</button>'
       );
     }).join('');
 
-    // Secretos Pendientes
+    // Secretos Pendientes (Estilo Editorial)
     var pendingHtml = pendingSecrets.length ? pendingSecrets.map(function (s) {
       return (
-        '<div class="bg-[#0a0f1c] border-l-2 border-[#F0C84F] px-3 py-2.5 flex items-center justify-between gap-2">' +
+        '<div class="bg-[#080b12] border border-slate-800/80 border-l-2 border-l-[#d4b46a] px-3.5 py-2.5 flex items-center justify-between gap-2 rounded-sm">' +
           '<div class="min-w-0">' +
-            '<div class="text-sm font-bold text-slate-100 truncate">' + escHtml(s.name) + '</div>' +
-            '<div class="text-[10px] font-mono text-amber-300">' + escHtml(s.triggerStage) + ' → ' + escHtml(s.obtainStage) + '</div>' +
+            '<div class="text-sm font-semibold text-slate-100 truncate">' + escHtml(s.name) + '</div>' +
+            '<div class="text-[10px] font-mono text-[#d4b46a]/85">' + escHtml(s.triggerStage) + ' → ' + escHtml(s.obtainStage) + '</div>' +
           '</div>' +
-          '<button onclick="navigate(\'secrets\')" class="font-mono text-[10px] text-sky-400 hover:text-white shrink-0">VER →</button>' +
+          '<button onclick="navigate(\'secrets\')" class="font-mono text-[10px] text-slate-400 hover:text-[#d4b46a] shrink-0 transition">VER →</button>' +
         '</div>'
       );
     }).join('') : '<div class="text-xs font-mono text-emerald-400">Todos los secretos de ' + g.shortCode + ' completados.</div>';
@@ -1246,148 +1290,149 @@
       var cover = (cg.images && cg.images[0]) ? cg.images[0].url : '';
       var hasCe = !!(cg.collectorEdition && cg.collectorEdition.exists);
       return (
-        '<button onclick="navigate(\'collection-detail\', \'' + cg.id + '\')" class="mecha-card-hover bg-[#0b101d] border border-[#F0C84F]/30 hover:border-[#F0C84F] p-3 text-left flex flex-col justify-between gap-2.5">' +
-          '<div class="h-36 bg-[#060910] flex items-center justify-center p-2 border border-hangar-border/70 overflow-hidden relative">' +
-            (cover ? '<img src="' + escAttr(cover) + '" referrerpolicy="no-referrer" alt="' + escAttr(cg.title) + '" class="max-h-32 w-auto object-contain shadow-lg"/>' : '<span class="font-mono text-[10px] text-slate-500">BOX ART</span>') +
-            (hasCe ? '<span class="absolute top-1.5 right-1.5 font-mono text-[9px] font-bold px-1.5 py-0.5 bg-[#F0C84F] text-[#241b00]">ED. COLECCIONISTA</span>' : '') +
+        '<button onclick="navigate(\'collection-detail\', \'' + cg.id + '\')" class="mecha-card-hover bg-[#090c14] border border-[#d4b46a]/25 hover:border-[#d4b46a] p-3 rounded-sm text-left flex flex-col justify-between gap-2.5">' +
+          '<div class="h-40 bg-[#05070c] flex items-center justify-center p-2.5 border border-slate-800/80 overflow-hidden relative">' +
+            (cover ? '<img src="' + escAttr(cover) + '" referrerpolicy="no-referrer" alt="' + escAttr(cg.title) + '" class="max-h-36 w-auto object-contain shadow-xl"/>' : '<span class="font-mono text-[10px] text-slate-500">BOX ART</span>') +
+            (hasCe ? '<span class="absolute top-1.5 right-1.5 font-mono text-[8px] font-bold tracking-wider px-1.5 py-0.5 bg-[#d4b46a] text-[#141006]">COLLECTOR</span>' : '') +
           '</div>' +
           '<div>' +
-            '<div class="font-mono text-[10px] text-[#F0C84F]">' + escHtml(cg.platform) + ' · ' + cg.year + '</div>' +
-            '<div class="text-sm font-bold text-slate-100 leading-tight mt-0.5 line-clamp-2">' + escHtml(cg.title) + '</div>' +
+            '<div class="font-mono text-[10px] text-[#d4b46a]/90 tracking-wider">' + escHtml(cg.platform) + ' · ' + cg.year + '</div>' +
+            '<div class="text-sm font-semibold text-slate-100 leading-snug mt-0.5 line-clamp-2">' + escHtml(cg.title) + '</div>' +
           '</div>' +
         '</button>'
       );
     }).join('');
 
     return (
-      '<div class="space-y-6">' +
-        // 1. EXPLOSIVE DIAGONAL SLASH HERO + KATAKANA WATERMARK + PILOT CUT-IN (OPCIÓN 3)
-        '<section class="relative spirits-hero-stage border-y-2 border-x border-sky-400/40 overflow-hidden shadow-2xl">' +
-          '<div aria-hidden="true" class="absolute inset-x-0 top-2 overflow-hidden whitespace-nowrap spirits-katakana text-5xl sm:text-7xl leading-none">スーパーロボット大戦 · ' + escHtml(g.shortCode) + ' · スーパーロボット大戦 · ORIGINAL</div>' +
-          '<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[430px]">' +
-            // Left Kinetic Copy & CTAs (6 cols)
-            '<div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">' +
-              '<div class="space-y-3">' +
-                '<div class="flex flex-wrap items-center gap-2.5">' +
-                  '<span class="px-3 py-1 bg-[#CC003C] text-white font-mono text-[11px] font-bold tracking-wider uppercase">' + escHtml(g.platform) + ' · ' + g.year + '</span>' +
-                  '<span class="font-mono text-[11px] font-bold text-sky-300 tracking-widest uppercase">' + escHtml(heroUnit ? heroUnit.name : g.shortCode) + ' KEY VISUAL</span>' +
+      '<div class="space-y-8">' +
+        // 1. PORTADA DE DOBLE PÁGINA — OFFICIAL PERFECT FILE
+        '<section class="relative opf-hero-stage rounded-sm overflow-hidden">' +
+          '<div aria-hidden="true" class="absolute right-6 top-4 opf-watermark text-6xl sm:text-8xl font-bold leading-none select-none">VOL.' + activeVolNum + '</div>' +
+          '<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[460px]">' +
+            // Columna Izquierda — Editorial & Epígrafe (6 cols)
+            '<div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#d4b46a]/15">' +
+              '<div class="space-y-4">' +
+                '<div class="flex flex-wrap items-center gap-3">' +
+                  '<span class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#d4b46a] uppercase">OFFICIAL PERFECT FILE · VOL. ' + activeVolNum + '</span>' +
+                  '<span class="text-slate-600">|</span>' +
+                  '<span class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">' + escHtml(g.platform) + ' · ' + g.year + '</span>' +
                 '</div>' +
-                '<h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.02]">' + escHtml(g.title) + '</h1>' +
-                '<p class="text-sm sm:text-base text-slate-300 font-body max-w-xl leading-relaxed">' + escHtml(g.heroDesc) + '</p>' +
+                '<div class="opf-divider"></div>' +
+                '<h1 class="font-editorial text-3xl sm:text-5xl font-bold text-slate-50 tracking-wide leading-[1.1]">' + escHtml(g.title) + '</h1>' +
+                '<p class="text-sm sm:text-[15px] text-slate-300/95 font-body max-w-xl leading-relaxed">' + escHtml(g.heroDesc) + '</p>' +
               '</div>' +
 
-              // Pilot Cut-In Strip (BGM + Quote + Botón Play real)
+              // Nota de Edición & Reproductor BGM
               (function () {
                 var hb = heroUnit ? resolveEntityBgm(heroUnit.id, heroUnit.name) : { bgm: 'Ace Attacker', quote: g.heroTagline };
                 var playingHero = !!(state.bgmCurrent && state.bgmCurrent.trackName === hb.bgm);
                 var safeHeroTrack = escAttr(hb.bgm).replace(/'/g, "\\'");
                 var safeHeroLabel = escAttr(heroUnit ? heroUnit.name : g.shortCode).replace(/'/g, "\\'");
                 return (
-                  '<div class="bg-[#131a2c]/95 border border-[#CC003C]/80 slash-cutin px-4 py-2.5 flex items-center gap-3.5 shadow-lg">' +
+                  '<div class="bg-[#080b12]/90 border border-[#d4b46a]/25 rounded-sm px-4 py-3 flex items-center gap-4">' +
                     (heroPilotAsset
-                      ? '<img src="' + escAttr(heroPilotAsset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(heroPilot ? heroPilot.name : 'Piloto') + '" class="w-16 h-16 object-cover object-top shrink-0 border border-sky-400/60 bg-[#070b14]"/>'
+                      ? '<img src="' + escAttr(heroPilotAsset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(heroPilot ? heroPilot.name : 'Piloto') + '" class="w-14 h-14 object-cover object-top shrink-0 border border-[#d4b46a]/40 bg-[#05070c]"/>'
                       : '') +
-                    '<div class="min-w-0 flex-1 pr-2">' +
+                    '<div class="min-w-0 flex-1">' +
                       '<div class="flex flex-wrap items-center justify-between gap-2">' +
-                        '<div class="flex items-center gap-2 font-mono text-[11px] font-bold text-[#F0C84F] uppercase tracking-wider">' +
-                          '<span>♪ BGM:</span><span>' + escHtml(hb.bgm) + '</span>' +
+                        '<div class="flex items-center gap-2 font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.16em]">' +
+                          '<span>♪ THEME:</span><span class="text-slate-200">' + escHtml(hb.bgm) + '</span>' +
                         '</div>' +
-                        '<button onclick="' + (playingHero ? 'stopBgmPlayer()' : ('playBgmTrack(\'' + safeHeroTrack + '\', \'' + safeHeroLabel + '\')')) + '" class="px-2.5 py-0.5 font-mono text-[10px] font-extrabold tracking-wider transition ' + (playingHero ? 'bg-[#CC003C] text-white' : 'bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00]') + '">' + (playingHero ? '■ DETENER' : '▶ REPRODUCIR') + '</button>' +
+                        '<button onclick="' + (playingHero ? 'stopBgmPlayer()' : ('playBgmTrack(\'' + safeHeroTrack + '\', \'' + safeHeroLabel + '\')')) + '" class="px-2.5 py-1 rounded-sm font-mono text-[10px] font-bold tracking-wider transition ' + (playingHero ? 'bg-rose-600/90 text-white' : 'bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#e8ce8a] hover:text-[#141006] border border-[#d4b46a]/50') + '">' + (playingHero ? '■ DETENER' : '▶ ESCUCHAR') + '</button>' +
                       '</div>' +
-                      '<p class="text-xs sm:text-sm italic text-slate-100 font-body mt-0.5 line-clamp-2">“' + escHtml(hb.quote) + '”</p>' +
+                      '<p class="text-xs sm:text-sm italic text-slate-300 font-body mt-1 line-clamp-2">“' + escHtml(hb.quote) + '”</p>' +
                     '</div>' +
                   '</div>'
                 );
               })() +
 
-              // High-Energy Skewed Launch CTAs
-              '<div class="flex flex-wrap items-center gap-3 pt-1">' +
-                '<button onclick="navigate(\'units\')" class="px-5 py-2.5 bg-[#CC003C] hover:bg-sky-400 text-white hover:text-[#05121f] slash-pill font-mono text-xs font-extrabold tracking-wider transition shadow-lg shadow-rose-600/30">' +
-                  '<span class="block slash-pill-inner">EXPLORAR HANGAR (' + g.units.length + ')</span>' +
-                '</button>' +
-                '<button onclick="state.loreTab=\'story\'; navigate(\'lore\');" class="px-5 py-2.5 bg-[#161f33] hover:bg-sky-400 text-slate-100 hover:text-[#05121f] border border-sky-400 slash-pill font-mono text-xs font-bold tracking-wider transition">' +
-                  '<span class="block slash-pill-inner">HISTORIA COMPLETA</span>' +
-                '</button>' +
-                '<button onclick="navigate(\'collection\')" class="px-5 py-2.5 bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00] slash-pill font-mono text-xs font-extrabold tracking-wider transition">' +
-                  '<span class="block slash-pill-inner">★ MUSEO (' + COLLECTION_DB.games.length + ')</span>' +
-                '</button>' +
+              // Acciones Editoriales Limpias
+              '<div class="flex flex-wrap items-center gap-2.5 pt-1">' +
+                '<button onclick="navigate(\'units\')" class="px-5 py-2.5 bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006] rounded-sm font-mono text-[11px] font-bold tracking-[0.16em] transition">EXPLORAR LÁMINAS (' + g.units.length + ')</button>' +
+                '<button onclick="navigate(\'walkthrough\')" class="px-4 py-2.5 bg-[#121724] hover:border-[#d4b46a] text-slate-100 hover:text-[#f6e3b4] border border-slate-700 rounded-sm font-mono text-[11px] font-semibold tracking-[0.14em] transition">GUÍA MAESTRA</button>' +
+                '<button onclick="state.loreTab=\'story\'; navigate(\'lore\');" class="px-4 py-2.5 bg-transparent hover:bg-[#121724] text-slate-300 hover:text-white border border-slate-700/80 rounded-sm font-mono text-[11px] font-semibold tracking-[0.14em] transition">HISTORIA &amp; LORE</button>' +
               '</div>' +
             '</div>' +
 
-            // Right Diagonal Slash Mecha Visual (6 cols)
-            '<div class="lg:col-span-6 relative slash-panel-right overflow-hidden bg-[#060912] min-h-[360px] lg:min-h-[440px] flex items-center justify-center group">' +
-              '<div onclick="' + (heroUnit ? 'navigate(\'unit-detail\', \'' + heroUnit.id + '\')' : '') + '" class="w-full h-full flex items-center justify-center cursor-pointer">' +
+            // Columna Derecha — Vitrina de Ilustración en Gran Formato (6 cols)
+            '<div class="lg:col-span-6 relative opf-gallery-pedestal overflow-hidden min-h-[380px] lg:min-h-[470px] flex items-center justify-center group">' +
+              '<div onclick="' + (heroUnit ? 'navigate(\'unit-detail\', \'' + heroUnit.id + '\')' : '') + '" class="w-full h-full flex items-center justify-center cursor-pointer p-4">' +
                 heroImgHtml +
               '</div>' +
-              '<div class="absolute inset-0 bg-gradient-to-t from-[#070a12] via-transparent to-[#070a12]/30 pointer-events-none"></div>' +
-              '<div class="absolute top-3 right-3 flex items-center gap-2 z-10">' +
-                (heroAsset && heroAsset.hasAltReal ? '<button onclick="toggleArtMode(\'' + (heroIsReal ? 'official' : 'real') + '\')" class="font-mono text-[10px] font-bold px-2.5 py-1 ' + (heroIsReal ? 'bg-[#CC003C] hover:bg-[#a80031] text-white' : 'bg-[#070a12]/90 hover:bg-[#CC003C] text-[#FF7A96] hover:text-white border border-[#CC003C]/80') + ' tracking-wider transition">' + (heroIsReal ? 'VER OFICIAL' : '★ VER REAL-SCALE') + '</button>' : '') +
-                (heroAsset ? '<button onclick="openMediaModal(\'' + g.id + ':unit:' + heroUnit.id + '\')" class="font-mono text-[10px] font-bold px-2.5 py-1 bg-[#070a12]/85 hover:bg-sky-400 text-sky-300 hover:text-[#05121f] border border-sky-400/60 transition">AMPLIAR [ZOOM]</button>' : '') +
+              '<div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07090e] via-[#07090e]/60 to-transparent pointer-events-none"></div>' +
+              '<div class="absolute top-4 right-4 flex items-center gap-2 z-10">' +
+                (heroAsset && heroAsset.hasAltReal ? '<button onclick="toggleArtMode(\'' + (heroIsReal ? 'official' : 'real') + '\')" class="font-mono text-[10px] font-semibold px-3 py-1 rounded-sm ' + (heroIsReal ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#07090e]/85 hover:border-[#d4b46a] text-[#e8ce8a] border border-[#d4b46a]/50') + ' tracking-wider transition">' + (heroIsReal ? 'ARTE OFICIAL' : '◆ REAL-SCALE') + '</button>' : '') +
+                (heroAsset ? '<button onclick="openMediaModal(\'' + g.id + ':unit:' + heroUnit.id + '\')" class="font-mono text-[10px] font-semibold px-3 py-1 rounded-sm bg-[#07090e]/85 hover:border-[#d4b46a] text-slate-200 hover:text-[#d4b46a] border border-slate-700/80 tracking-wider transition">AMPLIAR</button>' : '') +
               '</div>' +
-              // Floating Telemetry Badges
-              '<div class="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-end justify-between gap-2 z-10">' +
-                '<div class="bg-[#070a12]/85 backdrop-blur-sm border-l-2 border-[#CC003C] px-3 py-1.5">' +
-                  '<div class="font-mono text-[10px] text-sky-300">' + escHtml(heroUnit ? heroUnit.code : g.shortCode) + '</div>' +
-                  '<div class="text-xl font-extrabold text-white leading-none">' + escHtml(heroUnit ? heroUnit.name : g.shortCode) + '</div>' +
+              // Pie de Lámina Editorial
+              '<div class="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3 z-10">' +
+                '<div class="border-l-2 border-[#d4b46a] pl-3">' +
+                  '<div class="font-mono text-[10px] text-[#d4b46a] tracking-[0.16em]">' + escHtml(heroUnit ? heroUnit.code : g.shortCode) + ' // KEY PLATE</div>' +
+                  '<div class="font-editorial text-xl font-bold text-white leading-tight">' + escHtml(heroUnit ? heroUnit.name : g.shortCode) + '</div>' +
                 '</div>' +
-                '<div class="flex items-center gap-1.5 font-mono tabular-nums">' +
-                  '<div class="px-2.5 py-1 bg-[#070a12]/90 border border-sky-400/70 text-center"><span class="block text-[9px] text-slate-400">UNIDADES</span><strong class="text-sm text-sky-300">' + g.units.length + '</strong></div>' +
-                  '<div class="px-2.5 py-1 bg-[#070a12]/90 border border-[#CC003C]/80 text-center"><span class="block text-[9px] text-slate-400">' + (feat.humanPilots ? 'PILOTOS' : 'ROBOTS') + '</span><strong class="text-sm text-[#FF7A96]">' + g.pilots.length + '</strong></div>' +
-                  '<div class="px-2.5 py-1 bg-[#070a12]/90 border border-[#F0C84F]/80 text-center"><span class="block text-[9px] text-slate-400">SECRETOS</span><strong class="text-sm text-[#F0C84F]">' + secretsDone + '/' + secretsList.length + '</strong></div>' +
-                  '<div class="px-2.5 py-1 bg-[#070a12]/90 border border-slate-600 text-center"><span class="block text-[9px] text-slate-400">MEDIA</span><strong class="text-sm text-slate-100">' + loadedSlots + '/' + totalSlots + '</strong></div>' +
+                '<div class="flex items-center gap-2 font-mono tabular-nums">' +
+                  '<div class="px-2.5 py-1 bg-[#07090e]/85 border border-slate-800 rounded-sm text-center"><span class="block text-[8px] text-slate-500 tracking-widest">MECHAS</span><strong class="text-xs text-slate-100">' + g.units.length + '</strong></div>' +
+                  '<div class="px-2.5 py-1 bg-[#07090e]/85 border border-slate-800 rounded-sm text-center"><span class="block text-[8px] text-slate-500 tracking-widest">' + (feat.humanPilots ? 'PILOTOS' : 'ROBOTS') + '</span><strong class="text-xs text-slate-100">' + g.pilots.length + '</strong></div>' +
+                  '<div class="px-2.5 py-1 bg-[#07090e]/85 border border-[#d4b46a]/35 rounded-sm text-center"><span class="block text-[8px] text-[#d4b46a]/80 tracking-widest">SECRETOS</span><strong class="text-xs text-[#f6e3b4]">' + secretsDone + '/' + secretsList.length + '</strong></div>' +
                 '</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
         '</section>' +
 
-        // 2. KINETIC SAGA TIMELINE STRIP (1991 -> 2025)
-        '<section class="bg-[#0b101d] border border-hangar-border p-4 sm:p-5 space-y-3">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2">' +
-            '<h2 class="text-xl font-extrabold text-white tracking-wide">Línea Temporal de la Saga · 1991 → 2025</h2>' +
-            '<span class="font-mono text-[11px] font-bold text-[#FF7A96] tracking-wider uppercase">25 ARCHIVOS JUGABLES (1991–2025 COMPLETO) + MUSEO</span>' +
-          '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">' + timelineHtml + '</div>' +
-        '</section>' +
-
-        // 3. VITRINA MECHA CUT-IN (4 UNIDADES EMBLEMA + REAL-SCALE OG1)
-        '<section class="space-y-3.5">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        // 2. VITRINA DE LÁMINAS MECHA (PROTAGONISMO TOTAL AL ARTE)
+        '<section class="space-y-4">' +
+          '<div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-800/80 pb-3">' +
             '<div>' +
-              '<div class="font-mono text-[10px] font-bold text-sky-400 uppercase tracking-widest">GALERÍA DE DESPLIEGUE // ' + escHtml(g.shortCode) + (g.id === 'og1' ? ' · MUESTRA REAL-SCALE ACTIVA' : '') + '</div>' +
-              '<h2 class="text-2xl font-extrabold text-white">Unidades Destacadas</h2>' +
+              '<div class="font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.22em]">GALERÍA DE LÁMINAS // ' + escHtml(g.shortCode) + (g.id === 'og1' ? ' · EDICIÓN REAL-SCALE DISPONIBLE' : '') + '</div>' +
+              '<h2 class="font-editorial text-2xl font-bold text-slate-50 mt-0.5">Unidades Destacadas</h2>' +
             '</div>' +
-            '<button onclick="navigate(\'units\')" class="px-4 py-1.5 bg-[#131a2b] hover:bg-sky-400 text-sky-300 hover:text-[#05121f] border border-sky-400/60 slash-pill font-mono text-xs font-bold transition"><span class="block slash-pill-inner">VER HANGAR COMPLETO →</span></button>' +
+            '<button onclick="navigate(\'units\')" class="px-4 py-1.5 bg-[#0e121b] hover:border-[#d4b46a] text-slate-200 hover:text-[#d4b46a] border border-slate-700/80 rounded-sm font-mono text-[11px] font-semibold tracking-[0.14em] transition">CATÁLOGO COMPLETO (' + g.units.length + ') →</button>' +
           '</div>' +
-          '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">' + featuredHtml + '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">' + featuredHtml + '</div>' +
+        '</section>' +
+
+        // 3. ÍNDICE CRONOLÓGICO POR ERAS (1991 → 2025 · 25 VOLÚMENES)
+        '<section class="bg-[#0b0e16] border border-[#d4b46a]/20 rounded-sm p-6 sm:p-7 space-y-6">' +
+          '<div class="flex flex-wrap items-end justify-between gap-3 border-b border-[#d4b46a]/20 pb-3.5">' +
+            '<div>' +
+              '<div class="font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.22em]">ARCHIVO CRONOLÓGICO COMPLETO · 1991 → 2025</div>' +
+              '<h2 class="font-editorial text-2xl font-bold text-slate-50 mt-0.5">Índice de la Saga (25 Volúmenes)</h2>' +
+            '</div>' +
+            '<button onclick="navigate(\'collection\')" class="px-3.5 py-1.5 bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#e8ce8a] hover:text-[#141006] border border-[#d4b46a]/50 rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ' TÍTULOS)</button>' +
+          '</div>' +
+          '<div class="space-y-5">' + erasHtml + '</div>' +
         '</section>' +
 
         // 4. MUSEO DE COLECCIONISMO (VITRINA FÍSICA) + SECRETOS PENDIENTES
-        '<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">' +
-          '<section class="lg:col-span-8 museum-gold-stage border border-[#F0C84F]/45 p-5 space-y-4">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">' +
+          '<section class="lg:col-span-8 museum-gold-stage border rounded-sm p-6 space-y-4">' +
+            '<div class="flex flex-wrap items-end justify-between gap-2 border-b border-[#d4b46a]/20 pb-3">' +
               '<div>' +
-                '<div class="font-mono text-[10px] font-bold text-[#F0C84F] uppercase tracking-widest">MUSEO DE COLECCIONISMO // ARCHIVO GLOBAL</div>' +
-                '<h2 class="text-xl font-extrabold text-amber-100">Ediciones Físicas &amp; Cajas Limitadas (' + COLLECTION_DB.games.length + ' Títulos)</h2>' +
+                '<div class="font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.22em]">MUSEO DE COLECCIONISMO // ARCHIVO GLOBAL</div>' +
+                '<h2 class="font-editorial text-xl font-bold text-slate-50 mt-0.5">Ediciones Físicas &amp; Cajas Limitadas (' + COLLECTION_DB.games.length + ' Títulos)</h2>' +
               '</div>' +
-              '<button onclick="navigate(\'collection\')" class="px-4 py-1.5 bg-[#F0C84F] hover:bg-[#ffe07a] text-[#241b00] slash-pill font-mono text-xs font-extrabold transition"><span class="block slash-pill-inner">ABRIR VITRINA →</span></button>' +
+              '<button onclick="navigate(\'collection\')" class="px-4 py-1.5 bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006] rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition">ABRIR VITRINA →</button>' +
             '</div>' +
-            '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' + museumCardsHtml + '</div>' +
+            '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">' + museumCardsHtml + '</div>' +
           '</section>' +
 
-          '<section class="lg:col-span-4 bg-[#0d1322] border border-hangar-border p-5 flex flex-col justify-between gap-4">' +
-            '<div class="space-y-3">' +
-              '<div class="flex items-center justify-between gap-2">' +
+          '<section class="lg:col-span-4 bg-[#0b0e16] border border-slate-800/90 rounded-sm p-6 flex flex-col justify-between gap-4">' +
+            '<div class="space-y-3.5">' +
+              '<div class="flex items-end justify-between gap-2 border-b border-slate-800/80 pb-3">' +
                 '<div>' +
-                  '<div class="font-mono text-[10px] font-bold text-[#F0C84F] uppercase tracking-widest">OBJETIVOS OCULTOS</div>' +
-                  '<h2 class="text-xl font-extrabold text-white">Secretos ' + escHtml(g.shortCode) + '</h2>' +
+                  '<div class="font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.2em]">ARCHIVO DE SECRETOS</div>' +
+                  '<h2 class="font-editorial text-xl font-bold text-slate-50 mt-0.5">' + escHtml(g.shortCode) + '</h2>' +
                 '</div>' +
-                '<span class="font-mono text-xs font-bold text-[#F0C84F] tabular-nums">' + secretsDone + '/' + secretsList.length + '</span>' +
+                '<span class="font-mono text-xs font-bold text-[#d4b46a] tabular-nums">' + secretsDone + '/' + secretsList.length + '</span>' +
               '</div>' +
-              '<div class="w-full h-1.5 bg-[#060910] overflow-hidden border border-hangar-border"><div class="h-full bg-[#F0C84F]" style="width:' + secretsPct + '%"></div></div>' +
-              '<div class="space-y-2">' + pendingHtml + '</div>' +
+              '<div class="w-full h-1 bg-[#05070c] overflow-hidden"><div class="h-full bg-[#d4b46a]" style="width:' + secretsPct + '%"></div></div>' +
+              '<div class="space-y-2.5">' + pendingHtml + '</div>' +
             '</div>' +
-            '<button onclick="navigate(\'secrets\')" class="w-full py-2 bg-[#161f33] hover:bg-[#F0C84F] text-[#F0C84F] hover:text-[#241b00] border border-[#F0C84F]/60 font-mono text-xs font-extrabold transition">ABRIR CHECKLIST COMPLETO →</button>' +
+            '<div class="grid grid-cols-2 gap-2">' +
+              '<button onclick="navigate(\'secrets\')" class="py-2 bg-[#121724] hover:border-[#d4b46a] text-[#e8ce8a] border border-[#d4b46a]/40 rounded-sm font-mono text-[10px] font-bold tracking-wider transition">SECRETOS →</button>' +
+              '<button onclick="navigate(\'walkthrough\')" class="py-2 bg-[#0e121b] hover:border-slate-500 text-slate-200 border border-slate-700 rounded-sm font-mono text-[10px] font-bold tracking-wider transition">GUÍA →</button>' +
+            '</div>' +
           '</section>' +
         '</div>' +
       '</div>'
@@ -2292,8 +2337,8 @@
           '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-3">' +
             '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono text-xs text-sky-400 font-bold">' + escHtml(a.act + (a.chapters ? ' · ' + a.chapters : '')) + '</span>' + getVerificationBadgeHtml(a.status) + '</div>' +
             '<h3 class="text-xl font-bold text-slate-100">' + escHtml(a.title) + '</h3>' +
-            '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escHtml(a.summary) + '</p>' +
-            ((a.highlights && a.highlights.length) ? '<ul class="space-y-1 text-xs text-slate-300 font-body list-disc pl-5">' + a.highlights.map(function (h) { return '<li>' + escHtml(h) + '</li>'; }).join('') + '</ul>' : '') +
+            '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escRich(a.summary) + '</p>' +
+            ((a.highlights && a.highlights.length) ? '<ul class="space-y-1 text-xs text-slate-300 font-body list-disc pl-5">' + a.highlights.map(function (h) { return '<li>' + escRich(h) + '</li>'; }).join('') + '</ul>' : '') +
             (a.gbaNote ? '<div class="text-[11px] font-mono text-amber-300/90 border-t border-hangar-border/60 pt-2">' + escHtml(a.gbaNote) + '</div>' : '') +
           '</article>'
         );
@@ -2406,11 +2451,11 @@
         '</div>' +
         '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-3">' +
           '<h3 class="text-lg font-bold text-sky-300">Análisis Estratégico (Cómo Romper el Juego)</h3>' +
-          '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escHtml(m.overview || '') + '</p>' +
+          '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escRich(m.overview || '') + '</p>' +
           '<div class="bg-[#090d14] border-l-2 border-amber-400 p-3.5 rounded-r space-y-1.5">' +
             '<div class="font-mono text-[11px] font-bold text-amber-300 uppercase">REGLAS DE ORO (GAMEFAQS / GUÍA OFICIAL)</div>' +
             '<ul class="space-y-1.5 text-xs text-slate-200 font-body list-disc pl-5">' +
-              (m.goldenRules || []).map(function (r) { return '<li>' + escHtml(r) + '</li>'; }).join('') +
+              (m.goldenRules || []).map(function (r) { return '<li>' + escRich(r) + '</li>'; }).join('') +
             '</ul>' +
           '</div>' +
         '</section>';
@@ -2436,14 +2481,14 @@
             '<div class="font-mono text-[10px] text-sky-400 uppercase">PRIORIDAD DE MEJORAS DE MECHA</div>' +
             '<h3 class="text-lg font-bold text-slate-100">Inversión de Dinero / Barras</h3>' +
             '<ul class="space-y-2 text-xs text-slate-200 font-body list-disc pl-5">' +
-              (up.mechaOrder || []).map(function (x) { return '<li>' + escHtml(x) + '</li>'; }).join('') +
+              (up.mechaOrder || []).map(function (x) { return '<li>' + escRich(x) + '</li>'; }).join('') +
             '</ul>' +
           '</section>' +
           '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2.5">' +
             '<div class="font-mono text-[10px] text-violet-300 uppercase">DESARROLLO DE PILOTOS &amp; RECURSOS</div>' +
             '<h3 class="text-lg font-bold text-slate-100">Habilidades, PP / TacP y Economía</h3>' +
             '<ul class="space-y-2 text-xs text-slate-200 font-body list-disc pl-5">' +
-              (up.pilotOrder || []).map(function (x) { return '<li>' + escHtml(x) + '</li>'; }).join('') +
+              (up.pilotOrder || []).map(function (x) { return '<li>' + escRich(x) + '</li>'; }).join('') +
             '</ul>' +
           '</section>' +
         '</div>' +
