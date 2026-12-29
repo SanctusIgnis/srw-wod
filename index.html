@@ -30,10 +30,10 @@
             },
             colors: {
               hangar: {
-                bg: '#07090e',
-                panel: '#0e121b',
-                card: '#141926',
-                border: '#232a3a',
+                bg: '#06080d',
+                panel: '#0c1018',
+                card: '#121723',
+                border: '#1e2636',
                 gold: '#d4b46a',
                 silver: '#cbd5e1',
                 cyan: '#38bdf8',
@@ -52,33 +52,42 @@
   <style>
     :root {
       color-scheme: dark;
+      --bg-canvas: #06080d;
+      --bg-surface: #0c1018;
+      --bg-elevated: #121723;
+      --ink-primary: #f4f6fa;
+      --ink-secondary: #9aa4b8;
       --opf-gold: #d4b46a;
+      --opf-gold-hi: #f3dfad;
       --opf-gold-soft: rgba(212, 180, 106, 0.24);
-      --opf-silver-line: rgba(226, 232, 240, 0.10);
+      --opf-hairline: rgba(226, 232, 240, 0.09);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
     }
     body {
-      background-color: #07090e;
-      color: #f1f5f9;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
       font-family: 'Rajdhani', 'Inter', system-ui, sans-serif;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    /* Papel oscuro mate de edición Official Perfect File */
+    /* Lienzo mate de galería nocturna (Official Perfect File Master Edition) */
     .bg-hangar-grid {
-      background-color: #07090e;
+      background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 180, 106, 0.065) 0%, transparent 60%),
-        radial-gradient(circle at 88% 18%, rgba(148, 163, 184, 0.04) 0%, transparent 45%);
+        radial-gradient(ellipse 85% 42% at 52% -8%, rgba(212, 180, 106, 0.085) 0%, transparent 62%),
+        radial-gradient(circle at 86% 24%, rgba(148, 163, 184, 0.04) 0%, transparent 48%);
     }
 
     /* Fondos de inspección de galería en Hangar Bay y Media DB */
     .bg-radar-bay {
-      background-color: #06080d;
+      background-color: #05070c;
       background-image:
-        radial-gradient(circle at 50% 45%, rgba(212, 180, 106, 0.09) 0%, transparent 62%),
-        linear-gradient(to right, rgba(226, 232, 240, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 232, 240, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px, 28px 28px;
+        radial-gradient(circle at 50% 44%, rgba(212, 180, 106, 0.10) 0%, transparent 62%),
+        linear-gradient(to right, rgba(226, 232, 240, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
     }
     .bay-bg-dark { background-color: #04060a; }
     .bay-bg-checker {
@@ -94,7 +103,7 @@
 
     /* Encabezado sutil de expedientes */
     .dossier-header-stripe {
-      background-image: linear-gradient(90deg, rgba(212, 180, 106, 0.07) 0%, transparent 70%);
+      background-image: linear-gradient(90deg, rgba(212, 180, 106, 0.07) 0%, transparent 68%);
     }
 
     /* Preservación estricta de pixel art GBA */
@@ -103,57 +112,75 @@
       image-rendering: crisp-edges;
     }
 
-    /* Official Perfect File — Estética de Revista de Arte Japonesa de Lujo */
+    /* Official Perfect File — Master Edition */
     .opf-hero-stage {
       background:
-        radial-gradient(circle at 75% 42%, rgba(212, 180, 106, 0.13) 0%, transparent 52%),
-        radial-gradient(circle at 15% 85%, rgba(148, 163, 184, 0.07) 0%, transparent 48%),
-        linear-gradient(135deg, #090c14 0%, #0e131f 55%, #080b12 100%);
-      border: 1px solid rgba(212, 180, 106, 0.28);
-      box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(212, 180, 106, 0.18);
+        radial-gradient(circle at 74% 40%, rgba(212, 180, 106, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 12% 88%, rgba(148, 163, 184, 0.06) 0%, transparent 46%),
+        linear-gradient(135deg, #080b12 0%, #0d121d 54%, #070a10 100%);
+      border: 1px solid rgba(212, 180, 106, 0.26);
+      box-shadow: 0 36px 80px -32px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(243, 223, 173, 0.18);
     }
     .opf-gallery-pedestal {
       background:
-        radial-gradient(circle at 50% 42%, rgba(226, 232, 240, 0.09) 0%, rgba(212, 180, 106, 0.05) 35%, transparent 70%),
-        linear-gradient(180deg, #070a11 0%, #0b0f1a 100%);
+        radial-gradient(circle at 50% 42%, rgba(243, 223, 173, 0.09) 0%, rgba(212, 180, 106, 0.04) 38%, transparent 70%),
+        linear-gradient(180deg, #06090f 0%, #0a0e18 100%);
+    }
+    .opf-pedestal-shadow {
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 70%);
     }
     .opf-divider {
       height: 1px;
-      background: linear-gradient(90deg, rgba(212, 180, 106, 0.55) 0%, rgba(226, 232, 240, 0.14) 55%, transparent 100%);
+      background: linear-gradient(90deg, rgba(212, 180, 106, 0.6) 0%, rgba(226, 232, 240, 0.14) 52%, transparent 100%);
     }
     .opf-watermark {
       font-family: 'Cinzel', 'Rajdhani', serif;
-      letter-spacing: 0.26em;
+      letter-spacing: 0.24em;
       color: rgba(212, 180, 106, 0.055);
       user-select: none;
       pointer-events: none;
     }
+    .opf-index-tile {
+      transition: border-color 220ms var(--ease-editorial), background-color 220ms var(--ease-editorial), transform 220ms var(--ease-editorial);
+    }
+    .opf-index-tile:hover {
+      border-color: rgba(212, 180, 106, 0.55);
+      background-color: rgba(212, 180, 106, 0.05);
+      transform: translateY(-2px);
+    }
     .museum-gold-stage {
       background:
-        radial-gradient(circle at 92% 15%, rgba(212, 180, 106, 0.11) 0%, transparent 52%),
-        linear-gradient(135deg, #10141f 0%, #0a0d15 100%);
-      border-color: rgba(212, 180, 106, 0.30);
+        radial-gradient(circle at 92% 14%, rgba(212, 180, 106, 0.12) 0%, transparent 50%),
+        linear-gradient(135deg, #0f131d 0%, #090c13 100%);
+      border-color: rgba(212, 180, 106, 0.28);
     }
     .mecha-card-hover {
-      transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), border-color 240ms ease, box-shadow 240ms ease;
+      position: relative;
+      transition: transform 280ms var(--ease-editorial), border-color 260ms var(--ease-editorial), box-shadow 280ms var(--ease-editorial);
     }
     .mecha-card-hover:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: rgba(212, 180, 106, 0.65);
-      box-shadow: 0 20px 38px -18px rgba(212, 180, 106, 0.28);
+      box-shadow: 0 24px 44px -20px rgba(212, 180, 106, 0.30);
     }
     .mecha-card-hover:hover img {
       transform: scale(1.045);
     }
     .mecha-card-hover img {
-      transition: transform 360ms cubic-bezier(0.2, 0, 0, 1);
+      transition: transform 420ms var(--ease-editorial);
     }
     @keyframes opfFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     #app-content > * {
-      animation: opfFadeIn 220ms ease-out;
+      animation: opfFadeIn 260ms var(--ease-editorial);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #app-content > *, .mecha-card-hover, .mecha-card-hover img, .opf-index-tile {
+        animation: none !important;
+        transition: none !important;
+      }
     }
 
     /* Ecualizador animado del reproductor táctico BGM */
@@ -301,8 +328,8 @@
         </div>
       </header>
 
-      <!-- Contenedor dinámico de vistas -->
-      <main id="app-content" class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
+      <!-- Contenedor dinámico de vistas (Ritmo espacial editorial generoso) -->
+      <main id="app-content" class="flex-1 px-5 py-7 sm:px-9 sm:py-9 max-w-[1220px] w-full mx-auto">
         <div class="bg-hangar-panel border border-hangar-border rounded-lg p-8 text-center font-mono text-xs text-slate-400">
           INICIALIZANDO TERMINAL TÁCTICA SRW WoD...
         </div>

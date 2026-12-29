@@ -194,6 +194,7 @@
     loreTab: 'story',
     loreSearch: '',
     loreRoleFilter: 'Todos',
+    homeEraFilter: 'all',
     guideTab: 'meta',
     guideChecked: safeParseJSON(safeStorageGet('srw_v3_guide_chk', '{}'), {}),
     combatTab: 'weapons',
@@ -1238,26 +1239,37 @@
     var allChronoIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'];
     var activeVolNum = String(Math.max(1, allChronoIds.indexOf(g.id) + 1)).padStart(2, '0');
 
-    var erasHtml = eraGroups.map(function (era) {
+    var eraFilterBtns = [{ num: 'all', label: 'Todas (25)' }].concat(eraGroups.map(function (e) {
+      return { num: e.num, label: e.num + '. ' + e.label.split(' · ')[0] };
+    })).map(function (b) {
+      var isAct = state.homeEraFilter === b.num;
+      return '<button onclick="state.homeEraFilter=\'' + b.num + '\'; render();" class="px-3 py-1 rounded-sm font-mono text-[10px] tracking-[0.12em] uppercase border transition ' + (isAct ? 'bg-[#d4b46a]/15 text-[#f3dfad] border-[#d4b46a]/70 font-bold' : 'bg-transparent text-slate-400 border-slate-800 hover:border-slate-600 hover:text-slate-200') + '">' + escHtml(b.label) + '</button>';
+    }).join('');
+
+    var visibleEras = state.homeEraFilter === 'all'
+      ? eraGroups
+      : eraGroups.filter(function (e) { return e.num === state.homeEraFilter; });
+
+    var erasHtml = visibleEras.map(function (era) {
       return (
-        '<div class="space-y-2">' +
-          '<div class="flex items-center justify-between gap-2 border-b border-slate-800/90 pb-1.5">' +
+        '<div class="space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-1.5">' +
             '<div class="flex items-center gap-2">' +
               '<span class="font-editorial text-xs font-bold text-[#d4b46a]">' + era.num + '.</span>' +
               '<span class="font-mono text-[11px] font-semibold text-slate-200 uppercase tracking-[0.14em]">' + era.label + '</span>' +
             '</div>' +
             '<span class="font-mono text-[10px] text-slate-500 tabular-nums">' + era.years + '</span>' +
           '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">' +
+          '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">' +
             era.items.map(function (t) {
               var active = g.id === t.id;
               var cls = active
-                ? 'bg-[#151a27] border-[#d4b46a] shadow-[0_0_20px_-10px_rgba(212,180,106,0.55)]'
-                : 'bg-[#0b0f18] border-slate-800/90 hover:border-[#d4b46a]/55 hover:bg-[#101522]';
+                ? 'bg-[#141a28] border-[#d4b46a] shadow-[0_0_24px_-12px_rgba(212,180,106,0.55)]'
+                : 'bg-[#090c14] border-slate-800/80 hover:border-[#d4b46a]/55 hover:bg-[#101522]';
               return (
                 '<button onclick="switchGame(\'' + t.id + '\')" class="text-left px-3 py-2.5 border rounded-sm transition flex flex-col gap-0.5 ' + cls + '">' +
                   '<span class="font-mono text-[9px] font-medium tabular-nums tracking-wider ' + (active ? 'text-[#d4b46a]' : 'text-slate-500') + '">' + t.year + '</span>' +
-                  '<span class="text-sm font-bold leading-tight ' + (active ? 'text-[#f6e3b4]' : 'text-slate-100') + '">' + t.code + (active ? ' ◆' : '') + '</span>' +
+                  '<span class="text-sm font-bold leading-tight ' + (active ? 'text-[#f3dfad]' : 'text-slate-100') + '">' + t.code + (active ? ' ◆' : '') + '</span>' +
                   '<span class="text-[11px] text-slate-400 font-body truncate">' + t.sub + '</span>' +
                 '</button>'
               );
@@ -1267,26 +1279,27 @@
       );
     }).join('');
 
-    // Láminas Mecha (Official Perfect File Plates 01-04)
+    // Láminas Mecha (Official Perfect File Master Edition Plates 01-04)
     var featuredHtml = featuredUnits.slice(0, 4).map(function (u, idx) {
       var asset = getAssetRecord(g.id, 'unit', u.id);
       var isReal = !!(asset && asset.realScale);
       var imgHtml = asset
-        ? '<img src="' + escAttr(asset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(u.name) + '" class="' + (isReal ? 'w-full h-full object-cover object-top' : 'max-h-56 w-auto object-contain p-4 drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]') + '"/>'
+        ? '<img src="' + escAttr(asset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(u.name) + '" class="' + (isReal ? 'w-full h-full object-cover object-top' : 'max-h-60 w-auto object-contain p-4 drop-shadow-[0_18px_28px_rgba(0,0,0,0.9)]') + '"/>'
         : '<span class="font-mono text-[10px] text-slate-500">LÁMINA PENDIENTE</span>';
       return (
-        '<button onclick="navigate(\'unit-detail\', \'' + u.id + '\')" class="mecha-card-hover group bg-[#0d111a] border border-slate-800/90 rounded-sm overflow-hidden text-left flex flex-col">' +
-          '<div class="h-64 w-full opf-gallery-pedestal flex items-center justify-center overflow-hidden relative border-b border-slate-800/80">' +
+        '<button onclick="navigate(\'unit-detail\', \'' + u.id + '\')" class="mecha-card-hover group bg-[#0b0f18] border border-slate-800/80 rounded-sm overflow-hidden text-left flex flex-col">' +
+          '<div class="h-72 w-full opf-gallery-pedestal flex items-center justify-center overflow-hidden relative border-b border-slate-800/70">' +
             imgHtml +
-            '<span class="absolute top-2.5 left-2.5 font-mono text-[9px] tracking-[0.18em] px-2 py-0.5 bg-[#07090e]/85 border border-[#d4b46a]/30 text-[#d4b46a]">PLATE 0' + (idx + 1) + '</span>' +
-            (isReal ? '<span class="absolute top-2.5 right-2.5 font-mono text-[9px] font-semibold px-2 py-0.5 bg-[#d4b46a] text-[#141006] tracking-wider">REAL-SCALE</span>' : (asset && asset.hasAltReal ? '<span class="absolute top-2.5 right-2.5 font-mono text-[9px] px-2 py-0.5 bg-[#07090e]/85 border border-[#d4b46a]/45 text-[#e8ce8a] tracking-wider">REAL-SCALE</span>' : '')) +
+            '<div class="absolute bottom-3 w-32 h-3 opf-pedestal-shadow pointer-events-none"></div>' +
+            '<span class="absolute top-3 left-3 font-mono text-[9px] tracking-[0.2em] px-2 py-0.5 bg-[#06080d]/85 border border-[#d4b46a]/30 text-[#d4b46a]">PLATE 0' + (idx + 1) + '</span>' +
+            (isReal ? '<span class="absolute top-3 right-3 font-mono text-[9px] font-semibold px-2 py-0.5 bg-[#d4b46a] text-[#141006] tracking-wider">REAL-SCALE</span>' : (asset && asset.hasAltReal ? '<span class="absolute top-3 right-3 font-mono text-[9px] px-2 py-0.5 bg-[#06080d]/85 border border-[#d4b46a]/45 text-[#f3dfad] tracking-wider">REAL-SCALE</span>' : '')) +
           '</div>' +
           '<div class="p-4 space-y-1.5">' +
             '<div class="flex items-center justify-between gap-2 font-mono text-[10px] tracking-wider">' +
               '<span class="text-[#d4b46a]/90 truncate">' + escHtml(u.code) + '</span>' +
               '<span class="text-slate-500 tabular-nums">HP ' + u.stats.hp + '</span>' +
             '</div>' +
-            '<div class="text-lg font-bold text-slate-100 leading-tight truncate group-hover:text-[#f6e3b4] transition">' + escHtml(u.name) + '</div>' +
+            '<div class="text-lg font-bold text-slate-100 leading-tight truncate group-hover:text-[#f3dfad] transition">' + escHtml(u.name) + '</div>' +
             '<div class="text-[11px] text-slate-400 font-body truncate">' + escHtml(u.faction || u.type) + '</div>' +
           '</div>' +
         '</button>'
@@ -1330,23 +1343,27 @@
       );
     }).join('');
 
+    var loreActsCount = (LORE_DB.storyActs[g.id] || []).length;
+    var guideObj = GUIDES_DB[g.id];
+    var guideTierCount = guideObj ? (guideObj.squadTierS || []).length : 0;
+
     return (
-      '<div class="space-y-8">' +
-        // 1. PORTADA DE DOBLE PÁGINA — OFFICIAL PERFECT FILE
+      '<div class="space-y-10">' +
+        // 1. PORTADA DE DOBLE PÁGINA — OFFICIAL PERFECT FILE MASTER EDITION
         '<section class="relative opf-hero-stage rounded-sm overflow-hidden">' +
-          '<div aria-hidden="true" class="absolute right-6 top-4 opf-watermark text-6xl sm:text-8xl font-bold leading-none select-none">VOL.' + activeVolNum + '</div>' +
-          '<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[460px]">' +
+          '<div aria-hidden="true" class="absolute right-8 top-5 opf-watermark text-7xl sm:text-9xl font-bold leading-none select-none">' + activeVolNum + '</div>' +
+          '<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[480px]">' +
             // Columna Izquierda — Editorial & Epígrafe (6 cols)
-            '<div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#d4b46a]/15">' +
+            '<div class="lg:col-span-6 p-8 sm:p-11 flex flex-col justify-between gap-7 border-b lg:border-b-0 lg:border-r border-[#d4b46a]/15">' +
               '<div class="space-y-4">' +
                 '<div class="flex flex-wrap items-center gap-3">' +
-                  '<span class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#d4b46a] uppercase">OFFICIAL PERFECT FILE · VOL. ' + activeVolNum + '</span>' +
-                  '<span class="text-slate-600">|</span>' +
+                  '<span class="font-mono text-[10px] font-bold tracking-[0.24em] text-[#d4b46a] uppercase">OFFICIAL PERFECT FILE · VOL. ' + activeVolNum + '</span>' +
+                  '<span class="text-slate-700">/</span>' +
                   '<span class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">' + escHtml(g.platform) + ' · ' + g.year + '</span>' +
                 '</div>' +
                 '<div class="opf-divider"></div>' +
-                '<h1 class="font-editorial text-3xl sm:text-5xl font-bold text-slate-50 tracking-wide leading-[1.1]">' + escHtml(g.title) + '</h1>' +
-                '<p class="text-sm sm:text-[15px] text-slate-300/95 font-body max-w-xl leading-relaxed">' + escHtml(g.heroDesc) + '</p>' +
+                '<h1 class="font-editorial text-3xl sm:text-[44px] font-bold text-slate-50 tracking-wide leading-[1.08]">' + escHtml(g.title) + '</h1>' +
+                '<p class="text-sm sm:text-[15px] text-slate-300/90 font-body max-w-[54ch] leading-[1.68]">' + escHtml(g.heroDesc) + '</p>' +
               '</div>' +
 
               // Nota de Edición & Reproductor BGM
@@ -1356,16 +1373,16 @@
                 var safeHeroTrack = escAttr(hb.bgm).replace(/'/g, "\\'");
                 var safeHeroLabel = escAttr(heroUnit ? heroUnit.name : g.shortCode).replace(/'/g, "\\'");
                 return (
-                  '<div class="bg-[#080b12]/90 border border-[#d4b46a]/25 rounded-sm px-4 py-3 flex items-center gap-4">' +
+                  '<div class="border-y border-[#d4b46a]/20 py-3.5 flex items-center gap-4">' +
                     (heroPilotAsset
                       ? '<img src="' + escAttr(heroPilotAsset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(heroPilot ? heroPilot.name : 'Piloto') + '" class="w-14 h-14 object-cover object-top shrink-0 border border-[#d4b46a]/40 bg-[#05070c]"/>'
                       : '') +
                     '<div class="min-w-0 flex-1">' +
                       '<div class="flex flex-wrap items-center justify-between gap-2">' +
                         '<div class="flex items-center gap-2 font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.16em]">' +
-                          '<span>♪ THEME:</span><span class="text-slate-200">' + escHtml(hb.bgm) + '</span>' +
+                          '<span>♪ THEME</span><span class="text-slate-200">' + escHtml(hb.bgm) + '</span>' +
                         '</div>' +
-                        '<button onclick="' + (playingHero ? 'stopBgmPlayer()' : ('playBgmTrack(\'' + safeHeroTrack + '\', \'' + safeHeroLabel + '\')')) + '" class="px-2.5 py-1 rounded-sm font-mono text-[10px] font-bold tracking-wider transition ' + (playingHero ? 'bg-rose-600/90 text-white' : 'bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#e8ce8a] hover:text-[#141006] border border-[#d4b46a]/50') + '">' + (playingHero ? '■ DETENER' : '▶ ESCUCHAR') + '</button>' +
+                        '<button onclick="' + (playingHero ? 'stopBgmPlayer()' : ('playBgmTrack(\'' + safeHeroTrack + '\', \'' + safeHeroLabel + '\')')) + '" class="px-2.5 py-1 rounded-sm font-mono text-[10px] font-bold tracking-wider transition ' + (playingHero ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#d4b46a]/12 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45') + '">' + (playingHero ? '■ DETENER' : '▶ ESCUCHAR') + '</button>' +
                       '</div>' +
                       '<p class="text-xs sm:text-sm italic text-slate-300 font-body mt-1 line-clamp-2">“' + escHtml(hb.quote) + '”</p>' +
                     '</div>' +
@@ -1374,61 +1391,89 @@
               })() +
 
               // Acciones Editoriales Limpias
-              '<div class="flex flex-wrap items-center gap-2.5 pt-1">' +
-                '<button onclick="navigate(\'units\')" class="px-5 py-2.5 bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006] rounded-sm font-mono text-[11px] font-bold tracking-[0.16em] transition">EXPLORAR LÁMINAS (' + g.units.length + ')</button>' +
-                '<button onclick="navigate(\'walkthrough\')" class="px-4 py-2.5 bg-[#121724] hover:border-[#d4b46a] text-slate-100 hover:text-[#f6e3b4] border border-slate-700 rounded-sm font-mono text-[11px] font-semibold tracking-[0.14em] transition">GUÍA MAESTRA</button>' +
-                '<button onclick="state.loreTab=\'story\'; navigate(\'lore\');" class="px-4 py-2.5 bg-transparent hover:bg-[#121724] text-slate-300 hover:text-white border border-slate-700/80 rounded-sm font-mono text-[11px] font-semibold tracking-[0.14em] transition">HISTORIA &amp; LORE</button>' +
+              '<div class="flex flex-wrap items-center gap-3">' +
+                '<button onclick="navigate(\'units\')" class="px-6 py-2.5 bg-[#d4b46a] hover:bg-[#e7cc88] text-[#141006] rounded-sm font-mono text-[11px] font-bold tracking-[0.16em] transition">EXPLORAR LÁMINAS (' + g.units.length + ')</button>' +
+                '<button onclick="navigate(\'walkthrough\')" class="px-4 py-2.5 bg-[#111623] hover:border-[#d4b46a] text-slate-100 hover:text-[#f3dfad] border border-slate-700/80 rounded-sm font-mono text-[11px] font-semibold tracking-[0.14em] transition">GUÍA MAESTRA</button>' +
+                '<button onclick="state.loreTab=\'story\'; navigate(\'lore\');" class="px-4 py-2.5 bg-transparent hover:bg-[#111623] text-slate-300 hover:text-white border border-slate-800 rounded-sm font-mono text-[11px] font-semibold tracking-[0.14em] transition">HISTORIA &amp; LORE</button>' +
               '</div>' +
             '</div>' +
 
             // Columna Derecha — Vitrina de Ilustración en Gran Formato (6 cols)
-            '<div class="lg:col-span-6 relative opf-gallery-pedestal overflow-hidden min-h-[380px] lg:min-h-[470px] flex items-center justify-center group">' +
-              '<div onclick="' + (heroUnit ? 'navigate(\'unit-detail\', \'' + heroUnit.id + '\')' : '') + '" class="w-full h-full flex items-center justify-center cursor-pointer p-4">' +
+            '<div class="lg:col-span-6 relative opf-gallery-pedestal overflow-hidden min-h-[400px] lg:min-h-[490px] flex items-center justify-center group">' +
+              '<div onclick="' + (heroUnit ? 'navigate(\'unit-detail\', \'' + heroUnit.id + '\')' : '') + '" class="w-full h-full flex items-center justify-center cursor-pointer p-5 relative z-10">' +
                 heroImgHtml +
               '</div>' +
-              '<div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07090e] via-[#07090e]/60 to-transparent pointer-events-none"></div>' +
-              '<div class="absolute top-4 right-4 flex items-center gap-2 z-10">' +
-                (heroAsset && heroAsset.hasAltReal ? '<button onclick="toggleArtMode(\'' + (heroIsReal ? 'official' : 'real') + '\')" class="font-mono text-[10px] font-semibold px-3 py-1 rounded-sm ' + (heroIsReal ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#07090e]/85 hover:border-[#d4b46a] text-[#e8ce8a] border border-[#d4b46a]/50') + ' tracking-wider transition">' + (heroIsReal ? 'ARTE OFICIAL' : '◆ REAL-SCALE') + '</button>' : '') +
-                (heroAsset ? '<button onclick="openMediaModal(\'' + g.id + ':unit:' + heroUnit.id + '\')" class="font-mono text-[10px] font-semibold px-3 py-1 rounded-sm bg-[#07090e]/85 hover:border-[#d4b46a] text-slate-200 hover:text-[#d4b46a] border border-slate-700/80 tracking-wider transition">AMPLIAR</button>' : '') +
+              '<div class="absolute bottom-16 w-64 h-6 opf-pedestal-shadow pointer-events-none"></div>' +
+              '<div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#06080d] via-[#06080d]/65 to-transparent pointer-events-none z-10"></div>' +
+              '<div class="absolute top-4 right-4 flex items-center gap-2 z-20">' +
+                (heroAsset && heroAsset.hasAltReal ? '<button onclick="toggleArtMode(\'' + (heroIsReal ? 'official' : 'real') + '\')" class="font-mono text-[10px] font-semibold px-3 py-1 rounded-sm ' + (heroIsReal ? 'bg-[#d4b46a] text-[#141006]' : 'bg-[#06080d]/85 hover:border-[#d4b46a] text-[#f3dfad] border border-[#d4b46a]/50') + ' tracking-wider transition">' + (heroIsReal ? 'ARTE OFICIAL' : '◆ REAL-SCALE') + '</button>' : '') +
+                (heroAsset ? '<button onclick="openMediaModal(\'' + g.id + ':unit:' + heroUnit.id + '\')" class="font-mono text-[10px] font-semibold px-3 py-1 rounded-sm bg-[#06080d]/85 hover:border-[#d4b46a] text-slate-200 hover:text-[#d4b46a] border border-slate-700/80 tracking-wider transition">AMPLIAR</button>' : '') +
               '</div>' +
-              // Pie de Lámina Editorial
-              '<div class="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3 z-10">' +
+              // Pie de Lámina Editorial Limpio (sin cajas recargadas)
+              '<div class="absolute bottom-4 left-6 right-6 flex flex-wrap items-end justify-between gap-3 z-20">' +
                 '<div class="border-l-2 border-[#d4b46a] pl-3">' +
-                  '<div class="font-mono text-[10px] text-[#d4b46a] tracking-[0.16em]">' + escHtml(heroUnit ? heroUnit.code : g.shortCode) + ' // KEY PLATE</div>' +
+                  '<div class="font-mono text-[10px] text-[#d4b46a] tracking-[0.18em]">' + escHtml(heroUnit ? heroUnit.code : g.shortCode) + ' // KEY PLATE</div>' +
                   '<div class="font-editorial text-xl font-bold text-white leading-tight">' + escHtml(heroUnit ? heroUnit.name : g.shortCode) + '</div>' +
                 '</div>' +
-                '<div class="flex items-center gap-2 font-mono tabular-nums">' +
-                  '<div class="px-2.5 py-1 bg-[#07090e]/85 border border-slate-800 rounded-sm text-center"><span class="block text-[8px] text-slate-500 tracking-widest">MECHAS</span><strong class="text-xs text-slate-100">' + g.units.length + '</strong></div>' +
-                  '<div class="px-2.5 py-1 bg-[#07090e]/85 border border-slate-800 rounded-sm text-center"><span class="block text-[8px] text-slate-500 tracking-widest">' + (feat.humanPilots ? 'PILOTOS' : 'ROBOTS') + '</span><strong class="text-xs text-slate-100">' + g.pilots.length + '</strong></div>' +
-                  '<div class="px-2.5 py-1 bg-[#07090e]/85 border border-[#d4b46a]/35 rounded-sm text-center"><span class="block text-[8px] text-[#d4b46a]/80 tracking-widest">SECRETOS</span><strong class="text-xs text-[#f6e3b4]">' + secretsDone + '/' + secretsList.length + '</strong></div>' +
+                '<div class="flex items-center gap-4 font-mono text-[11px] tabular-nums text-slate-300">' +
+                  '<span><strong class="text-white">' + g.units.length + '</strong> <span class="text-[9px] text-slate-500">MECHAS</span></span>' +
+                  '<span class="text-slate-700">·</span>' +
+                  '<span><strong class="text-white">' + g.pilots.length + '</strong> <span class="text-[9px] text-slate-500">' + (feat.humanPilots ? 'PILOTOS' : 'ROBOTS') + '</span></span>' +
+                  '<span class="text-slate-700">·</span>' +
+                  '<span><strong class="text-[#f3dfad]">' + secretsDone + '/' + secretsList.length + '</strong> <span class="text-[9px] text-[#d4b46a]/80">SECRETOS</span></span>' +
                 '</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
         '</section>' +
 
-        // 2. VITRINA DE LÁMINAS MECHA (PROTAGONISMO TOTAL AL ARTE)
-        '<section class="space-y-4">' +
+        // 2. ÍNDICE RÁPIDO DEL VOLUMEN (4 CAPÍTULOS EDITORIALES)
+        '<section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' +
+          '<button onclick="navigate(\'units\')" class="opf-index-tile text-left bg-[#0b0f18] border border-slate-800/80 rounded-sm p-4 space-y-1">' +
+            '<div class="flex items-center justify-between font-mono text-[10px] text-[#d4b46a] tracking-[0.2em]"><span>01 // HANGAR</span><span>→</span></div>' +
+            '<div class="font-editorial text-base font-bold text-slate-100">Láminas de Mechas</div>' +
+            '<div class="font-mono text-[11px] text-slate-400 tabular-nums">' + g.units.length + ' unidades · Visor 3D &amp; Zoom</div>' +
+          '</button>' +
+          '<button onclick="navigate(\'pilots\')" class="opf-index-tile text-left bg-[#0b0f18] border border-slate-800/80 rounded-sm p-4 space-y-1">' +
+            '<div class="flex items-center justify-between font-mono text-[10px] text-[#d4b46a] tracking-[0.2em]"><span>02 // DOSSIER</span><span>→</span></div>' +
+            '<div class="font-editorial text-base font-bold text-slate-100">' + (feat.humanPilots ? 'Pilotos &amp; Spirits' : 'Unidades Conscientes') + '</div>' +
+            '<div class="font-mono text-[11px] text-slate-400 tabular-nums">' + g.pilots.length + ' perfiles canónicos</div>' +
+          '</button>' +
+          '<button onclick="navigate(\'walkthrough\')" class="opf-index-tile text-left bg-[#0b0f18] border border-slate-800/80 rounded-sm p-4 space-y-1">' +
+            '<div class="flex items-center justify-between font-mono text-[10px] text-[#d4b46a] tracking-[0.2em]"><span>03 // WALKTHROUGH</span><span>→</span></div>' +
+            '<div class="font-editorial text-base font-bold text-slate-100">Guía Maestra</div>' +
+            '<div class="font-mono text-[11px] text-slate-400 tabular-nums">' + guideTierCount + ' builds Tier S · Rutas y Meta</div>' +
+          '</button>' +
+          '<button onclick="state.loreTab=\'story\'; navigate(\'lore\');" class="opf-index-tile text-left bg-[#0b0f18] border border-slate-800/80 rounded-sm p-4 space-y-1">' +
+            '<div class="flex items-center justify-between font-mono text-[10px] text-[#d4b46a] tracking-[0.2em]"><span>04 // ARCHIVO</span><span>→</span></div>' +
+            '<div class="font-editorial text-base font-bold text-slate-100">Historia &amp; Glosario</div>' +
+            '<div class="font-mono text-[11px] text-slate-400 tabular-nums">' + loreActsCount + ' actos · Facciones y Cronología</div>' +
+          '</button>' +
+        '</section>' +
+
+        // 3. VITRINA DE LÁMINAS MECHA (PROTAGONISMO TOTAL AL ARTE)
+        '<section class="space-y-5">' +
           '<div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-800/80 pb-3">' +
             '<div>' +
               '<div class="font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.22em]">GALERÍA DE LÁMINAS // ' + escHtml(g.shortCode) + (g.id === 'og1' ? ' · EDICIÓN REAL-SCALE DISPONIBLE' : '') + '</div>' +
               '<h2 class="font-editorial text-2xl font-bold text-slate-50 mt-0.5">Unidades Destacadas</h2>' +
             '</div>' +
-            '<button onclick="navigate(\'units\')" class="px-4 py-1.5 bg-[#0e121b] hover:border-[#d4b46a] text-slate-200 hover:text-[#d4b46a] border border-slate-700/80 rounded-sm font-mono text-[11px] font-semibold tracking-[0.14em] transition">CATÁLOGO COMPLETO (' + g.units.length + ') →</button>' +
+            '<button onclick="navigate(\'units\')" class="px-4 py-1.5 bg-[#0c1018] hover:border-[#d4b46a] text-slate-200 hover:text-[#d4b46a] border border-slate-700/80 rounded-sm font-mono text-[11px] font-semibold tracking-[0.14em] transition">CATÁLOGO COMPLETO (' + g.units.length + ') →</button>' +
           '</div>' +
           '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">' + featuredHtml + '</div>' +
         '</section>' +
 
-        // 3. ÍNDICE CRONOLÓGICO POR ERAS (1991 → 2025 · 25 VOLÚMENES)
-        '<section class="bg-[#0b0e16] border border-[#d4b46a]/20 rounded-sm p-6 sm:p-7 space-y-6">' +
-          '<div class="flex flex-wrap items-end justify-between gap-3 border-b border-[#d4b46a]/20 pb-3.5">' +
+        // 4. ÍNDICE CRONOLÓGICO POR ERAS CON FILTRO INTERACTIVO (1991 → 2025 · 25 VOLÚMENES)
+        '<section class="bg-[#0a0d15] border border-[#d4b46a]/20 rounded-sm p-6 sm:p-8 space-y-6">' +
+          '<div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#d4b46a]/20 pb-4">' +
             '<div>' +
               '<div class="font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.22em]">ARCHIVO CRONOLÓGICO COMPLETO · 1991 → 2025</div>' +
               '<h2 class="font-editorial text-2xl font-bold text-slate-50 mt-0.5">Índice de la Saga (25 Volúmenes)</h2>' +
             '</div>' +
-            '<button onclick="navigate(\'collection\')" class="px-3.5 py-1.5 bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#e8ce8a] hover:text-[#141006] border border-[#d4b46a]/50 rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ' TÍTULOS)</button>' +
+            '<button onclick="navigate(\'collection\')" class="px-3.5 py-1.5 bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ' TÍTULOS)</button>' +
           '</div>' +
-          '<div class="space-y-5">' + erasHtml + '</div>' +
+          '<div class="flex flex-wrap items-center gap-2">' + eraFilterBtns + '</div>' +
+          '<div class="space-y-6">' + erasHtml + '</div>' +
         '</section>' +
 
         // 4. MUSEO DE COLECCIONISMO (VITRINA FÍSICA) + SECRETOS PENDIENTES
@@ -2429,16 +2474,16 @@
     }
 
     return (
-      '<div class="space-y-5">' +
-        '<div class="flex flex-wrap items-end justify-between gap-3">' +
-          '<div><div class="font-mono text-[11px] text-sky-400">' + g.shortCode + ' ' + escHtml(g.platform).toUpperCase() + ' // LORE ARCHIVE COMPLETO</div><h2 class="text-2xl font-bold">' + (getGameFeatures(g).wGauge ? 'Historia Completa, Lore y Evolución OG1 ↔ OG2' : ('Historia Completa y Archivo Lore — ' + escHtml(g.shortCode))) + '</h2></div>' +
-          '<button onclick="navigate(\'walkthrough\')" class="px-3.5 py-2 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/60 text-amber-200 font-mono text-xs font-bold transition">GUÍA MAESTRA / WALKTHROUGH →</button>' +
+      '<div class="space-y-6">' +
+        '<div class="flex flex-wrap items-end justify-between gap-3 border-b border-[#d4b46a]/20 pb-4">' +
+          '<div><div class="font-mono text-[10px] tracking-[0.22em] text-[#d4b46a] uppercase">' + g.shortCode + ' · ' + escHtml(g.platform).toUpperCase() + ' // LORE ARCHIVE COMPLETO</div><h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-50 mt-1">' + (getGameFeatures(g).wGauge ? 'Historia Completa, Lore y Evolución OG1 ↔ OG2' : ('Historia Completa y Archivo Lore — ' + escHtml(g.shortCode))) + '</h2></div>' +
+          '<button onclick="navigate(\'walkthrough\')" class="px-4 py-2 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] border border-[#d4b46a]/55 text-[#f3dfad] hover:text-[#141006] font-mono text-[11px] font-bold tracking-wider transition">GUÍA MAESTRA →</button>' +
         '</div>' +
-        '<div class="flex flex-wrap gap-2">' + tabs.map(function (t) {
-          var cls = state.loreTab === t.id ? 'bg-sky-500/20 text-sky-300 border-sky-400/60' : 'bg-hangar-panel text-slate-400 border-hangar-border';
-          return '<button onclick="state.loreTab=\'' + t.id + '\'; render();" class="px-3 py-1.5 rounded font-mono text-xs font-bold border ' + cls + '">' + escHtml(t.label) + '</button>';
+        '<div class="flex flex-wrap gap-1 border-b border-slate-800/90">' + tabs.map(function (t) {
+          var cls = state.loreTab === t.id ? 'text-[#f3dfad] border-b-2 border-[#d4b46a] bg-[#d4b46a]/5' : 'text-slate-400 border-b-2 border-transparent hover:text-slate-100';
+          return '<button onclick="state.loreTab=\'' + t.id + '\'; render();" class="px-4 py-2.5 font-mono text-xs font-semibold tracking-wider transition ' + cls + '">' + escHtml(t.label) + '</button>';
         }).join('') + '</div>' +
-        '<input type="text" value="' + escAttr(state.loreSearch) + '" oninput="state.loreSearch=this.value; render();" placeholder="Buscar en historia, personajes, facciones, cronología o glosario..." class="w-full bg-hangar-panel border border-hangar-border rounded px-3 py-2 text-sm outline-none"/>' +
+        '<input type="text" value="' + escAttr(state.loreSearch) + '" oninput="state.loreSearch=this.value; render();" placeholder="Buscar en historia, personajes, facciones, cronología o glosario..." class="w-full bg-[#0b0f18] border border-slate-800 focus:border-[#d4b46a]/70 rounded-sm px-4 py-2.5 text-sm outline-none transition"/>' +
         body +
       '</div>'
     );
@@ -2560,17 +2605,17 @@
       : '';
 
     return (
-      '<div class="space-y-5">' +
-        '<div class="flex flex-wrap items-end justify-between gap-3">' +
-          '<div><div class="font-mono text-[11px] text-amber-400">' + escHtml(g.shortCode + ' · ' + g.platform.toUpperCase()) + ' // GUÍA MAESTRA &amp; WALKTHROUGH TÁCTICO</div><h2 class="text-2xl font-bold">Guía Completa de Optimización — ' + escHtml(g.title) + '</h2></div>' +
+      '<div class="space-y-6">' +
+        '<div class="flex flex-wrap items-end justify-between gap-3 border-b border-[#d4b46a]/20 pb-4">' +
+          '<div><div class="font-mono text-[10px] tracking-[0.22em] text-[#d4b46a] uppercase">' + escHtml(g.shortCode + ' · ' + g.platform.toUpperCase()) + ' // GUÍA MAESTRA &amp; WALKTHROUGH TÁCTICO</div><h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-50 mt-1">Guía Completa de Optimización — ' + escHtml(g.title) + '</h2></div>' +
           '<div class="flex gap-2">' +
-            '<button onclick="navigate(\'secrets\')" class="px-3 py-1.5 rounded bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-mono text-xs font-bold">SECRETOS →</button>' +
-            '<button onclick="navigate(\'lore\')" class="px-3 py-1.5 rounded bg-sky-500/15 border border-sky-400/50 text-sky-300 font-mono text-xs font-bold">LORE →</button>' +
+            '<button onclick="navigate(\'secrets\')" class="px-3.5 py-1.5 rounded-sm bg-[#0c1018] hover:border-[#d4b46a] border border-slate-700 text-slate-200 hover:text-[#f3dfad] font-mono text-[11px] font-semibold transition">SECRETOS →</button>' +
+            '<button onclick="navigate(\'lore\')" class="px-3.5 py-1.5 rounded-sm bg-[#0c1018] hover:border-[#d4b46a] border border-slate-700 text-slate-200 hover:text-[#f3dfad] font-mono text-[11px] font-semibold transition">LORE →</button>' +
           '</div>' +
         '</div>' +
-        '<div class="flex flex-wrap gap-2">' + tabs.map(function (t) {
-          var cls = state.guideTab === t.id ? 'bg-amber-500/20 text-amber-200 border-amber-400/60' : 'bg-hangar-panel text-slate-400 border-hangar-border';
-          return '<button onclick="state.guideTab=\'' + t.id + '\'; render();" class="px-3 py-1.5 rounded font-mono text-xs font-bold border ' + cls + '">' + escHtml(t.label) + '</button>';
+        '<div class="flex flex-wrap gap-1 border-b border-slate-800/90">' + tabs.map(function (t) {
+          var cls = state.guideTab === t.id ? 'text-[#f3dfad] border-b-2 border-[#d4b46a] bg-[#d4b46a]/5' : 'text-slate-400 border-b-2 border-transparent hover:text-slate-100';
+          return '<button onclick="state.guideTab=\'' + t.id + '\'; render();" class="px-4 py-2.5 font-mono text-xs font-semibold tracking-wider transition ' + cls + '">' + escHtml(t.label) + '</button>';
         }).join('') + '</div>' +
         body +
         srcHtml +
