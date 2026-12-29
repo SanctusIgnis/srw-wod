@@ -257,10 +257,10 @@
     var isOg = g.id === 'og1' || g.id === 'og2';
     var defaults = {
       wGauge: isOg,
-      parts: isOg || g.id === 'srw3' || g.id === 'srwex' || g.id === 'srw4' || g.id === 'srwf' || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srww' || g.id === 'srwz2' || g.id === 'srwux' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt',
-      pp: isOg || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srwz2' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt',
+      parts: isOg || g.id === 'srw3' || g.id === 'srwex' || g.id === 'srw4' || g.id === 'srwf' || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srww' || g.id === 'srwz2' || g.id === 'srwux' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt' || g.id === 'srw30' || g.id === 'srwy',
+      pp: isOg || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srwz2' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt' || g.id === 'srw30' || g.id === 'srwy',
       bm: isOg || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srwz2' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt',
-      combos: isOg || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srww' || g.id === 'srwz2' || g.id === 'srwux' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt',
+      combos: isOg || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srww' || g.id === 'srwz2' || g.id === 'srwux' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt' || g.id === 'srw30' || g.id === 'srwy',
       ngPlus: true,
       humanPilots: g.id !== 'srw1'
     };
@@ -874,8 +874,8 @@
       badge.className = 'w-8 h-8 rounded border flex items-center justify-center font-mono font-bold text-[10px] shrink-0 ' + acc.badge;
     }
     if (switcher) {
-      var orderedIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt'].concat(Object.keys(GAMES_DB).filter(function (k) {
-        return ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt'].indexOf(k) === -1;
+      var orderedIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].concat(Object.keys(GAMES_DB).filter(function (k) {
+        return ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].indexOf(k) === -1;
       })).filter(function (k) { return !!GAMES_DB[k]; });
       switcher.innerHTML = orderedIds.map(function (gid) {
         var gm = GAMES_DB[gid];
@@ -886,11 +886,11 @@
       platMeta.textContent = g.title;
     }
 
-    // Selector rápido cinético en la barra superior (23 entregas activas)
+    // Selector rápido cinético en la barra superior (25 entregas activas: 1991-2025)
     var topPills = document.getElementById('topbar-game-pills');
     if (topPills) {
-      var pillOrder = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt'].filter(function (id) { return !!GAMES_DB[id]; });
-      var pillShort = { srw1: '1', srw2: '2', srw3: '3', srwex: 'EX', srw4: '4', srwf: 'F', srwalpha: 'α', srwag: 'αG', srwa: 'A', srwr: 'R', og1: 'OG1', srwalpha2: 'α2', srwd: 'D', og2: 'OG2', srwalpha3: 'α3', srwj: 'J', srww: 'W', srwz: 'Z', srwz2: 'Z2', srwux: 'UX', srwv: 'V', srwx: 'X', srwt: 'T' };
+      var pillOrder = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].filter(function (id) { return !!GAMES_DB[id]; });
+      var pillShort = { srw1: '1', srw2: '2', srw3: '3', srwex: 'EX', srw4: '4', srwf: 'F', srwalpha: 'α', srwag: 'αG', srwa: 'A', srwr: 'R', og1: 'OG1', srwalpha2: 'α2', srwd: 'D', og2: 'OG2', srwalpha3: 'α3', srwj: 'J', srww: 'W', srwz: 'Z', srwz2: 'Z2', srwux: 'UX', srwv: 'V', srwx: 'X', srwt: 'T', srw30: '30', srwy: 'Y' };
       topPills.className = 'hidden xl:flex items-center gap-1';
       topPills.innerHTML = pillOrder.map(function (id) {
         var gm = GAMES_DB[id];
@@ -1145,7 +1145,7 @@
       ? '<img src="' + escAttr(heroAsset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(heroUnit.name) + '" class="' + (heroIsReal ? 'w-full h-full object-cover object-top' : 'max-h-[420px] w-auto object-contain drop-shadow-[0_18px_36px_rgba(56,189,248,0.35)] p-6') + ' transition-transform duration-500 group-hover:scale-105"/>'
       : '<span class="font-mono text-xs text-slate-500">MECHA EN HANGAR</span>';
 
-    // Línea Temporal Cinética (1991 -> 2025: 23 Enciclopedias Activas + Museo Global = 24 tarjetas en 6×4)
+    // Línea Temporal Cinética (1991 -> 2025: 25 Enciclopedias Activas + Museo Global = 26 tarjetas)
     var timelineItems = [
       { id: 'srw1', year: '1991 · GB', code: 'SRW1', sub: 'El Origen' },
       { id: 'srw2', year: '1991 · NES', code: 'SRW2', sub: 'Pilotos & Cybuster' },
@@ -1169,7 +1169,9 @@
       { id: 'srwux', year: '2013 · 3DS', code: 'SRW UX', sub: 'Fafner & Demonbane' },
       { id: 'srwv', year: '2017 · HD', code: 'SRW V', sub: 'Yamato & ZERO' },
       { id: 'srwx', year: '2018 · HD', code: 'SRW X', sub: 'Al-Warth & Wataru' },
-      { id: 'srwt', year: '2019 · HD', code: 'SRW T', sub: 'Bebop & Rayearth' }
+      { id: 'srwt', year: '2019 · HD', code: 'SRW T', sub: 'Bebop & Rayearth' },
+      { id: 'srw30', year: '2021 · 30º ANIV.', code: 'SRW 30', sub: 'Gridman & Huckebein 30' },
+      { id: 'srwy', year: '2025 · NUEVA ERA', code: 'SRW Y', sub: 'G-Witch, Godzilla & Arc' }
     ];
     var timelineHtml = timelineItems.map(function (t) {
       var active = g.id === t.id;
@@ -1339,7 +1341,7 @@
         '<section class="bg-[#0b101d] border border-hangar-border p-4 sm:p-5 space-y-3">' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
             '<h2 class="text-xl font-extrabold text-white tracking-wide">Línea Temporal de la Saga · 1991 → 2025</h2>' +
-            '<span class="font-mono text-[11px] font-bold text-[#FF7A96] tracking-wider uppercase">23 ARCHIVOS JUGABLES (TRILOGÍA HD VXT) + MUSEO</span>' +
+            '<span class="font-mono text-[11px] font-bold text-[#FF7A96] tracking-wider uppercase">25 ARCHIVOS JUGABLES (1991–2025 COMPLETO) + MUSEO</span>' +
           '</div>' +
           '<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">' + timelineHtml + '</div>' +
         '</section>' +

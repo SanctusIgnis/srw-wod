@@ -314,25 +314,52 @@
   };
 
   NS.SECRETS_DB.srw4 = [
-    {
-      id: 'srw4-sec-fazz', name: 'Full Armor ZZ Gundam', category: 'Unidad',
-      triggerStage: 'Ruta Espacial (Tramo Medio)', obtainStage: 'Capítulo Espacial Avanzado',
-      req: 'Sigue la ruta de refuerzo de Neo Zeon manteniendo a Judau con alto nivel y sin perder el ZZ Gundam.',
-      reward: 'Equipa el blindaje Full Armor al ZZ Gundam multiplicando su HP, armadura y potencia del High Mega Cannon.', status: 'Verified'
-    },
-    {
-      id: 'srw4-sec-sazabi', name: 'Sazabi / Qubeley (Secretos de Ruta)', category: 'Unidad',
-      triggerStage: 'Escenarios de Londo Bell', obtainStage: 'Tramo Final',
-      req: 'Elige las respuestas de diálogo correctas en la bifurcación de los remanentes de Neo Zeon y convence a los pilotos rivales.',
-      reward: 'Permite capturar y pilotar unidades icónicas de Neo Zeon en la recta final.', status: 'Secondary Source'
-    },
-    {
-      id: 'srw4-sec-shu', name: 'Batalla Final Secreta contra Shu (Neo Granzon)', category: 'Escenario',
-      triggerStage: 'Toda la Campaña', obtainStage: 'Escenario Final Oculto',
-      req: 'Completa la campaña por debajo del límite estricto de turnos totales y selecciona aceptar el desafío de Shu Shirakawa.',
-      reward: 'Desbloquea el enfrentamiento definitivo contra el Neo Granzon cerrando el arco clásico.', status: 'Verified'
-    }
-  ];
+  {
+    "id": "srw4-sec-fazz",
+    "name": "Full Armor ZZ Gundam",
+    "category": "Unidad",
+    "route": "Ruta Real Robot",
+    "triggerStage": "Ruta Espacial (Tramo Medio)",
+    "obtainStage": "Capítulo Espacial Avanzado",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Espacial (Tramo Medio).",
+    "conditions": "Sigue la ruta de refuerzo de Neo Zeon manteniendo a Judau con alto nivel y sin perder el ZZ Gundam.",
+    "tacticalTips": "Recompensa: Equipa el blindaje Full Armor al ZZ Gundam multiplicando su HP, armadura y potencia del High Mega Cannon.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "zz-srw4",
+    "status": "Verified",
+    "source": "SRW4 (1995)"
+  },
+  {
+    "id": "srw4-sec-sazabi",
+    "name": "Sazabi / Qubeley (Secretos de Ruta)",
+    "category": "Unidad",
+    "route": "Ruta Espacial DC",
+    "triggerStage": "Escenarios de Londo Bell",
+    "obtainStage": "Tramo Final",
+    "prereqs": "Desplegar a los protagonistas clave en Escenarios de Londo Bell.",
+    "conditions": "Elige las respuestas de diálogo correctas en la bifurcación de los remanentes de Neo Zeon y convence a los pilotos rivales.",
+    "tacticalTips": "Recompensa: Permite capturar y pilotar unidades icónicas de Neo Zeon en la recta final.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "nu-srw4",
+    "status": "Secondary Source",
+    "source": "SRW4 (1995)"
+  },
+  {
+    "id": "srw4-sec-shu",
+    "name": "Batalla Final Secreta contra Shu (Neo Granzon)",
+    "category": "Escenario",
+    "route": "Campaña Principal",
+    "triggerStage": "Toda la Campaña",
+    "obtainStage": "Escenario Final Oculto",
+    "prereqs": "Desplegar a los protagonistas clave en Toda la Campaña.",
+    "conditions": "Completa la campaña por debajo del límite estricto de turnos totales y selecciona aceptar el desafío de Shu Shirakawa.",
+    "tacticalTips": "Recompensa: Desbloquea el enfrentamiento definitivo contra el Neo Granzon cerrando el arco clásico.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": null,
+    "status": "Verified",
+    "source": "SRW4 (1995)"
+  }
+];
 
   NS.LORE_DB.storyActs.srw4 = [
     { act: 'ACTO I — EL NACIMIENTO DE LOS ORIGINALES', title: 'Londo Bell y el Nuevo Recluta', summary: 'Tras los hechos de 3rd SRW y EX, los remanentes de los Divine Crusaders se alían con los alienígenas Guest. Un joven piloto original (Irm o Ring) se une a Londo Bell a bordo del Gespenst.' },
@@ -350,4 +377,59 @@
     'zambot-3-srw4': { debut: '4th Super Robot Wars (SNES, 1995)', summary: 'Coloso de 60 metros pilotado por tres jóvenes de la familia Jin, famoso por su enorme potencia ofensiva y trágica historia.', sagaLegacy: 'Referente clásico de los Super Robots de Yoshiyuki Tomino en SRW.' }
   };
   Object.keys(srw4Hist).forEach(function (k) { NS.UNIT_HISTORY[k] = srw4Hist[k]; });
+
+  NS.LORE_DB.keyCharacters.srw4 = [
+  {
+    "name": "Irmgard Kazahara",
+    "role": "Protagonista",
+    "faction": "Protagonista Original (Super)",
+    "pilotId": "irm-srw4",
+    "importance": "Protagonista original masculino por defecto de 4th SRW. En la ruta Super Robot recibe el colosal Grungust y su espada Keito Raikoken."
+  },
+  {
+    "name": "Ring Mao",
+    "role": "Protagonista",
+    "faction": "Protagonista Original (Real)",
+    "pilotId": "ring-srw4",
+    "importance": "Protagonista original femenina de 4th SRW (fundadora futura de Mao Industries en OG). En la ruta Real Robot estrena el legendario Huckebein con Black Hole Cannon."
+  },
+  {
+    "name": "Shinobu Fujiwara",
+    "role": "Aliado Clave",
+    "faction": "Jūsenki-tai",
+    "pilotId": "shinobu-srw4",
+    "importance": "Ardiente comandante del Dancouga en su debut histórico en Super Robot Wars, compartiendo cabina con Sara, Masato y Ryo."
+  },
+  {
+    "name": "Kazuya Ryuzaki",
+    "role": "Aliado Clave",
+    "faction": "Daimovic",
+    "pilotId": "kazuya-srw4",
+    "importance": "Maestro de karate que sincroniza cada movimiento corporal con el Super Robot Daimos para ejecutar el letal Reppuu Seikenzuki."
+  }
+];
+  NS.LORE_DB.factions.srw4 = [
+  {
+    "name": "Londo Bell",
+    "type": "Coalición Aliada",
+    "summary": "Fuerza élite de la Tierra liderada por Bright Noa junto a los protagonistas originales de Grungust y Huckebein."
+  },
+  {
+    "name": "Divine Crusaders / Poseidal / Guests",
+    "type": "Antagonistas",
+    "summary": "Alianza de remanentes terrestres y los invasores extraterrestres Guest en el cierre de la Guerra DC."
+  }
+];
+  NS.LORE_DB.chronology.srw4 = [
+  {
+    "era": "17 Mar 1995",
+    "title": "Lanzamiento de 4th SRW en Super Famicom",
+    "desc": "Debut de protagonistas personalizables, Huckebein y Grungust."
+  },
+  {
+    "era": "26 Ene 1996",
+    "title": "4th SRW Scramble (PlayStation)",
+    "desc": "Versión ampliada con actuaciones de voz y escenas 3D."
+  }
+];
 })(window);

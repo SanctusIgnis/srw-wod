@@ -296,25 +296,52 @@
   };
 
   NS.SECRETS_DB.srwd = [
-    {
-      id: 'srwd-sec-glacies', name: 'Reclutamiento de Glacies (Ruin)', category: 'Unidad',
-      triggerStage: 'Ruta Joshua (Eps. 16–30)', obtainStage: 'Ep. 32',
-      req: 'Juega con Joshua como protagonista, haz que hable con Glacies en todos sus encuentros y evita derribarla con otros pilotos.',
-      reward: 'Glacies abandona a Perfectio y se une permanentemente al escuadrón con su máquina Fabularis.', status: 'Verified'
-    },
-    {
-      id: 'srwd-sec-katejina', name: 'Redención de Katejina Loos / Cronicle', category: 'Piloto',
-      triggerStage: 'Ruta Victory Gundam', obtainStage: 'Ep. 33',
-      req: 'Persuade a Katejina con Uso Ewin en dos escenarios clave cumpliendo el conteo de derribos.',
-      reward: 'Cambia el trágico destino de Victory Gundam y suma refuerzos de élite.', status: 'Secondary Source'
-    },
-    {
-      id: 'srwd-sec-sazabi-hws', name: 'Full Armor / Nightingale & Partes Élite', category: 'Parte/Mejora',
-      triggerStage: 'Ruta Espacial Neo Zeon', obtainStage: 'Ep. 28',
-      req: 'Mantén altos los niveles de Amuro y Char en las misiones de la colonia espacial.',
-      reward: 'Desbloquea mejoras superiores de blindaje y energía para el dúo Newtype.', status: 'Secondary Source'
-    }
-  ];
+  {
+    "id": "srwd-sec-glacies",
+    "name": "Reclutamiento de Glacies (Ruin)",
+    "category": "Unidad",
+    "route": "Ruta Joshua / Rim",
+    "triggerStage": "Ruta Joshua (Eps. 16–30)",
+    "obtainStage": "Ep. 32",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Joshua (Eps. 16–30).",
+    "conditions": "Juega con Joshua como protagonista, haz que hable con Glacies en todos sus encuentros y evita derribarla con otros pilotos.",
+    "tacticalTips": "Recompensa: Glacies abandona a Perfectio y se une permanentemente al escuadrón con su máquina Fabularis.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "aile-chevalier-srwd",
+    "status": "Verified",
+    "source": "SRW D (2003)"
+  },
+  {
+    "id": "srwd-sec-katejina",
+    "name": "Redención de Katejina Loos / Cronicle",
+    "category": "Piloto",
+    "route": "Arco Victory Gundam",
+    "triggerStage": "Ruta Victory Gundam",
+    "obtainStage": "Ep. 33",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Victory Gundam.",
+    "conditions": "Persuade a Katejina con Uso Ewin en dos escenarios clave cumpliendo el conteo de derribos.",
+    "tacticalTips": "Recompensa: Cambia el trágico destino de Victory Gundam y suma refuerzos de élite.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "v2-gundam-srwd",
+    "status": "Secondary Source",
+    "source": "SRW D (2003)"
+  },
+  {
+    "id": "srwd-sec-sazabi-hws",
+    "name": "Full Armor / Nightingale & Partes Élite",
+    "category": "Parte/Mejora",
+    "route": "Campaña Principal",
+    "triggerStage": "Ruta Espacial Neo Zeon",
+    "obtainStage": "Ep. 28",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Espacial Neo Zeon.",
+    "conditions": "Mantén altos los niveles de Amuro y Char en las misiones de la colonia espacial.",
+    "tacticalTips": "Recompensa: Desbloquea mejoras superiores de blindaje y energía para el dúo Newtype.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": null,
+    "status": "Secondary Source",
+    "source": "SRW D (2003)"
+  }
+];
 
   NS.LORE_DB.storyActs.srwd = [
     { act: 'ACTO I — EL DÍA QUE DESAPARECIÓ LA TIERRA', title: 'El Sello de los Ruin y la Alianza Inesperada', summary: 'Desde las ruinas de la Antártida despiertan los Ruin liderados por Perfectio, encerrando el planeta Tierra entero tras una cúpula dimensional. En el espacio exterior, Amuro Ray y Char Aznable dejan atrás sus rencillas para aliarse con Joshua Radcliff, la flota Macross 7 y la Liga Militaire.' },
@@ -343,4 +370,54 @@
     }
   };
   Object.keys(srwdHist).forEach(function (k) { NS.UNIT_HISTORY[k] = srwdHist[k]; });
+
+  NS.LORE_DB.keyCharacters.srwd = [
+  {
+    "name": "Joshua Radcliff",
+    "role": "Protagonista",
+    "faction": "Equipo Antártida / Protagonista",
+    "pilotId": "joshua-srwd",
+    "importance": "Protagonista masculino de SRW D. Joven serio y decidido que hereda las máquinas de su padre para detener a Perfectio y rescatar a su hermana adoptiva Rim."
+  },
+  {
+    "name": "Rimuliana \"Rim\" Blanc",
+    "role": "Protagonista",
+    "faction": "Equipo Antártida / Protagonista",
+    "pilotId": "rim-srwd",
+    "importance": "Protagonista femenina de SRW D, cuya historia oculta y vínculo con los Ruin constituyen uno de los mejores arcos originales de GBA."
+  },
+  {
+    "name": "Basara Nekki",
+    "role": "Aliado Clave",
+    "faction": "Fire Bomber (Macross 7)",
+    "pilotId": "basara-srwd",
+    "importance": "Vocalista y guitarrista de Fire Bomber. Irrumpe en medio de cualquier guerra gritando \"¡Ore no uta wo kike!\" para cambiar corazones y disparar la Moral de todo tu ejército."
+  },
+  {
+    "name": "Roger Smith",
+    "role": "Aliado Clave",
+    "faction": "Paradigm City (The Big O)",
+    "pilotId": "roger-srwd",
+    "importance": "El elegante Negociador de Paradigm City debuta en SRW D pilotando al colosal Megadeus The Big O junto a R. Dorothy Wayneright."
+  }
+];
+  NS.LORE_DB.factions.srwd = [
+  {
+    "name": "Alianza Tierra / Fire Bomber / Neo Zeon (Char)",
+    "type": "Coalición Aliada",
+    "summary": "Una de las coaliciones más singulares de GBA, con Char Aznable aliado desde el inicio y Basara cantando."
+  },
+  {
+    "name": "Ruina (Perfectio) / Zanscare / Protodeviln",
+    "type": "Antagonistas",
+    "summary": "Entidades de la Antártida y fuerzas espaciales tras el colapso del cielo terrestre."
+  }
+];
+  NS.LORE_DB.chronology.srwd = [
+  {
+    "era": "08 Ago 2003",
+    "title": "Lanzamiento de SRW D (Game Boy Advance)",
+    "desc": "Debut de The Big O, Macross 7, Getter Robo Armageddon y Joshua/Rim."
+  }
+];
 })(window);

@@ -295,25 +295,52 @@
   };
 
   NS.SECRETS_DB.srwr = [
-    {
-      id: 'srwr-sec-fullarmor', name: 'G-Falcon + Mejora de Gundam DX', category: 'Unidad',
-      triggerStage: 'Ruta Gundam X (Eps. 16–22)', obtainStage: 'Ep. 23',
-      req: 'Mantén altos los derribos de Garrod Ran y cumple las conversaciones de la Freeden.',
-      reward: 'Desbloquea el módulo G-Falcon para volar en rango A y potenciar el Twin Satellite Cannon.', status: 'Verified'
-    },
-    {
-      id: 'srwr-sec-ogre', name: 'Reclutamiento Temprano de Knight GEAR Ogre', category: 'Unidad',
-      triggerStage: 'Ruta Dendoh (Eps. 14–21)', obtainStage: 'Ep. 22',
-      req: 'Haz que Hokuto persuada a Subaru/Altea en sus enfrentamientos clave antes de la invasión Garufa.',
-      reward: 'Knight GEAR Ogre se une con todas sus técnicas y ataque combinado con Dendoh.', status: 'Verified'
-    },
-    {
-      id: 'srwr-sec-masterasia', name: 'Supervivencia de Master Asia (Master Gundam)', category: 'Unidad',
-      triggerStage: 'Ruta G Gundam', obtainStage: 'Ep. 30',
-      req: 'Sigue la ruta de G Gundam y vence a Master Asia con Domon cumpliendo las banderas de diálogo.',
-      reward: 'Master Asia sobrevive y se une al escuadrón final.', status: 'Secondary Source'
-    }
-  ];
+  {
+    "id": "srwr-sec-fullarmor",
+    "name": "G-Falcon + Mejora de Gundam DX",
+    "category": "Unidad",
+    "route": "Ruta Espacial",
+    "triggerStage": "Ruta Gundam X (Eps. 16–22)",
+    "obtainStage": "Ep. 23",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Gundam X (Eps. 16–22).",
+    "conditions": "Mantén altos los derribos de Garrod Ran y cumple las conversaciones de la Freeden.",
+    "tacticalTips": "Recompensa: Desbloquea el módulo G-Falcon para volar en rango A y potenciar el Twin Satellite Cannon.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "gundam-dx-srwr",
+    "status": "Verified",
+    "source": "SRW R (2002)"
+  },
+  {
+    "id": "srwr-sec-ogre",
+    "name": "Reclutamiento Temprano de Knight GEAR Ogre",
+    "category": "Unidad",
+    "route": "Ruta G Gundam",
+    "triggerStage": "Ruta Dendoh (Eps. 14–21)",
+    "obtainStage": "Ep. 22",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Dendoh (Eps. 14–21).",
+    "conditions": "Haz que Hokuto persuada a Subaru/Altea en sus enfrentamientos clave antes de la invasión Garufa.",
+    "tacticalTips": "Recompensa: Knight GEAR Ogre se une con todas sus técnicas y ataque combinado con Dendoh.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "master-gundam-srwr",
+    "status": "Verified",
+    "source": "SRW R (2002)"
+  },
+  {
+    "id": "srwr-sec-masterasia",
+    "name": "Supervivencia de Master Asia (Master Gundam)",
+    "category": "Unidad",
+    "route": "Campaña Principal",
+    "triggerStage": "Ruta G Gundam",
+    "obtainStage": "Ep. 30",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta G Gundam.",
+    "conditions": "Sigue la ruta de G Gundam y vence a Master Asia con Domon cumpliendo las banderas de diálogo.",
+    "tacticalTips": "Recompensa: Master Asia sobrevive y se une al escuadrón final.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": null,
+    "status": "Secondary Source",
+    "source": "SRW R (2002)"
+  }
+];
 
   NS.LORE_DB.storyActs.srwr = [
     { act: 'ACTO I — SALTO DE 5 AÑOS AL PASADO', title: 'El Ataque de Duminas y el Time Flow Engine', summary: 'El misterioso homúnculo Duminas ataca el laboratorio Mizuho para robar el motor temporal Time Flow Engine. Al activarlo de emergencia, Raul y Fiona Gureden retroceden 5 años en el tiempo junto a la nave Nadesico y GEAR Fighter Dendoh.' },
@@ -342,4 +369,54 @@
     }
   };
   Object.keys(srwrHist).forEach(function (k) { NS.UNIT_HISTORY[k] = srwrHist[k]; });
+
+  NS.LORE_DB.keyCharacters.srwr = [
+  {
+    "name": "Raul Gureden",
+    "role": "Protagonista",
+    "faction": "Mizuho / Protagonista",
+    "pilotId": "raul-srwr",
+    "importance": "Hermano mayor de los gemelos Gureden. Tras el ataque de Duminas al laboratorio Mizuho, viaja 5 años al pasado con el Excellence para reescribir la historia."
+  },
+  {
+    "name": "Fiona Gureden",
+    "role": "Protagonista",
+    "faction": "Mizuho / Protagonista",
+    "pilotId": "fiona-srwr",
+    "importance": "Hermana gemela de Raul, especialista en disparo táctico y gestión del motor Time Flow Engine."
+  },
+  {
+    "name": "Hokuto Kusanagi & Ginga",
+    "role": "Aliado Clave",
+    "faction": "GEAR",
+    "pilotId": "hokuto-srwr",
+    "importance": "Dúo inseparable de escolares elegidos por el GEAR Fighter Dendoh para defender la Tierra del Imperio Mecánico Garufa."
+  },
+  {
+    "name": "Master Asia",
+    "role": "Aliado Clave",
+    "faction": "Este Invencible (Secreto)",
+    "pilotId": "master-asia-srwr",
+    "importance": "El legendario maestro de Domon Kasshu puede sobrevivir gracias a la línea temporal alterada de SRW R y unirse con el Master Gundam."
+  }
+];
+  NS.LORE_DB.factions.srwr = [
+  {
+    "name": "Equipo Excellence / GEAR / Nadesico B",
+    "type": "Coalición Aliada",
+    "summary": "Viajeros temporales que regresan cinco años al pasado para evitar la destrucción de la Tierra."
+  },
+  {
+    "name": "Duminas / Garfa Empire",
+    "type": "Antagonistas",
+    "summary": "Homúnculos manipuladores del tiempo y máquinas invasoras."
+  }
+];
+  NS.LORE_DB.chronology.srwr = [
+  {
+    "era": "02 Ago 2002",
+    "title": "Lanzamiento de SRW R (Game Boy Advance)",
+    "desc": "Introdujo la habilidad Combo, GEAR Fighter Dendoh y Nadesico Prince of Darkness."
+  }
+];
 })(window);

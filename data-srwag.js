@@ -316,25 +316,52 @@
   };
 
   NS.SECRETS_DB.srwag = [
-    {
-      id: 'ag-sec-gfalcon', name: 'G-Falcon (Acoplamiento para Gundam DX)', category: 'Unidad',
-      triggerStage: 'Bazar + Ruta Gundam X (Eps. 18–26)', obtainStage: 'Ep. 27',
-      req: 'Mantén una buena relación con Pala Sys en los escenarios de la Freeden y compra el módulo clave en el Bazar.',
-      reward: 'Permite acoplar el G-Falcon al Gundam Double X, añadiendo vuelo S, un segundo piloto y mayor energía.', status: 'Verified'
-    },
-    {
-      id: 'ag-sec-hws', name: 'Paquete HWS (Heavy Weapon System) para Nu Gundam', category: 'Parte/Mejora',
-      triggerStage: 'Ruta Hard / Bazar Especial', obtainStage: 'Ep. 29',
-      req: 'Conserva altos Skill Points y adquiere las piezas HWS en el Bazar de la Tierra futura.',
-      reward: 'Mejora blindaje, I-Field y potencia de fuego del Nu Gundam de Amuro Ray.', status: 'Verified'
-    },
-    {
-      id: 'ag-sec-turna-mb', name: 'Despertar del Moonlight Butterfly (Turn A)', category: 'Arma Secreta',
-      triggerStage: 'Ep. 35–36 (Duelo Turn A vs Turn X)', obtainStage: 'Ep. 36',
-      req: 'Haz que Loran Cehack enfrente directamente a Gym Ghingham (Turn X) con Moral superior a 130.',
-      reward: 'Desbloquea permanentemente el devastador ataque MAP Moonlight Butterfly.', status: 'Verified'
-    }
-  ];
+  {
+    "id": "ag-sec-gfalcon",
+    "name": "G-Falcon (Acoplamiento para Gundam DX)",
+    "category": "Unidad",
+    "route": "Ruta Tierra / Freeden",
+    "triggerStage": "Bazar + Ruta Gundam X (Eps. 18–26)",
+    "obtainStage": "Ep. 27",
+    "prereqs": "Desplegar a los protagonistas clave en Bazar + Ruta Gundam X (Eps. 18–26).",
+    "conditions": "Mantén una buena relación con Pala Sys en los escenarios de la Freeden y compra el módulo clave en el Bazar.",
+    "tacticalTips": "Recompensa: Permite acoplar el G-Falcon al Gundam Double X, añadiendo vuelo S, un segundo piloto y mayor energía.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "gundam-dx-srwag",
+    "status": "Verified",
+    "source": "α GAID (2001)"
+  },
+  {
+    "id": "ag-sec-hws",
+    "name": "Paquete HWS (Heavy Weapon System) para Nu Gundam",
+    "category": "Parte/Mejora",
+    "route": "Ruta Preventers",
+    "triggerStage": "Ruta Hard / Bazar Especial",
+    "obtainStage": "Ep. 29",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Hard / Bazar Especial.",
+    "conditions": "Conserva altos Skill Points y adquiere las piezas HWS en el Bazar de la Tierra futura.",
+    "tacticalTips": "Recompensa: Mejora blindaje, I-Field y potencia de fuego del Nu Gundam de Amuro Ray.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "nu-srwag",
+    "status": "Verified",
+    "source": "α GAID (2001)"
+  },
+  {
+    "id": "ag-sec-turna-mb",
+    "name": "Despertar del Moonlight Butterfly (Turn A)",
+    "category": "Arma Secreta",
+    "route": "Campaña Principal",
+    "triggerStage": "Ep. 35–36 (Duelo Turn A vs Turn X)",
+    "obtainStage": "Ep. 36",
+    "prereqs": "Desplegar a los protagonistas clave en Ep. 35–36 (Duelo Turn A vs Turn X).",
+    "conditions": "Haz que Loran Cehack enfrente directamente a Gym Ghingham (Turn X) con Moral superior a 130.",
+    "tacticalTips": "Recompensa: Desbloquea permanentemente el devastador ataque MAP Moonlight Butterfly.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": null,
+    "status": "Verified",
+    "source": "α GAID (2001)"
+  }
+];
 
   NS.LORE_DB.storyActs.srwag = [
     { act: 'ACTO I — EL PLAN AEGIS', title: 'Sanger Zonvolt y el Salto al Futuro', summary: 'Tras los eventos de SRW Alpha, una onda de choque solar amenaza con destruir la Tierra. El Plan Aegis protege el planeta pero provoca una falla dimensional que arroja a los Preventers y a los Señores Elementales de La Gias hacia un futuro post-apocalíptico.' },
@@ -369,4 +396,54 @@
     }
   };
   Object.keys(agHist).forEach(function (k) { NS.UNIT_HISTORY[k] = agHist[k]; });
+
+  NS.LORE_DB.keyCharacters.srwag = [
+  {
+    "name": "Loran Cehack",
+    "role": "Protagonista",
+    "faction": "Militia / Moonrace",
+    "pilotId": "loran-srwag",
+    "importance": "Joven Moonrace de corazón noble que descubre el Turn A Gundam y sirve de puente entre la Tierra futura y los viajeros temporales de Preventers."
+  },
+  {
+    "name": "Garrod Ran",
+    "role": "Protagonista",
+    "faction": "Freeden / Preventers",
+    "pilotId": "garrod-srwag",
+    "importance": "Piloto carismático y optimista del Gundam Double X; su química con Jiron Amos y Loran es el alma de Alpha Gaiden."
+  },
+  {
+    "name": "Jiron Amos",
+    "role": "Aliado Clave",
+    "faction": "Iron Gear",
+    "pilotId": "jiron-srwag",
+    "importance": "El intrépido piloto de Xabungle (y posteriormente Walker Gallia) cuya energía contagiosa levanta la moral de todo el escuadrón en la Tierra devastada."
+  },
+  {
+    "name": "Gym Ghingham",
+    "role": "Aliado Clave",
+    "faction": "Flota Ghingham (Rival)",
+    "pilotId": "gym-srwag",
+    "importance": "Comandante belicista de la Flota Ghingham que pilota el temible Turn X buscando una guerra digna de la Historia Oscura."
+  }
+];
+  NS.LORE_DB.factions.srwag = [
+  {
+    "name": "Preventers / Militia / Freeden / Iron Gear",
+    "type": "Coalición Aliada",
+    "summary": "Héroes desplazados al futuro post-apocalíptico donde debutan Turn A Gundam, Gundam X y Xabungle."
+  },
+  {
+    "name": "Ancestors (Magus) / Flota Ghingham",
+    "type": "Antagonistas",
+    "summary": "Fuerzas del futuro y el debut absoluto de Sanger Zonvolt antes de su paso a los aliados."
+  }
+];
+  NS.LORE_DB.chronology.srwag = [
+  {
+    "era": "29 Mar 2001",
+    "title": "Lanzamiento de SRW Alpha Gaiden (PS1)",
+    "desc": "Introdujo el sistema Support Attack/Defend y el debut de Sanger Zonvolt."
+  }
+];
 })(window);

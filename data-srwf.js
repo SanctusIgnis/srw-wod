@@ -342,31 +342,67 @@
   };
 
   NS.SECRETS_DB.srwf = [
-    {
-      id: 'srwf-sec-mazinkaiser', name: 'Mazinkaiser (Debut Mundial 1998)', category: 'Unidad',
-      triggerStage: 'SRW F Final · Ruta Super Robot', obtainStage: 'Ep. 42–45',
-      req: 'Selecciona la ruta Super Robot en el inicio de F, lleva a Koji Kabuto en el frente cuando Mazinger Z es expuesto a los Rayos Getter y completa el escenario de prueba en el Instituto Fotónico.',
-      reward: 'Obtienes permanentemente al legendario Mazinkaiser con Fire Blaster y armadura Super Z Alpha.', status: 'Verified'
-    },
-    {
-      id: 'srwf-sec-wingzero-ew', name: 'Wing Gundam Zero Custom (Endless Waltz)', category: 'Unidad',
-      triggerStage: 'SRW F Final · Ruta Espacial (DC/OZ)', obtainStage: 'Ep. 62',
-      req: 'Elige la ruta espacial de Gundam Wing en F Final y mantén con vida a todos los pilotos de Wing cumpliendo los diálogos de Heero.',
-      reward: 'Wing Zero evoluciona a su versión alada de Endless Waltz con mayor movilidad y potencia.', status: 'Verified'
-    },
-    {
-      id: 'srwf-sec-masterasia', name: 'Reclutamiento de Master Asia (Master Gundam)', category: 'Unidad',
-      triggerStage: 'SRW F Final · Ruta Tierra / G Gundam', obtainStage: 'Ep. 60+',
-      req: 'Sigue la ruta de G Gundam, persuade a Master Asia con Domon Kasshu en dos escenarios clave y cumple el límite de turnos.',
-      reward: 'Master Asia sobrevive y se une con Master Gundam para la batalla final.', status: 'Secondary Source'
-    },
-    {
-      id: 'srwf-sec-sazabi', name: 'Sazabi / Qubeley (Rutas Neo Zeon)', category: 'Unidad',
-      triggerStage: 'SRW F Final · Ruta Real Robot', obtainStage: 'Ep. 66',
-      req: 'En la ruta Real Robot con alta afinidad con Quattro/Amuro, elige la bifurcación de negociación con Neo Zeon en Axis.',
-      reward: 'Desbloquea unidades avanzadas de Neo Zeon (Sazabi / Qubeley) para el asalto final.', status: 'Secondary Source'
-    }
-  ];
+  {
+    "id": "srwf-sec-mazinkaiser",
+    "name": "Mazinkaiser (Debut Mundial 1998)",
+    "category": "Unidad",
+    "route": "F Final · Ruta Super",
+    "triggerStage": "SRW F Final · Ruta Super Robot",
+    "obtainStage": "Ep. 42–45",
+    "prereqs": "Desplegar a los protagonistas clave en SRW F Final · Ruta Super Robot.",
+    "conditions": "Selecciona la ruta Super Robot en el inicio de F, lleva a Koji Kabuto en el frente cuando Mazinger Z es expuesto a los Rayos Getter y completa el escenario de prueba en el Instituto Fotónico.",
+    "tacticalTips": "Recompensa: Obtienes permanentemente al legendario Mazinkaiser con Fire Blaster y armadura Super Z Alpha.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "mazinkaiser-srwf",
+    "status": "Verified",
+    "source": "SRW F (1997)"
+  },
+  {
+    "id": "srwf-sec-wingzero-ew",
+    "name": "Wing Gundam Zero Custom (Endless Waltz)",
+    "category": "Unidad",
+    "route": "F Final · Ruta Espacio",
+    "triggerStage": "SRW F Final · Ruta Espacial (DC/OZ)",
+    "obtainStage": "Ep. 62",
+    "prereqs": "Desplegar a los protagonistas clave en SRW F Final · Ruta Espacial (DC/OZ).",
+    "conditions": "Elige la ruta espacial de Gundam Wing en F Final y mantén con vida a todos los pilotos de Wing cumpliendo los diálogos de Heero.",
+    "tacticalTips": "Recompensa: Wing Zero evoluciona a su versión alada de Endless Waltz con mayor movilidad y potencia.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "wing-zero-ew-srwf",
+    "status": "Verified",
+    "source": "SRW F (1997)"
+  },
+  {
+    "id": "srwf-sec-masterasia",
+    "name": "Reclutamiento de Master Asia (Master Gundam)",
+    "category": "Unidad",
+    "route": "F Final · Ruta G Gundam",
+    "triggerStage": "SRW F Final · Ruta Tierra / G Gundam",
+    "obtainStage": "Ep. 60+",
+    "prereqs": "Desplegar a los protagonistas clave en SRW F Final · Ruta Tierra / G Gundam.",
+    "conditions": "Sigue la ruta de G Gundam, persuade a Master Asia con Domon Kasshu en dos escenarios clave y cumple el límite de turnos.",
+    "tacticalTips": "Recompensa: Master Asia sobrevive y se une con Master Gundam para la batalla final.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "god-gundam-srwf",
+    "status": "Secondary Source",
+    "source": "SRW F (1997)"
+  },
+  {
+    "id": "srwf-sec-sazabi",
+    "name": "Sazabi / Qubeley (Rutas Neo Zeon)",
+    "category": "Unidad",
+    "route": "F Final · Ruta Real",
+    "triggerStage": "SRW F Final · Ruta Real Robot",
+    "obtainStage": "Ep. 66",
+    "prereqs": "Desplegar a los protagonistas clave en SRW F Final · Ruta Real Robot.",
+    "conditions": "En la ruta Real Robot con alta afinidad con Quattro/Amuro, elige la bifurcación de negociación con Neo Zeon en Axis.",
+    "tacticalTips": "Recompensa: Desbloquea unidades avanzadas de Neo Zeon (Sazabi / Qubeley) para el asalto final.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "sazabi-srwf",
+    "status": "Secondary Source",
+    "source": "SRW F (1997)"
+  }
+];
 
   NS.LORE_DB.storyActs.srwf = [
     { act: 'ACTO I — SRW F (1997)', title: 'El Contacto en Tokio-3 y la Guerra DC Reinventada', summary: 'Banpresto y Winkysoft reconstruyeron por completo la historia de 4th SRW en Sega Saturn: Londo Bell debe lidiar simultáneamente con la rebelión de los Titans/DC, los ataques de los Ángeles en Tokio-3 defendidos por los Evangelion de NERV y las intrigas de Poseidal y los alienígenas Guest.' },
@@ -401,4 +437,59 @@
     }
   };
   Object.keys(srwfHist).forEach(function (k) { NS.UNIT_HISTORY[k] = srwfHist[k]; });
+
+  NS.LORE_DB.keyCharacters.srwf = [
+  {
+    "name": "Shinji Ikari",
+    "role": "Protagonista",
+    "faction": "NERV / Londo Bell",
+    "pilotId": "shinji-srwf",
+    "importance": "El Tercer Niño debuta en Super Robot Wars F. Aunque al principio duda en pilotar el EVA-01, su contacto con veteranos como Amuro, Koji y Noriko le da un inesperado crecimiento emocional dentro de la saga."
+  },
+  {
+    "name": "Asuka Langley Soryu",
+    "role": "Protagonista",
+    "faction": "NERV / Londo Bell",
+    "pilotId": "asuka-srwf",
+    "importance": "Piloto prodigio del EVA-02 llegada de Alemania. Su rivalidad amistosa con otros ases adolescentes de Londo Bell aporta algunos de los mejores diálogos crossover de Saturn."
+  },
+  {
+    "name": "Rei Ayanami",
+    "role": "Aliado Clave",
+    "faction": "NERV / Londo Bell",
+    "pilotId": "rei-srwf",
+    "importance": "La Primera Niña y piloto del EVA-00. Destaca por su precisión fría con el rifle de positrones y su disposición a cubrir a sus compañeros con el AT Field."
+  },
+  {
+    "name": "Noriko Takaya",
+    "role": "Aliado Clave",
+    "faction": "Fuerza Espacial / Londo Bell",
+    "pilotId": "noriko-srwf",
+    "importance": "Protagonista de Gunbuster que irrumpe en F Final con la fuerza del esfuerzo puro. Junto a Kazumi Amano transforma al Gunbuster en el golpeador definitivo de Saturn."
+  }
+];
+  NS.LORE_DB.factions.srwf = [
+  {
+    "name": "Londo Bell / NERV / Solo Ship",
+    "type": "Coalición Aliada",
+    "summary": "Unión de los héroes clásicos de Winkysoft con Evangelion, Gunbuster e Ideon."
+  },
+  {
+    "name": "Guests / Poseidal / Neo Zeon / Ángeles",
+    "type": "Antagonistas",
+    "summary": "Las amenazas definitivas que pusieron a prueba la dificultad legendaria de Sega Saturn."
+  }
+];
+  NS.LORE_DB.chronology.srwf = [
+  {
+    "era": "25 Sep 1997",
+    "title": "Lanzamiento de SRW F (Sega Saturn)",
+    "desc": "Debut histórico de Neon Genesis Evangelion en la franquicia."
+  },
+  {
+    "era": "23 Abr 1998",
+    "title": "Lanzamiento de SRW F Final (Sega Saturn)",
+    "desc": "Estreno mundial de Mazinkaiser, Gunbuster e Ideon."
+  }
+];
 })(window);

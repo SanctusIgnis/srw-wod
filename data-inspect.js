@@ -56,7 +56,9 @@
     scopedog: { sketchfabId: '273fc0cd96f642b7951bbfa7d4b57292', title: 'ATM-09-ST Scopedog (VOTOMS)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/273fc0cd96f642b7951bbfa7d4b57292' },
     unicorn: { sketchfabId: 'e1f5ecac3fb248edb3fca1e321d60e86', title: 'RX-0 Full Armor Unicorn Gundam', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/e1f5ecac3fb248edb3fca1e321d60e86' },
     swordfish: { sketchfabId: 'aac759579ac54b4eaa97887a0129e75c', title: 'Swordfish II (Cowboy Bebop)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/aac759579ac54b4eaa97887a0129e75c' },
-    yamato: { sketchfabId: '526cf6c315dd4056848f1431140d1965', title: 'Space Battleship Yamato', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/526cf6c315dd4056848f1431140d1965' }
+    yamato: { sketchfabId: '526cf6c315dd4056848f1431140d1965', title: 'Space Battleship Yamato', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/526cf6c315dd4056848f1431140d1965' },
+    aerial: { sketchfabId: 'f046373536ac4f61a17229b03fb2365e', title: 'XVX-016 Gundam Aerial (G-Witch)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/f046373536ac4f61a17229b03fb2365e' },
+    vf31: { sketchfabId: '5d72f4f1c96242b8a8c6a847b10d69a3', title: 'VF-31J Siegfried (Macross Delta)', author: 'Sketchfab 3D Archive', url: 'https://sketchfab.com/3d-models/5d72f4f1c96242b8a8c6a847b10d69a3' }
   };
 
   root.SRW_WOD.MODELS_3D_DB = {
@@ -211,7 +213,18 @@
     'srwt:unit:gunbuster-t': SF_MODELS.gunbuster,
     'srwt:unit:god-gundam-t': SF_MODELS.godgundam,
     'srwt:unit:nu-t': SF_MODELS.nu,
-    'srwt:unit:scopedog-t': SF_MODELS.scopedog
+    'srwt:unit:scopedog-t': SF_MODELS.scopedog,
+    // SRW 30 (30th Anniversary)
+    'srw30:unit:final-gaogaigar-30': SF_MODELS.gaogaigar,
+    'srw30:unit:lancelot-sin-30': SF_MODELS.lancelot,
+    'srw30:unit:v2-ab-30': SF_MODELS.v2gundam,
+    'srw30:unit:nu-30': SF_MODELS.nu,
+    // SRW Y (2025)
+    'srwy:unit:aerial-y': SF_MODELS.aerial,
+    'srwy:unit:vf31j-y': SF_MODELS.vf31,
+    'srwy:unit:god-gundam-y': SF_MODELS.godgundam,
+    'srwy:unit:lancelot-sin-y': SF_MODELS.lancelot,
+    'srwy:unit:nu-y': SF_MODELS.nu
   };
 
   // Hotspots calibrados sobre las siluetas 1:1 Oficial / Real-Scale de OG1 GBA

@@ -314,25 +314,52 @@
   };
 
   NS.SECRETS_DB.srwex = [
-    {
-      id: 'ex-sec-neogranzon', name: 'Neo Granzon Jugable (Ruta Shu)', category: 'Unidad',
-      triggerStage: 'Capítulo de Shu (Mapas 01–09)', obtainStage: 'Capítulo de Shu (Final)',
-      req: 'Juega el Capítulo de Shu cumpliendo la ruta oculta hacia el enfrentamiento total contra Volkruss sin perder aliados clave.',
-      reward: 'Permite transformar al Granzon en el legendario Neo Granzon con Shukutaihou jugable.', status: 'Verified'
-    },
-    {
-      id: 'ex-sec-billbine', name: 'Billbine (Mejora de Dunbine)', category: 'Unidad',
-      triggerStage: 'Capítulo de Masaki (Mapa 08)', obtainStage: 'Capítulo de Masaki (Mapa 10)',
-      req: 'Mantén a Shou Zama vivo y sigue la ruta de Byston Well para recibir al Billbine (unidad más evasiva del juego).',
-      reward: 'Desbloquea al Billbine con Aura Barrier y Hyper Aura Giri.', status: 'Verified'
-    },
-    {
-      id: 'ex-sec-sazabi', name: 'Sazabi / Refuerzos de la Superficie', category: 'Unidad',
-      triggerStage: 'Capítulo de Ryune', obtainStage: 'Capítulo de Ryune (Tramo Final)',
-      req: 'Recluta a los pilotos de Zeon/Neo Zeon perdidos en La Gias mediante Persuasión en los mapas intermedios.',
-      reward: 'Añade Mobile Suits de élite (Sazabi / Qubeley) al ejército de Ryune.', status: 'Secondary Source'
-    }
-  ];
+  {
+    "id": "ex-sec-neogranzon",
+    "name": "Neo Granzon Jugable (Ruta Shu)",
+    "category": "Unidad",
+    "route": "Capítulo de Shu",
+    "triggerStage": "Capítulo de Shu (Mapas 01–09)",
+    "obtainStage": "Capítulo de Shu (Final)",
+    "prereqs": "Desplegar a los protagonistas clave en Capítulo de Shu (Mapas 01–09).",
+    "conditions": "Juega el Capítulo de Shu cumpliendo la ruta oculta hacia el enfrentamiento total contra Volkruss sin perder aliados clave.",
+    "tacticalTips": "Recompensa: Permite transformar al Granzon en el legendario Neo Granzon con Shukutaihou jugable.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "neo-granzon-srwex",
+    "status": "Verified",
+    "source": "EX (1994)"
+  },
+  {
+    "id": "ex-sec-billbine",
+    "name": "Billbine (Mejora de Dunbine)",
+    "category": "Unidad",
+    "route": "Capítulo de Masaki",
+    "triggerStage": "Capítulo de Masaki (Mapa 08)",
+    "obtainStage": "Capítulo de Masaki (Mapa 10)",
+    "prereqs": "Desplegar a los protagonistas clave en Capítulo de Masaki (Mapa 08).",
+    "conditions": "Mantén a Shou Zama vivo y sigue la ruta de Byston Well para recibir al Billbine (unidad más evasiva del juego).",
+    "tacticalTips": "Recompensa: Desbloquea al Billbine con Aura Barrier y Hyper Aura Giri.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "billbine-srwex",
+    "status": "Verified",
+    "source": "EX (1994)"
+  },
+  {
+    "id": "ex-sec-sazabi",
+    "name": "Sazabi / Refuerzos de la Superficie",
+    "category": "Unidad",
+    "route": "Capítulo de Ryune / Shu",
+    "triggerStage": "Capítulo de Ryune",
+    "obtainStage": "Capítulo de Ryune (Tramo Final)",
+    "prereqs": "Desplegar a los protagonistas clave en Capítulo de Ryune.",
+    "conditions": "Recluta a los pilotos de Zeon/Neo Zeon perdidos en La Gias mediante Persuasión en los mapas intermedios.",
+    "tacticalTips": "Recompensa: Añade Mobile Suits de élite (Sazabi / Qubeley) al ejército de Ryune.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "nu-srwex",
+    "status": "Secondary Source",
+    "source": "EX (1994)"
+  }
+];
 
   NS.LORE_DB.storyActs.srwex = [
     { act: 'ACTO I — CAPÍTULO DE MASAKI', title: 'La Guerra Civil de Langran', summary: 'Al regresar a La Gias tras 3rd SRW, Masaki descubre que el Reino de Langran ha caído en una guerra civil tras el asesinato del rey. Los héroes de la superficie (Amuro, Kamille, Shou Zama) son invocados para detener a Shutedonias y a los cuatro cultistas de Volkruss.' },
@@ -351,4 +378,59 @@
     'goshogun-srwex': { debut: 'Super Robot Wars EX (SNES, 1994)', summary: 'Super Robot pilotado por tres pilotos (Shingo, Killy y Remy), otorgando una enorme reserva de Spirit Commands.', sagaLegacy: 'Abrió el camino para el humor y potencia de GoShogun en entregas como F, Impact y X.' }
   };
   Object.keys(exHist).forEach(function (k) { NS.UNIT_HISTORY[k] = exHist[k]; });
+
+  NS.LORE_DB.keyCharacters.srwex = [
+  {
+    "name": "Masaki Andoh",
+    "role": "Protagonista",
+    "faction": "Langran / La Gias",
+    "pilotId": "masaki-srwex",
+    "importance": "Protagonista del Capítulo de Masaki en La Gias y piloto del Cybuster. Lidera la defensa del reino de Langran junto a sus familiares Shiro y Kuro."
+  },
+  {
+    "name": "Huang Yang Long",
+    "role": "Protagonista",
+    "faction": "Langran / La Gias",
+    "pilotId": "yanglong-srwex",
+    "importance": "Exprofesor de historia y elegido del Masou Kishin de fuego Granveil. Aporta disciplina táctica y poder ofensivo flameante en La Gias."
+  },
+  {
+    "name": "Tytti Noorbuck",
+    "role": "Aliado Clave",
+    "faction": "Langran / La Gias",
+    "pilotId": "tytti-srwex",
+    "importance": "Elegida nórdica del Masou Kishin acuático Gaddes y mentora serena de los jóvenes pilotos de Langran."
+  },
+  {
+    "name": "Mio Sasuga",
+    "role": "Aliado Clave",
+    "faction": "Langran / La Gias",
+    "pilotId": "mio-srwex",
+    "importance": "Joven practicante de Aikido que hereda el colosal Masou Kishin terrestre Zamzeed, destacando por su carisma y resistencia."
+  }
+];
+  NS.LORE_DB.factions.srwex = [
+  {
+    "name": "Reino de Langran (Masou Kishin)",
+    "type": "Aliados La Gias",
+    "summary": "Custodios de los cuatro Señores Elementales (Cybuster, Granveil, Gaddes y Zamzeed) que defienden La Gias."
+  },
+  {
+    "name": "Shutedonias / Culto de Volkruss",
+    "type": "Antagonistas",
+    "summary": "Fuerzas invasoras y sectarios oscuros que amenazan el equilibrio del mundo subterráneo."
+  }
+];
+  NS.LORE_DB.chronology.srwex = [
+  {
+    "era": "25 Mar 1994",
+    "title": "Lanzamiento en Super Famicom (SNES)",
+    "desc": "Primer SRW dividido en tres campañas independientes (Masaki, Ryune y Shu)."
+  },
+  {
+    "era": "10 Jun 1999",
+    "title": "Remake en SRW Complete Box (PS1)",
+    "desc": "Reeditado con gráficos 32-bit y mejoras de interfaz."
+  }
+];
 })(window);

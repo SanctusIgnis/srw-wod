@@ -336,31 +336,67 @@
   };
 
   NS.SECRETS_DB.srwalpha = [
-    {
-      id: 'alpha-sec-hinu', name: 'Hi-Nu Gundam (RX-93-ν2)', category: 'Unidad',
-      triggerStage: 'Ruta Hard (Skill Points >= 35)', obtainStage: 'Ep. 54',
-      req: 'Acumula al menos 35 Skill Points antes de la recta final de Neo Zeon y elige la ruta espacial de Amuro Ray.',
-      reward: 'Amuro recibe el legendario Hi-Nu Gundam en lugar del Nu Gundam estándar.', status: 'Verified'
-    },
-    {
-      id: 'alpha-sec-mazinkaiser', name: 'Mazinkaiser (Ruta Alpha)', category: 'Unidad',
-      triggerStage: 'Eps. 44–48 (Instituto Fotónico)', obtainStage: 'Ep. 49',
-      req: 'Lleva a Koji Kabuto con suficientes derribos y elige defender el Instituto Fotónico frente a la ofensiva de Mycenae.',
-      reward: 'Mazinkaiser se une permanentemente con Kaiser Nova.', status: 'Verified'
-    },
-    {
-      id: 'alpha-sec-fahyaku', name: 'Full Armor Hyaku Shiki Kai', category: 'Unidad',
-      triggerStage: 'Eps. 38–46 (Ruta UC)', obtainStage: 'Ep. 48',
-      req: 'Mantén una alta cuenta de derribos con Quattro Bajeena y protege el prototipo en la colonia lunar.',
-      reward: 'Añade el potente Full Armor Hyaku Shiki Kai al hangar de Londo Bell.', status: 'Secondary Source'
-    },
-    {
-      id: 'alpha-sec-sazabi', name: 'Sazabi / Nightingale (Rutas Altas)', category: 'Unidad',
-      triggerStage: 'Ruta Espacial Final', obtainStage: 'Ep. 56',
-      req: 'Cumple las banderas de diálogo de Quattro/Char en el espacio con altos Skill Points.',
-      reward: 'Desbloquea el Sazabi para la ofensiva contra el Imperio Balmar.', status: 'Secondary Source'
-    }
-  ];
+  {
+    "id": "alpha-sec-hinu",
+    "name": "Hi-Nu Gundam (RX-93-ν2)",
+    "category": "Unidad",
+    "route": "Ruta Espacial UC",
+    "triggerStage": "Ruta Hard (Skill Points >= 35)",
+    "obtainStage": "Ep. 54",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Hard (Skill Points >= 35).",
+    "conditions": "Acumula al menos 35 Skill Points antes de la recta final de Neo Zeon y elige la ruta espacial de Amuro Ray.",
+    "tacticalTips": "Recompensa: Amuro recibe el legendario Hi-Nu Gundam en lugar del Nu Gundam estándar.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "hi-nu-alpha",
+    "status": "Verified",
+    "source": "SRW α (2000)"
+  },
+  {
+    "id": "alpha-sec-mazinkaiser",
+    "name": "Mazinkaiser (Ruta Alpha)",
+    "category": "Unidad",
+    "route": "Ruta Super Robot",
+    "triggerStage": "Eps. 44–48 (Instituto Fotónico)",
+    "obtainStage": "Ep. 49",
+    "prereqs": "Desplegar a los protagonistas clave en Eps. 44–48 (Instituto Fotónico).",
+    "conditions": "Lleva a Koji Kabuto con suficientes derribos y elige defender el Instituto Fotónico frente a la ofensiva de Mycenae.",
+    "tacticalTips": "Recompensa: Mazinkaiser se une permanentemente con Kaiser Nova.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "mazinkaiser-alpha",
+    "status": "Verified",
+    "source": "SRW α (2000)"
+  },
+  {
+    "id": "alpha-sec-fahyaku",
+    "name": "Full Armor Hyaku Shiki Kai",
+    "category": "Unidad",
+    "route": "Campaña Principal",
+    "triggerStage": "Eps. 38–46 (Ruta UC)",
+    "obtainStage": "Ep. 48",
+    "prereqs": "Desplegar a los protagonistas clave en Eps. 38–46 (Ruta UC).",
+    "conditions": "Mantén una alta cuenta de derribos con Quattro Bajeena y protege el prototipo en la colonia lunar.",
+    "tacticalTips": "Recompensa: Añade el potente Full Armor Hyaku Shiki Kai al hangar de Londo Bell.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": null,
+    "status": "Secondary Source",
+    "source": "SRW α (2000)"
+  },
+  {
+    "id": "alpha-sec-sazabi",
+    "name": "Sazabi / Nightingale (Rutas Altas)",
+    "category": "Unidad",
+    "route": "Campaña Principal",
+    "triggerStage": "Ruta Espacial Final",
+    "obtainStage": "Ep. 56",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Espacial Final.",
+    "conditions": "Cumple las banderas de diálogo de Quattro/Char en el espacio con altos Skill Points.",
+    "tacticalTips": "Recompensa: Desbloquea el Sazabi para la ofensiva contra el Imperio Balmar.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": null,
+    "status": "Secondary Source",
+    "source": "SRW α (2000)"
+  }
+];
 
   NS.LORE_DB.storyActs.srwalpha = [
     { act: 'ACTO I — LA NUEVA CONTINUIDAD ALPHA', title: 'Macross, Aerogater y el Nacimiento de los Chokijin', summary: 'Reiniciando la cronología desde cero en el año 2000, la caída de la nave alienígena SDF-1 Macross y el Meteorito-3 desencadenan la creación del Proyecto SRX, el despertar de los Chokijin (Ryukooh) y una alianza sin precedentes con Giant Robo, Voltes V y los pilotos Gundam.' },
@@ -395,4 +431,59 @@
     }
   };
   Object.keys(alphaHist).forEach(function (k) { NS.UNIT_HISTORY[k] = alphaHist[k]; });
+
+  NS.LORE_DB.keyCharacters.srwalpha = [
+  {
+    "name": "Ryusei Date",
+    "role": "Protagonista",
+    "faction": "SRX Team",
+    "pilotId": "ryusei-alpha",
+    "importance": "Piloto central del Proyecto SRX cuya pasión por los Super Robots da corazón a la historia original de SRW Alpha."
+  },
+  {
+    "name": "Kusuha Mizuha",
+    "role": "Protagonista",
+    "faction": "Protagonista Super / Chokijin",
+    "pilotId": "kusuha-alpha",
+    "importance": "Protagonista canónica de la línea Super Robot de Alpha; su vínculo con Ryukooh y Bullet definió la mitología Chokijin de la saga."
+  },
+  {
+    "name": "Brooklyn \"Bullet\" Luckfield",
+    "role": "Aliado Clave",
+    "faction": "Protagonista Real / Chokijin",
+    "pilotId": "bullet-alpha",
+    "importance": "Piloto disciplinado del Huckebein Mk-II y compañero inseparable de Kusuha en la lucha contra los Aerogater."
+  },
+  {
+    "name": "Ingram Prisken",
+    "role": "Aliado Clave",
+    "faction": "SRX Team / Balmar",
+    "pilotId": "ingram-alpha",
+    "importance": "Mentor del SRX Team y figura trágica central de toda la trilogía Alpha; su sacrificio y su Astranagant son leyenda absoluta."
+  }
+];
+  NS.LORE_DB.factions.srwalpha = [
+  {
+    "name": "Londo Bell / SRX Team / UN Spacy",
+    "type": "Coalición Aliada",
+    "summary": "Nueva línea temporal Alpha reuniendo Macross, Giant Robo, EVA, Gunbuster y el SRX Team."
+  },
+  {
+    "name": "Imperio Aerogater (Balmar)",
+    "type": "Antagonistas",
+    "summary": "Imperio galáctico detrás de la manipulación de Ingram Prisken y la guerra L5."
+  }
+];
+  NS.LORE_DB.chronology.srwalpha = [
+  {
+    "era": "25 May 2000",
+    "title": "Lanzamiento de SRW Alpha (PlayStation)",
+    "desc": "Revolución técnica con animaciones fluidas, Skill Points y venta récord de la saga."
+  },
+  {
+    "era": "30 Ago 2001",
+    "title": "SRW Alpha for Dreamcast",
+    "desc": "Versión con batallas poligonales 3D."
+  }
+];
 })(window);

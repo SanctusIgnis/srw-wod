@@ -314,25 +314,52 @@
   };
 
   NS.SECRETS_DB.srwa = [
-    {
-      id: 'srwa-sec-masterasia', name: 'Master Asia y Master Gundam', category: 'Unidad',
-      triggerStage: 'Ruta Tierra / G Gundam (Eps. 15–26)', obtainStage: 'Ep. 32',
-      req: 'Selecciona la ruta de G Gundam en las bifurcaciones terrestres, haz que Domon derrote a Master Asia en duelo 1-a-1 y mantén altos los puntos de persuasión.',
-      reward: 'Master Asia sobrevive y se une permanentemente con el Master Gundam (una de las unidades más fuertes del juego).', status: 'Verified'
-    },
-    {
-      id: 'srwa-sec-fagundam', name: 'Full Armor Gundam (FA-78-1)', category: 'Unidad',
-      triggerStage: 'Ruta Espacial (Eps. 12–18)', obtainStage: 'Ep. 21',
-      req: 'Cumple el número de derribos de Amuro en la ruta espacial y protege la nave nodriza sin bajas.',
-      reward: 'Añade el Full Armor Gundam al hangar de Londo Bell.', status: 'Secondary Source'
-    },
-    {
-      id: 'srwa-sec-gai', name: 'Supervivencia de Gai Daigoji (Nadesico)', category: 'Unidad',
-      triggerStage: 'Ep. 09–11 (Nadesico)', obtainStage: 'Ep. 12',
-      req: 'Evita que Gai sea derribado en su mapa clave y haz que Akito lo persuada a tiempo.',
-      reward: 'Gai sobrevive a su destino del anime y desbloquea el ataque combinado Double Gekigan Flare.', status: 'Verified'
-    }
-  ];
+  {
+    "id": "srwa-sec-masterasia",
+    "name": "Master Asia y Master Gundam",
+    "category": "Unidad",
+    "route": "Arco G Gundam",
+    "triggerStage": "Ruta Tierra / G Gundam (Eps. 15–26)",
+    "obtainStage": "Ep. 32",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Tierra / G Gundam (Eps. 15–26).",
+    "conditions": "Selecciona la ruta de G Gundam en las bifurcaciones terrestres, haz que Domon derrote a Master Asia en duelo 1-a-1 y mantén altos los puntos de persuasión.",
+    "tacticalTips": "Recompensa: Master Asia sobrevive y se une permanentemente con el Master Gundam (una de las unidades más fuertes del juego).",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "master-gundam-srwa",
+    "status": "Verified",
+    "source": "SRW A (2001)"
+  },
+  {
+    "id": "srwa-sec-fagundam",
+    "name": "Full Armor Gundam (FA-78-1)",
+    "category": "Unidad",
+    "route": "Ruta Universal Century",
+    "triggerStage": "Ruta Espacial (Eps. 12–18)",
+    "obtainStage": "Ep. 21",
+    "prereqs": "Desplegar a los protagonistas clave en Ruta Espacial (Eps. 12–18).",
+    "conditions": "Cumple el número de derribos de Amuro en la ruta espacial y protege la nave nodriza sin bajas.",
+    "tacticalTips": "Recompensa: Añade el Full Armor Gundam al hangar de Londo Bell.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "wing-zero-srwa",
+    "status": "Secondary Source",
+    "source": "SRW A (2001)"
+  },
+  {
+    "id": "srwa-sec-gai",
+    "name": "Supervivencia de Gai Daigoji (Nadesico)",
+    "category": "Unidad",
+    "route": "Campaña Principal",
+    "triggerStage": "Ep. 09–11 (Nadesico)",
+    "obtainStage": "Ep. 12",
+    "prereqs": "Desplegar a los protagonistas clave en Ep. 09–11 (Nadesico).",
+    "conditions": "Evita que Gai sea derribado en su mapa clave y haz que Akito lo persuada a tiempo.",
+    "tacticalTips": "Recompensa: Gai sobrevive a su destino del anime y desbloquea el ataque combinado Double Gekigan Flare.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": null,
+    "status": "Verified",
+    "source": "SRW A (2001)"
+  }
+];
 
   NS.LORE_DB.storyActs.srwa = [
     { act: 'ACTO I — EL AGENTE SIN MEMORIA', title: 'Axel Almer y Lamia Loveless', summary: 'Al iniciar el salto dimensional de Shadow-Mirror, el protagonista elegido pierde la memoria (Axel) o sufre fallos en su protocolo de infiltración (Lamia) y termina luchando junto a Londo Bell, la Nadesico y los pilotos de G Gundam.' },
@@ -351,4 +378,59 @@
     'voltes-v-srwa': { debut: 'Super Robot Wars Alpha (PS1, 2000)', summary: 'Super Robot de 5 pilotos que brilla en SRW A junto a Combattler V y Daimos.', sagaLegacy: 'Favorito histórico en Asia y Latinoamérica.' }
   };
   Object.keys(srwaHist).forEach(function (k) { NS.UNIT_HISTORY[k] = srwaHist[k]; });
+
+  NS.LORE_DB.keyCharacters.srwa = [
+  {
+    "name": "Axel Almer",
+    "role": "Protagonista",
+    "faction": "Shadow-Mirror / Protagonista",
+    "pilotId": "axel-srwa",
+    "importance": "Protagonista masculino original de Super Robot Wars A. Sufre amnesia tras saltar de dimensión y combate a sus antiguos camaradas de Shadow-Mirror a bordo del Soulgain."
+  },
+  {
+    "name": "Lamia Loveless",
+    "role": "Protagonista",
+    "faction": "Shadow-Mirror / Protagonista",
+    "pilotId": "lamia-srwa",
+    "importance": "Protagonista femenina original de Super Robot Wars A y androide de élite W-17. Despierta conciencia propia junto a Londo Bell pilotando el elegante Angelg o Vysaga."
+  },
+  {
+    "name": "Vindel Mauser",
+    "role": "Aliado Clave",
+    "faction": "Shadow-Mirror (Jefe Final)",
+    "pilotId": "vindel-srwa",
+    "importance": "Líder de Shadow-Mirror convencido de que la humanidad solo evoluciona bajo una guerra perpetua. Aguarda en el final de SRW A al mando del colosal Zweizergain."
+  },
+  {
+    "name": "Domon Kasshu",
+    "role": "Aliado Clave",
+    "faction": "Shuffle Alliance",
+    "pilotId": "domon-srwa",
+    "importance": "Eje ofensivo de SRW A al mando del Shining y God Gundam. Si reclutas a Master Asia, desbloquea el devastador Sekiha Kyuukyoku Tenkyouken combinado."
+  }
+];
+  NS.LORE_DB.factions.srwa = [
+  {
+    "name": "Londo Bell / Nadesico / Shuffle Alliance",
+    "type": "Coalición Aliada",
+    "summary": "Fuerza aliada que acoge a Axel Almer o Lamia Loveless tras su salto dimensional."
+  },
+  {
+    "name": "Shadow-Mirror (Vindel Mauser)",
+    "type": "Antagonistas",
+    "summary": "Facción de otra dimensión que busca someter la Tierra a una guerra perpetua."
+  }
+];
+  NS.LORE_DB.chronology.srwa = [
+  {
+    "era": "21 Sep 2001",
+    "title": "Lanzamiento de SRW A (Game Boy Advance)",
+    "desc": "Debut triunfal de Super Robot Wars en GBA y nacimiento de Shadow-Mirror."
+  },
+  {
+    "era": "19 Jun 2008",
+    "title": "Remake SRW A Portable (PSP)",
+    "desc": "Versión remasterizada con voces y mayor dificultad táctica."
+  }
+];
 })(window);

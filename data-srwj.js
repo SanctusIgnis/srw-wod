@@ -313,25 +313,52 @@
   };
 
   NS.SECRETS_DB.srwj = [
-    {
-      id: 'srwj-sec-greatzeo', name: 'Great Zeorymer (El Secreto Más Roto de GBA)', category: 'Unidad',
-      triggerStage: 'Eps. 12–42 (Todos los Jefes Hakkeshuu)', obtainStage: 'Ep. 44',
-      req: 'Asegúrate de que Zeorymer dé el golpe de gracia a todos los robots Hakkeshuu enemigos durante la campaña sin omitir ninguno.',
-      reward: 'Zeorymer absorbe los poderes de los 8 mechas y evoluciona al legendario Great Zeorymer (J-Meiou).', status: 'Verified'
-    },
-    {
-      id: 'srwj-sec-bontakun', name: 'Bonta-kun (Full Metal Panic! Fumoffu)', category: 'Unidad',
-      triggerStage: 'Escenarios Secretos de Ruta FMP!', obtainStage: 'Ep. 28',
-      req: 'Sigue la ruta de Full Metal Panic! y completa los eventos cómicos de Sousuke en el parque de atracciones.',
-      reward: 'Desbloquea a Bonta-kun: tamaño SS, armadura absurda y frases "Fumo!" invencibles.', status: 'Verified'
-    },
-    {
-      id: 'srwj-sec-raftclans', name: 'Raftclans Jugable (Mecha Original #4)', category: 'Unidad',
-      triggerStage: 'New Game+ (4ª Partida)', obtainStage: 'Ep. 01 (NG+3)',
-      req: 'Completa SRW J tres veces habiendo seleccionado en cada partida una máquina original diferente (Granteed, Bellzelute y Coustwell).',
-      reward: 'Desbloquea el Raftclans de los Caballeros Fury como tu mecha protagonista desde el inicio.', status: 'Verified'
-    }
-  ];
+  {
+    "id": "srwj-sec-greatzeo",
+    "name": "Great Zeorymer (El Secreto Más Roto de GBA)",
+    "category": "Unidad",
+    "route": "Arco Zeorymer (Secreto)",
+    "triggerStage": "Eps. 12–42 (Todos los Jefes Hakkeshuu)",
+    "obtainStage": "Ep. 44",
+    "prereqs": "Desplegar a los protagonistas clave en Eps. 12–42 (Todos los Jefes Hakkeshuu).",
+    "conditions": "Asegúrate de que Zeorymer dé el golpe de gracia a todos los robots Hakkeshuu enemigos durante la campaña sin omitir ninguno.",
+    "tacticalTips": "Recompensa: Zeorymer absorbe los poderes de los 8 mechas y evoluciona al legendario Great Zeorymer (J-Meiou).",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "zeorymer-srwj",
+    "status": "Verified",
+    "source": "SRW J (2005)"
+  },
+  {
+    "id": "srwj-sec-bontakun",
+    "name": "Bonta-kun (Full Metal Panic! Fumoffu)",
+    "category": "Unidad",
+    "route": "Misiones FMP! Fumoffu",
+    "triggerStage": "Escenarios Secretos de Ruta FMP!",
+    "obtainStage": "Ep. 28",
+    "prereqs": "Desplegar a los protagonistas clave en Escenarios Secretos de Ruta FMP!.",
+    "conditions": "Sigue la ruta de Full Metal Panic! y completa los eventos cómicos de Sousuke en el parque de atracciones.",
+    "tacticalTips": "Recompensa: Desbloquea a Bonta-kun: tamaño SS, armadura absurda y frases \"Fumo!\" invencibles.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": "arbalest-srwj",
+    "status": "Verified",
+    "source": "SRW J (2005)"
+  },
+  {
+    "id": "srwj-sec-raftclans",
+    "name": "Raftclans Jugable (Mecha Original #4)",
+    "category": "Unidad",
+    "route": "Campaña Principal",
+    "triggerStage": "New Game+ (4ª Partida)",
+    "obtainStage": "Ep. 01 (NG+3)",
+    "prereqs": "Desplegar a los protagonistas clave en New Game+ (4ª Partida).",
+    "conditions": "Completa SRW J tres veces habiendo seleccionado en cada partida una máquina original diferente (Granteed, Bellzelute y Coustwell).",
+    "tacticalTips": "Recompensa: Desbloquea el Raftclans de los Caballeros Fury como tu mecha protagonista desde el inicio.",
+    "missConsequence": "No se obtiene este desbloqueable en la vuelta actual.",
+    "unitId": null,
+    "status": "Verified",
+    "source": "SRW J (2005)"
+  }
+];
 
   NS.LORE_DB.storyActs.srwj = [
     { act: 'ACTO I — LOS GUARDIANES OCULTOS DE LA LUNA', title: 'El Despertar de los Fury y la Guerra SEED', summary: 'Mientras la Tierra lidia con el conflicto entre la Alianza Terrestre y ZAFT (Gundam SEED), Mithril (Full Metal Panic!) y los Radam (Tekkaman Blade), una civilización ancestral oculta bajo la Luna —los Fury— despierta para reclamar el planeta.' },
@@ -360,4 +387,54 @@
     }
   };
   Object.keys(srwjHist).forEach(function (k) { NS.UNIT_HISTORY[k] = srwjHist[k]; });
+
+  NS.LORE_DB.keyCharacters.srwj = [
+  {
+    "name": "Touya Shiun",
+    "role": "Protagonista",
+    "faction": "Protagonista (SRW J)",
+    "pilotId": "touya-srwj",
+    "importance": "Estudiante de secundaria arrastrado de golpe al conflicto contra los Fury al recibir el Granteed. Posteriormente protagonizó SRW OG: The Moon Dwellers (PS4)."
+  },
+  {
+    "name": "Calvina Coulange",
+    "role": "Protagonista",
+    "faction": "Protagonista (SRW J)",
+    "pilotId": "calvina-srwj",
+    "importance": "Antigua piloto de pruebas que perdió a sus compañeros en el ataque de Al-Van Lanks y busca justicia al mando del Bellzelute."
+  },
+  {
+    "name": "Al-Van Lanks",
+    "role": "Aliado Clave",
+    "faction": "Caballeros Fury",
+    "pilotId": "alvan-srwj",
+    "importance": "Comandante noble de la Guardia Real de los Fury y rival emblemático de Calvina y Touya a bordo del Raftclans."
+  },
+  {
+    "name": "Kira Yamato",
+    "role": "Aliado Clave",
+    "faction": "Alianza Tres Naves (SEED)",
+    "pilotId": "kira-srwj",
+    "importance": "El Coordinador Definitivo debuta en GBA piloteando el Strike y el Freedom Gundam con una eficacia devastadora."
+  }
+];
+  NS.LORE_DB.factions.srwj = [
+  {
+    "name": "Alianza Tres Naves / Mithril / Space Knights",
+    "type": "Coalición Aliada",
+    "summary": "Última gran coalición de GBA liderada por Touya/Calvina, Kira, Sousuke y D-Boy."
+  },
+  {
+    "name": "Fury (Gu-Landon & Al-Van) / Hau Dragon",
+    "type": "Antagonistas",
+    "summary": "Antigua civilización oculta en la Luna con tecnología Orgone."
+  }
+];
+  NS.LORE_DB.chronology.srwj = [
+  {
+    "era": "15 Sep 2005",
+    "title": "Lanzamiento de SRW J (Game Boy Advance)",
+    "desc": "Cúspide gráfica de GBA con el debut de Gundam SEED, Full Metal Panic!, Tekkaman Blade y Zeorymer."
+  }
+];
 })(window);
