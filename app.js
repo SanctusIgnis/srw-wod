@@ -22,6 +22,8 @@
   var PILOT_HISTORY = NS.PILOT_HISTORY || {};
   var OG1_UNIT_DOSSIER = NS.OG1_UNIT_DOSSIER || {};
   var OG1_PILOT_DOSSIER = NS.OG1_PILOT_DOSSIER || {};
+  var OG2_UNIT_DOSSIER = NS.OG2_UNIT_DOSSIER || {};
+  var OG2_PILOT_DOSSIER = NS.OG2_PILOT_DOSSIER || {};
   var OG_OFFICIAL_ARCHIVES = NS.OG_OFFICIAL_ARCHIVES || [];
   var OG_PERFECT_FILE_PLATES = NS.OG_PERFECT_FILE_PLATES || { units: {}, pilots: {} };
   var OG_PERFECT_FILE_GALLERY = NS.OG_PERFECT_FILE_GALLERY || [];
@@ -2464,11 +2466,13 @@
         '</section>' +
 
         historyHtml +
-        (g.id === 'og1' && OG1_UNIT_DOSSIER[u.id] ? (function (d) {
+        ((g.id === 'og1' ? OG1_UNIT_DOSSIER[u.id] : (g.id === 'og2' ? OG2_UNIT_DOSSIER[u.id] : null)) ? (function (d) {
+          var ogCode = g.id === 'og2' ? 'OG2' : 'OG1';
+          var combatLabel = g.id === 'og2' ? 'HISTORIAL DE COMBATE (INSPECTORES / SHADOW-MIRROR / EINST)' : 'HISTORIAL DE COMBATE (GUERRA DC / L5)';
           return (
             '<section class="bg-hangar-panel border border-[#d4b46a]/45 rounded-lg p-6 space-y-4">' +
               '<div class="border-b border-hangar-border/70 pb-3">' +
-                '<div class="font-mono text-[10px] text-[#d4b46a] uppercase tracking-widest">EXPEDIENTE TÉCNICO MAESTRO // OFFICIAL PERFECT FILE (OG1)</div>' +
+                '<div class="font-mono text-[10px] text-[#d4b46a] uppercase tracking-widest">EXPEDIENTE TÉCNICO MAESTRO // OFFICIAL PERFECT FILE (' + ogCode + ')</div>' +
                 '<h3 class="text-xl font-bold text-[#f6e3b4]">Ingeniería, Especificaciones e Historia Completa</h3>' +
               '</div>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">' +
@@ -2479,7 +2483,7 @@
               '</div>' +
               '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs font-body">' +
                 '<div class="bg-[#090d14] border border-hangar-border rounded-lg p-4 space-y-1.5"><div class="font-mono text-[10px] text-sky-300 uppercase font-bold">FILOSOFÍA DE DISEÑO E INGENIERÍA</div><p class="text-slate-200 leading-relaxed">' + escHtml(d.engineering) + '</p></div>' +
-                '<div class="bg-[#090d14] border border-hangar-border rounded-lg p-4 space-y-1.5"><div class="font-mono text-[10px] text-amber-300 uppercase font-bold">HISTORIAL DE COMBATE (GUERRA DC / L5)</div><p class="text-slate-200 leading-relaxed">' + escHtml(d.combatRecord) + '</p></div>' +
+                '<div class="bg-[#090d14] border border-hangar-border rounded-lg p-4 space-y-1.5"><div class="font-mono text-[10px] text-amber-300 uppercase font-bold">' + combatLabel + '</div><p class="text-slate-200 leading-relaxed">' + escHtml(d.combatRecord) + '</p></div>' +
               '</div>' +
               '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-body">' +
                 '<div class="bg-[#0b101b] border-l-2 border-[#d4b46a] pl-3 py-2 text-slate-200"><strong class="font-mono text-[10px] text-[#d4b46a] uppercase">ETIMOLOGÍA DEL NOMBRE:</strong> ' + escHtml(d.etymology) + '</div>' +
@@ -2487,7 +2491,7 @@
               '</div>' +
             '</section>'
           );
-        })(OG1_UNIT_DOSSIER[u.id]) : '') +
+        })(g.id === 'og1' ? OG1_UNIT_DOSSIER[u.id] : OG2_UNIT_DOSSIER[u.id]) : '') +
 
         (isOgAuditGame() && OG_PERFECT_FILE_PLATES.units[u.id] ? (function (pl) {
           return (
@@ -2744,12 +2748,13 @@
         '</section>' +
 
         pilotHistoryHtml +
-        (g.id === 'og1' && OG1_PILOT_DOSSIER[p.id] ? (function (d) {
+        ((g.id === 'og1' ? OG1_PILOT_DOSSIER[p.id] : (g.id === 'og2' ? OG2_PILOT_DOSSIER[p.id] : null)) ? (function (d) {
+          var ogCode = g.id === 'og2' ? 'OG2' : 'OG1';
           return (
             '<section class="bg-hangar-panel border border-[#d4b46a]/45 rounded-lg p-6 space-y-4">' +
               '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-hangar-border/70 pb-3">' +
                 '<div>' +
-                  '<div class="font-mono text-[10px] text-[#d4b46a] uppercase tracking-widest">EXPEDIENTE BIOGRÁFICO MAESTRO // OFFICIAL PERFECT FILE (OG1)</div>' +
+                  '<div class="font-mono text-[10px] text-[#d4b46a] uppercase tracking-widest">EXPEDIENTE BIOGRÁFICO MAESTRO // OFFICIAL PERFECT FILE (' + ogCode + ')</div>' +
                   '<h3 class="text-xl font-bold text-[#f6e3b4]">Perfil Completo, Seiyuu, Vínculos y Frases</h3>' +
                 '</div>' +
                 (d.seiyuu ? '<span class="font-mono text-xs px-2.5 py-1 rounded bg-[#0b101b] border border-[#d4b46a]/50 text-[#f3dfad]">VOZ (JP): ' + escHtml(d.seiyuu) + '</span>' : '') +
@@ -2773,7 +2778,7 @@
               (d.trivia ? '<div class="text-xs font-body bg-[#090d14] border-l-2 border-emerald-400 pl-3 py-2 text-slate-200"><strong class="font-mono text-[10px] text-emerald-400 uppercase">DATO DE COLECCIONISTA / LEGADO:</strong> ' + escHtml(d.trivia) + '</div>' : '') +
             '</section>'
           );
-        })(OG1_PILOT_DOSSIER[p.id]) : '') +
+        })(g.id === 'og1' ? OG1_PILOT_DOSSIER[p.id] : OG2_PILOT_DOSSIER[p.id]) : '') +
         (isOgAuditGame() && OG_PERFECT_FILE_PLATES.pilots[p.id] ? (function (pl) {
           return (
             '<section class="bg-hangar-panel border border-[#d4b46a]/55 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">' +
