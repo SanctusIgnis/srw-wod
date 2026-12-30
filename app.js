@@ -20,6 +20,8 @@
   var PILOT_REC = NS.PILOT_RECOMMENDATIONS || {};
   var UNIT_HISTORY = NS.UNIT_HISTORY || {};
   var PILOT_HISTORY = NS.PILOT_HISTORY || {};
+  var OG1_UNIT_DOSSIER = NS.OG1_UNIT_DOSSIER || {};
+  var OG1_PILOT_DOSSIER = NS.OG1_PILOT_DOSSIER || {};
   var COLLECTION_DB = NS.COLLECTION_DB || { consoles: [], games: [] };
   var STATIC_ASSETS = NS.STATIC_ASSETS || {};
   var WEAPON_HOTSPOTS = NS.WEAPON_HOTSPOTS || {};
@@ -2459,6 +2461,30 @@
         '</section>' +
 
         historyHtml +
+        (g.id === 'og1' && OG1_UNIT_DOSSIER[u.id] ? (function (d) {
+          return (
+            '<section class="bg-hangar-panel border border-[#d4b46a]/45 rounded-lg p-6 space-y-4">' +
+              '<div class="border-b border-hangar-border/70 pb-3">' +
+                '<div class="font-mono text-[10px] text-[#d4b46a] uppercase tracking-widest">EXPEDIENTE TÉCNICO MAESTRO // OFFICIAL PERFECT FILE (OG1)</div>' +
+                '<h3 class="text-xl font-bold text-[#f6e3b4]">Ingeniería, Especificaciones e Historia Completa</h3>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">' +
+                '<div class="bg-[#0b101b] border border-hangar-border rounded p-3"><span class="block font-mono text-[9px] text-[#d4b46a] uppercase font-bold">FABRICANTE</span><span class="text-slate-200 font-body mt-1 block">' + escHtml(d.manufacturer) + '</span></div>' +
+                '<div class="bg-[#0b101b] border border-hangar-border rounded p-3"><span class="block font-mono text-[9px] text-sky-400 uppercase font-bold">PLANTA MOTRIZ / REACTOR</span><span class="text-slate-200 font-body mt-1 block">' + escHtml(d.powerSource) + '</span></div>' +
+                '<div class="bg-[#0b101b] border border-hangar-border rounded p-3"><span class="block font-mono text-[9px] text-emerald-400 uppercase font-bold">BLINDAJE / ALEACIÓN</span><span class="text-slate-200 font-body mt-1 block">' + escHtml(d.armor) + '</span></div>' +
+                '<div class="bg-[#0b101b] border border-hangar-border rounded p-3"><span class="block font-mono text-[9px] text-violet-300 uppercase font-bold">SISTEMA DE CABINA</span><span class="text-slate-200 font-body mt-1 block">' + escHtml(d.cockpit) + '</span></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs font-body">' +
+                '<div class="bg-[#090d14] border border-hangar-border rounded-lg p-4 space-y-1.5"><div class="font-mono text-[10px] text-sky-300 uppercase font-bold">FILOSOFÍA DE DISEÑO E INGENIERÍA</div><p class="text-slate-200 leading-relaxed">' + escHtml(d.engineering) + '</p></div>' +
+                '<div class="bg-[#090d14] border border-hangar-border rounded-lg p-4 space-y-1.5"><div class="font-mono text-[10px] text-amber-300 uppercase font-bold">HISTORIAL DE COMBATE (GUERRA DC / L5)</div><p class="text-slate-200 leading-relaxed">' + escHtml(d.combatRecord) + '</p></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-body">' +
+                '<div class="bg-[#0b101b] border-l-2 border-[#d4b46a] pl-3 py-2 text-slate-200"><strong class="font-mono text-[10px] text-[#d4b46a] uppercase">ETIMOLOGÍA DEL NOMBRE:</strong> ' + escHtml(d.etymology) + '</div>' +
+                '<div class="bg-[#0b101b] border-l-2 border-emerald-400 pl-3 py-2 text-slate-200"><strong class="font-mono text-[10px] text-emerald-400 uppercase">CURIOSIDADES Y EVOLUCIÓN:</strong> ' + escHtml(d.trivia) + '</div>' +
+              '</div>' +
+            '</section>'
+          );
+        })(OG1_UNIT_DOSSIER[u.id]) : '') +
 
         '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 overflow-x-auto">' +
           '<h3 class="text-lg font-bold mb-3">Armamento Fijo</h3>' +
@@ -2701,6 +2727,36 @@
         '</section>' +
 
         pilotHistoryHtml +
+        (g.id === 'og1' && OG1_PILOT_DOSSIER[p.id] ? (function (d) {
+          return (
+            '<section class="bg-hangar-panel border border-[#d4b46a]/45 rounded-lg p-6 space-y-4">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-hangar-border/70 pb-3">' +
+                '<div>' +
+                  '<div class="font-mono text-[10px] text-[#d4b46a] uppercase tracking-widest">EXPEDIENTE BIOGRÁFICO MAESTRO // OFFICIAL PERFECT FILE (OG1)</div>' +
+                  '<h3 class="text-xl font-bold text-[#f6e3b4]">Perfil Completo, Seiyuu, Vínculos y Frases</h3>' +
+                '</div>' +
+                (d.seiyuu ? '<span class="font-mono text-xs px-2.5 py-1 rounded bg-[#0b101b] border border-[#d4b46a]/50 text-[#f3dfad]">VOZ (JP): ' + escHtml(d.seiyuu) + '</span>' : '') +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-body">' +
+                '<div class="bg-[#0b101b] border border-hangar-border rounded p-3.5"><div class="font-mono text-[9px] text-[#d4b46a] uppercase font-bold">INDICATIVO / APODO</div><div class="text-slate-100 font-semibold mt-1">' + escHtml(d.callsign) + '</div></div>' +
+                '<div class="bg-[#0b101b] border border-hangar-border rounded p-3.5 md:col-span-2"><div class="font-mono text-[9px] text-sky-400 uppercase font-bold">ORIGEN Y TRAYECTORIA PREVIA</div><p class="text-slate-200 mt-1 leading-relaxed">' + escHtml(d.origin) + '</p></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs font-body">' +
+                '<div class="bg-[#090d14] border border-hangar-border rounded-lg p-4 space-y-1.5"><div class="font-mono text-[10px] text-emerald-400 uppercase font-bold">PSICOLOGÍA Y PERFIL PERSONAL</div><p class="text-slate-200 leading-relaxed">' + escHtml(d.psychology) + '</p></div>' +
+                '<div class="bg-[#090d14] border border-hangar-border rounded-lg p-4 space-y-2"><div class="font-mono text-[10px] text-violet-300 uppercase font-bold">RED DE VÍNCULOS CLAVE</div><div class="flex flex-wrap gap-1.5">' +
+                  (d.relationships || []).map(function (r) { return '<span class="px-2 py-1 rounded bg-[#141926] border border-hangar-border text-[11px] text-slate-200">' + escHtml(r) + '</span>'; }).join('') +
+                '</div></div>' +
+              '</div>' +
+              (d.quotes && d.quotes.length ? (
+                '<div class="bg-[#0b101b] border-l-2 border-[#d4b46a] pl-3.5 py-2.5 space-y-1">' +
+                  '<div class="font-mono text-[9px] text-[#d4b46a] uppercase font-bold">FRASES ICÓNICAS EN BATALLA</div>' +
+                  d.quotes.map(function (qt) { return '<div class="text-xs italic text-[#f6e3b4] font-body">' + escHtml(qt) + '</div>'; }).join('') +
+                '</div>'
+              ) : '') +
+              (d.trivia ? '<div class="text-xs font-body bg-[#090d14] border-l-2 border-emerald-400 pl-3 py-2 text-slate-200"><strong class="font-mono text-[10px] text-emerald-400 uppercase">DATO DE COLECCIONISTA / LEGADO:</strong> ' + escHtml(d.trivia) + '</div>' : '') +
+            '</section>'
+          );
+        })(OG1_PILOT_DOSSIER[p.id]) : '') +
         '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
           '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2">' +
             '<h3 class="text-lg font-bold">' + (g.id === 'srw1' ? 'Funciones de Unidad (SRW 1 GB)' : (g.id === 'srw2' ? 'Capacidades de Piloto (SRW 2 NES)' : 'Habilidades Innatas / Especiales')) + '</h3>' +
