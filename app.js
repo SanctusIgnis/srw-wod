@@ -22,6 +22,7 @@
   var PILOT_HISTORY = NS.PILOT_HISTORY || {};
   var OG1_UNIT_DOSSIER = NS.OG1_UNIT_DOSSIER || {};
   var OG1_PILOT_DOSSIER = NS.OG1_PILOT_DOSSIER || {};
+  var OG_OFFICIAL_ARCHIVES = NS.OG_OFFICIAL_ARCHIVES || [];
   var COLLECTION_DB = NS.COLLECTION_DB || { consoles: [], games: [] };
   var STATIC_ASSETS = NS.STATIC_ASSETS || {};
   var WEAPON_HOTSPOTS = NS.WEAPON_HOTSPOTS || {};
@@ -3158,7 +3159,10 @@
       { id: 'chronology', label: 'Cronología (' + allCh.length + ')' },
       { id: 'glossary', label: 'Glosario (' + allGls.length + ')' }
     ];
-    if (isOgAuditGame()) tabs.push({ id: 'evolution', label: 'Evolución OG1 ↔ OG2' });
+    if (isOgAuditGame()) {
+      tabs.push({ id: 'archives', label: 'Archivos Oficiales (' + OG_OFFICIAL_ARCHIVES.length + ')' });
+      tabs.push({ id: 'evolution', label: 'Evolución OG1 ↔ OG2' });
+    }
     if (!tabs.some(function (t) { return t.id === state.loreTab; })) state.loreTab = 'story';
 
     var body = '';
@@ -3219,6 +3223,36 @@
       });
       body = '<div class="space-y-3 border-l-2 border-sky-500/40 pl-4 ml-2">' + ch.map(function (c) {
         return '<article class="bg-hangar-panel border border-hangar-border rounded-lg p-4"><div class="font-mono text-xs text-amber-400 font-bold">' + escHtml(c.era || c.year || '') + '</div><h3 class="text-base font-bold text-slate-100 mt-0.5">' + escHtml(c.title || c.event || '') + '</h3>' + (c.desc ? '<p class="text-xs text-slate-300 font-body mt-1 leading-relaxed">' + escHtml(c.desc) + '</p>' : '') + '</article>';
+      }).join('') + '</div>';
+    } else if (state.loreTab === 'archives') {
+      var archs = OG_OFFICIAL_ARCHIVES.filter(function (a) {
+        if (!q) return true;
+        var hay = (a.title + ' ' + a.summary + ' ' + a.source + ' ' + (a.sections || []).map(function (s) { return s.heading + ' ' + s.body; }).join(' ')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      body = '<div class="space-y-5">' + archs.map(function (a) {
+        return (
+          '<article class="bg-hangar-panel border border-[#d4b46a]/50 rounded-lg p-5 sm:p-6 space-y-4">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-hangar-border/70 pb-3">' +
+              '<div>' +
+                '<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#d4b46a]/18 border border-[#d4b46a]/55 text-[#f3dfad] font-bold">' + escHtml(a.code) + '</span>' +
+                '<h3 class="text-xl font-bold text-[#f6e3b4] mt-1.5">' + escHtml(a.title) + '</h3>' +
+              '</div>' +
+              '<span class="font-mono text-[10px] text-slate-400">' + escHtml(a.source) + '</span>' +
+            '</div>' +
+            '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escHtml(a.summary) + '</p>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">' +
+              (a.sections || []).map(function (sec) {
+                return (
+                  '<div class="bg-[#0b101b] border border-hangar-border rounded-lg p-4 space-y-1.5">' +
+                    '<div class="font-mono text-xs text-[#d4b46a] font-bold">' + escHtml(sec.heading) + '</div>' +
+                    '<p class="text-xs text-slate-200 font-body leading-relaxed">' + escHtml(sec.body) + '</p>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+          '</article>'
+        );
       }).join('') + '</div>';
     } else if (state.loreTab === 'glossary') {
       var gls = allGls.filter(function (x) {

@@ -253,6 +253,23 @@
         auditNote: 'Maestro Jigen-Ryu y mentor de Sanger/Bullet. Retrato GBA original activo; listo para remaster HD.'
       }),
       imgUrl: './assets/portraits/og1-gba-hd/rishu.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Rishu Tougou)'
+    },
+    {
+      char: makeChar({
+        id: 'norman', name: 'Norman Slay', jp: 'ノーマン・スレイ', roleType: 'npc',
+        rank: 'Mayor General / Presidente del Comité de Defensa', age: 52, faction: 'Estado Mayor Federación Terrestre (NPC)',
+        aceBonus: 'Arquitecto del Plan de Defensa de la Esfera Terrestre (S.E. 182) y creador del Proyecto SRX (S.E. 185).',
+        bio: 'Alto oficial del Estado Mayor de la Federación Terrestre y uno de los pocos líderes militares que reconoció tempranamente la amenaza alienígena. Propuso en S.E. 182 el "Plan de Defensa de la Esfera Terrestre" (bases de Langley, Izu y Aviano, más los acorazados clase Space Noah) y en S.E. 185 impulsó el Proyecto SRX.',
+        history: {
+          debut: 'SRW Original Generation (GBA, 2002) · Official Perfect File (2007, pp. 85, 100, 106)',
+          background: 'Presidente del Comité de Defensa de la Esfera Terrestre que integró el Plan PT-X de Mao Industries en la doctrina oficial federal tras evaluar los primeros Gespenst.',
+          campaignRole: 'Comandante superior estratégico vinculado a la Base Langley y al respaldo institucional de los proyectos ATX y SRX durante la Guerra DC y Guerra L5.',
+          sagaLegacy: 'Sin su visión estratégica en S.E. 182–185, la humanidad jamás habría contado con Personal Troopers, el Hagane ni el SRX frente a la invasión Aerogater.'
+        },
+        sources: ['ogs_perfect_file', 'og1_manual'],
+        auditNote: 'Documentado en SRW OG Official Perfect File (2007) pp. 85, 100 y 106. Retrato GBA original activo.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/norman.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Norman Slay)'
     }
   ]);
 

@@ -754,6 +754,15 @@
       relationships: ['Sanger Zonvolt (Discípulo predilecto)', 'Brooklyn "Bullet" Luckfield y Kusuha Mizuha (Alumnos)', 'Dr. Jonathan Kazahara (Viejo amigo)'],
       quotes: ['"Una hoja sin espíritu es solo chatarra. ¡Corta con tu determinación!"'],
       trivia: 'Es el hombre que forjó la filosofía marcial detrás del célebre grito de guerra de Sanger Zonvolt.'
+    },
+    norman: {
+      seiyuu: 'Hōchū Ōtsuka / Archivo Oficial OG (2007)',
+      callsign: 'Mayor General · Presidente del Comité de Defensa',
+      origin: 'Oficial visionario del Estado Mayor Federal que comprendió la amenaza Aerogater antes que el resto del alto mando.',
+      psychology: 'Pragmático, estratégico y decidido; navegó la burocracia militar federal para aprobar el Plan PT-X, los Space Noah y el Proyecto SRX.',
+      relationships: ['Laker Randolph (Designado por Norman como director del Proyecto SRX en Izu)', 'Dra. Marion Radom y ATX Team (Base Langley)', 'Mao Industries (Plan PT-X)'],
+      quotes: ['"Si esperamos a ver al invasor sobre nuestras cabezas, ya habremos perdido la guerra."'],
+      trivia: 'Según el Official Perfect File (2007, pp. 100 y 106), fue él quien propuso en enero de S.E. 182 el Plan de Defensa de la Esfera Terrestre y en S.E. 185 el Proyecto SRX.'
     }
   };
 })(window);
