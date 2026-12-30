@@ -98,6 +98,10 @@
         {
           "name": "Tirada Atlus USA (2006)",
           "detail": "Tirada corta en Norteamérica muy buscada hoy en estado CIB (Complete In Box)."
+        },
+        {
+          "name": "Edición Europea PAL (505 Games · 2007)",
+          "detail": "Distribuida en tirada muy limitada en Europa (código AGB-AOGP-EUR / AGB-AORP-EUR) con manual a todo color de 68 páginas en inglés e italiano con fichas de pilotos y mechas."
         }
       ],
       "versionDiffs": [
@@ -123,6 +127,36 @@
           "caption": "Arte Oficial / Promocional OG1",
           "width": 500,
           "height": 600
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Boxarts/Super%20Robot%20Taisen%20-%20Original%20Generation%20(Europe).png",
+          "caption": "Caja Europea PAL (505 Games · AGB-AOGP-EUR)",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "url": "./assets/museum/srw-og1-gba-manual-pal-cover.jpg",
+          "caption": "Manual Oficial Europeo PAL (505 Games · Portada Física)",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "url": "./assets/museum/srw-og1-gba-manual-pal-kyosuke.jpg",
+          "caption": "Interior del Manual Oficial: Ficha de Kyosuke Nanbu & Alteisen",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "url": "./assets/museum/srw-og1-gba-manual-pal-spread.jpg",
+          "caption": "Interior del Manual Oficial: Ilustración a Doble Color (Grungust Type-2 & Kyosuke)",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Titles/Super%20Robot%20Taisen%20-%20Original%20Generation%20(USA).png",
+          "caption": "Pantalla de Título Real (Hardware GBA USA)",
+          "width": 240,
+          "height": 160
         }
       ],
       "synopsis": "Primer capítulo de la línea 100% original de Banpresto sin licencias de anime externas. Permite elegir entre dos campañas paralelas: Ryusei Date (Proyecto SRX en Japón) y Kyosuke Nanbu (Proyecto ATX en Norteamérica), enfrentando primero la rebelión militar de Divine Crusaders liderada por el Dr. Bian Zoldark y después la invasión alienígena Aerogater en el punto Lagrange L5.",
@@ -177,6 +211,24 @@
           "caption": "Caja USA Atlus (GBA 2006)",
           "width": 957,
           "height": 960
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Boxarts/Super%20Robot%20Taisen%20-%20Original%20Generation%202%20(Japan).png",
+          "caption": "Caja Japonesa (GBA 2005 · Banpresto)",
+          "width": 512,
+          "height": 325
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Titles/Super%20Robot%20Taisen%20-%20Original%20Generation%202%20(USA).png",
+          "caption": "Pantalla de Título Real (Hardware GBA USA)",
+          "width": 240,
+          "height": 160
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Snaps/Super%20Robot%20Taisen%20-%20Original%20Generation%202%20(USA).png",
+          "caption": "Captura de Combate Real (GBA 2006)",
+          "width": 240,
+          "height": 160
         }
       ],
       "synopsis": "Secuela directa ambientada seis meses después de la Campaña L5. La androide W-17 (Lamia Loveless) se infiltra en el ATX Team mientras la Tierra sufre una guerra simultánea en cuatro frentes: Neue DC, los invasores dimensionales Shadow-Mirror, los auditores alienígenas Inspectores y la misteriosa entidad biomecánica Einst.",
@@ -220,6 +272,18 @@
           "caption": "Portada Principal",
           "width": 500,
           "height": 320
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Titles/Super%20Robot%20Taisen%20A%20(Japan).png",
+          "caption": "Pantalla de Título Real (GBA JP 2001)",
+          "width": 240,
+          "height": 160
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Snaps/Super%20Robot%20Taisen%20A%20(Japan).png",
+          "caption": "Captura de Juego Real (GBA JP)",
+          "width": 240,
+          "height": 160
         }
       ],
       "synopsis": "Estreno de la franquicia en Game Boy Advance. Permite elegir entre Axel Almer o Lamia Loveless, agentes amnésicos de una dimensión paralela (Shadow-Mirror) que se ven envueltos en la guerra clásica de Gundam, Mazinger y Getter Robo.",
@@ -263,6 +327,18 @@
           "caption": "Portada Principal",
           "width": 500,
           "height": 316
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Titles/Super%20Robot%20Taisen%20R%20(Japan).png",
+          "caption": "Pantalla de Título Real (GBA JP 2002)",
+          "width": 240,
+          "height": 160
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Snaps/Super%20Robot%20Taisen%20R%20(Japan).png",
+          "caption": "Captura de Juego Real (GBA JP)",
+          "width": 240,
+          "height": 160
         }
       ],
       "synopsis": "Un accidente con la máquina temporal Time Flow Engine envía al protagonista (Raul o Fiona Gureden) cinco años al pasado, dándoles la oportunidad de alterar tragedias históricas del universo mecha y detener a los villanos Duminas.",
@@ -306,6 +382,18 @@
           "caption": "Portada Principal",
           "width": 384,
           "height": 238
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Titles/Super%20Robot%20Taisen%20D%20(Japan).png",
+          "caption": "Pantalla de Título Real (GBA JP 2003)",
+          "width": 240,
+          "height": 160
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Snaps/Super%20Robot%20Taisen%20D%20(Japan).png",
+          "caption": "Captura de Juego Real (GBA JP)",
+          "width": 240,
+          "height": 160
         }
       ],
       "synopsis": "Ambientado en una Tierra devastada donde el cielo fue sellado por una barrera tras un cataclismo (Ruin). Los hermanos Joshua y Rimiana luchan junto a una alianza rebelde contra las fuerzas invasoras de otra dimensión.",
@@ -355,6 +443,18 @@
           "caption": "Captura de Juego GBA (2005)",
           "width": 236,
           "height": 159
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Titles/Super%20Robot%20Taisen%20J%20(Japan).png",
+          "caption": "Pantalla de Título Real (GBA JP 2005)",
+          "width": 240,
+          "height": 160
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Snaps/Super%20Robot%20Taisen%20J%20(Japan).png",
+          "caption": "Captura de Juego Real (GBA JP)",
+          "width": 240,
+          "height": 160
         }
       ],
       "synopsis": "Última entrega de SRW en Game Boy Advance, protagonizada por Touya Shiun o Calvina Coulange al mando de prototipos avanzados frente a la invasión extraterrestre de los Fury.",
@@ -399,6 +499,18 @@
           "caption": "Portada Principal",
           "width": 500,
           "height": 574
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy/Named_Titles/Super%20Robot%20Taisen%20(Japan).png",
+          "caption": "Pantalla de Título Original (Game Boy 1991)",
+          "width": 160,
+          "height": 144
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy/Named_Snaps/Super%20Robot%20Taisen%20(Japan).png",
+          "caption": "Captura Real del Cartucho Original (GB 1991)",
+          "width": 160,
+          "height": 144
         }
       ],
       "synopsis": "El juego que dio origen a todo el género en abril de 1991. Reúne a Gundam, Mazinger Z y Getter Robo sin pilotos humanos —los propios robots son personajes conscientes— para frenar al tirano Gilgilgan.",
@@ -461,6 +573,18 @@
         {
           "url": "https://static.wikia.nocookie.net/superrobotwars/images/b/b5/2nd_Super_Robot_Wars_PS1.png/revision/latest?cb=20171221180643",
           "caption": "Remake PS1 Complete Box (1999)",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Advance/Named_Boxarts/Famicom%20Mini%20-%20Dai-2-ji%20Super%20Robot%20Taisen%20(Japan)%20(Promo).png",
+          "caption": "Edición Promocional Rara: Famicom Mini SRW 2 (GBA Promo JP)",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy/Named_Boxarts/Dai-2-ji%20Super%20Robot%20Taisen%20G%20(Japan).png",
+          "caption": "Remake Portátil: Dai-2-ji Super Robot Taisen G (Game Boy 1995)",
           "width": 512,
           "height": 512
         }
@@ -589,6 +713,24 @@
           "caption": "Caja Dreamcast 3D (2001)",
           "width": 1400,
           "height": 1400
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Boxarts/Super%20Robot%20Taisen%20Alpha%20(Japan)%20(Limited%20Edition).png",
+          "caption": "Caja Edición Limitada (PS1 Limited Edition · 10 Llaveros Metálicos)",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Titles/Super%20Robot%20Taisen%20Alpha%20(Japan).png",
+          "caption": "Pantalla de Título Original (PS1 2000)",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Snaps/Super%20Robot%20Taisen%20Alpha%20(Japan).png",
+          "caption": "Captura Real en Hardware PS1",
+          "width": 320,
+          "height": 240
         }
       ],
       "synopsis": "Reinicio monumental de la continuidad que catapultó a Super Robot Wars al estrellato comercial. Combina decenas de series legendarias con una trama original ambiciosa protagonizada por el equipo SRX, Huckebein Mk-II y el Imperio Balmar.",
@@ -620,6 +762,10 @@
         {
           "name": "Alpha Gaiden Limited Box",
           "detail": "Incluía caja coleccionista, set de postales metálicas y enciclopedia oficial de unidades."
+        },
+        {
+          "name": "Shokai Genteiban / Limited Box (PS1 · 2001)",
+          "detail": "Caja especial con funda transparente, Illustration Board exclusivo, carpeta de anillas oficial (Tokusei Binder), estuche protector de Memory Card y pegatinas temáticas de PS1."
         }
       ],
       "versionDiffs": [
@@ -632,6 +778,30 @@
           "caption": "Portada Principal",
           "width": 771,
           "height": 720
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Boxarts/Super%20Robot%20Taisen%20Alpha%20Gaiden%20(Japan)%20(Shokai%20Genteiban).png",
+          "caption": "Edición Limitada Shokai Genteiban (PS1 2001 · Caja Especial con Carpeta y Art Board)",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Boxarts/Super%20Robot%20Taisen%20Alpha%20Gaiden%20(Japan)%20(Premium%20Edition).png",
+          "caption": "Variante Premium Edition (PS1 JP)",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Titles/Super%20Robot%20Taisen%20Alpha%20Gaiden%20(Japan%2C%20Asia).png",
+          "caption": "Pantalla de Título Original (PS1 2001)",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Snaps/Super%20Robot%20Taisen%20Alpha%20Gaiden%20(Japan%2C%20Asia).png",
+          "caption": "Captura Real en Hardware PS1",
+          "width": 320,
+          "height": 240
         }
       ],
       "synopsis": "Secuela directa de SRW Alpha en la que el equipo protagonista es arrojado a un futuro lejano y desolado de la Tierra (la era de Turn A Gundam y Xabungle), enfrentando a los Ancestors y al misterioso Sanger Zonvolt.",
@@ -729,6 +899,12 @@
           "caption": "Portada Principal",
           "width": 675,
           "height": 960
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/Super%20Robot%20Taisen%20OG%20-%20Original%20Generations%20(Japan%2C%20Korea).png",
+          "caption": "Caja Oficial PS2 (NTSC-J · Edición 15º Aniversario 2007)",
+          "width": 512,
+          "height": 720
         }
       ],
       "synopsis": "Remake definitivo para PlayStation 2 que reúne OG1 y OG2 de GBA en un solo disco con gráficos 2D redibujados, doblaje completo de voces y un tercer arco inédito llamado OG2.5.",
@@ -772,6 +948,12 @@
           "caption": "Portada Principal",
           "width": 640,
           "height": 920
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/Super%20Robot%20Taisen%20OG%20Gaiden%20(Japan%2C%20Korea).png",
+          "caption": "Caja Oficial PS2 (NTSC-J · 2007)",
+          "width": 512,
+          "height": 720
         }
       ],
       "synopsis": "Expansión directa de OGs que continúa el epílogo OG2.5, integrando las historias originales de SRW Compact 3 (Shura / Ialdabaoth), SRW R (Excellence) y Fighter Roar (Compatible Kaiser).",
@@ -814,6 +996,12 @@
           "caption": "Portada Principal",
           "width": 400,
           "height": 567
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/Super%20Robot%20Taisen%20Impact%20(Japan)%20(Genteiban).png",
+          "caption": "Caja Edición Limitada Genteiban (PS2 2002)",
+          "width": 512,
+          "height": 720
         }
       ],
       "synopsis": "Remake masivo para PS2 que unifica los tres juegos de Compact 2 en una sola campaña titánica de más de 100 escenarios, con voces completas y el debut del Alteisen Riese, Rein Weissritter y Alfimi.",
@@ -844,6 +1032,10 @@
         {
           "name": "Edición Limitada (Bono Reserva)",
           "detail": "Incluía folleto de ilustraciones de los 4 protagonistas (Kusuha, Arado, Ibis, Sanger)."
+        },
+        {
+          "name": "Genteiban Collection Figure Box (PS2 · 2003)",
+          "detail": "Caja coleccionista de gran tamaño que incluye 4 mini-figuras exclusivas de los mechas protagonistas originales: Dygenguard, Giganscudo, Astelion y Cerberus."
         }
       ],
       "versionDiffs": [
@@ -856,6 +1048,12 @@
           "caption": "Portada Principal",
           "width": 640,
           "height": 908
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/Dai-2-ji%20Super%20Robot%20Taisen%20Alpha%20(Japan)%20(Genteiban%20Collection%20Figure%20Box).png",
+          "caption": "Edición Limitada: Collection Figure Box (Incluye 4 Figuras: Dygenguard, Giganscudo, Astelion y Cerberus)",
+          "width": 512,
+          "height": 720
         }
       ],
       "synopsis": "Segunda entrega principal de la trilogía Alpha, protagonizada por 4 rutas seleccionables (Kusuha, Arado, Ibis y Sanger) frente a la amenaza del Imperio Balmar y los invasores de GaoGaiGar y Brain Powerd.",
@@ -887,6 +1085,10 @@
         {
           "name": "Edición Primera Tirada",
           "detail": "Incluyó guía desplegable de sistemas de escuadrón y portada con Dis Astranagant y Banpreios."
+        },
+        {
+          "name": "Super Robot Wars Alpha Premium Edition Box (2005)",
+          "detail": "Aunque Alpha 3 no tuvo caja de figuras individual, Banpresto lanzó el cofre Alpha Premium Edition (con Alpha 1, Alpha Gaiden, Alpha 2, Alpha History Book y libreta) diseñado con un hueco exacto para insertar tu copia física de Alpha 3."
         }
       ],
       "versionDiffs": [
@@ -899,6 +1101,18 @@
           "caption": "Portada Principal",
           "width": 229,
           "height": 326
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Titles/Dai-3-ji%20Super%20Robot%20Taisen%20Alpha%20-%20Shuuen%20no%20Ginga%20e%20(Japan).png",
+          "caption": "Pantalla de Título Oficial (PS2 2005)",
+          "width": 640,
+          "height": 448
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Snaps/Dai-3-ji%20Super%20Robot%20Taisen%20Alpha%20-%20Shuuen%20no%20Ginga%20e%20(Japan).png",
+          "caption": "Captura Real de Combate (PS2 2005)",
+          "width": 640,
+          "height": 448
         }
       ],
       "synopsis": "Desenlace colosal de la saga Alpha que reúne el mayor elenco de super robots y real robots de PlayStation 2 para enfrentarse al destino final de la galaxia.",
@@ -1010,6 +1224,18 @@
           "caption": "Logotipo Oficial SRW Z",
           "width": 1344,
           "height": 497
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/Super%20Robot%20Taisen%20Z%20-%20Special%20Disc%20(Japan%2C%20Korea).png",
+          "caption": "Edición Especial: SRW Z Special Disc (PS2 · Escenarios Extra y Battle Viewer)",
+          "width": 512,
+          "height": 720
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Titles/Super%20Robot%20Taisen%20Z%20(Japan%2C%20Korea).png",
+          "caption": "Pantalla de Título Real (PS2 2008)",
+          "width": 640,
+          "height": 448
         }
       ],
       "synopsis": "Inicio de la ambiciosa saga Z donde múltiples universos paralelos colisionan tras la ruptura dimensional \"Break the World\", con dos protagonistas (Rand Travis y Setsuko Ohara).",
@@ -1054,6 +1280,18 @@
           "caption": "Portada Principal",
           "width": 500,
           "height": 451
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Titles/Super%20Robot%20Taisen%20W%20(Japan).png",
+          "caption": "Pantalla de Título Doble Pantalla (Nintendo DS 2007)",
+          "width": 256,
+          "height": 384
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Snaps/Super%20Robot%20Taisen%20W%20(Japan).png",
+          "caption": "Captura Real de Combate Dual Screen (DS 2007)",
+          "width": 256,
+          "height": 384
         }
       ],
       "synopsis": "Historia profundamente emotiva centrada en la familia espacial de mecánicos y pilotos Ardygun (Kazuma y sus hermanas) a bordo del Valstork/Valzacard.",
@@ -1126,6 +1364,24 @@
           "caption": "Secuela EXCEED Limited Box (JP)",
           "width": 1000,
           "height": 695
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Boxarts/Mugen%20no%20Frontier%20-%20Super%20Robot%20Taisen%20OG%20Saga%20(Japan).png",
+          "caption": "Caja Japonesa Original (Mugen no Frontier · DS 2008)",
+          "width": 512,
+          "height": 460
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Boxarts/Mugen%20no%20Frontier%20Exceed%20-%20Super%20Robot%20Taisen%20OG%20Saga%20(Japan).png",
+          "caption": "Secuela Exclusiva JP: Mugen no Frontier EXCEED (DS 2010)",
+          "width": 512,
+          "height": 460
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Titles/Super%20Robot%20Taisen%20OG%20Saga%20-%20Endless%20Frontier%20(USA).png",
+          "caption": "Pantalla de Título USA Atlus (Nintendo DS)",
+          "width": 256,
+          "height": 384
         }
       ],
       "synopsis": "RPG por turnos desarrollado por Monolith Soft dentro del universo OG Saga. Sigue al cazarrecompensas Haken Browning y a la androide Aschen Brödel en el mundo fragmentado de Endless Frontier.",
@@ -1168,6 +1424,12 @@
           "caption": "Caja Oficial PSP (2008)",
           "width": 372,
           "height": 640
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%20Portable/Named_Snaps/Super%20Robot%20Taisen%20A%20Portable%20(Japan).png",
+          "caption": "Captura Real en Hardware PSP (Remake HD 2008)",
+          "width": 480,
+          "height": 272
         }
       ],
       "synopsis": "Remake completo de SRW A (GBA) para PSP que conserva la trama de Axel Almer y Lamia Loveless pero rehace desde cero los gráficos, añade voces completas y reequilibra todo el combate.",
@@ -1221,6 +1483,18 @@
           "caption": "Portada Principal",
           "width": 500,
           "height": 457
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%203DS/Named_Titles/Super%20Robot%20Taisen%20UX%20(Japan).png",
+          "caption": "Pantalla de Título Dual Screen (Nintendo 3DS 2013)",
+          "width": 400,
+          "height": 480
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%203DS/Named_Snaps/Super%20Robot%20Taisen%20UX%20(Japan).png",
+          "caption": "Captura Real en Hardware 3DS",
+          "width": 400,
+          "height": 480
         }
       ],
       "synopsis": "Estreno de Super Robot Wars en Nintendo 3DS con doblaje completo de voces y una narrativa brillante que entrelaza universos inusuales con gran coherencia.",
@@ -1863,6 +2137,18 @@
           "caption": "Caja PS1 The Best",
           "width": 450,
           "height": 445
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Boxarts/Super%20Robot%20Taisen%20F%20(Japan).png",
+          "caption": "Portada de la Versión Port PS1 (1998)",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sega%20-%20Saturn/Named_Titles/Super%20Robot%20Taisen%20F%20(Japan)%20(Rev%20A).png",
+          "caption": "Pantalla de Título Original (Sega Saturn 1997)",
+          "width": 320,
+          "height": 224
         }
       ],
       "synopsis": "Primera mitad de la ambiciosa reinterpretación de 4th SRW en 32-bit, famosa por marcar el debut histórico de Neon Genesis Evangelion dentro de Super Robot Wars.",
@@ -1915,6 +2201,18 @@
           "caption": "Caja PlayStation (1999)",
           "width": 512,
           "height": 512
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Boxarts/Super%20Robot%20Taisen%20F%20-%20Kanketsuhen%20(Japan).png",
+          "caption": "Portada de la Versión Port PS1 (1999)",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sega%20-%20Saturn/Named_Titles/Super%20Robot%20Taisen%20F%20-%20Kanketsu-hen%20(Japan)%20(Rev%20A)%20(10M).png",
+          "caption": "Pantalla de Título Original (Sega Saturn 1998)",
+          "width": 320,
+          "height": 224
         }
       ],
       "synopsis": "Segunda mitad y desenlace de SRW F, permitiendo importar directamente la partida guardada de SRW F para afrontar las batallas más duras contra los Guest, Poseidal y los Ángeles.",
@@ -1959,6 +2257,18 @@
           "caption": "Portada Principal",
           "width": 378,
           "height": 534
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Titles/Super%20Robot%20Taisen%2064%20(Japan).png",
+          "caption": "Pantalla de Título Original (Nintendo 64 · 1999)",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Snaps/Super%20Robot%20Taisen%2064%20(Japan).png",
+          "caption": "Captura Real en Hardware N64",
+          "width": 320,
+          "height": 240
         }
       ],
       "synopsis": "Único Super Robot Wars táctico lanzado en Nintendo 64, desarrollado por AI. Ofrece 4 protagonistas seleccionables (2 Super y 2 Real) y una campaña clásica de altísimo nivel.",
@@ -2002,6 +2312,18 @@
           "caption": "Portada Principal",
           "width": 250,
           "height": 347
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Titles/Super%20Robot%20Spirits%20(Japan).png",
+          "caption": "Pantalla de Título Original (N64 · Lucha 3D 1998)",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Snaps/Super%20Robot%20Spirits%20(Japan).png",
+          "caption": "Captura de Combate 3D Real (N64 1998)",
+          "width": 320,
+          "height": 240
         }
       ],
       "synopsis": "Spin-off único en toda la franquicia: un juego de lucha 1 vs 1 en 3D para Nintendo 64 donde combates directamente controlando super robots clásicos y originales de Banpresto.",
@@ -2045,6 +2367,18 @@
           "caption": "Portada Principal",
           "width": 300,
           "height": 422
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20GameCube/Named_Titles/Super%20Robot%20Taisen%20GC%20(Japan).png",
+          "caption": "Pantalla de Título Original (GameCube 2004)",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20GameCube/Named_Snaps/Super%20Robot%20Taisen%20GC%20(Japan).png",
+          "caption": "Captura Real de Combate 3D (GameCube 2004)",
+          "width": 640,
+          "height": 480
         }
       ],
       "synopsis": "Primera gran apuesta de la saga por batallas completamente en 3D poligonal en Nintendo GameCube, protagonizada por Akimi y Akemi Akatsuki a bordo del Soul Saber.",
@@ -2367,6 +2701,18 @@
           "caption": "Caja PSP: Saisei-hen (2012)",
           "width": 496,
           "height": 855
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%20Portable/Named_Snaps/Dai-2-ji%20Super%20Robot%20Taisen%20Z%20Hakai-hen%20(Japan).png",
+          "caption": "Captura Real PSP: Hakai-hen (Parte 1 · 2011)",
+          "width": 480,
+          "height": 272
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%20Portable/Named_Snaps/Dai-2-ji%20Super%20Robot%20Taisen%20Z%20Saisei-hen%20(Japan).png",
+          "caption": "Captura Real PSP: Saisei-hen (Parte 2 · 2012)",
+          "width": 480,
+          "height": 272
         }
       ],
       "synopsis": "Monumental díptico portátil (Hakai-hen y Saisei-hen) que continúa SRW Z con Crowe Broust (Brasta / Li-Brasta), logrando el mayor éxito comercial de la saga en PSP.",
@@ -2409,6 +2755,18 @@
           "caption": "Portada Principal",
           "width": 540,
           "height": 478
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%203DS/Named_Titles/Super%20Robot%20Taisen%20BX%20(Japan)%20(Rev%201).png",
+          "caption": "Pantalla de Título Dual Screen (Nintendo 3DS 2015)",
+          "width": 400,
+          "height": 480
+        },
+        {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%203DS/Named_Snaps/Super%20Robot%20Taisen%20BX%20(Japan)%20(Rev%201).png",
+          "caption": "Captura Real en Hardware 3DS",
+          "width": 400,
+          "height": 480
         }
       ],
       "synopsis": "Última entrega de Super Robot Wars para Nintendo 3DS, protagonizada por Yota Hiiragi y el mecha Falセイバー (Falsaber), perfeccionando todo lo aprendido en SRW UX.",
