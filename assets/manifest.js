@@ -304,11 +304,13 @@
   },
   "og1:pilot:ryusei": {
     "key": "og1:pilot:ryusei",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/a/a8/Ryusei.png/revision/latest?cb=20180311215038",
+    "dataUrl": "./assets/portraits/og1-gba-hd/ryusei.jpg",
     "width": 1024,
-    "height": 1820,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Ryuusei Date)"
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Ryusei Date)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/a/a8/Ryusei.png/revision/latest?cb=20180311215038",
+    "secondarySource": "SRW Wiki (Ryusei Date · Arte Completo Oficial)"
   },
   "og1:pilot:aya": {
     "key": "og1:pilot:aya",
@@ -400,11 +402,13 @@
   },
   "og1:pilot:daitetsu": {
     "key": "og1:pilot:daitetsu",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/8/8d/Srtog-daitetsu-minase.jpg/revision/latest?cb=20120826104514",
-    "width": 450,
-    "height": 1000,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Daitetsu Minase)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/daitetsu.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Daitetsu Minase)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/8/8d/Srtog-daitetsu-minase.jpg/revision/latest?cb=20120826104514",
+    "secondarySource": "SRW Wiki (Daitetsu Minase · Arte Completo Oficial)"
   },
   "og1:pilot:viletta": {
     "key": "og1:pilot:viletta",
@@ -424,11 +428,13 @@
   },
   "og1:pilot:elzam": {
     "key": "og1:pilot:elzam",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/f/f0/487241-elzam_large.png/revision/latest?cb=20110104091723",
-    "width": 300,
-    "height": 652,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Elzam V. Branstein)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/elzam.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Elzam V. Branstein)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/f/f0/487241-elzam_large.png/revision/latest?cb=20110104091723",
+    "secondarySource": "SRW Wiki (Elzam V. Branstein · Arte Completo Oficial)"
   },
   "og1:pilot:leona": {
     "key": "og1:pilot:leona",
@@ -6733,28 +6739,26 @@
     "gameId": "og1",
     "type": "pilot",
     "entityId": "giada",
-    "kind": "retrato-oficial",
-    "normalizedName": "giada.png",
-    "originalFileName": "GespenstMk-II_front.png",
-    "mime": "image/png",
-    "width": 400,
-    "height": 400,
-    "source": "SRW WoD HD Portrait (Official Reference)",
-    "dataUrl": "./assets/portraits/giada-venerdi.jpg"
+    "kind": "retrato-oficial-hd",
+    "width": 1024,
+    "height": 1024,
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Giada Venerdi)",
+    "dataUrl": "./assets/portraits/og1-gba-hd/giada.jpg",
+    "secondaryUrl": "./assets/portraits/giada-venerdi.jpg",
+    "secondarySource": "SRW WoD HD Portrait (Arte Busto Oficial · Giada Venerdi)"
   },
   "og1:pilot:garnet": {
     "key": "og1:pilot:garnet",
     "gameId": "og1",
     "type": "pilot",
     "entityId": "garnet",
-    "kind": "retrato-oficial",
-    "normalizedName": "garnet.png",
-    "originalFileName": "GespenstMk-II_front.png",
-    "mime": "image/png",
-    "width": 400,
-    "height": 400,
-    "source": "SRW WoD HD Portrait (Official Reference)",
-    "dataUrl": "./assets/portraits/garnet-sandi.jpg"
+    "kind": "retrato-oficial-hd",
+    "width": 1024,
+    "height": 1024,
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Garnet Sandi)",
+    "dataUrl": "./assets/portraits/og1-gba-hd/garnet.jpg",
+    "secondaryUrl": "./assets/portraits/garnet-sandi.jpg",
+    "secondarySource": "SRW WoD HD Portrait (Arte Busto Oficial · Garnet Sandi)"
   },
   "srw30:unit:huckebein-30-30": {
     "key": "srw30:unit:huckebein-30-30",
