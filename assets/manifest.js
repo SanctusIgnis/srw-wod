@@ -494,11 +494,13 @@
   },
   "og1:pilot:katina": {
     "key": "og1:pilot:katina",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/da/Katina_tarask.jpg/revision/latest?cb=20120912182627",
-    "width": 150,
-    "height": 350,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Katina Tarask)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/katina.png",
+    "width": 256,
+    "height": 256,
+    "kind": "retrato-gba-original",
+    "source": "SRW OG1 (GBA · Retrato Original · Katina Tarask)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/da/Katina_tarask.jpg/revision/latest?cb=20120912182627",
+    "secondarySource": "SRW Wiki (Katina Tarask · Arte Completo Oficial)"
   },
   "og1:pilot:tasuku": {
     "key": "og1:pilot:tasuku",

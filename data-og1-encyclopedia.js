@@ -736,6 +736,24 @@
       relationships: ['Daitetsu Minase (Capitán)', 'Tetsuya Onodera (Primer Oficial)', 'Tripulación del Hagane y equipo SRX'],
       quotes: ['"¡Capitán, múltiples señales enemigas acercándose a gran velocidad!"', '"¡Compuertas de lanzamiento abiertas, SRX Team listo para despegar!"'],
       trivia: 'Uno de los rostros más reconocibles del puente del Hagane a lo largo de toda la saga Original Generation.'
+    },
+    attad: {
+      seiyuu: 'Yayoi Nakazawa (中澤 やよい)',
+      callsign: 'Subcomandante Aerogater / Guardia de Judecca',
+      origin: 'Oficial de la expedición balmaria asignada como segunda al mando de Levi Tolar en el sector L5.',
+      psychology: 'Fría, despiadada, elitista y absolutamente leal a la misión de subyugación de Ze Balmary.',
+      relationships: ['Levi Tolar (Superior directa)', 'Ingram Prisken (Aliado en la sombra)', 'Flota Aerogater'],
+      quotes: ['"¡Insolentes terrícolas, jamás atravesarán la defensa de White Star!"'],
+      trivia: 'Su diseño de cabello carmesí, ojos fucsia y corona frontal balmaria destaca como una de las oficiales alienígenas clásicas de OG1.'
+    },
+    rishu: {
+      seiyuu: 'Masaharu Satō (佐藤 正治)',
+      callsign: 'Gran Maestro de Jigen-Ryu ("Sensei")',
+      origin: 'Maestro de esgrima tradicional japonesa y ex-piloto veterano vinculado al desarrollo de combate cercano de la línea Grungust.',
+      psychology: 'Sabio, sereno, severo en el entrenamiento pero profundamente cálido y protector con sus discípulos.',
+      relationships: ['Sanger Zonvolt (Discípulo predilecto)', 'Brooklyn "Bullet" Luckfield y Kusuha Mizuha (Alumnos)', 'Dr. Jonathan Kazahara (Viejo amigo)'],
+      quotes: ['"Una hoja sin espíritu es solo chatarra. ¡Corta con tu determinación!"'],
+      trivia: 'Es el hombre que forjó la filosofía marcial detrás del célebre grito de guerra de Sanger Zonvolt.'
     }
   };
 })(window);

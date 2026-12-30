@@ -130,7 +130,7 @@
         sources: ['og1_manual', 'ogs_perfect_file'],
         auditNote: 'NPC esencial de la Ruta Kyosuke y arquitecta de la línea PTX-003C Alteisen.'
       }),
-      imgUrl: './assets/portraits/og1-gba-hd/kyosuke.jpg', imgSource: 'Archivo Técnico ATX (Ref. Proyecto ATX)'
+      imgUrl: './assets/portraits/og1-gba-hd/marion.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Dra. Marion Radom)'
     },
     {
       char: makeChar({
@@ -217,6 +217,42 @@
         auditNote: 'Operador del puente del Hagane. Retrato GBA original activo; listo para remaster HD.'
       }),
       imgUrl: './assets/portraits/og1-gba-hd/eita.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Eita Nadaka)'
+    },
+    {
+      char: makeChar({
+        id: 'attad', name: 'Atad Shamran', jp: 'アタード・シャムラン', roleType: 'enemy',
+        rank: 'Subcomandante Aerogater (Arco L5)', faction: 'Aerogaters / Imperio Ze Balmary (Jefa)',
+        stats: { mel: 145, rng: 168, hit: 196, evd: 184, def: 146, man: 170, refNote: 'Perfil de Jefe (Arco L5)' },
+        skills: ['Prevail', 'Command', 'SP Regenerate'],
+        bio: 'Cruel y astuta oficial de alto rango de los Aerogaters y segunda al mando bajo Levi Tolar durante la Guerra L5. Dirige los escuadrones de defensa de la fortaleza White Star y desprecia abiertamente a los terrícolas.',
+        history: {
+          debut: 'SRW Original Generation (GBA, 2002)',
+          background: 'Oficial de campo balmaria asignada a supervisar las operaciones terrestres de los Aerogaters y proteger a la Sacerdotisa de Judecca (Levi Tolar).',
+          campaignRole: 'Antagonista clave de la recta final de OG1 (Guerra L5): comanda las fuerzas de defensa avanzadas de los Aerogaters antes del asalto final a White Star y al Septuagint.',
+          sagaLegacy: 'Representa la arrogancia imperial de Ze Balmary frente a la determinación de la coalición terrestre.'
+        },
+        sources: ['og1_manual', 'ogs_perfect_file', 'SRW Wiki'],
+        auditNote: 'Subcomandante Aerogater en OG1. Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/attad.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Atad Shamran)'
+    },
+    {
+      char: makeChar({
+        id: 'rishu', name: 'Rishu Tougou', jp: 'リシュウ・トウゴウ', roleType: 'npc',
+        rank: 'Maestro de Espada Jigen-Ryu / Instructor', age: 65, faction: 'Instituto Tesla Leicht / Maestro (NPC)',
+        mainUnitId: 'grungust-type0',
+        aceBonus: 'Maestro de espada de Sanger Zonvolt, Bullet y Kusuha; mentor del estilo Jigen-Ryu.',
+        bio: 'Legendario maestro del estilo de espada Jigen-Ryu y ex-piloto de pruebas veterano que instruyó personalmente a Sanger Zonvolt, Brooklyn "Bullet" Luckfield y Kusuha Mizuha. Su disciplina marcial inspiró el uso de la Colossal Blade (Zankantou) y la Shishioh Blade.',
+        history: {
+          debut: 'SRW Original Generation (GBA, 2002)',
+          background: 'Maestro espadachín retirado y amigo cercano del Dr. Jonathan Kazahara y Bian Zoldark, encargado de entrenar a los pilotos de Super Robots en el arte del combate cuerpo a cuerpo.',
+          campaignRole: 'Guía espiritual y marcial de Bullet, Kusuha y Sanger durante la Guerra DC y Guerra L5, transmitiendo la filosofía de que la espada existe para proteger y cortar el mal.',
+          sagaLegacy: 'En OG2 sigue siendo pilar del dojo y participa en el trasfondo del Grungust Type-0, Dygenguard y la espada Shishioh Blade.'
+        },
+        sources: ['og1_manual', 'ogs_perfect_file', 'SRW Wiki'],
+        auditNote: 'Maestro Jigen-Ryu y mentor de Sanger/Bullet. Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/rishu.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Rishu Tougou)'
     }
   ]);
 
