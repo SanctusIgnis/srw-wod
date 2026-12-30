@@ -386,9 +386,10 @@
   },
   "og1:pilot:ingram": {
     "key": "og1:pilot:ingram",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/5/52/Ingram.jpg/revision/latest?cb=20120118190738",
-    "width": 224,
-    "height": 200,
+    "dataUrl": "./assets/portraits/og1-gba-hd/ingram.png",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/5/52/Ingram.jpg/revision/latest?cb=20120118190738",
+    "width": 512,
+    "height": 512,
     "kind": "retrato-oficial",
     "source": "SRW Wiki (Ingram Plissken)"
   },

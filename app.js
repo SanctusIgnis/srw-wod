@@ -2781,12 +2781,20 @@
         })(g.id === 'og1' ? OG1_PILOT_DOSSIER[p.id] : OG2_PILOT_DOSSIER[p.id]) : '') +
         (isOgAuditGame() && OG_PERFECT_FILE_PLATES.pilots[p.id] ? (function (pl) {
           return (
-            '<section class="bg-hangar-panel border border-[#d4b46a]/55 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">' +
+            '<section class="bg-hangar-panel border border-[#d4b46a]/55 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-4">' +
               '<img src="' + escAttr(pl.img) + '" alt="' + escAttr(pl.label) + '" onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="w-36 sm:w-44 rounded border border-[#d4b46a]/55 cursor-zoom-in hover:scale-[1.03] transition shadow-lg shrink-0"/>' +
-              '<div class="space-y-2 text-xs font-body flex-1">' +
+              '<div class="space-y-2.5 text-xs font-body flex-1">' +
                 '<div class="font-mono text-[10px] text-[#d4b46a] uppercase font-bold tracking-wider">HOJA DE DISEÑO OFICIAL · PERFECT FILE (2007 · ' + escHtml(pl.page) + ')</div>' +
                 '<div class="text-sm font-bold text-[#f6e3b4]">' + escHtml(pl.label) + '</div>' +
-                '<p class="text-slate-300 leading-relaxed">Lámina original de estudio extraída del libro oficial de Banpresto (2007) con expresiones, traje de piloto, vistas de referencia y notas originales.</p>' +
+                (pl.jpTranslation ? (
+                  '<div class="bg-[#090d14] border-l-2 border-[#d4b46a] rounded-r p-3 space-y-1.5">' +
+                    '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
+                      '<span class="font-mono text-[9px] text-[#d4b46a] uppercase font-bold tracking-wider">TRADUCCIÓN DE LA HOJA JAPONESA (JP → ES)</span>' +
+                      (pl.jpName ? '<span class="font-mono text-[10px] text-slate-400">' + escHtml(pl.jpName) + '</span>' : '') +
+                    '</div>' +
+                    '<p class="text-slate-200 leading-relaxed">' + escHtml(pl.jpTranslation) + '</p>' +
+                  '</div>'
+                ) : '<p class="text-slate-300 leading-relaxed">Lámina original de estudio extraída del libro oficial de Banpresto (2007) con expresiones, traje de piloto, vistas de referencia y notas originales.</p>') +
                 '<button onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="px-3 py-1.5 rounded bg-[#d4b46a]/20 hover:bg-[#d4b46a]/30 border border-[#d4b46a]/65 text-[#f3dfad] font-mono text-[10px] font-bold transition">INSPECCIONAR LÁMINA EN ZOOM →</button>' +
               '</div>' +
             '</section>'
