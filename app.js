@@ -183,6 +183,7 @@
     desktopCollapsed: false,
     unitFilter: '',
     pilotFilter: '',
+    pilotRoleFilter: 'all',
     scenarioArc: GAMES_DB[initialGame].arcs[0].id,
     bmChecked: safeParseJSON(safeStorageGet('srw_v2_bm', '{}'), {}),
     ngChecked: safeParseJSON(safeStorageGet('srw_v2_ng', '{}'), {}),
@@ -1188,6 +1189,7 @@
     if (!GAMES_DB[gameId] || state.activeGame === gameId) return;
     state.activeGame = gameId;
     state.secretsRoute = 'all';
+    state.pilotRoleFilter = 'all';
     safeStorageSet('srw_wod_active_game', gameId);
     var g = getGame();
     syncGameDerivedState(g);
@@ -2472,41 +2474,92 @@
     );
   }
 
+  function getPilotRoleType(p) {
+    if (!p) return 'playable';
+    if (p.roleType === 'playable' || p.roleType === 'enemy' || p.roleType === 'npc') return p.roleType;
+    if (p.spirits && p.spirits.some(function (sp) { return sp && (sp.sp === 'IA' || sp.sp === 0); })) return 'enemy';
+    var meta = ((p.faction || '') + ' ' + (p.rank || '') + ' ' + (p.name || '')).toLowerCase();
+    if (/\b(jefe|enemigo|antagonista|boss|rival|aerogater)\b/.test(meta) && meta.indexOf('→ srx') === -1) return 'enemy';
+    if (/\b(npc|ingeniero|ingeniera|operador|operadora|director|doctora)\b/.test(meta)) return 'npc';
+    return 'playable';
+  }
+
+  function getPilotRoleBadgeHtml(roleType) {
+    if (roleType === 'enemy') {
+      return '<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-400/50 text-rose-300 font-bold">ENEMIGO / JEFE</span>';
+    }
+    if (roleType === 'npc') {
+      return '<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#d4b46a]/18 border border-[#d4b46a]/55 text-[#f3dfad] font-bold">NPC / TRAMA</span>';
+    }
+    return '<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 font-bold">JUGABLE</span>';
+  }
+
   function renderPilotsCatalog() {
     var g = getGame();
     var q = state.pilotFilter.trim().toLowerCase();
+    var roleCounts = { all: g.pilots.length, playable: 0, enemy: 0, npc: 0 };
+    g.pilots.forEach(function (p) {
+      var rt = getPilotRoleType(p);
+      roleCounts[rt] = (roleCounts[rt] || 0) + 1;
+    });
+
     var list = g.pilots.filter(function (p) {
+      var rt = getPilotRoleType(p);
+      if (state.pilotRoleFilter !== 'all' && rt !== state.pilotRoleFilter) return false;
       return !q || (p.name + ' ' + p.faction + ' ' + (p.jp || '') + ' ' + (p.aliases || []).join(' ')).toLowerCase().indexOf(q) !== -1;
     });
 
     var cards = list.map(function (p) {
       var asset = getAssetRecord(g.id, 'pilot', p.id);
+      var rt = getPilotRoleType(p);
+      var borderHover = rt === 'enemy' ? 'hover:border-rose-400/60' : (rt === 'npc' ? 'hover:border-[#d4b46a]/65' : 'hover:border-emerald-400/60');
+      var factionClr = rt === 'enemy' ? 'text-rose-300' : (rt === 'npc' ? 'text-[#f3dfad]' : 'text-emerald-300');
+      var btnCls = rt === 'enemy'
+        ? 'bg-rose-500/15 hover:bg-rose-500/25 border-rose-400/50 text-rose-300'
+        : (rt === 'npc' ? 'bg-[#d4b46a]/15 hover:bg-[#d4b46a]/25 border-[#d4b46a]/55 text-[#f3dfad]' : 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-400/50 text-emerald-300');
       var visual = asset
         ? '<img src="' + escAttr(asset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(p.name) + '" class="w-16 h-16 ' + (asset.kind && asset.kind.indexOf('oficial') !== -1 ? '' : 'pixel-art ') + 'object-cover object-top rounded border border-hangar-border bg-[#090d14]"/>'
         : '<div class="w-16 h-16 rounded bg-[#090d14] border border-dashed border-hangar-border flex items-center justify-center font-mono text-[9px] text-slate-500">RETRATO</div>';
       return (
-        '<article class="bg-hangar-panel border border-hangar-border hover:border-emerald-400/60 rounded-lg p-4 flex flex-col justify-between gap-3 transition">' +
+        '<article class="bg-hangar-panel border border-hangar-border ' + borderHover + ' rounded-lg p-4 flex flex-col justify-between gap-3 transition">' +
           '<div class="flex items-start gap-3">' +
             visual +
             '<div class="min-w-0 flex-1">' +
-              '<div class="flex items-center justify-between gap-1">' + getVerificationBadgeHtml(p.status) + (p.age ? '<span class="font-mono text-[10px] text-slate-400">' + escHtml(p.age) + 'a</span>' : '') + '</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-1">' +
+                '<div class="flex flex-wrap items-center gap-1">' + getPilotRoleBadgeHtml(rt) + getVerificationBadgeHtml(p.status) + '</div>' +
+                (p.age ? '<span class="font-mono text-[10px] text-slate-400">' + escHtml(p.age) + 'a</span>' : '') +
+              '</div>' +
               '<h3 class="text-lg font-bold text-slate-100 truncate mt-1">' + escHtml(p.name) + '</h3>' +
-              '<div class="text-xs text-emerald-300 font-mono truncate">' + escHtml(p.faction) + '</div>' +
+              '<div class="text-xs ' + factionClr + ' font-mono truncate">' + escHtml(p.faction) + '</div>' +
             '</div>' +
           '</div>' +
           '<p class="text-xs text-slate-300 font-body line-clamp-2">' + escHtml(p.bio) + '</p>' +
-          '<button onclick="navigate(\'pilot-detail\', \'' + p.id + '\')" class="w-full py-1.5 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-mono text-xs font-bold transition">ABRIR DOSSIER →</button>' +
+          '<button onclick="navigate(\'pilot-detail\', \'' + p.id + '\')" class="w-full py-1.5 rounded border font-mono text-xs font-bold transition ' + btnCls + '">ABRIR DOSSIER →</button>' +
         '</article>'
       );
     }).join('');
 
+    var roleTabs = [
+      { id: 'all', label: 'Todos (' + roleCounts.all + ')' },
+      { id: 'playable', label: 'Jugables (' + roleCounts.playable + ')' },
+      { id: 'enemy', label: 'Enemigos / Jefes (' + roleCounts.enemy + ')' },
+      { id: 'npc', label: 'NPC / Trama (' + roleCounts.npc + ')' }
+    ];
+
     return (
       '<div class="space-y-5">' +
         '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-          '<div><div class="font-mono text-[11px] text-emerald-400">' + g.shortCode + ' ' + escHtml(g.platform).toUpperCase() + ' // ROSTER</div><h2 class="text-2xl font-bold">' + (getGameFeatures(g).humanPilots ? 'Pilotos' : 'Robots Conscientes') + ' (' + list.length + ')</h2></div>' +
-          '<input type="text" value="' + escAttr(state.pilotFilter) + '" oninput="state.pilotFilter=this.value; render();" placeholder="Filtrar piloto, facción..." class="bg-hangar-panel border border-hangar-border focus:border-emerald-400 rounded px-3 py-1.5 text-sm text-slate-100 outline-none w-full sm:w-64"/>' +
+          '<div><div class="font-mono text-[11px] text-[#d4b46a] tracking-widest uppercase">' + g.shortCode + ' ' + escHtml(g.platform).toUpperCase() + ' // ROSTER DE PERSONAJES</div><h2 class="text-2xl font-bold">' + (getGameFeatures(g).humanPilots ? 'Pilotos y Personajes' : 'Robots Conscientes') + ' (' + list.length + ')</h2></div>' +
+          '<input type="text" value="' + escAttr(state.pilotFilter) + '" oninput="state.pilotFilter=this.value; render();" placeholder="Filtrar personaje, facción..." class="bg-hangar-panel border border-hangar-border focus:border-[#d4b46a] rounded px-3 py-1.5 text-sm text-slate-100 outline-none w-full sm:w-64"/>' +
         '</div>' +
-        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' + cards + '</div>' +
+        '<div class="flex flex-wrap gap-2">' + roleTabs.map(function (t) {
+          var active = state.pilotRoleFilter === t.id;
+          var cls = active
+            ? (t.id === 'enemy' ? 'bg-rose-500/20 text-rose-300 border-rose-400/60 font-bold' : (t.id === 'npc' ? 'bg-[#d4b46a]/20 text-[#f3dfad] border-[#d4b46a]/70 font-bold' : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60 font-bold'))
+            : 'bg-hangar-panel text-slate-400 border-hangar-border hover:text-slate-200';
+          return '<button onclick="state.pilotRoleFilter=\'' + t.id + '\'; render();" class="px-3 py-1.5 rounded font-mono text-xs border transition ' + cls + '">' + escHtml(t.label) + '</button>';
+        }).join('') + '</div>' +
+        (cards ? '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' + cards + '</div>' : '<div class="bg-hangar-panel border border-hangar-border rounded-lg p-6 text-xs font-mono text-slate-400">No hay personajes registrados en esta categoría para ' + escHtml(g.shortCode) + '.</div>') +
       '</div>'
     );
   }
@@ -2592,6 +2645,7 @@
           '<div class="lg:col-span-7 space-y-4 flex flex-col justify-between">' +
             '<div class="space-y-3">' +
               '<div class="flex flex-wrap items-center gap-2">' +
+                getPilotRoleBadgeHtml(getPilotRoleType(p)) +
                 getVerificationBadgeHtml(p.status) +
                 (p.rank ? '<span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold">' + escHtml(p.rank) + '</span>' : '') +
                 (p.jp ? '<span class="font-mono text-[11px] text-slate-400">' + escHtml(p.jp) + '</span>' : '') +
@@ -3279,6 +3333,7 @@
     if (!GAMES_DB[gameId]) return;
     state.activeGame = gameId;
     state.secretsRoute = 'all';
+    state.pilotRoleFilter = 'all';
     safeStorageSet('srw_wod_active_game', gameId);
     navigate(view, id);
   }

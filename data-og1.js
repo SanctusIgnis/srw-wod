@@ -1037,6 +1037,7 @@
       },
       {
         id: 'bian', name: 'Bian Zoldark', jp: 'ビアン・ゾルダーク', romaji: 'Bian Zorudaaku', aliases: ['Dr. Bian Zoldark'],
+        roleType: 'enemy',
         rank: 'Comandante Supremo (DC)', age: 58, faction: 'Divine Crusaders (Jefe)', mainUnitId: 'valsion',
         aceBonus: 'Jefe de Campaña (Operación SRW — Isla Aidoneus).',
         stats: { mel: 172, rng: 175, hit: 205, evd: 185, def: 168, man: 180, refNote: 'Perfil de Jefe (Acto II)' },
@@ -1050,7 +1051,29 @@
         auditNote: 'Padre de Lune Zoldark y arquitecto secreto de los proyectos Valsion y DGG.'
       },
       {
+        id: 'levi', name: 'Levi Tolar', jp: 'レビ・トーラー', romaji: 'Rebi Tooraa', aliases: ['Priestess of Judecca', 'Mai Kobayashi (Persona Aerogater)'],
+        roleType: 'enemy',
+        rank: 'Comandante Aerogater (Jefe de Arco L5)', age: 16, faction: 'Aerogaters / Imperio Ze Balmary', mainUnitId: null,
+        aceBonus: 'Jefa Principal de la Campaña L5 (Piloto del Judecca).',
+        stats: { mel: 158, rng: 186, hit: 212, evd: 198, def: 155, man: 188, refNote: 'Perfil de Jefe (Arco L5 / White Star)' },
+        terrain: { air: 'A', gnd: 'A', wtr: 'B', spc: 'S' },
+        skills: ['Telekinesis', 'Prevail', 'SP Regenerate'],
+        spirits: [
+          { name: 'Focus', sp: 0, lv: 1 }, { name: 'Strike', sp: 0, lv: 1 }, { name: 'Valor', sp: 0, lv: 1 }
+        ],
+        bio: 'Enigmática comandante de la flota Aerogater y piloto de la unidad móvil Judecca. Posee ojos heterocromáticos (rojo y dorado) y una marca balmaria en la frente; su verdadera identidad es Mai Kobayashi, la hermana menor de Aya, secuestrada y acondicionada mentalmente por los Aerogaters.',
+        history: {
+          debut: 'Super Robot Wars Alpha (PS1, 2000) / SRW OG1 (GBA, 2002)',
+          background: 'Creada como personalidad artificial sobre Mai Kobayashi tras el incidente del laboratorio del Proyecto SRX. A diferencia de Ingram, cree genuinamente ser la Sacerdotisa de Judecca al servicio de Ze Balmary.',
+          campaignRole: 'Antagonista central de la segunda mitad de OG1 durante la Guerra L5. Su duelo final en el Judecca frente a Ryusei, Aya y el equipo SRX es el punto emocional culminante antes del asalto final a la White Star.',
+          sagaLegacy: 'Tras ser derrotada y rescatada de los restos del Judecca, el Dr. Kenzo Kobayashi restaura sus recuerdos como Mai Kobayashi, convirtiéndose en piloto clave del R-GUN Powered y el SRX Team en OG2.'
+        },
+        status: 'Verified', sources: ['og1_manual', 'ogs_perfect_file', 'og1_akurasu'],
+        auditNote: 'Personaje clave de la trama de OG1 (piloto del Judecca). Su rescate enlaza directamente con la incorporación de Mai Kobayashi.'
+      },
+      {
         id: 'shu', name: 'Shu Shirakawa', jp: 'シュウ・シラカワ', romaji: 'Shuu Shirakawa', aliases: ['Christoph Gran'],
+        roleType: 'enemy',
         rank: 'Científico / Piloto Singular', age: 25, faction: 'Independiente (Jefe Secreto)', mainUnitId: 'granzon',
         aceBonus: 'Jefe Secreto Exclusivo de OG1 GBA (Ep. 42 — 32+ Battle Masteries).',
         stats: { mel: 180, rng: 192, hit: 220, evd: 215, def: 175, man: 195, refNote: 'Perfil de Jefe Secreto (Ep. 42)' },

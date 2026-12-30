@@ -540,6 +540,14 @@
     "kind": "retrato-oficial",
     "source": "SRW Wiki (Shu Shirakawa)"
   },
+  "og1:pilot:levi": {
+    "key": "og1:pilot:levi",
+    "dataUrl": "./assets/portraits/og1-gba-hd/levi.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Levi Tolar)"
+  },
   "og2:unit:alteisen-riese": {
     "key": "og2:unit:alteisen-riese",
     "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/a/ab/AlteisenRiesefront.PNG/revision/latest?cb=20220215020601",
