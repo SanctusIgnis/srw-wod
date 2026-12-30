@@ -163,6 +163,42 @@
         auditNote: 'NPC técnico clave de Mao Industries y creador de la línea Huckebein.'
       }),
       imgUrl: './assets/portraits/og1-gba-hd/ryoto.jpg', imgSource: 'Archivo Técnico Mao Industries'
+    },
+    {
+      char: makeChar({
+        id: 'kuro', name: 'Kuro', jp: 'クロ', roleType: 'npc',
+        rank: 'Familiar del Cybuster (Subpiloto / Guía)', faction: 'La Gias / Cybuster (NPC)',
+        mainUnitId: 'cybuster',
+        aceBonus: 'Controla los High Familiars del Cybuster y sirve como navegador de Masaki.',
+        bio: 'Gato negro familiar de Masaki Andoh creado mediante alquimia de La Gias y dotado de habla humana. Pragmático, sarcástico y sereno, es la voz de la razón dentro de la cabina del Cybuster y quien intenta evitar que Masaki se pierda en cada misión.',
+        history: {
+          debut: 'Super Robot Wars 2 / SRW EX / Masou Kishin — SRW OG1 (GBA, 2002)',
+          background: 'Creado en el Reino Sagrado de Langran como familiar mágico del Señor Elemental del Viento para asistir al piloto del Cybuster en el control de armas remotas (High Familiars).',
+          campaignRole: 'Acompaña a Masaki en toda su persecución de Shu Shirakawa por la Tierra y L5, operando los High Familiars en combate y protagonizando algunos de los diálogos más memorables del juego.',
+          sagaLegacy: 'Junto a Shiro, es una de las mascotas y dúos cómicos más queridos en toda la historia de Super Robot Wars.'
+        },
+        sources: ['og1_manual', 'ogs_perfect_file', 'SRW Wiki'],
+        auditNote: 'Familiar negro de Masaki Andoh (Cybuster). Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/kuro.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Kuro)'
+    },
+    {
+      char: makeChar({
+        id: 'shiro', name: 'Shiro', jp: 'シロ', roleType: 'npc',
+        rank: 'Familiar del Cybuster (Subpiloto / Guía)', faction: 'La Gias / Cybuster (NPC)',
+        mainUnitId: 'cybuster',
+        aceBonus: 'Controla los High Familiars del Cybuster junto a Kuro.',
+        bio: 'Gata blanca familiar de Masaki Andoh con ojos aguamarina y lazo rojo. Alegre, dulce y enérgica, hace contrapeso al carácter sarcástico de Kuro y asiste a Masaki en la cabina del Cybuster operando los High Familiars.',
+        history: {
+          debut: 'Super Robot Wars 2 / SRW EX / Masou Kishin — SRW OG1 (GBA, 2002)',
+          background: 'Familiar alquímico creado en La Gias junto a Kuro para acompañar al elegido del Espíritu Elemental del Viento (Cyfis).',
+          campaignRole: 'Viaja con Masaki y Kuro a la superficie terrestre durante la Guerra DC y Guerra L5, ayudando en la coordinación de ataque del Cybuster y animando a los pilotos jóvenes del escuadrón.',
+          sagaLegacy: 'Indisociable de Masaki y Kuro en todas las apariciones de Masou Kishin y la saga Original Generation.'
+        },
+        sources: ['og1_manual', 'ogs_perfect_file', 'SRW Wiki'],
+        auditNote: 'Familiar blanca de Masaki Andoh (Cybuster). Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/shiro.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Shiro)'
     }
   ]);
 

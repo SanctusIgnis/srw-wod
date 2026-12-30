@@ -709,6 +709,24 @@
       relationships: ['Ryoto Hikawa (Discípulo)', 'Rin Mao (Directora de Mao Industries)', 'Marion Radom y Kenzo Kobayashi (Colegas)'],
       quotes: ['"Un buen Personal Trooper responde al corazón de su piloto."'],
       trivia: 'Creador técnico de las líneas Gespenst Mk-II, Huckebein Mk-II y Mk-III.'
+    },
+    kuro: {
+      seiyuu: 'Rei Sakuma (佐久間 レイ)',
+      callsign: 'Familiar Negro del Cybuster (High Familiar #1)',
+      origin: 'Familiar mágico creado por alquimia en el Reino Sagrado de Langran (La Gias) y asignado al piloto del Cybuster.',
+      psychology: 'Sarcástico, astuto, sensato y ligeramente gruñón; suele suspirar ante la impulsividad y la nula orientación espacial de Masaki.',
+      relationships: ['Masaki Andoh (Maestro y piloto del Cybuster)', 'Shiro (Compañera familiar)', 'Lune Zoldark (Aliada a la que suele molestar sobre Masaki)'],
+      quotes: ['"¡Masaki, otra vez te equivocaste de dirección, nya!"', '"¡High Familiars listos para el ataque!"'],
+      trivia: 'A diferencia de los Funnels de Gundam que usan Newtypes, los High Familiars del Cybuster funcionan porque Kuro y Shiro los pilotan remotamente con magia.'
+    },
+    shiro: {
+      seiyuu: 'Ai Orikasa (折笠 愛)',
+      callsign: 'Familiar Blanca del Cybuster (High Familiar #2)',
+      origin: 'Familiar mágico creado en Langran (La Gias) junto a Kuro para acompañar a Masaki Andoh.',
+      psychology: 'Alegre, entusiasta, optimista y curiosa; adora el pescado y anima constantemente a Masaki y a sus compañeros.',
+      relationships: ['Masaki Andoh (Maestro y piloto del Cybuster)', 'Kuro (Compañero familiar)', 'Aya y Latooni (Amigas en la flota)'],
+      quotes: ['"¡Déjanos los High Familiars a Kuro y a mí, nya!"', '"¡Vamos, Masaki, tú puedes!"'],
+      trivia: 'Comparte actriz de voz japonesa (Ai Orikasa) con Mai Kobayashi y Levi Tolar dentro del propio SRW OG1.'
     }
   };
 })(window);
