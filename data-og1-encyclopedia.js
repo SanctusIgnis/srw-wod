@@ -727,6 +727,15 @@
       relationships: ['Masaki Andoh (Maestro y piloto del Cybuster)', 'Kuro (Compañero familiar)', 'Aya y Latooni (Amigas en la flota)'],
       quotes: ['"¡Déjanos los High Familiars a Kuro y a mí, nya!"', '"¡Vamos, Masaki, tú puedes!"'],
       trivia: 'Comparte actriz de voz japonesa (Ai Orikasa) con Mai Kobayashi y Levi Tolar dentro del propio SRW OG1.'
+    },
+    eita: {
+      seiyuu: 'Hirofumi Tanaka (田中 宏文)',
+      callsign: 'Operador de Puente del Hagane',
+      origin: 'Joven oficial de comunicaciones y sensores de la Federación Terrestre asignado al puente del acorazado Hagane.',
+      psychology: 'Aplicado, nervioso ante amenazas colosales pero sumamente leal y eficiente en el análisis táctico en tiempo real.',
+      relationships: ['Daitetsu Minase (Capitán)', 'Tetsuya Onodera (Primer Oficial)', 'Tripulación del Hagane y equipo SRX'],
+      quotes: ['"¡Capitán, múltiples señales enemigas acercándose a gran velocidad!"', '"¡Compuertas de lanzamiento abiertas, SRX Team listo para despegar!"'],
+      trivia: 'Uno de los rostros más reconocibles del puente del Hagane a lo largo de toda la saga Original Generation.'
     }
   };
 })(window);

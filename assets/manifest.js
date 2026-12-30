@@ -420,11 +420,13 @@
   },
   "og1:pilot:lefina": {
     "key": "og1:pilot:lefina",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/c/ce/Lefina_Enfield.jpg/revision/latest?cb=20181031200842",
-    "width": 279,
-    "height": 640,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Lefina Enfield)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/lefina.png",
+    "width": 256,
+    "height": 256,
+    "kind": "retrato-gba-original",
+    "source": "SRW OG1 (GBA · Retrato Original · Lefina Enfield)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/c/ce/Lefina_Enfield.jpg/revision/latest?cb=20181031200842",
+    "secondarySource": "SRW Wiki (Lefina Enfield · Arte Completo Oficial)"
   },
   "og1:pilot:elzam": {
     "key": "og1:pilot:elzam",
@@ -532,19 +534,23 @@
   },
   "og1:pilot:tetsuya": {
     "key": "og1:pilot:tetsuya",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/b/b0/Tetsuya_Onodera.jpg/revision/latest?cb=20120817114805",
-    "width": 225,
-    "height": 350,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Tetsuya Onodera)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/tetsuya.png",
+    "width": 256,
+    "height": 256,
+    "kind": "retrato-gba-original",
+    "source": "SRW OG1 (GBA · Retrato Original · Tetsuya Onodera)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/b/b0/Tetsuya_Onodera.jpg/revision/latest?cb=20120817114805",
+    "secondarySource": "SRW Wiki (Tetsuya Onodera · Arte Completo Oficial)"
   },
   "og1:pilot:shu": {
     "key": "og1:pilot:shu",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/2/29/Shu.png/revision/latest?cb=20180311225059",
-    "width": 427,
-    "height": 768,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Shu Shirakawa)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/shu.png",
+    "width": 256,
+    "height": 256,
+    "kind": "retrato-gba-original",
+    "source": "SRW OG1 (GBA · Retrato Original · Shu Shirakawa)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/2/29/Shu.png/revision/latest?cb=20180311225059",
+    "secondarySource": "SRW Wiki (Shu Shirakawa · Arte Completo Oficial)"
   },
   "og1:pilot:levi": {
     "key": "og1:pilot:levi",

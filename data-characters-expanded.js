@@ -199,6 +199,24 @@
         auditNote: 'Familiar blanca de Masaki Andoh (Cybuster). Retrato GBA original activo; listo para remaster HD.'
       }),
       imgUrl: './assets/portraits/og1-gba-hd/shiro.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Shiro)'
+    },
+    {
+      char: makeChar({
+        id: 'eita', name: 'Eita Nadaka', jp: 'エイタ・ナダカ', roleType: 'npc',
+        rank: 'Oficial de Puente / Operador (Hagane)', age: 21, faction: 'Federación Terrestre / Hagane (NPC)',
+        mainUnitId: 'hagane',
+        aceBonus: 'Operador táctico y de comunicaciones del puente del acorazado Hagane.',
+        bio: 'Joven oficial de comunicaciones y operador de radar del acorazado Hagane, reconocible por sus gafas de cristales celestes. Sirve bajo el mando directo del Capitán Daitetsu Minase y el Primer Oficial Tetsuya Onodera durante toda la Guerra DC y Guerra L5.',
+        history: {
+          debut: 'SRW Original Generation (GBA, 2002)',
+          background: 'Graduado joven de la academia naval federal y asignado al puente del acorazado clase Space Noah Hagane como especialista en sensores y telemetría.',
+          campaignRole: 'Encargado de detectar refuerzos enemigos, coordinar lanzamientos de los equipos SRX/ATX y transmitir los reportes de batalla en la Ruta Ryusei y Convergencia L5.',
+          sagaLegacy: 'En OG2 y OGs se consolida como el tercer miembro fijo del puente del Hagane aportando Spirit Commands de apoyo cruciales.'
+        },
+        sources: ['og1_manual', 'ogs_perfect_file', 'SRW Wiki'],
+        auditNote: 'Operador del puente del Hagane. Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/eita.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Eita Nadaka)'
     }
   ]);
 
