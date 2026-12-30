@@ -330,11 +330,13 @@
   },
   "og1:pilot:masaki": {
     "key": "og1:pilot:masaki",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/4/4d/Masaki.png/revision/latest?cb=20180216185711",
-    "width": 734,
-    "height": 1683,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Masaki Andoh)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/masaki.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Masaki Andoh)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/4/4d/Masaki.png/revision/latest?cb=20180216185711",
+    "secondarySource": "SRW Wiki (Masaki Andoh · Arte Completo Oficial)"
   },
   "og1:pilot:excellen": {
     "key": "og1:pilot:excellen",
@@ -354,19 +356,23 @@
   },
   "og1:pilot:irm": {
     "key": "og1:pilot:irm",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/d6/IrmgardOGArt.png/revision/latest?cb=20221122234636",
-    "width": 449,
-    "height": 905,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Irmgard Kazahara)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/irm.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Irmgard Kazahara)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/d/d6/IrmgardOGArt.png/revision/latest?cb=20221122234636",
+    "secondarySource": "SRW Wiki (Irmgard Kazahara · Arte Completo Oficial)"
   },
   "og1:pilot:lune": {
     "key": "og1:pilot:lune",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/17/Ryune.png/revision/latest?cb=20180312000000",
-    "width": 254,
-    "height": 602,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Lune Zoldark)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/lune.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Lune Zoldark)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/1/17/Ryune.png/revision/latest?cb=20180312000000",
+    "secondarySource": "SRW Wiki (Lune Zoldark · Arte Completo Oficial)"
   },
   "og1:pilot:sanger": {
     "key": "og1:pilot:sanger",
@@ -446,11 +452,13 @@
   },
   "og1:pilot:ryoto": {
     "key": "og1:pilot:ryoto",
-    "dataUrl": "https://static.wikia.nocookie.net/superrobotwars/images/5/5f/Srtog-ryoto-hikawa.png/revision/latest?cb=20240628171611",
-    "width": 194,
-    "height": 357,
-    "kind": "retrato-oficial",
-    "source": "SRW Wiki (Ryouto Hikawa)"
+    "dataUrl": "./assets/portraits/og1-gba-hd/ryoto.jpg",
+    "width": 1024,
+    "height": 1024,
+    "kind": "retrato-oficial-hd",
+    "source": "SRW WoD HD Remaster (Retrato GBA OG1 · Ryoto Hikawa)",
+    "secondaryUrl": "https://static.wikia.nocookie.net/superrobotwars/images/5/5f/Srtog-ryoto-hikawa.png/revision/latest?cb=20240628171611",
+    "secondarySource": "SRW Wiki (Ryoto Hikawa · Arte Completo Oficial)"
   },
   "og1:pilot:rio": {
     "key": "og1:pilot:rio",
