@@ -196,7 +196,27 @@
       'guarlion-custom': { img: './assets/perfect-file/pf-p45-guarlion.jpg', page: 'p.45', label: 'Guarlion & Calion — Lámina Oficial Perfect File (2007)' },
       'guarlion-trombe': { img: './assets/perfect-file/pf-p45-guarlion.jpg', page: 'p.45', label: 'Guarlion Trombe — Lámina Oficial Perfect File (2007)' },
       'calion': { img: './assets/perfect-file/pf-p45-guarlion.jpg', page: 'p.45', label: 'Calion & Guarlion — Lámina Oficial Perfect File (2007)' },
-      'lion-type-f': { img: './assets/perfect-file/pf-p47-lion.jpg', page: 'p.47', label: 'DCAM-004 Lion — Lámina Oficial Perfect File (2007)' }
+      'lion-type-f': { img: './assets/perfect-file/pf-p47-lion.jpg', page: 'p.47', label: 'DCAM-004 Lion — Lámina Oficial Perfect File (2007)' },
+      // --- OG2 Units ---
+      'r-blade': { img: './assets/perfect-file/pf-p14-alblade.jpg', page: 'p.14', label: 'Alblade — Lámina Oficial Perfect File (2007)' },
+      'angelg': { img: './assets/perfect-file/pf-p15-angelg.jpg', page: 'p.15', label: 'Angelg — Lámina Oficial Perfect File (2007)' },
+      'wildwurger': { img: './assets/perfect-file/pf-p18-wildwurger.jpg', page: 'p.18', label: 'Wildwurger — Lámina Oficial Perfect File (2007)' },
+      'wildfalken': { img: './assets/perfect-file/pf-p19-wildfalken.jpg', page: 'p.19', label: 'Wildfalken — Lámina Oficial Perfect File (2007)' },
+      'grungust-type3': { img: './assets/perfect-file/pf-p25-grungust3.jpg', page: 'p.25', label: 'Grungust Type-3 — Lámina Oficial Perfect File (2007)' },
+      'ryukooh': { img: './assets/perfect-file/pf-p26-ryukooh.jpg', page: 'p.26', label: 'RyuKoOh — Lámina Oficial Perfect File (2007)' },
+      'koryuoh': { img: './assets/perfect-file/pf-p27-koryuoh.jpg', page: 'p.27', label: 'KoRyuOh — Lámina Oficial Perfect File (2007)' },
+      'dygenguar': { img: './assets/perfect-file/pf-p28-dygenguard.jpg', page: 'p.28', label: 'Dygenguard — Lámina Oficial Perfect File (2007)' },
+      'aussenseiter': { img: './assets/perfect-file/pf-p29-aussenseiter.jpg', page: 'p.29', label: 'Aussenseiter & Pferd Mode — Lámina Oficial Perfect File (2007)' },
+      'cybuster-og2': { img: './assets/perfect-file/pf-p32-cybuster.jpg', page: 'p.32', label: 'Cybuster & Cybird — Lámina Oficial Perfect File (2007)' },
+      'kurogane': { img: './assets/perfect-file/pf-p37-kurogane.jpg', page: 'p.37', label: 'Acorazado Kurogane — Lámina Oficial Perfect File (2007)' },
+      'giganscudo-duro': { img: './assets/perfect-file/pf-p40-giganscudo.jpg', page: 'p.40', label: 'Giganscudo Duro — Lámina Oficial Perfect File (2007)' },
+      'fairlion-s': { img: './assets/perfect-file/pf-p43-fairlion.jpg', page: 'p.43', label: 'Fairlion Type-S & Type-G — Lámina Oficial Perfect File (2007)' },
+      'fairlion-g': { img: './assets/perfect-file/pf-p43-fairlion.jpg', page: 'p.43', label: 'Fairlion Type-G & Type-S — Lámina Oficial Perfect File (2007)' },
+      'astelion': { img: './assets/perfect-file/pf-p44-asterion.jpg', page: 'p.44', label: 'Astelion & Altairion — Lámina Oficial Perfect File (2007)' },
+      'altairion': { img: './assets/perfect-file/pf-p44-asterion.jpg', page: 'p.44', label: 'Altairion & Astelion — Lámina Oficial Perfect File (2007)' },
+      'thrudgelmir': { img: './assets/perfect-file/pf-p52-thrudgelmir.jpg', page: 'p.52', label: 'Thrudgelmir — Lámina Oficial Perfect File (2007)' },
+      'ashsaviour': { img: './assets/perfect-file/pf-p53-ashsaviour.jpg', page: 'p.53', label: 'Ashsaviour — Lámina Oficial Perfect File (2007)' },
+      'soulgain': { img: './assets/perfect-file/pf-p56-soulgain.jpg', page: 'p.56', label: 'Soulgain — Lámina Oficial Perfect File (2007)' }
     },
     pilots: {
       'ryusei': { img: './assets/perfect-file/pf-p60-ryusei-rai.jpg', page: 'p.60', label: 'Ryusei Date & Rai — Hoja de Diseño Perfect File (2007)' },
@@ -217,7 +237,7 @@
       'leona': { img: './assets/perfect-file/pf-p70-tasuku-leona.jpg', page: 'p.70', label: 'Leona Garstein & Tasuku — Hoja de Diseño Perfect File (2007)' },
       'ryoto': { img: './assets/perfect-file/pf-p71-ryoto-rio.jpg', page: 'p.71', label: 'Ryoto Hikawa & Rio — Hoja de Diseño Perfect File (2007)' },
       'rio': { img: './assets/perfect-file/pf-p71-ryoto-rio.jpg', page: 'p.71', label: 'Rio Mei Long & Ryoto — Hoja de Diseño Perfect File (2007)' },
-      'latooni': { img: './assets/perfect-file/pf-p74-latooni.jpg', page: 'p.74', label: 'Latooni Subbota — Hoja de Diseño Perfect File (2007)' },
+      'latooni': { img: './assets/perfect-file/pf-p74-latooni.jpg', page: 'p.74', label: 'Latooni Subbota & Lamia — Hoja de Diseño Perfect File (2007)' },
       'gilliam': { img: './assets/perfect-file/pf-p75-gilliam-irm.jpg', page: 'p.75', label: 'Gilliam Yeager & Irm — Hoja de Diseño Perfect File (2007)' },
       'irm': { img: './assets/perfect-file/pf-p75-gilliam-irm.jpg', page: 'p.75', label: 'Irmgard Kazahara & Gilliam — Hoja de Diseño Perfect File (2007)' },
       'sanger': { img: './assets/perfect-file/pf-p78-sanger-kai.jpg', page: 'p.78', label: 'Sanger Zonvolt & Kai Kitamura — Hoja de Diseño Perfect File (2007)' },
@@ -241,7 +261,88 @@
       'tenzan': { img: './assets/perfect-file/pf-p86-bian-shu-tenzan.jpg', page: 'p.86', label: 'Tenzan Nakajima & Comandantes DC — Perfect File (2007)' },
       'elzam': { img: './assets/perfect-file/pf-p87-elzam.jpg', page: 'p.87', label: 'Elzam V. Branstein — Perfect File (2007)' },
       'levi': { img: './assets/perfect-file/pf-p90-levi-attad.jpg', page: 'p.90', label: 'Levi Tolar & Atad Shamran — Perfect File (2007)' },
-      'attad': { img: './assets/perfect-file/pf-p90-levi-attad.jpg', page: 'p.90', label: 'Atad Shamran & Levi Tolar — Perfect File (2007)' }
+      'attad': { img: './assets/perfect-file/pf-p90-levi-attad.jpg', page: 'p.90', label: 'Atad Shamran & Levi Tolar — Perfect File (2007)' },
+      // --- OG2 Pilots (27/27) ---
+      'lamia': { img: './assets/perfect-file/pf-p74-latooni.jpg', page: 'p.74', label: 'Lamia Loveless & Latooni — Hoja de Diseño Perfect File (2007)' },
+      'kyosuke-og2': { img: './assets/perfect-file/pf-p63-kyosuke-excellen.jpg', page: 'p.63', label: 'Kyosuke Nanbu & Excellen — Hoja de Diseño Perfect File (2007)' },
+      'excellen-og2': { img: './assets/perfect-file/pf-p63-kyosuke-excellen.jpg', page: 'p.63', label: 'Excellen Browning & Kyosuke — Hoja de Diseño Perfect File (2007)' },
+      'ratsel': { img: './assets/perfect-file/pf-p87-elzam.jpg', page: 'p.87', label: 'Rätsel Feinschmecker (Elzam V. Branstein) — Perfect File (2007)' },
+      'arado': { img: './assets/perfect-file/pf-p76-arado-seolla.jpg', page: 'p.76', label: 'Arado Balanga & Seolla Schweizer — Hoja de Diseño Perfect File (2007)' },
+      'seolla': { img: './assets/perfect-file/pf-p76-arado-seolla.jpg', page: 'p.76', label: 'Seolla Schweizer & Arado Balanga — Hoja de Diseño Perfect File (2007)' },
+      'ibis': { img: './assets/perfect-file/pf-p72-ibis-sleigh.jpg', page: 'p.72', label: 'Ibis Douglas & Sleigh Presty — Hoja de Diseño Perfect File (2007)' },
+      'sleigh': { img: './assets/perfect-file/pf-p72-ibis-sleigh.jpg', page: 'p.72', label: 'Sleigh Presty & Ibis Douglas — Hoja de Diseño Perfect File (2007)' },
+      'tsugumi': { img: './assets/perfect-file/pf-p73-filio-tsugumi.jpg', page: 'p.73', label: 'Tsugumi Takakura & Filio Presti — Hoja de Diseño Perfect File (2007)' },
+      'shine': { img: './assets/perfect-file/pf-p79-shine-radha.jpg', page: 'p.79', label: 'Shine Hausen, Radha & Joyce — Hoja de Diseño Perfect File (2007)' },
+      'latooni-og2': { img: './assets/perfect-file/pf-p74-latooni.jpg', page: 'p.74', label: 'Latooni Subbota & Lamia — Hoja de Diseño Perfect File (2007)' },
+      'kusuha-og2': { img: './assets/perfect-file/pf-p64-bullet-kusuha.jpg', page: 'p.64', label: 'Kusuha Mizuha & Bullet — Hoja de Diseño Perfect File (2007)' },
+      'bullet-og2': { img: './assets/perfect-file/pf-p64-bullet-kusuha.jpg', page: 'p.64', label: 'Brooklyn "Bullet" Luckfield & Kusuha — Perfect File (2007)' },
+      'ryusei-og2': { img: './assets/perfect-file/pf-p60-ryusei-rai.jpg', page: 'p.60', label: 'Ryusei Date & Rai — Hoja de Diseño Perfect File (2007)' },
+      'ryoto-og2': { img: './assets/perfect-file/pf-p71-ryoto-rio.jpg', page: 'p.71', label: 'Ryoto Hikawa & Rio — Hoja de Diseño Perfect File (2007)' },
+      'masaki-og2': { img: './assets/perfect-file/pf-p65-masaki-lune.jpg', page: 'p.65', label: 'Masaki Andoh, Kuro & Shiro — Hoja de Diseño Perfect File (2007)' },
+      'tasuku-og2': { img: './assets/perfect-file/pf-p70-tasuku-leona.jpg', page: 'p.70', label: 'Tasuku Shinguji & Leona — Hoja de Diseño Perfect File (2007)' },
+      'gilliam-og2': { img: './assets/perfect-file/pf-p75-gilliam-irm.jpg', page: 'p.75', label: 'Gilliam Yeager & Irm — Hoja de Diseño Perfect File (2007)' },
+      'ouka': { img: './assets/perfect-file/pf-p88-ouka-archibald.jpg', page: 'p.88', label: 'Ouka Nagisa, Archibald & Van Vat Tran — Perfect File (2007)' },
+      'axel': { img: './assets/perfect-file/pf-p92-axel-vindel-lemon.jpg', page: 'p.92', label: 'Axel Almer, Vindel Mauser & Lemon Browning — Perfect File (2007)' },
+      'vindel': { img: './assets/perfect-file/pf-p92-axel-vindel-lemon.jpg', page: 'p.92', label: 'Vindel Mauser, Axel Almer & Lemon Browning — Perfect File (2007)' },
+      'wodan': { img: './assets/perfect-file/pf-p93-echidna-wodan-alfimi.jpg', page: 'p.93', label: 'Wodan Ymir, Echidna & Alfimi — Hoja de Diseño Perfect File (2007)' },
+      'alfimi': { img: './assets/perfect-file/pf-p93-echidna-wodan-alfimi.jpg', page: 'p.93', label: 'Alfimi, Wodan Ymir & Echidna — Hoja de Diseño Perfect File (2007)' },
+      'echidna': { img: './assets/perfect-file/pf-p93-echidna-wodan-alfimi.jpg', page: 'p.93', label: 'Echidna Iisaki, Wodan & Alfimi — Hoja de Diseño Perfect File (2007)' },
+      'mekibos': { img: './assets/perfect-file/pf-p91-inspectors-mekibos.jpg', page: 'p.91', label: 'Mekibos & Comandantes Inspectors — Perfect File (2007)' },
+      'kenzo-og2': { img: './assets/perfect-file/pf-p84-npc-engineers.jpg', page: 'p.84', label: 'Dr. Kenzo Kobayashi & Staff Técnico OG — Perfect File (2007)' }
     }
   };
+
+  // ===========================================================================
+  // GALERÍA OFICIAL DE ILUSTRACIONES (SRW OG OFFICIAL PERFECT FILE, 2007)
+  // ===========================================================================
+  NS.OG_PERFECT_FILE_GALLERY = [
+    {
+      id: 'pf-gal-p02',
+      img: './assets/perfect-file/pf-p02-gallery-dygenguard.jpg',
+      page: 'p.02',
+      title: 'Dygenguard & Aussenseiter — Tatsumaki Zankanto',
+      credit: 'Ilustración: Hiroshi Ando · Dengeki Suparobo Vol. 2',
+      desc: 'Lámina oficial a todo color del ataque combinado más icónico de la saga OG: Sanger Zonvolt y Rätsel Feinschmecker cargando a través del campo de batalla.'
+    },
+    {
+      id: 'pf-gal-p03',
+      img: './assets/perfect-file/pf-p03-gallery-lamia.jpg',
+      page: 'p.03',
+      title: 'Lamia Loveless — Retrato Oficial de Colección',
+      credit: 'Ilustración: Sachiko Kouno · Official Perfect File (2007)',
+      desc: 'Arte conmemorativo de la protagonista de SRW OG2 y piloto del Angelg, con el emblema W-Series de Shadow Mirror.'
+    },
+    {
+      id: 'pf-gal-p04',
+      img: './assets/perfect-file/pf-p04-gallery-heroes-cg.jpg',
+      page: 'p.04',
+      title: 'Alteisen Riese, Rein Weissritter, Cybuster & SRX',
+      credit: 'Concepto CG: Naoto Tsushima · Arte: Nobuhiro Kunishima / Yoshinori Maru',
+      desc: 'Estudios de iluminación CG y láminas promocionales de los cuatro estandartes mecánicos de Original Generations.'
+    },
+    {
+      id: 'pf-gal-p05',
+      img: './assets/perfect-file/pf-p05-gallery-og2-battle.jpg',
+      page: 'p.05',
+      title: 'Batalla Final de OG2 — Escuadrón Hagane & Hiryu',
+      credit: 'Ilustración: Hiroyuki Yamamoto · Official Perfect File (2007)',
+      desc: 'Composición panorámica con Alteisen, R-1, Cybuster, Wildwurger y Wildfalken enfrentando a las fuerzas de Einst y Shadow Mirror.'
+    },
+    {
+      id: 'pf-gal-p06',
+      img: './assets/perfect-file/pf-p06-gallery-characters.jpg',
+      page: 'p.06',
+      title: 'Galería de Personajes OG1 & OG2',
+      credit: 'Ilustraciones: Sachiko Kouno & Hitoshi Kanamaru',
+      desc: 'Incluye el arte clásico de Masaki/Lune/Shu, el retrato grupal de las pilotos de OG2 y la ilustración especial de Lamia.'
+    },
+    {
+      id: 'pf-gal-p111',
+      img: './assets/perfect-file/pf-p111-gallery-classics.jpg',
+      page: 'p.111',
+      title: 'Archivo Promocional Clásico (Era GBA & PS2)',
+      credit: 'Banpresto / MediaWorks · Official Perfect File (2007)',
+      desc: 'Compilación de artes promocionales históricos: el Equipo SRX sobre la mano del SRX, Cybuster & R-1, Kyosuke/Ryusei/Alteisen y Grungust en órbita.'
+    }
+  ];
 })(window);

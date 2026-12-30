@@ -24,6 +24,7 @@
   var OG1_PILOT_DOSSIER = NS.OG1_PILOT_DOSSIER || {};
   var OG_OFFICIAL_ARCHIVES = NS.OG_OFFICIAL_ARCHIVES || [];
   var OG_PERFECT_FILE_PLATES = NS.OG_PERFECT_FILE_PLATES || { units: {}, pilots: {} };
+  var OG_PERFECT_FILE_GALLERY = NS.OG_PERFECT_FILE_GALLERY || [];
   var COLLECTION_DB = NS.COLLECTION_DB || { consoles: [], games: [] };
   var STATIC_ASSETS = NS.STATIC_ASSETS || {};
   var WEAPON_HOTSPOTS = NS.WEAPON_HOTSPOTS || {};
@@ -2484,22 +2485,23 @@
                 '<div class="bg-[#0b101b] border-l-2 border-[#d4b46a] pl-3 py-2 text-slate-200"><strong class="font-mono text-[10px] text-[#d4b46a] uppercase">ETIMOLOGÍA DEL NOMBRE:</strong> ' + escHtml(d.etymology) + '</div>' +
                 '<div class="bg-[#0b101b] border-l-2 border-emerald-400 pl-3 py-2 text-slate-200"><strong class="font-mono text-[10px] text-emerald-400 uppercase">CURIOSIDADES Y EVOLUCIÓN:</strong> ' + escHtml(d.trivia) + '</div>' +
               '</div>' +
-              (OG_PERFECT_FILE_PLATES.units[u.id] ? (function (pl) {
-                return (
-                  '<div class="bg-[#090d14] border border-[#d4b46a]/45 rounded-lg p-4 flex flex-col sm:flex-row items-center gap-4">' +
-                    '<img src="' + escAttr(pl.img) + '" alt="' + escAttr(pl.label) + '" onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="w-36 sm:w-44 rounded border border-[#d4b46a]/50 cursor-zoom-in hover:scale-[1.03] transition shadow-lg shrink-0"/>' +
-                    '<div class="space-y-2 text-xs font-body flex-1">' +
-                      '<div class="font-mono text-[10px] text-[#d4b46a] uppercase font-bold tracking-wider">LÁMINA DE ARTE Y PLANOS · OFFICIAL PERFECT FILE (2007 · ' + escHtml(pl.page) + ')</div>' +
-                      '<div class="text-sm font-bold text-slate-100">' + escHtml(pl.label) + '</div>' +
-                      '<p class="text-slate-300 leading-relaxed">Lámina original extraída del libro oficial japonés de Banpresto (2007) con vistas frontal/trasera, bocetos técnicos y especificaciones originales.</p>' +
-                      '<button onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="px-3 py-1.5 rounded bg-[#d4b46a]/20 hover:bg-[#d4b46a]/30 border border-[#d4b46a]/65 text-[#f3dfad] font-mono text-[10px] font-bold transition">INSPECCIONAR LÁMINA EN ZOOM →</button>' +
-                    '</div>' +
-                  '</div>'
-                );
-              })(OG_PERFECT_FILE_PLATES.units[u.id]) : '') +
             '</section>'
           );
         })(OG1_UNIT_DOSSIER[u.id]) : '') +
+
+        (isOgAuditGame() && OG_PERFECT_FILE_PLATES.units[u.id] ? (function (pl) {
+          return (
+            '<section class="bg-hangar-panel border border-[#d4b46a]/55 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">' +
+              '<img src="' + escAttr(pl.img) + '" alt="' + escAttr(pl.label) + '" onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="w-36 sm:w-44 rounded border border-[#d4b46a]/55 cursor-zoom-in hover:scale-[1.03] transition shadow-lg shrink-0"/>' +
+              '<div class="space-y-2 text-xs font-body flex-1">' +
+                '<div class="font-mono text-[10px] text-[#d4b46a] uppercase font-bold tracking-wider">LÁMINA DE ARTE Y PLANOS · OFFICIAL PERFECT FILE (2007 · ' + escHtml(pl.page) + ')</div>' +
+                '<div class="text-sm font-bold text-[#f6e3b4]">' + escHtml(pl.label) + '</div>' +
+                '<p class="text-slate-300 leading-relaxed">Lámina original extraída del libro oficial japonés de Banpresto (2007) con vistas frontal/trasera, bocetos técnicos y especificaciones originales.</p>' +
+                '<button onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="px-3 py-1.5 rounded bg-[#d4b46a]/20 hover:bg-[#d4b46a]/30 border border-[#d4b46a]/65 text-[#f3dfad] font-mono text-[10px] font-bold transition">INSPECCIONAR LÁMINA EN ZOOM →</button>' +
+              '</div>' +
+            '</section>'
+          );
+        })(OG_PERFECT_FILE_PLATES.units[u.id]) : '') +
 
         '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 overflow-x-auto">' +
           '<h3 class="text-lg font-bold mb-3">Armamento Fijo</h3>' +
@@ -2769,22 +2771,22 @@
                 '</div>'
               ) : '') +
               (d.trivia ? '<div class="text-xs font-body bg-[#090d14] border-l-2 border-emerald-400 pl-3 py-2 text-slate-200"><strong class="font-mono text-[10px] text-emerald-400 uppercase">DATO DE COLECCIONISTA / LEGADO:</strong> ' + escHtml(d.trivia) + '</div>' : '') +
-              (OG_PERFECT_FILE_PLATES.pilots[p.id] ? (function (pl) {
-                return (
-                  '<div class="bg-[#090d14] border border-[#d4b46a]/45 rounded-lg p-4 flex flex-col sm:flex-row items-center gap-4">' +
-                    '<img src="' + escAttr(pl.img) + '" alt="' + escAttr(pl.label) + '" onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="w-36 sm:w-44 rounded border border-[#d4b46a]/50 cursor-zoom-in hover:scale-[1.03] transition shadow-lg shrink-0"/>' +
-                    '<div class="space-y-2 text-xs font-body flex-1">' +
-                      '<div class="font-mono text-[10px] text-[#d4b46a] uppercase font-bold tracking-wider">HOJA DE DISEÑO OFICIAL · PERFECT FILE (2007 · ' + escHtml(pl.page) + ')</div>' +
-                      '<div class="text-sm font-bold text-slate-100">' + escHtml(pl.label) + '</div>' +
-                      '<p class="text-slate-300 leading-relaxed">Lámina original de estudio extraída del libro oficial de Banpresto (2007) con expresiones, traje de piloto, vistas de referencia y notas originales.</p>' +
-                      '<button onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="px-3 py-1.5 rounded bg-[#d4b46a]/20 hover:bg-[#d4b46a]/30 border border-[#d4b46a]/65 text-[#f3dfad] font-mono text-[10px] font-bold transition">INSPECCIONAR LÁMINA EN ZOOM →</button>' +
-                    '</div>' +
-                  '</div>'
-                );
-              })(OG_PERFECT_FILE_PLATES.pilots[p.id]) : '') +
             '</section>'
           );
         })(OG1_PILOT_DOSSIER[p.id]) : '') +
+        (isOgAuditGame() && OG_PERFECT_FILE_PLATES.pilots[p.id] ? (function (pl) {
+          return (
+            '<section class="bg-hangar-panel border border-[#d4b46a]/55 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">' +
+              '<img src="' + escAttr(pl.img) + '" alt="' + escAttr(pl.label) + '" onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="w-36 sm:w-44 rounded border border-[#d4b46a]/55 cursor-zoom-in hover:scale-[1.03] transition shadow-lg shrink-0"/>' +
+              '<div class="space-y-2 text-xs font-body flex-1">' +
+                '<div class="font-mono text-[10px] text-[#d4b46a] uppercase font-bold tracking-wider">HOJA DE DISEÑO OFICIAL · PERFECT FILE (2007 · ' + escHtml(pl.page) + ')</div>' +
+                '<div class="text-sm font-bold text-[#f6e3b4]">' + escHtml(pl.label) + '</div>' +
+                '<p class="text-slate-300 leading-relaxed">Lámina original de estudio extraída del libro oficial de Banpresto (2007) con expresiones, traje de piloto, vistas de referencia y notas originales.</p>' +
+                '<button onclick="openCollectionImageModal(\'' + escAttr(pl.img) + '\', \'' + escAttr(pl.label) + '\', \'SRW OG Official Perfect File (2007) · ' + escAttr(pl.page) + '\')" class="px-3 py-1.5 rounded bg-[#d4b46a]/20 hover:bg-[#d4b46a]/30 border border-[#d4b46a]/65 text-[#f3dfad] font-mono text-[10px] font-bold transition">INSPECCIONAR LÁMINA EN ZOOM →</button>' +
+              '</div>' +
+            '</section>'
+          );
+        })(OG_PERFECT_FILE_PLATES.pilots[p.id]) : '') +
         '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
           '<section class="bg-hangar-panel border border-hangar-border rounded-lg p-5 space-y-2">' +
             '<h3 class="text-lg font-bold">' + (g.id === 'srw1' ? 'Funciones de Unidad (SRW 1 GB)' : (g.id === 'srw2' ? 'Capacidades de Piloto (SRW 2 NES)' : 'Habilidades Innatas / Especiales')) + '</h3>' +
@@ -3257,6 +3259,41 @@
         var hay = (a.title + ' ' + a.summary + ' ' + a.source + ' ' + (a.sections || []).map(function (s) { return s.heading + ' ' + s.body; }).join(' ')).toLowerCase();
         return hay.indexOf(q) !== -1;
       });
+      var galItems = OG_PERFECT_FILE_GALLERY.filter(function (gItem) {
+        if (!q) return true;
+        return (gItem.title + ' ' + gItem.credit + ' ' + gItem.desc).toLowerCase().indexOf(q) !== -1;
+      });
+      var galHtml = galItems.length ? (
+        '<section class="bg-hangar-panel border border-[#d4b46a]/55 rounded-lg p-5 sm:p-6 space-y-4">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-hangar-border/70 pb-3">' +
+            '<div>' +
+              '<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#d4b46a]/18 border border-[#d4b46a]/55 text-[#f3dfad] font-bold">GALERÍA DE ARTE OFICIAL · PERFECT FILE (2007)</span>' +
+              '<h3 class="text-xl font-bold text-[#f6e3b4] mt-1.5">Ilustraciones Oficiales a Todo Color (' + galItems.length + ' láminas)</h3>' +
+            '</div>' +
+            '<span class="font-mono text-[10px] text-slate-400">Haz clic en cualquier lámina para inspeccionarla en Zoom HD</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' +
+            galItems.map(function (it) {
+              return (
+                '<article class="bg-[#090d14] border border-hangar-border hover:border-[#d4b46a]/70 rounded-lg overflow-hidden flex flex-col transition group">' +
+                  '<div class="relative bg-[#05080f] aspect-[3/4] overflow-hidden cursor-zoom-in" onclick="openCollectionImageModal(\'' + escAttr(it.img) + '\', \'' + escAttr(it.title) + '\', \'' + escAttr(it.credit + ' · ' + it.page) + '\')">' +
+                    '<img src="' + escAttr(it.img) + '" alt="' + escAttr(it.title) + '" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300"/>' +
+                    '<span class="absolute top-2 right-2 font-mono text-[9px] px-2 py-0.5 rounded bg-black/80 border border-[#d4b46a]/60 text-[#f3dfad] font-bold">' + escHtml(it.page) + '</span>' +
+                  '</div>' +
+                  '<div class="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">' +
+                    '<div class="space-y-1">' +
+                      '<h4 class="text-sm font-bold text-[#f6e3b4] leading-snug">' + escHtml(it.title) + '</h4>' +
+                      '<div class="font-mono text-[10px] text-[#d4b46a]">' + escHtml(it.credit) + '</div>' +
+                      '<p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(it.desc) + '</p>' +
+                    '</div>' +
+                    '<button onclick="openCollectionImageModal(\'' + escAttr(it.img) + '\', \'' + escAttr(it.title) + '\', \'' + escAttr(it.credit + ' · ' + it.page) + '\')" class="mt-2 w-full py-1.5 rounded bg-[#d4b46a]/15 hover:bg-[#d4b46a]/28 border border-[#d4b46a]/55 text-[#f3dfad] font-mono text-[10px] font-bold transition">VER EN ZOOM HD →</button>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('') +
+          '</div>' +
+        '</section>'
+      ) : '';
       body = '<div class="space-y-5">' + archs.map(function (a) {
         return (
           '<article class="bg-hangar-panel border border-[#d4b46a]/50 rounded-lg p-5 sm:p-6 space-y-4">' +
@@ -3280,7 +3317,7 @@
             '</div>' +
           '</article>'
         );
-      }).join('') + '</div>';
+      }).join('') + galHtml + '</div>';
     } else if (state.loreTab === 'glossary') {
       var gls = allGls.filter(function (x) {
         return !q || (x.term + ' ' + x.def + ' ' + (x.category || '')).toLowerCase().indexOf(q) !== -1;
