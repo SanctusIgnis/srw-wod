@@ -790,6 +790,24 @@
       relationships: ['Lefina Enfield (Capitana)', 'Sean Webley (Primer Oficial)', 'Eita Nadaka (Homólogo en el Hagane)'],
       quotes: ['"¡Capitana Lefina, lecturas múltiples en aproximación! ¡Escuadrones listos para lanzamiento!"'],
       trivia: 'En la traducción de Atlus USA en GBA su nombre aparece romanizado como "Eun" (de Yun Hyojin).'
+    },
+    yukiko: {
+      seiyuu: 'Archivo Oficial OG (GBA / Divine Wars)',
+      callsign: 'Madre de Ryusei Date',
+      origin: 'Ciudadana de Tokio y madre de Ryusei Date, internada en un hospital al inicio de S.E. 186.',
+      psychology: 'Dulce, comprensiva y abnegada; aunque se preocupa por el peligro que corre Ryusei en el ejército, respeta su noble deseo de proteger a los demás.',
+      relationships: ['Ryusei Date (Hijo único)', 'Kusuha Mizuha (Amiga de Ryusei que suele visitarla)', 'Laker Randolph / Ingram Prisken (Garantes médicos federales)'],
+      quotes: ['"Ryusei... por favor cuídate mucho y no hagas imprudencias."'],
+      trivia: 'El compromiso del Ejército Federal de cubrir su tratamiento hospitalario es la razón canónica por la que Ryusei acepta pilotar el R-1.'
+    },
+    nurse: {
+      seiyuu: 'Archivo Oficial OG1 (GBA)',
+      callsign: 'Enfermera del Hospital / Cuerpo Médico',
+      origin: 'Profesional sanitaria del hospital donde permanece ingresada Yukiko Date en Japón.',
+      psychology: 'Amable, serena y atenta con los pacientes y familiares en medio de la crisis desatada por la Guerra DC.',
+      relationships: ['Yukiko Date (Paciente a su cargo)', 'Ryusei Date & Kusuha Mizuha'],
+      quotes: ['"Su madre se encuentra estable; puede pasar a verla unos minutos."'],
+      trivia: 'Cuenta con un sprite de retrato dedicado de cabello lavanda/plateado en los diálogos originales de SRW OG1 GBA.'
     }
   };
 })(window);

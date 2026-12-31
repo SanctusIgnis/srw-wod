@@ -321,6 +321,40 @@
         auditNote: 'Operadora del puente del Hiryu Custom (OG1). Retrato GBA original activo; listo para remaster HD.'
       }),
       imgUrl: './assets/portraits/og1-gba-hd/eun.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Yun Hyojin / Eun)'
+    },
+    {
+      char: makeChar({
+        id: 'yukiko', name: 'Yukiko Date', jp: 'ユキコ・ダテ', roleType: 'npc',
+        rank: 'Civil / Madre de Ryusei Date', age: 41, faction: 'Civil · Tokio / Japón (NPC)',
+        aceBonus: 'Motor emocional de Ryusei Date para ingresar al torneo Burning PT y unirse al Proyecto SRX.',
+        bio: 'Madre amorosa y trabajadora de Ryusei Date. Tras quedar gravemente hospitalizada, el enorme coste de su tratamiento médico impulsa a Ryusei a competir en el torneo nacional de Burning PT buscando el premio en metálico, lo que desencadena su reclutamiento por Ingram Prisken en el Proyecto SRX.',
+        history: {
+          debut: 'Shin Super Robot Wars (1996) / SRW Original Generation (GBA, 2002)',
+          background: 'Criando sola a Ryusei tras la pérdida de su esposo, cae enferma y permanece internada en un hospital de Japón cuidado con esmero por el ejército federal tras el ingreso de Ryusei al Proyecto SRX.',
+          campaignRole: 'Pilar emocional de Ryusei en los primeros capítulos de la Ruta Ryusei; el ejército asume sus gastos médicos como parte del acuerdo de alistamiento de su hijo.',
+          sagaLegacy: 'Representa el lado humano y cotidiano que Ryusei jura proteger frente a Divine Crusaders y los Aerogaters.'
+        },
+        sources: ['og1_manual', 'ogs_perfect_file'],
+        auditNote: 'Madre de Ryusei Date en OG1. Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/yukiko.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Yukiko Date)'
+    },
+    {
+      char: makeChar({
+        id: 'nurse', name: 'Enfermera Federal (Hospital)', jp: '看護師 (NURSE)', roleType: 'npc',
+        rank: 'Personal Médico / Enfermería Militar y Civil', faction: 'Hospital de Tokio / Base Izu (NPC)',
+        aceBonus: 'Personal médico encargado del cuidado de Yukiko Date y de la atención clínica de pilotos heridos en OG1.',
+        bio: 'Enfermera dedicada que atiende a Yukiko Date durante su hospitalización al inicio de la Ruta Ryusei y asiste en las instalaciones médicas vinculadas a la Federación Terrestre durante la campaña de OG1.',
+        history: {
+          debut: 'SRW Original Generation (GBA, 2002)',
+          background: 'Integrante del cuerpo sanitario que cuida de Yukiko Date y tranquiliza a Ryusei y Kusuha durante sus visitas al hospital.',
+          campaignRole: 'Aparece en las escenas de hospital de la Ruta Ryusei informando sobre la evolución médica de Yukiko y el traslado bajo protección federal.',
+          sagaLegacy: 'Uno de los retratos civiles/médicos clásicos con marco de diálogo propio dentro de la ROM original de SRW OG1 en Game Boy Advance.'
+        },
+        sources: ['og1_manual'],
+        auditNote: 'Enfermera de OG1 GBA con retrato de diálogo propio. Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/nurse.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Nurse)'
     }
   ]);
 

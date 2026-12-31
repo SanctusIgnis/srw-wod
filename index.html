@@ -199,48 +199,148 @@
       transition: transform 380ms var(--ease-editorial), filter 380ms var(--ease-editorial);
       filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.75));
     }
-    /* Portales Monumentales de Saga (OG vs Crossover Anime) */
-    .opf-portal-card {
+    /* =========================================================================
+     * AAA DUAL-UNIVERSE SPLIT-VIEWPORT GATEWAY (SRW OG vs CROSSOVER LICENSED)
+     * ========================================================================= */
+    body.gateway-fullbleed #sidebar {
+      display: none !important;
+    }
+    body.gateway-fullbleed main#app-content {
+      max-width: 1580px;
+      padding-top: 1.25rem;
+      padding-bottom: 2.5rem;
+    }
+    .srw-dual-curtain {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    @media (min-width: 1024px) {
+      .srw-dual-curtain {
+        flex-direction: row;
+        gap: 0;
+        min-height: 670px;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid rgba(212, 180, 106, 0.28);
+        box-shadow: 0 42px 95px -32px rgba(0, 0, 0, 0.96);
+      }
+      .srw-curtain-pane {
+        flex: 1 1 50%;
+        transition: flex 560ms cubic-bezier(0.22, 1, 0.36, 1), filter 440ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .srw-dual-curtain:hover .srw-curtain-pane {
+        flex: 0.84 1 42%;
+        filter: brightness(0.76) saturate(0.88);
+      }
+      .srw-dual-curtain .srw-curtain-pane:hover,
+      .srw-dual-curtain .srw-curtain-pane:focus-visible {
+        flex: 1.32 1 58%;
+        filter: brightness(1.04) saturate(1.06);
+      }
+    }
+    .srw-curtain-pane {
       position: relative;
       overflow: hidden;
-      transition: transform 340ms var(--ease-editorial), border-color 280ms var(--ease-editorial), box-shadow 340ms var(--ease-editorial);
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
     }
-    .opf-portal-card:hover {
-      transform: translateY(-4px);
+    .srw-pane-og {
+      background: #08070c;
+      border-right: 1px solid rgba(212, 180, 106, 0.28);
     }
-    .opf-portal-og {
+    .srw-pane-cx {
+      background: #050913;
+    }
+    .srw-pane-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+    }
+    .srw-pane-og .srw-pane-bg {
+      object-position: 56% 24%;
+      opacity: 0.56;
+    }
+    .srw-pane-cx .srw-pane-bg {
+      object-position: 50% 18%;
+      opacity: 0.72;
+    }
+    .srw-curtain-pane:hover .srw-pane-bg {
+      transform: scale(1.065);
+      opacity: 0.84;
+    }
+    .srw-pane-vignette-og {
+      position: absolute;
+      inset: 0;
       background:
-        radial-gradient(circle at 76% 36%, rgba(212, 180, 106, 0.18) 0%, rgba(230, 57, 70, 0.08) 42%, transparent 72%),
-        linear-gradient(145deg, #10121c 0%, #090b12 62%, #130b0f 100%);
-      border: 1px solid rgba(212, 180, 106, 0.34);
-      box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(243, 223, 173, 0.22);
+        radial-gradient(circle at 72% 24%, rgba(212, 180, 106, 0.16) 0%, rgba(230, 57, 70, 0.10) 36%, transparent 66%),
+        linear-gradient(180deg, rgba(8, 7, 12, 0.20) 0%, rgba(8, 7, 12, 0.42) 38%, rgba(8, 7, 12, 0.93) 74%, #07060b 100%),
+        linear-gradient(90deg, rgba(7, 6, 11, 0.86) 0%, rgba(7, 6, 11, 0.25) 55%, rgba(7, 6, 11, 0.65) 100%);
+      pointer-events: none;
     }
-    .opf-portal-og:hover, .opf-portal-og.is-selected {
-      border-color: rgba(212, 180, 106, 0.92);
-      box-shadow: 0 32px 68px -24px rgba(212, 180, 106, 0.36), 0 0 0 1px rgba(212, 180, 106, 0.35);
-    }
-    .opf-portal-crossover {
+    .srw-pane-vignette-cx {
+      position: absolute;
+      inset: 0;
       background:
-        radial-gradient(circle at 76% 36%, rgba(56, 189, 248, 0.18) 0%, rgba(99, 102, 241, 0.08) 44%, transparent 72%),
-        linear-gradient(145deg, #0b111e 0%, #080b13 62%, #0a1424 100%);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(186, 230, 253, 0.18);
+        radial-gradient(circle at 52% 24%, rgba(56, 189, 248, 0.18) 0%, rgba(99, 102, 241, 0.10) 38%, transparent 68%),
+        linear-gradient(180deg, rgba(5, 9, 19, 0.12) 0%, rgba(5, 9, 19, 0.36) 38%, rgba(5, 9, 19, 0.93) 74%, #050811 100%),
+        linear-gradient(270deg, rgba(5, 8, 17, 0.84) 0%, rgba(5, 8, 17, 0.18) 55%, rgba(5, 8, 17, 0.68) 100%);
+      pointer-events: none;
     }
-    .opf-portal-crossover:hover, .opf-portal-crossover.is-selected {
-      border-color: rgba(56, 189, 248, 0.92);
-      box-shadow: 0 32px 68px -24px rgba(56, 189, 248, 0.34), 0 0 0 1px rgba(56, 189, 248, 0.32);
+    /* Tríptico de Pinturas Mecha en Abanico 3D */
+    .srw-triptych-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease, box-shadow 420ms ease;
+      box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.92);
     }
-    .opf-portal-mecha-main, .opf-portal-mecha-flank-l, .opf-portal-mecha-flank-r {
-      transition: transform 460ms var(--ease-editorial), filter 420ms var(--ease-editorial);
+    .srw-curtain-pane:hover .srw-triptych-card:nth-child(1) {
+      transform: translateY(-6px) rotate(-1.5deg);
     }
-    .opf-portal-card:hover .opf-portal-mecha-main {
-      transform: translateY(-6px) scale(1.06);
+    .srw-curtain-pane:hover .srw-triptych-card:nth-child(2) {
+      transform: translateY(-11px) scale(1.04);
     }
-    .opf-portal-card:hover .opf-portal-mecha-flank-l {
-      transform: translate(-6px, -3px) scale(1.03);
+    .srw-curtain-pane:hover .srw-triptych-card:nth-child(3) {
+      transform: translateY(-6px) rotate(1.5deg);
     }
-    .opf-portal-card:hover .opf-portal-mecha-flank-r {
-      transform: translate(6px, -3px) scale(1.03);
+    /* Botón CTA Joya con Barrido de Luz Especular */
+    .srw-cta-sheen {
+      position: relative;
+      overflow: hidden;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+    }
+    .srw-cta-sheen::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+      transform: skewX(-24deg);
+      transition: left 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .srw-curtain-pane:hover .srw-cta-sheen::after,
+    .srw-cta-sheen:hover::after {
+      left: 155%;
+    }
+    /* Medallón Arquitectónico Central */
+    .srw-center-medallion {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      z-index: 40;
+      pointer-events: none;
     }
     @keyframes opfFadeIn {
       from { opacity: 0; transform: translateY(8px); }

@@ -205,6 +205,7 @@
     loreTab: 'story',
     loreSearch: '',
     loreRoleFilter: 'Todos',
+    homeMode: 'gateway',
     homeSagaBranch: 'all',
     homeEraFilter: 'all',
     homeSagaView: 'cartridges',
@@ -1100,11 +1101,14 @@
       loreTab: state.loreTab,
       guideTab: state.guideTab,
       combatTab: state.combatTab,
-      collectionConsole: state.collectionConsole
+      collectionConsole: state.collectionConsole,
+      homeMode: state.homeMode,
+      homeSagaBranch: state.homeSagaBranch
     };
   }
 
   function buildHashFromSnapshot(snap) {
+    if (snap.view === 'home' && snap.homeMode === 'gateway') return '#gateway';
     if (snap.view === 'collection') return '#collection';
     if (snap.view === 'collection-detail' && snap.selectedId) return '#collection-detail/' + encodeURIComponent(snap.selectedId);
     var base = '#' + encodeURIComponent(snap.activeGame) + '/' + encodeURIComponent(snap.view || 'home');
@@ -1155,6 +1159,8 @@
     }
     state.view = snap.view || 'home';
     state.selectedId = snap.selectedId || null;
+    if (snap.homeMode) state.homeMode = snap.homeMode;
+    if (snap.homeSagaBranch) state.homeSagaBranch = snap.homeSagaBranch;
     if (snap.loreTab) state.loreTab = snap.loreTab;
     if (snap.guideTab) state.guideTab = snap.guideTab;
     if (snap.combatTab) state.combatTab = snap.combatTab;
@@ -1167,12 +1173,13 @@
 
   function parseInitialHash() {
     var raw = String((root.location && root.location.hash) || '').replace(/^#\/?/, '').trim();
-    if (!raw) return null;
+    if (!raw || raw === 'gateway') return { view: 'home', selectedId: null, homeMode: 'gateway', homeSagaBranch: 'all' };
     var parts = raw.split('/').map(function (p) { try { return decodeURIComponent(p); } catch (e) { return p; } });
-    if (parts[0] === 'collection') return { view: 'collection', selectedId: null };
-    if (parts[0] === 'collection-detail' && parts[1]) return { view: 'collection-detail', selectedId: parts[1] };
+    if (parts[0] === 'collection') return { view: 'collection', selectedId: null, homeMode: 'hub' };
+    if (parts[0] === 'collection-detail' && parts[1]) return { view: 'collection-detail', selectedId: parts[1], homeMode: 'hub' };
     if (GAMES_DB[parts[0]]) {
-      return { activeGame: parts[0], view: parts[1] || 'home', selectedId: parts[2] || null };
+      var br = (parts[0] === 'og1' || parts[0] === 'og2') ? 'og' : 'crossover';
+      return { activeGame: parts[0], view: parts[1] || 'home', selectedId: parts[2] || null, homeMode: 'hub', homeSagaBranch: br };
     }
     return null;
   }
@@ -1193,10 +1200,23 @@
     root.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function selectSagaBranch(branch, shouldScroll) {
+  function openSagaGateway() {
+    state.view = 'home';
+    state.selectedId = null;
+    state.homeMode = 'gateway';
+    pushAppHistory(false);
+    toggleMobileSidebar(false);
+    render();
+    root.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function selectSagaBranch(branch, enterHub) {
     if (branch !== 'all' && branch !== 'og' && branch !== 'crossover') branch = 'all';
     state.homeSagaBranch = branch;
     state.homeEraFilter = 'all';
+    state.view = 'home';
+    state.selectedId = null;
+    if (enterHub !== false) state.homeMode = 'hub';
     if (branch === 'og' && state.activeGame !== 'og1' && state.activeGame !== 'og2') {
       state.activeGame = 'og1';
       safeStorageSet('srw_wod_active_game', 'og1');
@@ -1206,18 +1226,18 @@
       safeStorageSet('srw_wod_active_game', 'srw30');
       syncGameDerivedState(getGame());
     }
+    pushAppHistory(false);
     render();
-    if (shouldScroll) {
-      setTimeout(function () {
-        var el = document.getElementById('saga-catalog-section');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    }
+    root.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function switchGame(gameId, opts) {
-    if (!GAMES_DB[gameId] || state.activeGame === gameId) return;
+    if (!GAMES_DB[gameId]) return;
+    var wasSame = state.activeGame === gameId;
     state.activeGame = gameId;
+    state.homeMode = 'hub';
+    state.homeSagaBranch = (gameId === 'og1' || gameId === 'og2') ? 'og' : 'crossover';
+    if (wasSame && state.view === 'home') { render(); return; }
     state.secretsRoute = 'all';
     state.pilotRoleFilter = 'all';
     safeStorageSet('srw_wod_active_game', gameId);
@@ -1273,18 +1293,26 @@
     var switcher = document.getElementById('game-switcher');
     var platMeta = document.getElementById('game-platform-meta');
 
+    var isGateway = (state.view === 'home' && state.homeMode === 'gateway');
+    if (document.body) {
+      if (isGateway) document.body.classList.add('gateway-fullbleed');
+      else document.body.classList.remove('gateway-fullbleed');
+    }
+
     if (badge) {
       badge.textContent = g.shortCode;
       badge.className = 'w-8 h-8 rounded border flex items-center justify-center font-mono font-bold text-[10px] shrink-0 ' + acc.badge;
     }
     if (switcher) {
-      var orderedIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].concat(Object.keys(GAMES_DB).filter(function (k) {
-        return ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].indexOf(k) === -1;
-      })).filter(function (k) { return !!GAMES_DB[k]; });
-      switcher.innerHTML = orderedIds.map(function (gid) {
+      var ogIds = ['og1', 'og2'].filter(function (k) { return !!GAMES_DB[k]; });
+      var cxIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj', 'srwalpha2', 'srwalpha3', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].filter(function (k) { return !!GAMES_DB[k]; });
+      var mkOpt = function (gid) {
         var gm = GAMES_DB[gid];
         return '<option value="' + gid + '"' + (gid === g.id ? ' selected' : '') + '>' + escHtml(gm.shortCode + ' — ' + gm.platform + ' (' + gm.year + ')') + '</option>';
-      }).join('');
+      };
+      switcher.innerHTML =
+        '<optgroup label="◆ SAGA ORIGINAL GENERATION (OG)">' + ogIds.map(mkOpt).join('') + '</optgroup>' +
+        '<optgroup label="◆ SAGA CROSSOVER &amp; LETRAS (ANIME)">' + cxIds.map(mkOpt).join('') + '</optgroup>';
     }
     if (platMeta) {
       platMeta.textContent = g.title;
@@ -1293,21 +1321,38 @@
     // Navegador editorial de volumen en la barra superior (Official Perfect File)
     var topPills = document.getElementById('topbar-game-pills');
     if (topPills) {
-      var pillOrder = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].filter(function (id) { return !!GAMES_DB[id]; });
-      var curIdx = pillOrder.indexOf(g.id);
-      if (curIdx < 0) curIdx = 0;
-      var prevId = pillOrder[(curIdx - 1 + pillOrder.length) % pillOrder.length];
-      var nextId = pillOrder[(curIdx + 1) % pillOrder.length];
-      var volStr = String(curIdx + 1).padStart(2, '0');
-      topPills.className = 'hidden md:flex items-center gap-2';
-      topPills.innerHTML =
-        '<button onclick="switchGame(\'' + prevId + '\')" title="Volumen anterior" class="w-7 h-7 flex items-center justify-center rounded-sm bg-[#0e121b] border border-slate-700/80 hover:border-[#d4b46a] text-slate-300 hover:text-[#d4b46a] font-mono text-xs transition">‹</button>' +
-        '<div class="flex items-center gap-2.5 px-3 py-1 rounded-sm bg-[#0e121b] border border-[#d4b46a]/30">' +
-          '<span class="font-mono text-[10px] font-bold text-[#d4b46a] tracking-[0.18em] tabular-nums">VOL. ' + volStr + '/' + pillOrder.length + '</span>' +
-          '<span class="text-slate-600">·</span>' +
-          '<span class="font-editorial text-xs font-semibold text-slate-100 tracking-wide truncate max-w-[200px] lg:max-w-[280px]">' + escHtml(g.shortCode + ' — ' + g.platform + ' (' + g.year + ')') + '</span>' +
-        '</div>' +
-        '<button onclick="switchGame(\'' + nextId + '\')" title="Volumen siguiente" class="w-7 h-7 flex items-center justify-center rounded-sm bg-[#0e121b] border border-slate-700/80 hover:border-[#d4b46a] text-slate-300 hover:text-[#d4b46a] font-mono text-xs transition">›</button>';
+      if (isGateway) {
+        topPills.className = 'flex items-center gap-3';
+        topPills.innerHTML =
+          '<div class="flex items-center gap-2.5">' +
+            '<span class="w-7 h-7 rounded-sm bg-[#d4b46a]/15 border border-[#d4b46a]/60 flex items-center justify-center font-editorial font-bold text-xs text-[#f3dfad]">SRW</span>' +
+            '<div>' +
+              '<div class="font-editorial text-sm font-bold tracking-[0.16em] text-slate-50 leading-none">SRW WoD <span class="text-[#d4b46a]">·</span> WORLD OF DATA</div>' +
+              '<div class="font-mono text-[9px] text-[#d4b46a]/80 tracking-[0.18em] mt-0.5">OFFICIAL PERFECT FILE · DUAL-UNIVERSE ARCHIVE</div>' +
+            '</div>' +
+          '</div>' +
+          '<button onclick="navigate(\'collection\')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#d4b46a]/12 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ')</button>';
+      } else {
+        var pillOrder = (g.id === 'og1' || g.id === 'og2')
+          ? ['og1', 'og2']
+          : ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj', 'srwalpha2', 'srwalpha3', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].filter(function (id) { return !!GAMES_DB[id]; });
+        var curIdx = pillOrder.indexOf(g.id);
+        if (curIdx < 0) curIdx = 0;
+        var prevId = pillOrder[(curIdx - 1 + pillOrder.length) % pillOrder.length];
+        var nextId = pillOrder[(curIdx + 1) % pillOrder.length];
+        var volStr = String(curIdx + 1).padStart(2, '0');
+        var isOgNow = (g.id === 'og1' || g.id === 'og2');
+        topPills.className = 'hidden md:flex items-center gap-2';
+        topPills.innerHTML =
+          '<button onclick="openSagaGateway()" title="Volver a la Portada Dual (OG vs Crossover)" class="px-2.5 py-1 rounded-sm bg-[#101522] hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">❖ PORTAL DUAL</button>' +
+          '<button onclick="switchGame(\'' + prevId + '\')" title="Volumen anterior" class="w-7 h-7 flex items-center justify-center rounded-sm bg-[#0e121b] border border-slate-700/80 hover:border-[#d4b46a] text-slate-300 hover:text-[#d4b46a] font-mono text-xs transition">‹</button>' +
+          '<div class="flex items-center gap-2.5 px-3 py-1 rounded-sm bg-[#0e121b] border ' + (isOgNow ? 'border-[#d4b46a]/45' : 'border-sky-400/40') + '">' +
+            '<span class="font-mono text-[10px] font-bold ' + (isOgNow ? 'text-[#d4b46a]' : 'text-sky-300') + ' tracking-[0.18em] tabular-nums">' + (isOgNow ? 'OG ' : 'CX ') + volStr + '/' + pillOrder.length + '</span>' +
+            '<span class="text-slate-600">·</span>' +
+            '<span class="font-editorial text-xs font-semibold text-slate-100 tracking-wide truncate max-w-[190px] lg:max-w-[260px]">' + escHtml(g.shortCode + ' — ' + g.platform + ' (' + g.year + ')') + '</span>' +
+          '</div>' +
+          '<button onclick="switchGame(\'' + nextId + '\')" title="Volumen siguiente" class="w-7 h-7 flex items-center justify-center rounded-sm bg-[#0e121b] border border-slate-700/80 hover:border-[#d4b46a] text-slate-300 hover:text-[#d4b46a] font-mono text-xs transition">›</button>';
+      }
     }
 
     var globalColBtn = document.getElementById('nav-global-collection');
@@ -1719,77 +1764,185 @@
       '</div>'
     ) : '';
 
-    // Imágenes icónicas de los 2 Portales Monumentales de Saga (verificadas en manifest.js)
-    var ogPortalMain = (STATIC_ASSETS['og1:unit:alteisen'] && STATIC_ASSETS['og1:unit:alteisen'].dataUrl) || '';
-    var ogPortalLeft = (STATIC_ASSETS['og1:unit:srx'] && STATIC_ASSETS['og1:unit:srx'].dataUrl) || '';
-    var ogPortalRight = (STATIC_ASSETS['og2:unit:dygenguar'] && STATIC_ASSETS['og2:unit:dygenguar'].dataUrl) || '';
-    var cxPortalMain = (STATIC_ASSETS['srw1:unit:mazinger-z'] && STATIC_ASSETS['srw1:unit:mazinger-z'].dataUrl) || '';
-    var cxPortalLeft = (STATIC_ASSETS['srw1:unit:zeta-gundam'] && STATIC_ASSETS['srw1:unit:zeta-gundam'].dataUrl) || '';
-    var cxPortalRight = (STATIC_ASSETS['srw1:unit:getter-dragon'] && STATIC_ASSETS['srw1:unit:getter-dragon'].dataUrl) || '';
+    // =========================================================================
+    // MODO PORTADA DUAL (FULL-VIEWPORT SPLIT GATEWAY — AAA OFFICIAL PORTAL)
+    // =========================================================================
+    if (state.homeMode === 'gateway') {
+      var ogMiniBoxes = ['srw-og1-gba', 'srw-og2-gba', 'srw-ogs-ps2', 'srw-2og-ps3', 'srw-ogmd-ps4', 'srw-mk1-snes']
+        .map(function (id) { return colById[id]; }).filter(Boolean);
+      var cxMiniBoxes = ['srw-1-gb', 'srw-3-snes', 'srw-alpha-ps1', 'srw-j-gba', 'srw-30-modern', 'srw-y-modern']
+        .map(function (id) { return colById[id]; }).filter(Boolean);
 
+      var renderMiniStrip = function (list, borderCls) {
+        return list.map(function (cg) {
+          var cv = (cg.images && cg.images[0]) ? cg.images[0].url : '';
+          return (
+            '<div title="' + escAttr(cg.title + ' (' + cg.year + ')') + '" class="w-11 h-14 sm:w-12 sm:h-16 bg-[#05070c]/90 border ' + borderCls + ' rounded-[2px] p-0.5 flex items-center justify-center shrink-0 shadow-lg">' +
+              (cv ? '<img src="' + escAttr(cv) + '" referrerpolicy="no-referrer" alt="' + escAttr(cg.title) + '" class="max-h-full max-w-full object-contain"/>' : '') +
+            '</div>'
+          );
+        }).join('');
+      };
+
+      var totalUnitsAll = Object.keys(GAMES_DB).reduce(function (acc, k) { return acc + (GAMES_DB[k].units || []).length; }, 0);
+      var totalPilotsAll = Object.keys(GAMES_DB).reduce(function (acc, k) { return acc + (GAMES_DB[k].pilots || []).length; }, 0);
+
+      return (
+        '<div class="space-y-6">' +
+          // Encabezado Editorial Imperial
+          '<section class="text-center space-y-2.5 pt-1 pb-2">' +
+            '<div class="inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.28em] text-[#d4b46a] uppercase">' +
+              '<span class="w-8 h-[1px] bg-[#d4b46a]/60"></span>' +
+              '<span>GUARDIANES DEL CONOCIMIENTO · ARCHIVO HISTÓRICO 1991–2025</span>' +
+              '<span class="w-8 h-[1px] bg-[#d4b46a]/60"></span>' +
+            '</div>' +
+            '<h1 class="font-editorial text-3xl sm:text-5xl font-bold text-slate-50 tracking-[0.06em] leading-tight">SUPER ROBOT WARS <span class="text-[#d4b46a]">—</span> WORLD OF DATA</h1>' +
+            '<p class="text-xs sm:text-sm text-slate-400 font-body max-w-2xl mx-auto leading-relaxed">Elige tu puerta de entrada entre los <strong class="text-slate-200">dos grandes universos de la franquicia</strong>: el canon 100% original de Banpresto o la legendaria línea crossover con licencias del anime mecha.</p>' +
+          '</section>' +
+
+          // EL GRAN DÍPTICO CINEMATOGRÁFICO INTERACTIVO (SPLIT-VIEWPORT CURTAIN)
+          '<section class="srw-dual-curtain">' +
+            // Medallón Arquitectónico Central (Desktop)
+            '<div aria-hidden="true" class="srw-center-medallion hidden lg:flex flex-col items-center justify-center">' +
+              '<div class="w-16 h-16 rotate-45 bg-[#070a12]/95 border border-[#d4b46a]/70 shadow-[0_0_40px_rgba(0,0,0,0.95),0_0_24px_rgba(212,180,106,0.28)] flex items-center justify-center">' +
+                '<div class="-rotate-45 text-center leading-none">' +
+                  '<div class="font-editorial text-[11px] font-bold text-[#f3dfad] tracking-[0.16em]">SRW</div>' +
+                  '<div class="font-mono text-[8px] text-sky-300 tracking-[0.18em] mt-0.5">DUAL</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            // ===============================================================
+            // PORTAL I: UNIVERSO ORIGINAL GENERATION (OG & MASOU KISHIN)
+            // ===============================================================
+            '<button onclick="selectSagaBranch(\'og\', true)" class="srw-curtain-pane srw-pane-og p-6 sm:p-9 lg:p-10 group focus:outline-none">' +
+              '<img src="./assets/landing/og-kaida-dygenguar.jpg" alt="Dygenguard & Aussenseiter — Pintura Yuji Kaida" class="srw-pane-bg"/>' +
+              '<div class="srw-pane-vignette-og"></div>' +
+
+              // Fila Superior: Etiqueta de Universo + Tríptico Yuji Kaida en Abanico 3D
+              '<div class="relative z-20 space-y-5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<span class="font-mono text-[10px] font-bold tracking-[0.22em] px-3 py-1 bg-[#0a080e]/85 border border-[#d4b46a]/65 text-[#f3dfad] uppercase">UNIVERSO I · 100% BANPRESTO ORIGINALS</span>' +
+                  '<span class="font-mono text-[10px] text-[#d4b46a]/90 tracking-[0.14em] tabular-nums bg-black/60 px-2.5 py-1 border border-[#d4b46a]/25">SIN LICENCIAS EXTERNAS</span>' +
+                '</div>' +
+
+                // Tríptico de Pinturas Maestras OG (Alteisen, SRX, Cybuster por Yuji Kaida)
+                '<div class="grid grid-cols-3 gap-3 max-w-md pt-2">' +
+                  '<div class="srw-triptych-card aspect-[3/4] border border-[#d4b46a]/45 bg-[#08070c]">' +
+                    '<img src="./assets/landing/og-kaida-srx.jpg" alt="SRX-00" class="w-full h-full object-cover object-top"/>' +
+                    '<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-2 py-1.5 font-mono text-[9px] font-bold text-[#f3dfad] tracking-wider">SRX-00</div>' +
+                  '</div>' +
+                  '<div class="srw-triptych-card aspect-[3/4] border-2 border-[#d4b46a]/85 bg-[#08070c] -mt-2">' +
+                    '<img src="./assets/landing/og-kaida-alteisen.jpg" alt="PTX-003C Alteisen" class="w-full h-full object-cover object-top"/>' +
+                    '<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent px-2 py-1.5 font-mono text-[9px] font-bold text-white tracking-wider">ALTEISEN</div>' +
+                  '</div>' +
+                  '<div class="srw-triptych-card aspect-[3/4] border border-[#d4b46a]/45 bg-[#08070c]">' +
+                    '<img src="./assets/landing/og-kaida-cybuster.jpg" alt="Cybuster" class="w-full h-full object-cover object-top"/>' +
+                    '<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-2 py-1.5 font-mono text-[9px] font-bold text-[#f3dfad] tracking-wider">CYBASTER</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              // Fila Inferior: Tipografía Monumental + Tira de Variantes OG + CTA Joya
+              '<div class="relative z-20 space-y-4 pt-8">' +
+                '<div class="space-y-1.5">' +
+                  '<div class="font-mono text-[10px] text-[#d4b46a] tracking-[0.2em] uppercase">スーパーロボット大戦 ORIGINAL GENERATION &amp; 魔装機神</div>' +
+                  '<h2 class="font-editorial text-3xl sm:text-[42px] font-bold text-[#f9ebd0] tracking-[0.04em] leading-[1.04] drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]">ORIGINAL GENERATION</h2>' +
+                  '<p class="text-xs sm:text-[13px] text-slate-200/90 font-body max-w-[52ch] leading-relaxed">El universo puro de Banpresto: <strong class="text-white">OG1, OG2, OGs PS2, OG Gaiden, 2nd OG, Moon Dwellers, Endless Frontier y Masou Kishin</strong>. Incluye dossiers maestros y 121 láminas traducidas del <em>Official Perfect File</em>.</p>' +
+                '</div>' +
+
+                '<div class="flex items-center gap-2 overflow-x-auto pb-1">' +
+                  renderMiniStrip(ogMiniBoxes, 'border-[#d4b46a]/45') +
+                  '<span class="font-mono text-[10px] text-[#d4b46a] pl-1 whitespace-nowrap font-bold">+' + Math.max(0, ogMuseumGames.length - ogMiniBoxes.length) + ' VARIANTES OG</span>' +
+                '</div>' +
+
+                '<div class="pt-1 flex flex-wrap items-center justify-between gap-3">' +
+                  '<span class="srw-cta-sheen inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-[#d4b46a] via-[#e8cd8b] to-[#c9a34e] text-[#140e04] rounded-[2px] font-mono text-[11px] font-extrabold tracking-[0.18em] shadow-[0_14px_30px_-10px_rgba(212,180,106,0.65)]">INGRESAR AL UNIVERSO OG <span class="text-sm">→</span></span>' +
+                  '<span class="font-mono text-[10px] text-slate-300/90 tabular-nums">2 Enciclopedias · ' + ogMuseumGames.length + ' Ediciones Físicas</span>' +
+                '</div>' +
+              '</div>' +
+            '</button>' +
+
+            // ===============================================================
+            // PORTAL II: UNIVERSO CROSSOVER & LICENCIAS DE ANIME (LETRAS)
+            // ===============================================================
+            '<button onclick="selectSagaBranch(\'crossover\', true)" class="srw-curtain-pane srw-pane-cx p-6 sm:p-9 lg:p-10 group focus:outline-none">' +
+              '<img src="./assets/landing/cx-srw30-cluster.jpg" alt="Super Robot Wars Crossover — Mazinger Z, Nu Gundam, Shin Getter, GaoGaiGar, Gridman" class="srw-pane-bg"/>' +
+              '<div class="srw-pane-vignette-cx"></div>' +
+
+              // Fila Superior: Etiqueta de Universo + Tríptico Crossover HD en Abanico 3D
+              '<div class="relative z-20 space-y-5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<span class="font-mono text-[10px] font-bold tracking-[0.22em] px-3 py-1 bg-[#060b16]/85 border border-sky-400/65 text-sky-200 uppercase">UNIVERSO II · LICENCIAS DE ANIME &amp; LETRAS</span>' +
+                  '<span class="font-mono text-[10px] text-sky-300/90 tracking-[0.14em] tabular-nums bg-black/60 px-2.5 py-1 border border-sky-400/25">1991 → 2025 · 23 VOLÚMENES</span>' +
+                '</div>' +
+
+                // Tríptico de Leyendas Crossover (SRW Y Cluster + SRW Alpha + SRW Z)
+                '<div class="grid grid-cols-3 gap-3 max-w-md pt-2">' +
+                  '<div class="srw-triptych-card aspect-[3/4] border border-sky-400/45 bg-[#050913]">' +
+                    '<img src="' + escAttr((colById['srw-alpha-ps1'] && colById['srw-alpha-ps1'].images[0]) ? colById['srw-alpha-ps1'].images[0].url : '') + '" referrerpolicy="no-referrer" alt="SRW Alpha" class="w-full h-full object-cover"/>' +
+                    '<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent px-2 py-1.5 font-mono text-[9px] font-bold text-sky-200 tracking-wider">SAGA ALPHA</div>' +
+                  '</div>' +
+                  '<div class="srw-triptych-card aspect-[3/4] border-2 border-sky-400/85 bg-[#050913] -mt-2">' +
+                    '<img src="./assets/landing/cx-srwy-cluster.jpg" alt="SRW Y Crossover — Gundam Aerial, Mazinkaiser, Getter Arc" class="w-full h-full object-cover object-center"/>' +
+                    '<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent px-2 py-1.5 font-mono text-[9px] font-bold text-white tracking-wider">ERA HD · 30 &amp; Y</div>' +
+                  '</div>' +
+                  '<div class="srw-triptych-card aspect-[3/4] border border-sky-400/45 bg-[#050913]">' +
+                    '<img src="' + escAttr((colById['srw-z-ps2'] && colById['srw-z-ps2'].images[0]) ? colById['srw-z-ps2'].images[0].url : '') + '" referrerpolicy="no-referrer" alt="SRW Z" class="w-full h-full object-cover"/>' +
+                    '<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent px-2 py-1.5 font-mono text-[9px] font-bold text-sky-200 tracking-wider">SAGA Z &amp; LETRAS</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              // Fila Inferior: Tipografía Monumental + Tira de Cajas Crossover + CTA Joya
+              '<div class="relative z-20 space-y-4 pt-8">' +
+                '<div class="space-y-1.5">' +
+                  '<div class="font-mono text-[10px] text-sky-300 tracking-[0.2em] uppercase">GUNDAM · MAZINGER · GETTER · EVA · CODE GEASS · GURREN LAGANN</div>' +
+                  '<h2 class="font-editorial text-3xl sm:text-[42px] font-bold text-white tracking-[0.04em] leading-[1.04] drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]">CROSSOVER &amp; LETRAS</h2>' +
+                  '<p class="text-xs sm:text-[13px] text-slate-200/90 font-body max-w-[52ch] leading-relaxed">El gran encuentro de las leyendas del anime mecha: <strong class="text-white">Clásica (1–4, F), Alpha (α–α3), Portátiles con Letra (A, R, D, J, W, UX), Saga Z y Era HD (V, X, T, 30, Y)</strong>.</p>' +
+                '</div>' +
+
+                '<div class="flex items-center gap-2 overflow-x-auto pb-1">' +
+                  renderMiniStrip(cxMiniBoxes, 'border-sky-400/45') +
+                  '<span class="font-mono text-[10px] text-sky-300 pl-1 whitespace-nowrap font-bold">+27 EDICIONES</span>' +
+                '</div>' +
+
+                '<div class="pt-1 flex flex-wrap items-center justify-between gap-3">' +
+                  '<span class="srw-cta-sheen inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 text-[#04111f] rounded-[2px] font-mono text-[11px] font-extrabold tracking-[0.18em] shadow-[0_14px_30px_-10px_rgba(56,189,248,0.65)]">INGRESAR AL UNIVERSO CROSSOVER <span class="text-sm">→</span></span>' +
+                  '<span class="font-mono text-[10px] text-slate-300/90 tabular-nums">23 Volúmenes · 33 Ediciones Físicas</span>' +
+                '</div>' +
+              '</div>' +
+            '</button>' +
+          '</section>' +
+
+          // Banda Inferior Sobria: Telemetría del Archivo Global + Acceso al Museo
+          '<section class="bg-[#090d16]/90 border border-[#d4b46a]/22 rounded-sm px-6 py-4 flex flex-wrap items-center justify-between gap-4">' +
+            '<div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tabular-nums text-slate-300">' +
+              '<span><strong class="text-[#f3dfad] text-sm">25</strong> <span class="text-[10px] text-slate-500">VOLÚMENES TÁCTICOS</span></span>' +
+              '<span class="text-slate-800">|</span>' +
+              '<span><strong class="text-white text-sm">' + totalUnitsAll + '</strong> <span class="text-[10px] text-slate-500">MECHAS</span></span>' +
+              '<span class="text-slate-800">|</span>' +
+              '<span><strong class="text-white text-sm">' + totalPilotsAll + '</strong> <span class="text-[10px] text-slate-500">PILOTOS &amp; NPCS</span></span>' +
+              '<span class="text-slate-800">|</span>' +
+              '<span><strong class="text-sky-300 text-sm">' + COLLECTION_DB.games.length + '</strong> <span class="text-[10px] text-slate-500">CAJAS EN MUSEO</span></span>' +
+            '</div>' +
+            '<button onclick="navigate(\'collection\')" class="px-4 py-2 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">◆ ABRIR MUSEO DEL COLECCIONISTA (' + COLLECTION_DB.games.length + ' TÍTULOS) →</button>' +
+          '</section>' +
+        '</div>'
+      );
+    }
+
+    // Cinta de Navegación de Universo Activo (Modo Hub — limpio, sin tarjetas redundantes)
     var sagaPortalsHtml = (
-      '<section class="space-y-4">' +
-        '<div class="flex flex-wrap items-end justify-between gap-2">' +
-          '<div>' +
-            '<div class="font-mono text-[10px] font-bold tracking-[0.24em] text-[#d4b46a] uppercase">ELIGE TU UNIVERSO // ARQUITECTURA DUAL SUPER ROBOT WARS</div>' +
-            '<h2 class="font-editorial text-xl sm:text-2xl font-bold text-slate-50 mt-0.5">Dos Grandes Ramas de la Franquicia</h2>' +
-          '</div>' +
-          (branch !== 'all' ? '<button onclick="selectSagaBranch(\'all\', false)" class="px-3 py-1.5 rounded-sm bg-[#0b101b] hover:border-[#d4b46a] border border-slate-700/80 font-mono text-[10px] text-slate-300 hover:text-[#f3dfad] transition">VER AMBAS SAGAS (25 VOL.)</button>' : '<span class="font-mono text-[10px] text-slate-400">Selecciona una saga para filtrar el archivo y el catálogo</span>') +
+      '<section class="bg-[#090d16] border ' + (branch === 'og' ? 'border-[#d4b46a]/40' : 'border-sky-400/35') + ' rounded-sm px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">' +
+        '<div class="flex flex-wrap items-center gap-2.5">' +
+          '<button onclick="openSagaGateway()" class="px-3 py-1.5 rounded-sm bg-[#101626] hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">❖ PORTADA DUAL</button>' +
+          '<span class="text-slate-700 hidden sm:inline">/</span>' +
+          '<span class="font-mono text-[10px] font-bold tracking-[0.18em] uppercase ' + (branch === 'og' ? 'text-[#f3dfad]' : 'text-sky-300') + '">' + (branch === 'og' ? '◆ UNIVERSO ACTIVO: SAGA ORIGINAL GENERATION (OG)' : (branch === 'crossover' ? '◆ UNIVERSO ACTIVO: SAGA CROSSOVER &amp; LETRAS' : '◆ VISTA GLOBAL: AMBAS SAGAS')) + '</span>' +
         '</div>' +
-        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">' +
-          // PORTAL I: SAGA ORIGINAL GENERATION (OG)
-          '<button onclick="selectSagaBranch(\'og\', true)" class="opf-portal-card opf-portal-og ' + (branch === 'og' ? 'is-selected' : '') + ' rounded-sm p-6 sm:p-7 text-left flex flex-col justify-between min-h-[275px] group">' +
-            '<div aria-hidden="true" class="absolute left-5 bottom-2 font-editorial text-7xl sm:text-8xl font-bold text-[#d4b46a]/[0.06] select-none pointer-events-none leading-none">OG</div>' +
-            '<div class="relative z-10 grid grid-cols-12 gap-4 items-center flex-1">' +
-              '<div class="col-span-12 sm:col-span-7 space-y-3">' +
-                '<div class="flex flex-wrap items-center gap-2">' +
-                  '<span class="font-mono text-[9px] font-bold tracking-[0.2em] px-2 py-0.5 bg-[#d4b46a]/18 border border-[#d4b46a]/55 text-[#f3dfad]">RAMA I · 100% BANPRESTO ORIGINALS</span>' +
-                  (branch === 'og' ? '<span class="font-mono text-[9px] font-bold px-2 py-0.5 bg-[#d4b46a] text-[#141006]">◆ ACTIVA</span>' : '') +
-                '</div>' +
-                '<h3 class="font-editorial text-2xl sm:text-[28px] font-bold text-[#f6e3b4] leading-tight group-hover:text-white transition">Saga Original Generation</h3>' +
-                '<p class="text-xs sm:text-[13px] text-slate-300 font-body leading-relaxed">El universo propio de Banpresto sin licencias externas: <strong class="text-slate-100">OG1, OG2, OGs, OG Gaiden, 2nd OG, Moon Dwellers, Endless Frontier y Masou Kishin</strong>.</p>' +
-                '<div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-[10px] text-[#d4b46a]/90 tabular-nums">' +
-                  '<span class="px-2 py-0.5 bg-[#070a11]/80 border border-[#d4b46a]/30">SRX · ALTEISEN · CYBUSTER · DYGENGUARD</span>' +
-                '</div>' +
-              '</div>' +
-              '<div class="col-span-12 sm:col-span-5 relative h-44 sm:h-48 flex items-end justify-center pointer-events-none">' +
-                (ogPortalLeft ? '<img src="' + escAttr(ogPortalLeft) + '" referrerpolicy="no-referrer" alt="SRX" class="opf-portal-mecha-flank-l absolute left-0 bottom-2 h-32 w-auto object-contain opacity-80 drop-shadow-[0_12px_18px_rgba(0,0,0,0.9)]"/>' : '') +
-                (ogPortalRight ? '<img src="' + escAttr(ogPortalRight) + '" referrerpolicy="no-referrer" alt="Dygenguard" class="opf-portal-mecha-flank-r absolute right-0 bottom-2 h-32 w-auto object-contain opacity-80 drop-shadow-[0_12px_18px_rgba(0,0,0,0.9)]"/>' : '') +
-                (ogPortalMain ? '<img src="' + escAttr(ogPortalMain) + '" referrerpolicy="no-referrer" alt="Alteisen" class="opf-portal-mecha-main relative z-10 h-44 w-auto object-contain drop-shadow-[0_18px_28px_rgba(212,180,106,0.35)]"/>' : '') +
-              '</div>' +
-            '</div>' +
-            '<div class="relative z-10 mt-4 pt-3 border-t border-[#d4b46a]/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">' +
-              '<span class="text-slate-400 tabular-nums">2 Volúmenes Enciclopedia · ' + ogMuseumGames.length + ' Ediciones OG · 121 Láminas JP→ES</span>' +
-              '<span class="font-bold tracking-[0.16em] text-[#f3dfad] group-hover:translate-x-1 transition">' + (branch === 'og' ? 'UNIVERSO OG SELECCIONADO ◆' : 'EXPLORAR SAGA OG →') + '</span>' +
-            '</div>' +
-          '</button>' +
-
-          // PORTAL II: SAGA CROSSOVER (LICENCIAS DE ANIME & LETRAS)
-          '<button onclick="selectSagaBranch(\'crossover\', true)" class="opf-portal-card opf-portal-crossover ' + (branch === 'crossover' ? 'is-selected' : '') + ' rounded-sm p-6 sm:p-7 text-left flex flex-col justify-between min-h-[275px] group">' +
-            '<div aria-hidden="true" class="absolute left-5 bottom-2 font-editorial text-7xl sm:text-8xl font-bold text-sky-400/[0.06] select-none pointer-events-none leading-none">SRW</div>' +
-            '<div class="relative z-10 grid grid-cols-12 gap-4 items-center flex-1">' +
-              '<div class="col-span-12 sm:col-span-7 space-y-3">' +
-                '<div class="flex flex-wrap items-center gap-2">' +
-                  '<span class="font-mono text-[9px] font-bold tracking-[0.2em] px-2 py-0.5 bg-sky-500/15 border border-sky-400/55 text-sky-200">RAMA II · LICENCIAS DE ANIME &amp; LETRAS</span>' +
-                  (branch === 'crossover' ? '<span class="font-mono text-[9px] font-bold px-2 py-0.5 bg-sky-400 text-[#05121f]">◆ ACTIVA</span>' : '') +
-                '</div>' +
-                '<h3 class="font-editorial text-2xl sm:text-[28px] font-bold text-sky-100 leading-tight group-hover:text-white transition">Saga Crossover &amp; Letras</h3>' +
-                '<p class="text-xs sm:text-[13px] text-slate-300 font-body leading-relaxed">El gran encuentro de leyendas del anime mecha: <strong class="text-slate-100">Clásica (1–4, F), Alpha, Z, Portátiles (A, R, D, J, W, UX) y Era HD (V, X, T, 30, Y)</strong>.</p>' +
-                '<div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-[10px] text-sky-300/90 tabular-nums">' +
-                  '<span class="px-2 py-0.5 bg-[#070a11]/80 border border-sky-400/30">GUNDAM · MAZINGER · GETTER · EVA · GEASS</span>' +
-                '</div>' +
-              '</div>' +
-              '<div class="col-span-12 sm:col-span-5 relative h-44 sm:h-48 flex items-end justify-center pointer-events-none">' +
-                (cxPortalLeft ? '<img src="' + escAttr(cxPortalLeft) + '" referrerpolicy="no-referrer" alt="Zeta Gundam" class="opf-portal-mecha-flank-l absolute left-0 bottom-2 h-32 w-auto object-contain opacity-85 drop-shadow-[0_12px_18px_rgba(0,0,0,0.9)]"/>' : '') +
-                (cxPortalRight ? '<img src="' + escAttr(cxPortalRight) + '" referrerpolicy="no-referrer" alt="Getter Dragon" class="opf-portal-mecha-flank-r absolute right-0 bottom-2 h-32 w-auto object-contain opacity-85 drop-shadow-[0_12px_18px_rgba(0,0,0,0.9)]"/>' : '') +
-                (cxPortalMain ? '<img src="' + escAttr(cxPortalMain) + '" referrerpolicy="no-referrer" alt="Mazinger Z" class="opf-portal-mecha-main relative z-10 h-44 w-auto object-contain drop-shadow-[0_18px_28px_rgba(56,189,248,0.35)]"/>' : '') +
-              '</div>' +
-            '</div>' +
-            '<div class="relative z-10 mt-4 pt-3 border-t border-sky-400/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">' +
-              '<span class="text-slate-400 tabular-nums">23 Volúmenes Crossover · 33 Ediciones en Museo · 1991 → 2025</span>' +
-              '<span class="font-bold tracking-[0.16em] text-sky-300 group-hover:translate-x-1 transition">' + (branch === 'crossover' ? 'UNIVERSO CROSSOVER SELECCIONADO ◆' : 'EXPLORAR SAGA CROSSOVER →') + '</span>' +
-            '</div>' +
-          '</button>' +
+        '<div class="inline-flex rounded-sm border border-slate-800 bg-[#060911] p-0.5 font-mono text-[10px]">' +
+          '<button onclick="selectSagaBranch(\'og\', true)" class="px-3 py-1 rounded-sm transition ' + (branch === 'og' ? 'bg-[#d4b46a] text-[#141006] font-bold' : 'text-slate-400 hover:text-[#f3dfad]') + '">SAGA OG</button>' +
+          '<button onclick="selectSagaBranch(\'crossover\', true)" class="px-3 py-1 rounded-sm transition ' + (branch === 'crossover' ? 'bg-sky-400 text-[#05121f] font-bold' : 'text-slate-400 hover:text-sky-200') + '">CROSSOVER (23)</button>' +
         '</div>' +
       '</section>'
     );
@@ -4721,6 +4874,7 @@
   root.clearLocalGlb = clearLocalGlb;
   root.toggle3dAutoRotate = toggle3dAutoRotate;
   root.selectSagaBranch = selectSagaBranch;
+  root.openSagaGateway = openSagaGateway;
   root.render = render;
   root.state = state;
 
@@ -4734,6 +4888,8 @@
     }
     state.view = initSnap.view || 'home';
     state.selectedId = initSnap.selectedId || null;
+    if (initSnap.homeMode) state.homeMode = initSnap.homeMode;
+    if (initSnap.homeSagaBranch) state.homeSagaBranch = initSnap.homeSagaBranch;
   }
   pushAppHistory(true);
   root.addEventListener('popstate', function (e) {
