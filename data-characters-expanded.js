@@ -270,6 +270,40 @@
         auditNote: 'Documentado en SRW OG Official Perfect File (2007) pp. 85, 100 y 106. Retrato GBA original activo.'
       }),
       imgUrl: './assets/portraits/og1-gba-hd/norman.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Norman Slay)'
+    },
+    {
+      char: makeChar({
+        id: 'sakae', name: 'Sakae Takanaka', jp: 'サカエ・タカナカ', roleType: 'npc',
+        rank: 'Teniente Coronel / Comandante Base Izu (Subdirector)', age: 38, faction: 'Federación Terrestre / Base Izu (NPC)',
+        aceBonus: 'Oficial operativo de la Base Izu y enlace administrativo del Proyecto SRX.',
+        bio: 'Oficial pragmático y disciplinado de la Federación Terrestre asignado a la Base Izu bajo el mando de Laker Randolph. Supervisa la logística, la seguridad perimetral y las operaciones diarias de pruebas del Proyecto SRX.',
+        history: {
+          debut: 'SRW Original Generation (GBA, 2002)',
+          background: 'Oficial de carrera del Ejército Federal destacado en Japón para coordinar la seguridad de las instalaciones subterráneas del Proyecto SRX en la Base Izu.',
+          campaignRole: 'Acompaña a Laker Randolph y al Equipo SRX durante la Ruta Ryusei, coordinando las defensas de la Base Izu frente a las incursiones de Divine Crusaders y los ataques de los Aerogaters.',
+          sagaLegacy: 'Representa la estructura militar profesional de la Base Izu que sostuvo en pie el Proyecto SRX durante los momentos más críticos de OG1.'
+        },
+        sources: ['og1_manual', 'ogs_perfect_file'],
+        auditNote: 'Oficial de la Base Izu (Proyecto SRX) en OG1. Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/sakae.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Sakae Takanaka)'
+    },
+    {
+      char: makeChar({
+        id: 'laker', name: 'Laker Randolph', jp: 'レイカー・ランドルフ', roleType: 'npc',
+        rank: 'Coronel / Comandante Supremo del Proyecto SRX (Base Izu)', age: 58, faction: 'Federación Terrestre / Base Izu (NPC)',
+        aceBonus: 'Comandante en jefe de la Base Izu y protector político-militar del Equipo SRX.',
+        bio: 'Veterano comandante de la Base Izu y director militar supremo del Proyecto SRX, designado directamente por el Mayor General Norman Slay. Hombre recto, sereno y respetado que confía plenamente en Ryusei, Rai y Aya y resiste las presiones burocráticas del alto mando federal.',
+        history: {
+          debut: 'SRW Original Generation (GBA, 2002) · Official Perfect File (2007, pp. 84, 106)',
+          background: 'Oficial de confianza de Norman Slay elegido en S.E. 185 para comandar el Proyecto SRX en la Base Izu y proteger a sus científicos (Kenzo Kobayashi, Kirk Hamill y Robert H. Ohmiya).',
+          campaignRole: 'Figura paterna y máxima autoridad militar en la Ruta Ryusei: autoriza los despliegues del Equipo SRX, gestiona la crisis tras la defección de Ingram Prisken y respalda la Operación SRW.',
+          sagaLegacy: 'Continúa sirviendo como figura clave de mando en la Federación Terrestre a lo largo de OG2 y entregas posteriores.'
+        },
+        sources: ['og1_manual', 'ogs_perfect_file'],
+        auditNote: 'Comandante de la Base Izu (Proyecto SRX) en OG1. Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/laker.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Laker Randolph)'
     }
   ]);
 

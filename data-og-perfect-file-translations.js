@@ -157,6 +157,14 @@
       jpName: 'ノーマン・スレイ (NORMAN)',
       jpTranslation: 'Mayor General del Ejército de la Federación Terrestre e impulsor del Plan de Defensa de la Esfera Terrestre (S.E. 182), del Plan PT-X y de la fundación del Proyecto SRX en la Base Izu.'
     },
+    'sakae': {
+      jpName: 'サカエ・タカナカ (SAKAE)',
+      jpTranslation: 'Oficial operativo de la Base Izu adscrito al Proyecto SRX bajo el mando de Laker Randolph. Supervisa la seguridad, las pruebas y la coordinación militar de la base frente a los ataques de DC y los Aerogaters.'
+    },
+    'laker': {
+      jpName: 'レイカー・ランドルフ (LAKER)',
+      jpTranslation: 'Coronel del Ejército de la Federación Terrestre y comandante supremo del Proyecto SRX en la Base Izu. Hombre íntegro y de gran criterio estratégico elegido por Norman Slay para respaldar al Equipo SRX.'
+    },
     'bian': {
       jpName: 'ビアン・ゾルダーク (BIAN)',
       jpTranslation: 'Científico genio de la robótica y comandante supremo de DC (Divine Crusaders). Realista dispuesto a cualquier medio por su objetivo, pero también idealista y romántico de gran carisma. Preocupado por una invasión alienígena incluso antes de la caída del Meteor-3, fundó el Instituto Tesla Leicht con su fortuna personal y dirigió la agencia EOTI antes de declarar la guerra a la Federación. Edad: 44 años.'

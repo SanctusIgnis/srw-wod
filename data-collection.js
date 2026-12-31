@@ -1,6 +1,6 @@
 /* =============================================================================
  * SRW WoD — ARCHIVO DE COLECCIONISMO Y MUSEO SUPER ROBOT WARS (POR CONSOLA)
- * Catálogo curado de 42 entregas históricas, sinopsis completas, guías de
+ * Catálogo curado de 44 entregas históricas, sinopsis completas, guías de
  * compra, vitrina de ediciones coleccionistas con fotos locales preservadas.
  * ============================================================================= */
 (function (root) {
@@ -511,6 +511,18 @@
           "caption": "Captura Real del Cartucho Original (GB 1991)",
           "width": 160,
           "height": 144
+        },
+        {
+          "url": "./assets/museum/classic/srw1-gb-manual-cover.jpg",
+          "caption": "Manual Oficial Original (Game Boy 1991 · DMG-SZJ · Escaneo 600 DPI)",
+          "width": 293,
+          "height": 404
+        },
+        {
+          "url": "./assets/museum/classic/srw1-gb-manual-story.jpg",
+          "caption": "Interior del Manual 1991: Introducción e Ilustración Clásica (600 DPI)",
+          "width": 293,
+          "height": 404
         }
       ],
       "synopsis": "El juego que dio origen a todo el género en abril de 1991. Reúne a Gundam, Mazinger Z y Getter Robo sin pilotos humanos —los propios robots son personajes conscientes— para frenar al tirano Gilgilgan.",
@@ -587,6 +599,18 @@
           "caption": "Remake Portátil: Dai-2-ji Super Robot Taisen G (Game Boy 1995)",
           "width": 512,
           "height": 512
+        },
+        {
+          "url": "./assets/museum/classic/srw2-fc-boxback.jpg",
+          "caption": "Contraportada Física Original (Famicom 1991 · BAP-N9 · 300 DPI)",
+          "width": 603,
+          "height": 1100
+        },
+        {
+          "url": "./assets/museum/classic/srw2-fc-cart.jpg",
+          "caption": "Cartucho Físico Original Famicom (1991 · Banpresto · 300 DPI)",
+          "width": 1100,
+          "height": 741
         }
       ],
       "synopsis": "Segunda entrega histórica donde nace la narrativa seria de Super Robot Wars y debutan los primeros personajes 100% originales de Banpresto: Masaki Andoh (Cybuster), Bian Zoldark (Valsion) y Shu Shirakawa (Granzon).",
@@ -594,6 +618,126 @@
       "featuredSeries": "Gundam (UC), Mazinger Z, Great Mazinger, Getter Robo y el nacimiento oficial del universo Original Generation (Cybuster, Valsion, Granzon).",
       "buyingTip": "La versión Famicom es un clásico asequible; el cartucho promocional de GBA (2004, bono de SRW GC) es uno de los mayores Santos Griales de toda la historia de SRW.",
       "language": "Parche Fan EN"
+    },
+    {
+      "id": "srw-3-snes",
+      "consoleId": "classic",
+      "console": "Super Famicom (SNES)",
+      "title": "3rd Super Robot Wars",
+      "jpTitle": "第3次スーパーロボット大戦",
+      "year": 1993,
+      "rarity": "Muy Buscado (CIB SFC)",
+      "regions": [
+        "JP: 23 Jul 1993 (Banpresto · SFC)",
+        "JP: 10 Jun 1999 (PS1 · Complete Box)"
+      ],
+      "catalogCodes": [
+        "SHVC-RT (SFC · JP)",
+        "SLPS-02070 (PS1 Complete Box)"
+      ],
+      "boxContents": [
+        "Cartucho Super Famicom 12 Mbit con batería de guardado SRAM",
+        "Manual a todo color ilustrado (SHVC-RT) con fichas de pilotos y tabla de Spirit Commands",
+        "Bandeja plástica interior, folleto de precauciones y tarjeta de encuesta Banpresto"
+      ],
+      "specialEditions": [
+        {
+          "name": "Super Robot Wars Complete Box (PS1 · 1999)",
+          "detail": "Remake íntegro con motor de SRW F/F Final junto a SRW 2 y SRW EX + Disc 2 \"History of Super Robot Wars\"."
+        }
+      ],
+      "versionDiffs": [
+        "SFC (1993) vs PS1 Complete Box (1999): La versión original de Super Famicom es famosa por su altísima dificultad, su banda sonora chiptune SPC700 legendaria y ser el primer título con rutas ramificadas y finales secretos (Ragnarok contra Neo Granzon)."
+      ],
+      "collectorNotes": "Primer título de Super Robot Wars en Super Famicom y punto de inflexión comercial de la saga. Un ejemplar CIB con la caja vertical intacta y sin decoloración solar en el lomo es pieza obligatoria de la era de 16 bits.",
+      "images": [
+        {
+          "url": "./assets/museum/classic/srw3-sfc-boxfront.jpg",
+          "caption": "Caja Frontal Original (Super Famicom 1993 · SHVC-RT · 1200 DPI)",
+          "width": 508,
+          "height": 1100
+        },
+        {
+          "url": "./assets/museum/classic/srw3-sfc-boxback.jpg",
+          "caption": "Contraportada Física Original (Super Famicom 1993 · 1200 DPI)",
+          "width": 511,
+          "height": 1100
+        },
+        {
+          "url": "./assets/museum/classic/srw3-sfc-cart.jpg",
+          "caption": "Cartucho Físico Original Super Famicom (SHVC-RT · 1200 DPI)",
+          "width": 1100,
+          "height": 738
+        },
+        {
+          "url": "./assets/museum/classic/srw3-sfc-manual-cover.jpg",
+          "caption": "Portada del Manual Oficial Original (SFC 1993)",
+          "width": 362,
+          "height": 629
+        }
+      ],
+      "synopsis": "Tercera entrega de la Saga Clásica de Divine Crusaders y primer salto de la franquicia a los 16 bits de Super Famicom. Introduce a los alienígenas Inspectores (Mekibos, Wendolo, Vigagi), el sistema de mejoras de unidades, rutas ramificadas y el temible escenario secreto final contra el Neo Granzon de Shu Shirakawa.",
+      "highlights": "Debut de los Inspectores, debut de Combattler V, Reideen y Daitarn 3, primer SRW con mejoras de estadísticas y secretos de ruta que definieron la fórmula moderna.",
+      "featuredSeries": "Mobile Suit Gundam (0079, Z, ZZ, 0080, 0083, CCA, F91), Mazinger Z, Great Mazinger, Grendizer, Getter Robo / G, Combattler V, Raideen, Daitarn 3 y Masou Kishin (Cybuster / Granzon).",
+      "buyingTip": "En Japón aún se consiguen cartuchos sueltos económicos, pero las copias CIB en buen estado han subido constantemente. Revisa siempre que la etiqueta del cartucho SHVC-RT no tenga manchas amarillentas.",
+      "language": "Japonés (cuenta con parche de traducción completa al inglés por Aeon Genesis)."
+    },
+    {
+      "id": "srw-ex-snes",
+      "consoleId": "classic",
+      "console": "Super Famicom (SNES)",
+      "title": "Super Robot Wars EX",
+      "jpTitle": "スーパーロボット大戦EX",
+      "year": 1994,
+      "rarity": "Buscado (CIB SFC)",
+      "regions": [
+        "JP: 25 Mar 1994 (Banpresto · SFC)",
+        "JP: 10 Jun 1999 (PS1 · Complete Box)"
+      ],
+      "catalogCodes": [
+        "SHVC-E6 (SFC · JP)",
+        "SLPS-02070 (PS1 Complete Box)"
+      ],
+      "boxContents": [
+        "Cartucho Super Famicom 16 Mbit con batería SRAM",
+        "Manual oficial ilustrado (SHVC-E6) con mapas de La Gias y fichas de los Masou Kishin",
+        "Bandeja interior y folletos originales de Banpresto"
+      ],
+      "specialEditions": [
+        {
+          "name": "Super Robot Wars Complete Box (PS1 · 1999)",
+          "detail": "Incluye el remake completo de las tres rutas de EX (Masaki, Lune y Shu) con gráficos mejorados y voces."
+        }
+      ],
+      "versionDiffs": [
+        "Único juego clásico de la era SFC ambientado íntegramente en el mundo subterráneo de La Gias, con 3 campañas seleccionables (Masaki, Lune y la icónica ruta jugable de Shu Shirakawa / Granzon)."
+      ],
+      "collectorNotes": "Pieza clave para fans de Masou Kishin y Original Generation: aquí se consolida la mitología de La Gias, Valsione, Neo Granzon y los Señores Elementales.",
+      "images": [
+        {
+          "url": "./assets/museum/classic/srwex-sfc-boxfront.jpg",
+          "caption": "Caja Frontal Original (Super Famicom 1994 · SHVC-E6 · 300 DPI)",
+          "width": 533,
+          "height": 1100
+        },
+        {
+          "url": "./assets/museum/classic/srwex-sfc-boxback.jpg",
+          "caption": "Contraportada Física Original (Super Famicom 1994 · 300 DPI)",
+          "width": 533,
+          "height": 1100
+        },
+        {
+          "url": "./assets/museum/classic/srwex-sfc-cart.jpg",
+          "caption": "Cartucho Físico Original Super Famicom (SHVC-E6 · 300 DPI)",
+          "width": 1100,
+          "height": 762
+        }
+      ],
+      "synopsis": "Capítulo puente entre SRW 3 y SRW 4 ambientado en el reino subterráneo de La Gias. Permite jugar tres campañas independientes —Masaki Andoh (Cybuster), Lune Zoldark (Valsione) y el propio Shu Shirakawa (Granzon)— mientras mechas de la superficie son invocados en medio de una guerra civil mágica.",
+      "highlights": "Tres campañas paralelas con diferente nivel de dificultad, primera vez que Shu Shirakawa y el Granzon protagonizan su propia campaña, y debut de Aura Battler Dunbine y GoShogun.",
+      "featuredSeries": "Masou Kishin (Cybuster, Valsione, Granzon, Zamzeed, Granveil, Gaddess), Aura Battler Dunbine, Gundam (Z, ZZ, CCA, F91), Mazinger / Great / Grendizer, Getter Robo y GoShogun.",
+      "buyingTip": "Asegúrate de buscar una caja vertical SHVC-E6 sin dobleces en las solapas superiores; suele cotizarse ligeramente por debajo de SRW 3 y 4 pero es cada vez más escasa en estado mint.",
+      "language": "Japonés (parche de traducción parcial/menús disponible en comunidad)."
     },
     {
       "id": "srw-4-snes",
@@ -644,6 +788,18 @@
           "caption": "Caja PS1: 4th SRW S (1996)",
           "width": 640,
           "height": 651
+        },
+        {
+          "url": "./assets/museum/classic/srw4-sfc-boxback.jpg",
+          "caption": "Contraportada Física Original (Super Famicom 1995 · SHVC-AR4J · 300 DPI)",
+          "width": 533,
+          "height": 1100
+        },
+        {
+          "url": "./assets/museum/classic/srw4-sfc-cart.jpg",
+          "caption": "Cartucho Físico Original Super Famicom (1995 · 300 DPI)",
+          "width": 1100,
+          "height": 762
         }
       ],
       "synopsis": "Clímax de la tetralogía clásica de Super Famicom (2nd, 3rd, EX y 4th). Permite crear un protagonista original eligiendo entre ruta Real Robot (Huckebein) o Super Robot (Grungust) frente a los alienígenas Guest y los Inspectores.",
@@ -2486,6 +2642,24 @@
           "caption": "Limited Twin Box PSP (I & II, 2012)",
           "width": 291,
           "height": 500
+        },
+        {
+          "url": "./assets/museum/classic/mk1-sfc-boxback.jpg",
+          "caption": "Contraportada Física Original (Super Famicom 1996 · SHVC-ALXJ · 300 DPI)",
+          "width": 533,
+          "height": 1100
+        },
+        {
+          "url": "./assets/museum/classic/mk1-sfc-cart.jpg",
+          "caption": "Cartucho Físico Original Super Famicom (1996 · 300 DPI)",
+          "width": 1100,
+          "height": 762
+        },
+        {
+          "url": "./assets/museum/classic/mk1-sfc-manual-cover.jpg",
+          "caption": "Manual Oficial Original Masou Kishin (SFC 1996 · 300 DPI)",
+          "width": 357,
+          "height": 629
         }
       ],
       "synopsis": "Spin-off fundacional ambientado en el reino subterráneo de La Gias que narra la historia completa de Masaki Andoh, el Cybuster, los 4 Señores Elementales y su eterna rivalidad con Shu Shirakawa.",

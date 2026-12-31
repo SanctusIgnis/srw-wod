@@ -763,6 +763,24 @@
       relationships: ['Laker Randolph (Designado por Norman como director del Proyecto SRX en Izu)', 'Dra. Marion Radom y ATX Team (Base Langley)', 'Mao Industries (Plan PT-X)'],
       quotes: ['"Si esperamos a ver al invasor sobre nuestras cabezas, ya habremos perdido la guerra."'],
       trivia: 'Según el Official Perfect File (2007, pp. 100 y 106), fue él quien propuso en enero de S.E. 182 el Plan de Defensa de la Esfera Terrestre y en S.E. 185 el Proyecto SRX.'
+    },
+    sakae: {
+      seiyuu: 'Archivo Oficial OG (GBA / OGs)',
+      callsign: 'Oficial de Operaciones · Base Izu',
+      origin: 'Oficial de carrera del Ejército de la Federación Terrestre destinado a la Base Izu en Japón.',
+      psychology: 'Estricto, metódico y pragmático; antepone la seguridad de la base y la cadena de mando, aunque termina reconociendo el coraje de los jóvenes pilotos del Equipo SRX.',
+      relationships: ['Laker Randolph (Superior directo)', 'Equipo SRX (Ryusei, Rai, Aya)', 'Dr. Kenzo Kobayashi (Director técnico)'],
+      quotes: ['"La defensa de la Base Izu es prioridad absoluta. Preparen el despliegue de los R-Series."'],
+      trivia: 'Es uno de los oficiales secundarios de la Base Izu más presentes en los interludios de la Ruta Ryusei en OG1.'
+    },
+    laker: {
+      seiyuu: 'Kōji Yada (矢田 耕司)',
+      callsign: 'Comandante de la Base Izu / Jefe del Proyecto SRX',
+      origin: 'Veterano coronel de la Federación Terrestre nombrado en S.E. 185 por Norman Slay como comandante supremo del Proyecto SRX.',
+      psychology: 'Noble, sereno, justo y protector; asume personalmente la responsabilidad política ante el alto mando para que el Equipo SRX pueda combatir con libertad.',
+      relationships: ['Norman Slay (Colega y superior)', 'Equipo SRX (Ryusei, Rai, Aya, Ingram)', 'Dr. Kenzo Kobayashi y Robert H. Ohmiya', 'Daitetsu Minase (Viejo amigo)'],
+      quotes: ['"El Proyecto SRX no existe para conquistar, sino para proteger el futuro de la Tierra."'],
+      trivia: 'En el Official Perfect File (2007, p. 106) figura explícitamente como el mando elegido para consolidar el Proyecto SRX en Izu.'
     }
   };
 })(window);

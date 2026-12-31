@@ -256,6 +256,8 @@
       'kenzo': { img: './assets/perfect-file/pf-p84-npc-engineers.jpg', page: 'p.84', label: 'Dr. Kenzo Kobayashi & Staff Técnico OG — Perfect File (2007)' },
       'marion': { img: './assets/perfect-file/pf-p84-npc-engineers.jpg', page: 'p.84', label: 'Dra. Marion Radom & Staff Técnico OG — Perfect File (2007)' },
       'norman': { img: './assets/perfect-file/pf-p84-npc-engineers.jpg', page: 'p.84', label: 'Mayor General Norman Slay & Staff OG — Perfect File (2007)' },
+      'sakae': { img: './assets/perfect-file/pf-p84-npc-engineers.jpg', page: 'p.84', label: 'Sakae Takanaka & Staff Base Izu — Perfect File (2007)' },
+      'laker': { img: './assets/perfect-file/pf-p84-npc-engineers.jpg', page: 'p.84', label: 'Coronel Laker Randolph & Staff Proyecto SRX — Perfect File (2007)' },
       'bian': { img: './assets/perfect-file/pf-p86-bian-shu-tenzan.jpg', page: 'p.86', label: 'Bian Zoldark, Shu Shirakawa & Tenzan — Perfect File (2007)' },
       'shu': { img: './assets/perfect-file/pf-p86-bian-shu-tenzan.jpg', page: 'p.86', label: 'Shu Shirakawa, Bian & Tenzan — Perfect File (2007)' },
       'tenzan': { img: './assets/perfect-file/pf-p86-bian-shu-tenzan.jpg', page: 'p.86', label: 'Tenzan Nakajima & Comandantes DC — Perfect File (2007)' },
