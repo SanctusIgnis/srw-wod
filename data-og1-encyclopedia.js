@@ -781,6 +781,15 @@
       relationships: ['Norman Slay (Colega y superior)', 'Equipo SRX (Ryusei, Rai, Aya, Ingram)', 'Dr. Kenzo Kobayashi y Robert H. Ohmiya', 'Daitetsu Minase (Viejo amigo)'],
       quotes: ['"El Proyecto SRX no existe para conquistar, sino para proteger el futuro de la Tierra."'],
       trivia: 'En el Official Perfect File (2007, p. 106) figura explícitamente como el mando elegido para consolidar el Proyecto SRX en Izu.'
+    },
+    eun: {
+      seiyuu: 'Archivo Oficial OG (GBA / OGs)',
+      callsign: 'Operadora de Puente del Hiryu Custom',
+      origin: 'Oficial de comunicaciones y sensores de la Federación Terrestre asignada al puente del crucero Hiryu Custom.',
+      psychology: 'Serena, profesional, amable y muy atenta a la seguridad de los pilotos desplegados desde el Hiryu Custom.',
+      relationships: ['Lefina Enfield (Capitana)', 'Sean Webley (Primer Oficial)', 'Eita Nadaka (Homólogo en el Hagane)'],
+      quotes: ['"¡Capitana Lefina, lecturas múltiples en aproximación! ¡Escuadrones listos para lanzamiento!"'],
+      trivia: 'En la traducción de Atlus USA en GBA su nombre aparece romanizado como "Eun" (de Yun Hyojin).'
     }
   };
 })(window);

@@ -129,6 +129,10 @@
       jpName: 'ショーン・ウェブリー (SEAN)',
       jpTranslation: 'Primer oficial y asesor estratégico del Hiryu Custom. Oficial veterano de maneras refinadas, humor seco y enorme experiencia militar que respalda discretamente a la joven capitana Lefina en cada batalla crítica. Edad: 36 años; rango: Mayor.'
     },
+    'eun': {
+      jpName: 'ユン・ヒョジン (YUN / EUN)',
+      jpTranslation: 'Operadora de comunicaciones y radar del puente del crucero espacial Hiryu Custom. Asiste a la capitana Lefina Enfield y al primer oficial Sean Webley coordinando sensores y despliegues en batalla.'
+    },
     'katina': {
       jpName: 'カチーナ・タラスク (KATINA)',
       jpTranslation: 'Líder del escuadrón Octopus del Ejército Federal. Mujer impulsiva, malhablada y ferozmente competitiva que pinta su mecha de color rojo carmesí y carga siempre en primera línea. Pese a su carácter explosivo, protege con lealtad feroz a sus subordinados. Edad: 22 años; rango: Teniente Primero.'

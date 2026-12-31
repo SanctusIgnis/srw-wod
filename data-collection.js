@@ -652,8 +652,14 @@
       "collectorNotes": "Primer título de Super Robot Wars en Super Famicom y punto de inflexión comercial de la saga. Un ejemplar CIB con la caja vertical intacta y sin decoloración solar en el lomo es pieza obligatoria de la era de 16 bits.",
       "images": [
         {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/Named_Boxarts/Dai-3-ji%20Super%20Robot%20Taisen%20(Japan)%20(Rev%201).png",
+          "caption": "Portada Oficial Super Famicom (1993 · SHVC-RT)",
+          "width": 512,
+          "height": 900
+        },
+        {
           "url": "./assets/museum/classic/srw3-sfc-boxfront.jpg",
-          "caption": "Caja Frontal Original (Super Famicom 1993 · SHVC-RT · 1200 DPI)",
+          "caption": "Caja Física Desplegada — Cara Frontal (SHVC-RT · 1200 DPI)",
           "width": 508,
           "height": 1100
         },
@@ -715,8 +721,14 @@
       "collectorNotes": "Pieza clave para fans de Masou Kishin y Original Generation: aquí se consolida la mitología de La Gias, Valsione, Neo Granzon y los Señores Elementales.",
       "images": [
         {
+          "url": "https://thumbnails.libretro.com/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/Named_Boxarts/Super%20Robot%20Taisen%20EX%20(Japan).png",
+          "caption": "Portada Oficial Super Famicom (1994 · SHVC-E6)",
+          "width": 512,
+          "height": 900
+        },
+        {
           "url": "./assets/museum/classic/srwex-sfc-boxfront.jpg",
-          "caption": "Caja Frontal Original (Super Famicom 1994 · SHVC-E6 · 300 DPI)",
+          "caption": "Caja Física Desplegada — Cara Frontal (SHVC-E6 · 300 DPI)",
           "width": 533,
           "height": 1100
         },

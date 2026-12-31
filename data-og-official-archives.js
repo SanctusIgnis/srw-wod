@@ -249,6 +249,7 @@
       'garnet': { img: './assets/perfect-file/pf-p81-giada-garnet.jpg', page: 'p.81', label: 'Garnet Sandi & Giada Venerdi — Perfect File (2007)' },
       'lefina': { img: './assets/perfect-file/pf-p82-lefina-sean.jpg', page: 'p.82', label: 'Lefina Enfield & Sean Webley — Perfect File (2007)' },
       'sean': { img: './assets/perfect-file/pf-p82-lefina-sean.jpg', page: 'p.82', label: 'Sean Webley & Lefina Enfield — Perfect File (2007)' },
+      'eun': { img: './assets/perfect-file/pf-p82-lefina-sean.jpg', page: 'p.82', label: 'Yun Hyojin (Eun) & Puente Hiryu Custom — Perfect File (2007)' },
       'katina': { img: './assets/perfect-file/pf-p83-katina-russell.jpg', page: 'p.83', label: 'Katina Tarask & Russell Bergman — Perfect File (2007)' },
       'russell': { img: './assets/perfect-file/pf-p83-katina-russell.jpg', page: 'p.83', label: 'Russell Bergman & Katina Tarask — Perfect File (2007)' },
       'kirk': { img: './assets/perfect-file/pf-p84-npc-engineers.jpg', page: 'p.84', label: 'Kirk Hamill, Rishu, Kenzo, Marion & Norman — Perfect File (2007)' },

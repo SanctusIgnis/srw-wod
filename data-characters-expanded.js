@@ -304,6 +304,23 @@
         auditNote: 'Comandante de la Base Izu (Proyecto SRX) en OG1. Retrato GBA original activo; listo para remaster HD.'
       }),
       imgUrl: './assets/portraits/og1-gba-hd/laker.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Laker Randolph)'
+    },
+    {
+      char: makeChar({
+        id: 'eun', name: 'Yun Hyojin (Eun)', jp: 'ユン・ヒョジン', roleType: 'npc',
+        rank: 'Operadora de Puente / Comunicaciones (Hiryu Custom)', age: 21, faction: 'Federación Terrestre / Hiryu Custom (NPC)',
+        aceBonus: 'Operadora táctica del puente del crucero Hiryu Custom bajo el mando de Lefina Enfield.',
+        bio: 'Joven y aplicada operadora de comunicaciones, sensores y radar en el puente del crucero Hiryu Custom. Contraparte directa de Eita Nadaka (Hagane), asiste a la capitana Lefina Enfield y a Sean Webley con análisis táctico en tiempo real durante toda la Guerra DC y Guerra L5.',
+        history: {
+          debut: 'SRW Original Generation (GBA, 2002)',
+          background: 'Oficial de comunicaciones asignada al crucero Hiryu Custom tras su remodelación en la Base Icarus.',
+          campaignRole: 'Encargada de la detección de enemigos, control de lanzamiento de escuadrones y enlace táctico del Hiryu Custom junto a Lefina Enfield y Sean Webley.',
+          sagaLegacy: 'Continúa en el puente del Hiryu Custom en OG2 y entregas posteriores de la saga Original Generation.'
+        },
+        sources: ['og1_manual', 'ogs_perfect_file'],
+        auditNote: 'Operadora del puente del Hiryu Custom (OG1). Retrato GBA original activo; listo para remaster HD.'
+      }),
+      imgUrl: './assets/portraits/og1-gba-hd/eun.png', imgSource: 'SRW OG1 (GBA · Retrato Original de Yun Hyojin / Eun)'
     }
   ]);
 
