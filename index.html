@@ -199,6 +199,49 @@
       transition: transform 380ms var(--ease-editorial), filter 380ms var(--ease-editorial);
       filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.75));
     }
+    /* Portales Monumentales de Saga (OG vs Crossover Anime) */
+    .opf-portal-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 340ms var(--ease-editorial), border-color 280ms var(--ease-editorial), box-shadow 340ms var(--ease-editorial);
+    }
+    .opf-portal-card:hover {
+      transform: translateY(-4px);
+    }
+    .opf-portal-og {
+      background:
+        radial-gradient(circle at 76% 36%, rgba(212, 180, 106, 0.18) 0%, rgba(230, 57, 70, 0.08) 42%, transparent 72%),
+        linear-gradient(145deg, #10121c 0%, #090b12 62%, #130b0f 100%);
+      border: 1px solid rgba(212, 180, 106, 0.34);
+      box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(243, 223, 173, 0.22);
+    }
+    .opf-portal-og:hover, .opf-portal-og.is-selected {
+      border-color: rgba(212, 180, 106, 0.92);
+      box-shadow: 0 32px 68px -24px rgba(212, 180, 106, 0.36), 0 0 0 1px rgba(212, 180, 106, 0.35);
+    }
+    .opf-portal-crossover {
+      background:
+        radial-gradient(circle at 76% 36%, rgba(56, 189, 248, 0.18) 0%, rgba(99, 102, 241, 0.08) 44%, transparent 72%),
+        linear-gradient(145deg, #0b111e 0%, #080b13 62%, #0a1424 100%);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(186, 230, 253, 0.18);
+    }
+    .opf-portal-crossover:hover, .opf-portal-crossover.is-selected {
+      border-color: rgba(56, 189, 248, 0.92);
+      box-shadow: 0 32px 68px -24px rgba(56, 189, 248, 0.34), 0 0 0 1px rgba(56, 189, 248, 0.32);
+    }
+    .opf-portal-mecha-main, .opf-portal-mecha-flank-l, .opf-portal-mecha-flank-r {
+      transition: transform 460ms var(--ease-editorial), filter 420ms var(--ease-editorial);
+    }
+    .opf-portal-card:hover .opf-portal-mecha-main {
+      transform: translateY(-6px) scale(1.06);
+    }
+    .opf-portal-card:hover .opf-portal-mecha-flank-l {
+      transform: translate(-6px, -3px) scale(1.03);
+    }
+    .opf-portal-card:hover .opf-portal-mecha-flank-r {
+      transform: translate(6px, -3px) scale(1.03);
+    }
     @keyframes opfFadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }

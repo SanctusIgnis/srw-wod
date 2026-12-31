@@ -205,6 +205,7 @@
     loreTab: 'story',
     loreSearch: '',
     loreRoleFilter: 'Todos',
+    homeSagaBranch: 'all',
     homeEraFilter: 'all',
     homeSagaView: 'cartridges',
     guideTab: 'meta',
@@ -1192,6 +1193,28 @@
     root.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function selectSagaBranch(branch, shouldScroll) {
+    if (branch !== 'all' && branch !== 'og' && branch !== 'crossover') branch = 'all';
+    state.homeSagaBranch = branch;
+    state.homeEraFilter = 'all';
+    if (branch === 'og' && state.activeGame !== 'og1' && state.activeGame !== 'og2') {
+      state.activeGame = 'og1';
+      safeStorageSet('srw_wod_active_game', 'og1');
+      syncGameDerivedState(getGame());
+    } else if (branch === 'crossover' && (state.activeGame === 'og1' || state.activeGame === 'og2')) {
+      state.activeGame = 'srw30';
+      safeStorageSet('srw_wod_active_game', 'srw30');
+      syncGameDerivedState(getGame());
+    }
+    render();
+    if (shouldScroll) {
+      setTimeout(function () {
+        var el = document.getElementById('saga-catalog-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  }
+
   function switchGame(gameId, opts) {
     if (!GAMES_DB[gameId] || state.activeGame === gameId) return;
     state.activeGame = gameId;
@@ -1554,10 +1577,18 @@
       ? '<img src="' + escAttr(heroAsset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(heroUnit.name) + '" class="' + (heroIsReal ? 'w-full h-full object-cover object-top' : 'max-h-[420px] w-auto object-contain drop-shadow-[0_18px_36px_rgba(56,189,248,0.35)] p-6') + ' transition-transform duration-500 group-hover:scale-105"/>'
       : '<span class="font-mono text-xs text-slate-500">MECHA EN HANGAR</span>';
 
-    // Índice Cronológico Editorial por 5 Eras (Official Perfect File · 1991 → 2025)
-    var eraGroups = [
+    // Separación Dual de Universos: SAGA OG (100% Banpresto Originals) vs SAGA CROSSOVER (Licencias de Anime y Letras)
+    var ogEraGroup = {
+      num: 'OG', label: 'Saga Original Generation (100% Banpresto Originals)', years: '2002–2005 (GBA) · +11 Ediciones en Museo', branch: 'og',
+      items: [
+        { id: 'og1', year: '2002 · GBA', code: 'SRW OG 1', sub: 'SRX Team & ATX Team · Guerra DC / L5' },
+        { id: 'og2', year: '2005 · GBA', code: 'SRW OG 2', sub: 'Shadow-Mirror, Inspectores & Einst' }
+      ]
+    };
+
+    var crossoverEraGroups = [
       {
-        num: 'I', label: 'Era Clásica · 8 & 16-Bit', years: '1991–1995',
+        num: 'I', label: 'Era Clásica · 8 & 16-Bit', years: '1991–1995', branch: 'crossover',
         items: [
           { id: 'srw1', year: '1991 · GB', code: 'SRW 1', sub: 'El Origen' },
           { id: 'srw2', year: '1991 · NES', code: 'SRW 2', sub: 'Pilotos & Cybuster' },
@@ -1567,7 +1598,7 @@
         ]
       },
       {
-        num: 'II', label: 'Era 32-Bit · Revolución', years: '1997–2001',
+        num: 'II', label: 'Era 32-Bit · Revolución', years: '1997–2001', branch: 'crossover',
         items: [
           { id: 'srwf', year: '1997–98 · SAT', code: 'SRW F / Final', sub: 'Eva & Mazinkaiser' },
           { id: 'srwalpha', year: '2000 · PS1', code: 'SRW Alpha', sub: 'Macross & SRX' },
@@ -1575,18 +1606,16 @@
         ]
       },
       {
-        num: 'III', label: 'Era GBA & Original Generation', years: '2001–2005',
+        num: 'III', label: 'Era GBA · Portátiles con Letra (A / R / D / J)', years: '2001–2005', branch: 'crossover',
         items: [
-          { id: 'srwa', year: '2001 · GBA', code: 'SRW A', sub: 'Shadow-Mirror' },
+          { id: 'srwa', year: '2001 · GBA', code: 'SRW A', sub: 'Shadow-Mirror & G Gundam' },
           { id: 'srwr', year: '2002 · GBA', code: 'SRW R', sub: 'Excellence & Dendoh' },
-          { id: 'og1', year: '2002 · GBA', code: 'OG 1', sub: 'Universo Original' },
           { id: 'srwd', year: '2003 · GBA', code: 'SRW D', sub: 'Macross 7 & Big O' },
-          { id: 'og2', year: '2005 · GBA', code: 'OG 2', sub: 'Cumbre OG GBA' },
-          { id: 'srwj', year: '2005 · GBA', code: 'SRW J', sub: 'SEED & Zeorymer' }
+          { id: 'srwj', year: '2005 · GBA', code: 'SRW J', sub: 'SEED, Zeorymer & Full Metal Panic' }
         ]
       },
       {
-        num: 'IV', label: 'Era Dorada PS2 & Portátil', years: '2003–2013',
+        num: 'IV', label: 'Era Dorada PS2 & Portátil (Alpha / Z / W / UX)', years: '2003–2013', branch: 'crossover',
         items: [
           { id: 'srwalpha2', year: '2003 · PS2', code: '2nd Alpha', sub: 'Dygenguar & GGG' },
           { id: 'srwalpha3', year: '2005 · PS2', code: '3rd Alpha', sub: 'Dis Astranagant' },
@@ -1597,7 +1626,7 @@
         ]
       },
       {
-        num: 'V', label: 'Era HD Internacional & Nueva Gen', years: '2017–2025',
+        num: 'V', label: 'Era HD Internacional & Nueva Gen (V / X / T / 30 / Y)', years: '2017–2025', branch: 'crossover',
         items: [
           { id: 'srwv', year: '2017 · HD', code: 'SRW V', sub: 'Yamato & ZERO' },
           { id: 'srwx', year: '2018 · HD', code: 'SRW X', sub: 'Al-Warth & Wataru' },
@@ -1608,6 +1637,17 @@
       }
     ];
 
+    var branch = state.homeSagaBranch || 'all';
+    var eraGroups = branch === 'og'
+      ? [ogEraGroup]
+      : (branch === 'crossover' ? crossoverEraGroups : [ogEraGroup].concat(crossoverEraGroups));
+
+    // Todas las variantes físicas de la Saga OG en el Museo (11 títulos: GBA, PS2, PS3, PS4, DS y Masou Kishin)
+    var OG_MUSEUM_IDS = ['srw-og1-gba', 'srw-og2-gba', 'srw-ogs-ps2', 'srw-ogg-ps2', 'srw-2og-ps3', 'srw-ogmd-ps4', 'srw-ef-ds', 'srw-mk1-snes', 'srw-mk2-psp', 'srw-mk3-ps3', 'srw-mkf-ps3'];
+    var ogMuseumGames = OG_MUSEUM_IDS.map(function (cid) {
+      return (COLLECTION_DB.games || []).find(function (cg) { return cg.id === cid; });
+    }).filter(Boolean);
+
     var allChronoIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'];
     var activeVolNum = String(Math.max(1, allChronoIds.indexOf(g.id) + 1)).padStart(2, '0');
 
@@ -1615,8 +1655,8 @@
     var VOLUME_MEDIA_MAP = {
       srw1:      { colId: 'srw-1-gb',         media: 'CARTUCHO GB' },
       srw2:      { colId: 'srw-2-nes',        media: 'CARTUCHO NES' },
-      srw3:      { colId: null,               media: 'CARTUCHO SNES', fallbackCover: 'https://static.wikia.nocookie.net/superrobotwars/images/4/42/3rd_Super_Robot_Wars.png/revision/latest?cb=20180116184715' },
-      srwex:     { colId: null,               media: 'CARTUCHO SNES', fallbackCover: 'https://static.wikia.nocookie.net/superrobotwars/images/c/cf/SFCSRWEX.jpg/revision/latest?cb=20110211235421' },
+      srw3:      { colId: 'srw-3-snes',       media: 'CARTUCHO SNES' },
+      srwex:     { colId: 'srw-ex-snes',      media: 'CARTUCHO SNES' },
       srw4:      { colId: 'srw-4-snes',       media: 'CARTUCHO SNES' },
       srwf:      { colId: 'srw-f-saturn',     media: 'DISCO SATURN' },
       srwalpha:  { colId: 'srw-alpha-ps1',    media: 'CD-ROM PS1' },
@@ -1643,12 +1683,116 @@
     var colById = {};
     (COLLECTION_DB.games || []).forEach(function (cg) { colById[cg.id] = cg; });
 
-    var eraFilterBtns = [{ num: 'all', label: 'Todas (25)' }].concat(eraGroups.map(function (e) {
-      return { num: e.num, label: e.num + '. ' + e.label.split(' · ')[0] };
-    })).map(function (b) {
+    var eraFilterBtns = (branch === 'og' ? [] : [{ num: 'all', label: branch === 'crossover' ? 'Todas Crossover (23)' : 'Todas (25)' }].concat(eraGroups.map(function (e) {
+      return { num: e.num, label: (e.num === 'OG' ? 'OG · Originals' : (e.num + '. ' + e.label.split(' · ')[0])) };
+    }))).map(function (b) {
       var isAct = state.homeEraFilter === b.num;
       return '<button onclick="state.homeEraFilter=\'' + b.num + '\'; render();" class="px-3 py-1.5 rounded-sm font-mono text-[10px] tracking-[0.12em] uppercase border transition ' + (isAct ? 'bg-[#d4b46a]/15 text-[#f3dfad] border-[#d4b46a]/70 font-bold' : 'bg-transparent text-slate-400 border-slate-800 hover:border-slate-600 hover:text-slate-200') + '">' + escHtml(b.label) + '</button>';
     }).join('');
+
+    // Vitrina extendida de todas las variantes físicas OG (visible cuando se selecciona la Rama OG)
+    var ogVariantsShelfHtml = (branch === 'og' && ogMuseumGames.length) ? (
+      '<div class="pt-4 border-t border-[#d4b46a]/20 space-y-4">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div>' +
+            '<div class="font-mono text-[10px] text-[#d4b46a] uppercase tracking-[0.18em] font-bold">LINAJE COMPLETO ORIGINAL GENERATION &amp; MASOU KISHIN</div>' +
+            '<h3 class="font-editorial text-lg font-bold text-[#f3dfad] mt-0.5">Todas las Variantes y Entregas de la Saga OG (' + ogMuseumGames.length + ' Títulos Físicos)</h3>' +
+          '</div>' +
+          '<button onclick="navigate(\'collection\')" class="font-mono text-[10px] text-[#d4b46a] hover:underline">VER EN MUSEO →</button>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3.5">' +
+          ogMuseumGames.map(function (cg) {
+            var cv = (cg.images && cg.images[0]) ? cg.images[0].url : '';
+            return (
+              '<button onclick="navigate(\'collection-detail\', \'' + cg.id + '\')" class="mecha-card-hover bg-[#090c14] border border-[#d4b46a]/25 hover:border-[#d4b46a] p-2.5 rounded-sm text-left flex flex-col justify-between gap-2">' +
+                '<div class="h-32 bg-[#05070c] flex items-center justify-center p-2 border border-slate-800/80 overflow-hidden">' +
+                  (cv ? '<img src="' + escAttr(cv) + '" referrerpolicy="no-referrer" alt="' + escAttr(cg.title) + '" class="max-h-28 w-auto object-contain"/>' : '<span class="font-mono text-[9px] text-slate-500">OG</span>') +
+                '</div>' +
+                '<div>' +
+                  '<div class="font-mono text-[9px] text-[#d4b46a]/90 tracking-wider">' + escHtml(cg.console) + ' · ' + cg.year + '</div>' +
+                  '<div class="text-xs font-semibold text-slate-100 leading-snug mt-0.5 line-clamp-2">' + escHtml(cg.title) + '</div>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('') +
+        '</div>' +
+      '</div>'
+    ) : '';
+
+    // Imágenes icónicas de los 2 Portales Monumentales de Saga (verificadas en manifest.js)
+    var ogPortalMain = (STATIC_ASSETS['og1:unit:alteisen'] && STATIC_ASSETS['og1:unit:alteisen'].dataUrl) || '';
+    var ogPortalLeft = (STATIC_ASSETS['og1:unit:srx'] && STATIC_ASSETS['og1:unit:srx'].dataUrl) || '';
+    var ogPortalRight = (STATIC_ASSETS['og2:unit:dygenguar'] && STATIC_ASSETS['og2:unit:dygenguar'].dataUrl) || '';
+    var cxPortalMain = (STATIC_ASSETS['srw1:unit:mazinger-z'] && STATIC_ASSETS['srw1:unit:mazinger-z'].dataUrl) || '';
+    var cxPortalLeft = (STATIC_ASSETS['srw1:unit:zeta-gundam'] && STATIC_ASSETS['srw1:unit:zeta-gundam'].dataUrl) || '';
+    var cxPortalRight = (STATIC_ASSETS['srw1:unit:getter-dragon'] && STATIC_ASSETS['srw1:unit:getter-dragon'].dataUrl) || '';
+
+    var sagaPortalsHtml = (
+      '<section class="space-y-4">' +
+        '<div class="flex flex-wrap items-end justify-between gap-2">' +
+          '<div>' +
+            '<div class="font-mono text-[10px] font-bold tracking-[0.24em] text-[#d4b46a] uppercase">ELIGE TU UNIVERSO // ARQUITECTURA DUAL SUPER ROBOT WARS</div>' +
+            '<h2 class="font-editorial text-xl sm:text-2xl font-bold text-slate-50 mt-0.5">Dos Grandes Ramas de la Franquicia</h2>' +
+          '</div>' +
+          (branch !== 'all' ? '<button onclick="selectSagaBranch(\'all\', false)" class="px-3 py-1.5 rounded-sm bg-[#0b101b] hover:border-[#d4b46a] border border-slate-700/80 font-mono text-[10px] text-slate-300 hover:text-[#f3dfad] transition">VER AMBAS SAGAS (25 VOL.)</button>' : '<span class="font-mono text-[10px] text-slate-400">Selecciona una saga para filtrar el archivo y el catálogo</span>') +
+        '</div>' +
+        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">' +
+          // PORTAL I: SAGA ORIGINAL GENERATION (OG)
+          '<button onclick="selectSagaBranch(\'og\', true)" class="opf-portal-card opf-portal-og ' + (branch === 'og' ? 'is-selected' : '') + ' rounded-sm p-6 sm:p-7 text-left flex flex-col justify-between min-h-[275px] group">' +
+            '<div aria-hidden="true" class="absolute left-5 bottom-2 font-editorial text-7xl sm:text-8xl font-bold text-[#d4b46a]/[0.06] select-none pointer-events-none leading-none">OG</div>' +
+            '<div class="relative z-10 grid grid-cols-12 gap-4 items-center flex-1">' +
+              '<div class="col-span-12 sm:col-span-7 space-y-3">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<span class="font-mono text-[9px] font-bold tracking-[0.2em] px-2 py-0.5 bg-[#d4b46a]/18 border border-[#d4b46a]/55 text-[#f3dfad]">RAMA I · 100% BANPRESTO ORIGINALS</span>' +
+                  (branch === 'og' ? '<span class="font-mono text-[9px] font-bold px-2 py-0.5 bg-[#d4b46a] text-[#141006]">◆ ACTIVA</span>' : '') +
+                '</div>' +
+                '<h3 class="font-editorial text-2xl sm:text-[28px] font-bold text-[#f6e3b4] leading-tight group-hover:text-white transition">Saga Original Generation</h3>' +
+                '<p class="text-xs sm:text-[13px] text-slate-300 font-body leading-relaxed">El universo propio de Banpresto sin licencias externas: <strong class="text-slate-100">OG1, OG2, OGs, OG Gaiden, 2nd OG, Moon Dwellers, Endless Frontier y Masou Kishin</strong>.</p>' +
+                '<div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-[10px] text-[#d4b46a]/90 tabular-nums">' +
+                  '<span class="px-2 py-0.5 bg-[#070a11]/80 border border-[#d4b46a]/30">SRX · ALTEISEN · CYBUSTER · DYGENGUARD</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="col-span-12 sm:col-span-5 relative h-44 sm:h-48 flex items-end justify-center pointer-events-none">' +
+                (ogPortalLeft ? '<img src="' + escAttr(ogPortalLeft) + '" referrerpolicy="no-referrer" alt="SRX" class="opf-portal-mecha-flank-l absolute left-0 bottom-2 h-32 w-auto object-contain opacity-80 drop-shadow-[0_12px_18px_rgba(0,0,0,0.9)]"/>' : '') +
+                (ogPortalRight ? '<img src="' + escAttr(ogPortalRight) + '" referrerpolicy="no-referrer" alt="Dygenguard" class="opf-portal-mecha-flank-r absolute right-0 bottom-2 h-32 w-auto object-contain opacity-80 drop-shadow-[0_12px_18px_rgba(0,0,0,0.9)]"/>' : '') +
+                (ogPortalMain ? '<img src="' + escAttr(ogPortalMain) + '" referrerpolicy="no-referrer" alt="Alteisen" class="opf-portal-mecha-main relative z-10 h-44 w-auto object-contain drop-shadow-[0_18px_28px_rgba(212,180,106,0.35)]"/>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="relative z-10 mt-4 pt-3 border-t border-[#d4b46a]/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">' +
+              '<span class="text-slate-400 tabular-nums">2 Volúmenes Enciclopedia · ' + ogMuseumGames.length + ' Ediciones OG · 121 Láminas JP→ES</span>' +
+              '<span class="font-bold tracking-[0.16em] text-[#f3dfad] group-hover:translate-x-1 transition">' + (branch === 'og' ? 'UNIVERSO OG SELECCIONADO ◆' : 'EXPLORAR SAGA OG →') + '</span>' +
+            '</div>' +
+          '</button>' +
+
+          // PORTAL II: SAGA CROSSOVER (LICENCIAS DE ANIME & LETRAS)
+          '<button onclick="selectSagaBranch(\'crossover\', true)" class="opf-portal-card opf-portal-crossover ' + (branch === 'crossover' ? 'is-selected' : '') + ' rounded-sm p-6 sm:p-7 text-left flex flex-col justify-between min-h-[275px] group">' +
+            '<div aria-hidden="true" class="absolute left-5 bottom-2 font-editorial text-7xl sm:text-8xl font-bold text-sky-400/[0.06] select-none pointer-events-none leading-none">SRW</div>' +
+            '<div class="relative z-10 grid grid-cols-12 gap-4 items-center flex-1">' +
+              '<div class="col-span-12 sm:col-span-7 space-y-3">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<span class="font-mono text-[9px] font-bold tracking-[0.2em] px-2 py-0.5 bg-sky-500/15 border border-sky-400/55 text-sky-200">RAMA II · LICENCIAS DE ANIME &amp; LETRAS</span>' +
+                  (branch === 'crossover' ? '<span class="font-mono text-[9px] font-bold px-2 py-0.5 bg-sky-400 text-[#05121f]">◆ ACTIVA</span>' : '') +
+                '</div>' +
+                '<h3 class="font-editorial text-2xl sm:text-[28px] font-bold text-sky-100 leading-tight group-hover:text-white transition">Saga Crossover &amp; Letras</h3>' +
+                '<p class="text-xs sm:text-[13px] text-slate-300 font-body leading-relaxed">El gran encuentro de leyendas del anime mecha: <strong class="text-slate-100">Clásica (1–4, F), Alpha, Z, Portátiles (A, R, D, J, W, UX) y Era HD (V, X, T, 30, Y)</strong>.</p>' +
+                '<div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-[10px] text-sky-300/90 tabular-nums">' +
+                  '<span class="px-2 py-0.5 bg-[#070a11]/80 border border-sky-400/30">GUNDAM · MAZINGER · GETTER · EVA · GEASS</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="col-span-12 sm:col-span-5 relative h-44 sm:h-48 flex items-end justify-center pointer-events-none">' +
+                (cxPortalLeft ? '<img src="' + escAttr(cxPortalLeft) + '" referrerpolicy="no-referrer" alt="Zeta Gundam" class="opf-portal-mecha-flank-l absolute left-0 bottom-2 h-32 w-auto object-contain opacity-85 drop-shadow-[0_12px_18px_rgba(0,0,0,0.9)]"/>' : '') +
+                (cxPortalRight ? '<img src="' + escAttr(cxPortalRight) + '" referrerpolicy="no-referrer" alt="Getter Dragon" class="opf-portal-mecha-flank-r absolute right-0 bottom-2 h-32 w-auto object-contain opacity-85 drop-shadow-[0_12px_18px_rgba(0,0,0,0.9)]"/>' : '') +
+                (cxPortalMain ? '<img src="' + escAttr(cxPortalMain) + '" referrerpolicy="no-referrer" alt="Mazinger Z" class="opf-portal-mecha-main relative z-10 h-44 w-auto object-contain drop-shadow-[0_18px_28px_rgba(56,189,248,0.35)]"/>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="relative z-10 mt-4 pt-3 border-t border-sky-400/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">' +
+              '<span class="text-slate-400 tabular-nums">23 Volúmenes Crossover · 33 Ediciones en Museo · 1991 → 2025</span>' +
+              '<span class="font-bold tracking-[0.16em] text-sky-300 group-hover:translate-x-1 transition">' + (branch === 'crossover' ? 'UNIVERSO CROSSOVER SELECCIONADO ◆' : 'EXPLORAR SAGA CROSSOVER →') + '</span>' +
+            '</div>' +
+          '</button>' +
+        '</div>' +
+      '</section>'
+    );
 
     var visibleEras = state.homeEraFilter === 'all'
       ? eraGroups
@@ -1796,6 +1940,9 @@
 
     return (
       '<div class="space-y-10">' +
+        // 0. PORTALES DUALES DE UNIVERSO — SAGA OG vs SAGA CROSSOVER (LICENCIAS DE ANIME)
+        sagaPortalsHtml +
+
         // 1. PORTADA DE DOBLE PÁGINA — OFFICIAL PERFECT FILE MASTER EDITION
         '<section class="relative opf-hero-stage rounded-sm overflow-hidden">' +
           '<div aria-hidden="true" class="absolute right-8 top-5 opf-watermark text-7xl sm:text-9xl font-bold leading-none select-none">' + activeVolNum + '</div>' +
@@ -1910,14 +2057,21 @@
           '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">' + featuredHtml + '</div>' +
         '</section>' +
 
-        // 4. ÍNDICE CRONOLÓGICO POR ERAS CON FILTRO INTERACTIVO (1991 → 2025 · 25 VOLÚMENES)
-        '<section class="bg-[#0a0d15] border border-[#d4b46a]/20 rounded-sm p-6 sm:p-8 space-y-6">' +
+        // 4. ÍNDICE CRONOLÓGICO POR ERAS CON FILTRO INTERACTIVO (SEPARADO POR SAGA OG vs CROSSOVER)
+        '<section id="saga-catalog-section" class="bg-[#0a0d15] border border-[#d4b46a]/20 rounded-sm p-6 sm:p-8 space-y-6 scroll-mt-6">' +
           '<div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#d4b46a]/20 pb-4">' +
             '<div>' +
-              '<div class="font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.22em]">ARCHIVO CRONOLÓGICO COMPLETO · 1991 → 2025</div>' +
-              '<h2 class="font-editorial text-2xl font-bold text-slate-50 mt-0.5">Índice de la Saga (25 Volúmenes)</h2>' +
+              '<div class="font-mono text-[10px] font-semibold text-[#d4b46a] uppercase tracking-[0.22em]">' + (branch === 'og' ? 'UNIVERSO ORIGINAL GENERATION · 100% BANPRESTO ORIGINALS' : (branch === 'crossover' ? 'UNIVERSO CROSSOVER · LICENCIAS DE ANIME & LETRAS (1991 → 2025)' : 'ARCHIVO CRONOLÓGICO COMPLETO · 1991 → 2025')) + '</div>' +
+              '<h2 class="font-editorial text-2xl font-bold text-slate-50 mt-0.5">' + (branch === 'og' ? 'Saga Original Generation (2 Vol. + ' + ogMuseumGames.length + ' Ediciones)' : (branch === 'crossover' ? 'Saga Crossover & Letras (23 Volúmenes)' : 'Índice de la Saga (25 Volúmenes)')) + '</h2>' +
             '</div>' +
-            '<button onclick="navigate(\'collection\')" class="px-3.5 py-1.5 bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ' TÍTULOS)</button>' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<div class="inline-flex rounded-sm border border-slate-800 bg-[#070a11] p-0.5 font-mono text-[10px]">' +
+                '<button onclick="selectSagaBranch(\'all\', false)" class="px-2.5 py-1 rounded-sm transition ' + (branch === 'all' ? 'bg-[#d4b46a] text-[#141006] font-bold' : 'text-slate-400 hover:text-slate-100') + '">TODOS (25)</button>' +
+                '<button onclick="selectSagaBranch(\'og\', false)" class="px-2.5 py-1 rounded-sm transition ' + (branch === 'og' ? 'bg-[#d4b46a] text-[#141006] font-bold' : 'text-slate-400 hover:text-[#f3dfad]') + '">SAGA OG</button>' +
+                '<button onclick="selectSagaBranch(\'crossover\', false)" class="px-2.5 py-1 rounded-sm transition ' + (branch === 'crossover' ? 'bg-sky-400 text-[#05121f] font-bold' : 'text-slate-400 hover:text-sky-200') + '">CROSSOVER (23)</button>' +
+              '</div>' +
+              '<button onclick="navigate(\'collection\')" class="px-3.5 py-1.5 bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition">◆ MUSEO (' + COLLECTION_DB.games.length + ')</button>' +
+            '</div>' +
           '</div>' +
           '<div class="flex flex-wrap items-center justify-between gap-3">' +
             '<div class="flex flex-wrap items-center gap-2">' + eraFilterBtns + '</div>' +
@@ -1927,6 +2081,7 @@
             '</div>' +
           '</div>' +
           '<div class="space-y-6">' + erasHtml + '</div>' +
+          ogVariantsShelfHtml +
         '</section>' +
 
         // 4. MUSEO DE COLECCIONISMO (VITRINA FÍSICA) + SECRETOS PENDIENTES
@@ -4565,6 +4720,7 @@
   root.handleLocalGlbUpload = handleLocalGlbUpload;
   root.clearLocalGlb = clearLocalGlb;
   root.toggle3dAutoRotate = toggle3dAutoRotate;
+  root.selectSagaBranch = selectSagaBranch;
   root.render = render;
   root.state = state;
 
