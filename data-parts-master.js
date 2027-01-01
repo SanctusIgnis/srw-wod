@@ -10,20 +10,20 @@
   NS.COMBAT_DB = NS.COMBAT_DB || {};
 
   var ALL_PARTS_GAMES = [
-    'og1', 'og2',
+    'og1', 'og2', 'ogs', 'ogg', '2og', 'ogdp', 'ogmd', 'mk1', 'mk2', 'mk3', 'mkf', 'ef',
     'srw3', 'srwex', 'srw4', 'srwf',
     'srwalpha', 'srwag', 'srwa', 'srwr', 'srwalpha2', 'srwd', 'srwalpha3',
     'srwj', 'srww', 'srwz', 'srwz2', 'srwux',
     'srwv', 'srwx', 'srwt', 'srw30', 'srwy'
   ];
   var CLASSIC_PLUS = [
-    'og1', 'og2', 'srw4', 'srwf',
+    'og1', 'og2', 'ogs', 'ogg', '2og', 'ogdp', 'ogmd', 'mk1', 'mk2', 'mk3', 'mkf', 'ef', 'srw4', 'srwf',
     'srwalpha', 'srwag', 'srwa', 'srwr', 'srwalpha2', 'srwd', 'srwalpha3',
     'srwj', 'srww', 'srwz', 'srwz2', 'srwux',
     'srwv', 'srwx', 'srwt', 'srw30', 'srwy'
   ];
   var ALPHA_TO_MODERN = [
-    'og1', 'og2',
+    'og1', 'og2', 'ogs', 'ogg', '2og', 'ogdp', 'ogmd', 'mk1', 'mk2', 'mk3', 'mkf', 'ef',
     'srwalpha', 'srwag', 'srwa', 'srwr', 'srwalpha2', 'srwd', 'srwalpha3',
     'srwj', 'srww', 'srwz', 'srwz2', 'srwux',
     'srwv', 'srwx', 'srwt', 'srw30', 'srwy'
@@ -35,11 +35,12 @@
     'srwv', 'srwx', 'srwt', 'srw30', 'srwy'
   ];
   var ALPHA2_TO_MODERN = [
+    'ogs', 'ogg', '2og', 'ogdp', 'ogmd', 'mk2', 'mk3', 'mkf',
     'srwalpha2', 'srwalpha3', 'srww', 'srwz', 'srwz2', 'srwux',
     'srwv', 'srwx', 'srwt', 'srw30', 'srwy'
   ];
   var MODERN_VXT30Y = ['srwv', 'srwx', 'srwt', 'srw30', 'srwy'];
-  var OG_ONLY = ['og1', 'og2'];
+  var OG_ONLY = ['og1', 'og2', 'ogs', 'ogg', '2og', 'ogdp', 'ogmd', 'mk1', 'mk2', 'mk3', 'mkf', 'ef'];
 
   NS.COMBAT_DB.parts = [
     // =========================================================================

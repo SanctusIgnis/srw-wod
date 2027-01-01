@@ -280,15 +280,20 @@
     if (state.mediaModalKey) renderMediaModal();
   }
 
+  var OG_GAME_IDS = ['mk1', 'og1', 'og2', 'ogs', 'ogg', 'ef', 'mk2', '2og', 'mk3', 'ogdp', 'mkf', 'ogmd'];
+  function isOgGame(id) {
+    return OG_GAME_IDS.indexOf(id) !== -1;
+  }
+
   function getGame() {
     return GAMES_DB[state.activeGame] || GAMES_DB.og1;
   }
 
   function getGameFeatures(g) {
     g = g || getGame();
-    var isOg = g.id === 'og1' || g.id === 'og2';
+    var isOg = isOgGame(g.id);
     var defaults = {
-      wGauge: isOg,
+      wGauge: g.id === 'og1' || g.id === 'og2' || g.id === 'ogs' || g.id === 'ogg' || g.id === '2og' || g.id === 'ogdp' || g.id === 'ogmd',
       parts: isOg || g.id === 'srw3' || g.id === 'srwex' || g.id === 'srw4' || g.id === 'srwf' || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwa' || g.id === 'srwr' || g.id === 'srwd' || g.id === 'srwj' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srww' || g.id === 'srwz2' || g.id === 'srwux' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt' || g.id === 'srw30' || g.id === 'srwy',
       pp: isOg || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srwz2' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt' || g.id === 'srw30' || g.id === 'srwy',
       bm: isOg || g.id === 'srwalpha' || g.id === 'srwag' || g.id === 'srwalpha2' || g.id === 'srwalpha3' || g.id === 'srwz' || g.id === 'srwz2' || g.id === 'srwv' || g.id === 'srwx' || g.id === 'srwt',
@@ -1178,7 +1183,7 @@
     if (parts[0] === 'collection') return { view: 'collection', selectedId: null, homeMode: 'hub' };
     if (parts[0] === 'collection-detail' && parts[1]) return { view: 'collection-detail', selectedId: parts[1], homeMode: 'hub' };
     if (GAMES_DB[parts[0]]) {
-      var br = (parts[0] === 'og1' || parts[0] === 'og2') ? 'og' : 'crossover';
+      var br = isOgGame(parts[0]) ? 'og' : 'crossover';
       return { activeGame: parts[0], view: parts[1] || 'home', selectedId: parts[2] || null, homeMode: 'hub', homeSagaBranch: br };
     }
     return null;
@@ -1217,11 +1222,11 @@
     state.view = 'home';
     state.selectedId = null;
     if (enterHub !== false) state.homeMode = 'hub';
-    if (branch === 'og' && state.activeGame !== 'og1' && state.activeGame !== 'og2') {
+    if (branch === 'og' && !isOgGame(state.activeGame)) {
       state.activeGame = 'og1';
       safeStorageSet('srw_wod_active_game', 'og1');
       syncGameDerivedState(getGame());
-    } else if (branch === 'crossover' && (state.activeGame === 'og1' || state.activeGame === 'og2')) {
+    } else if (branch === 'crossover' && isOgGame(state.activeGame)) {
       state.activeGame = 'srw30';
       safeStorageSet('srw_wod_active_game', 'srw30');
       syncGameDerivedState(getGame());
@@ -1236,7 +1241,7 @@
     var wasSame = state.activeGame === gameId;
     state.activeGame = gameId;
     state.homeMode = 'hub';
-    state.homeSagaBranch = (gameId === 'og1' || gameId === 'og2') ? 'og' : 'crossover';
+    state.homeSagaBranch = isOgGame(gameId) ? 'og' : 'crossover';
     if (wasSame && state.view === 'home') { render(); return; }
     state.secretsRoute = 'all';
     state.pilotRoleFilter = 'all';
@@ -1304,15 +1309,15 @@
       badge.className = 'w-8 h-8 rounded border flex items-center justify-center font-mono font-bold text-[10px] shrink-0 ' + acc.badge;
     }
     if (switcher) {
-      var ogIds = ['og1', 'og2'].filter(function (k) { return !!GAMES_DB[k]; });
+      var ogIds = OG_GAME_IDS.filter(function (k) { return !!GAMES_DB[k]; });
       var cxIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj', 'srwalpha2', 'srwalpha3', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].filter(function (k) { return !!GAMES_DB[k]; });
       var mkOpt = function (gid) {
         var gm = GAMES_DB[gid];
         return '<option value="' + gid + '"' + (gid === g.id ? ' selected' : '') + '>' + escHtml(gm.shortCode + ' — ' + gm.platform + ' (' + gm.year + ')') + '</option>';
       };
       switcher.innerHTML =
-        '<optgroup label="◆ SAGA ORIGINAL GENERATION (OG)">' + ogIds.map(mkOpt).join('') + '</optgroup>' +
-        '<optgroup label="◆ SAGA CROSSOVER &amp; LETRAS (ANIME)">' + cxIds.map(mkOpt).join('') + '</optgroup>';
+        '<optgroup label="◆ SAGA ORIGINAL GENERATION &amp; MASOU KISHIN (' + ogIds.length + ')">' + ogIds.map(mkOpt).join('') + '</optgroup>' +
+        '<optgroup label="◆ SAGA CROSSOVER &amp; LETRAS (' + cxIds.length + ')">' + cxIds.map(mkOpt).join('') + '</optgroup>';
     }
     if (platMeta) {
       platMeta.textContent = g.title;
@@ -1333,15 +1338,15 @@
           '</div>' +
           '<button onclick="navigate(\'collection\')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#d4b46a]/12 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ')</button>';
       } else {
-        var pillOrder = (g.id === 'og1' || g.id === 'og2')
-          ? ['og1', 'og2']
+        var isOgNow = isOgGame(g.id);
+        var pillOrder = isOgNow
+          ? OG_GAME_IDS.filter(function (id) { return !!GAMES_DB[id]; })
           : ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj', 'srwalpha2', 'srwalpha3', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].filter(function (id) { return !!GAMES_DB[id]; });
         var curIdx = pillOrder.indexOf(g.id);
         if (curIdx < 0) curIdx = 0;
         var prevId = pillOrder[(curIdx - 1 + pillOrder.length) % pillOrder.length];
         var nextId = pillOrder[(curIdx + 1) % pillOrder.length];
         var volStr = String(curIdx + 1).padStart(2, '0');
-        var isOgNow = (g.id === 'og1' || g.id === 'og2');
         topPills.className = 'hidden md:flex items-center gap-2';
         topPills.innerHTML =
           '<button onclick="openSagaGateway()" title="Volver a la Portada Dual (OG vs Crossover)" class="px-2.5 py-1 rounded-sm bg-[#101522] hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">❖ PORTAL DUAL</button>' +
@@ -1366,7 +1371,7 @@
       var dynamicLabels = {
         pilots: feat.humanPilots ? 'Pilotos' : 'Robots Conscientes',
         scenarios: feat.bm ? 'Escenarios y BM' : 'Escenarios (Mapas)',
-        ngplus: (g.id === 'og1' || g.id === 'og2') ? 'Nuevo Juego +' : 'Rejugabilidad y Remakes',
+        ngplus: isOgGame(g.id) ? 'Nuevo Juego +' : 'Rejugabilidad y Remakes',
         combat: feat.wGauge ? 'Enciclopedia Combate' : 'Sistemas y Spirits'
       };
       nav.innerHTML = NAV_ITEMS.map(function (item) {
@@ -1622,14 +1627,36 @@
       ? '<img src="' + escAttr(heroAsset.dataUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(heroUnit.name) + '" class="' + (heroIsReal ? 'w-full h-full object-cover object-top' : 'max-h-[420px] w-auto object-contain drop-shadow-[0_18px_36px_rgba(56,189,248,0.35)] p-6') + ' transition-transform duration-500 group-hover:scale-105"/>'
       : '<span class="font-mono text-xs text-slate-500">MECHA EN HANGAR</span>';
 
-    // Separación Dual de Universos: SAGA OG (100% Banpresto Originals) vs SAGA CROSSOVER (Licencias de Anime y Letras)
-    var ogEraGroup = {
-      num: 'OG', label: 'Saga Original Generation (100% Banpresto Originals)', years: '2002–2005 (GBA) · +11 Ediciones en Museo', branch: 'og',
-      items: [
-        { id: 'og1', year: '2002 · GBA', code: 'SRW OG 1', sub: 'SRX Team & ATX Team · Guerra DC / L5' },
-        { id: 'og2', year: '2005 · GBA', code: 'SRW OG 2', sub: 'Shadow-Mirror, Inspectores & Einst' }
-      ]
-    };
+    // Separación Dual de Universos: SAGA OG & MASOU KISHIN (12 Enciclopedias 100% Banpresto Originals) vs SAGA CROSSOVER (23 Volúmenes)
+    var ogEraGroups = [
+      {
+        num: 'OG-I', label: 'Saga OG · Era GBA & Remakes PS2', years: '2002–2007', branch: 'og',
+        items: [
+          { id: 'og1', year: '2002 · GBA', code: 'SRW OG 1', sub: 'SRX & ATX · Guerra DC / L5' },
+          { id: 'og2', year: '2005 · GBA', code: 'SRW OG 2', sub: 'Shadow-Mirror, Inspectores & Einst' },
+          { id: 'ogs', year: '2007 · PS2', code: 'SRW OGs', sub: 'Remake HD OG1+OG2+OG2.5 · ART-1' },
+          { id: 'ogg', year: '2007 · PS2', code: 'OG Gaiden', sub: 'Shura, Compatible Kaiser & Neo Granzon' }
+        ]
+      },
+      {
+        num: 'MK', label: 'Saga Masou Kishin · Cybuster & La Gias', years: '1996–2014', branch: 'og',
+        items: [
+          { id: 'mk1', year: '1996 · SNES/DS/PSP', code: 'Masou Kishin I', sub: 'Cybuster · Lord of Elemental' },
+          { id: 'mk2', year: '2012 · PSP', code: 'Masou Kishin II', sub: 'Antiras Squad & Zelvoid' },
+          { id: 'mk3', year: '2013 · PS3/Vita', code: 'Masou Kishin III', sub: 'Possession & 3 Rutas de La Gias' },
+          { id: 'mkf', year: '2014 · PS3', code: 'Masou Kishin F', sub: 'Sakito, Rayblade & Cierre de La Gias' }
+        ]
+      },
+      {
+        num: 'OG-II', label: 'Saga OG · Era HD & Spin-offs Cross Gate', years: '2008–2016', branch: 'og',
+        items: [
+          { id: 'ef',   year: '2008–10 · NDS', code: 'Endless Frontier', sub: 'Haken, Kaguya, Aschen & EXCEED' },
+          { id: '2og',  year: '2012 · PS3',    code: '2nd SRW OG', sub: 'ExExbein, Ruina, Guest & La Gias HD' },
+          { id: 'ogdp', year: '2013 · PS3',    code: 'Dark Prison', sub: 'Campaña de Shu Shirakawa & Granzon' },
+          { id: 'ogmd', year: '2016 · PS4/PS3', code: 'Moon Dwellers', sub: 'Granteed, Bellzelute, Fury & Haken' }
+        ]
+      }
+    ];
 
     var crossoverEraGroups = [
       {
@@ -1684,25 +1711,26 @@
 
     var branch = state.homeSagaBranch || 'all';
     var eraGroups = branch === 'og'
-      ? [ogEraGroup]
-      : (branch === 'crossover' ? crossoverEraGroups : [ogEraGroup].concat(crossoverEraGroups));
+      ? ogEraGroups
+      : (branch === 'crossover' ? crossoverEraGroups : ogEraGroups.concat(crossoverEraGroups));
 
-    // Todas las variantes físicas de la Saga OG en el Museo (11 títulos: GBA, PS2, PS3, PS4, DS y Masou Kishin)
+    // Todas las variantes físicas de la Saga OG en el Museo
     var OG_MUSEUM_IDS = ['srw-og1-gba', 'srw-og2-gba', 'srw-ogs-ps2', 'srw-ogg-ps2', 'srw-2og-ps3', 'srw-ogmd-ps4', 'srw-ef-ds', 'srw-mk1-snes', 'srw-mk2-psp', 'srw-mk3-ps3', 'srw-mkf-ps3'];
     var ogMuseumGames = OG_MUSEUM_IDS.map(function (cid) {
       return (COLLECTION_DB.games || []).find(function (cg) { return cg.id === cid; });
     }).filter(Boolean);
 
-    var allChronoIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'];
+    var allChronoIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'mk1', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'ogs', 'ogg', 'srww', 'ef', 'srwz', 'srwz2', 'mk2', '2og', 'srwux', 'mk3', 'ogdp', 'mkf', 'ogmd', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'];
     var activeVolNum = String(Math.max(1, allChronoIds.indexOf(g.id) + 1)).padStart(2, '0');
 
-    // Mapa físico oficial (Portada real + formato físico + vínculo al Museo) para los 25 Volúmenes
+    // Mapa físico oficial (Portada real + formato físico + vínculo al Museo) para todos los Volúmenes
     var VOLUME_MEDIA_MAP = {
       srw1:      { colId: 'srw-1-gb',         media: 'CARTUCHO GB' },
       srw2:      { colId: 'srw-2-nes',        media: 'CARTUCHO NES' },
       srw3:      { colId: 'srw-3-snes',       media: 'CARTUCHO SNES' },
       srwex:     { colId: 'srw-ex-snes',      media: 'CARTUCHO SNES' },
       srw4:      { colId: 'srw-4-snes',       media: 'CARTUCHO SNES' },
+      mk1:       { colId: 'srw-mk1-snes',     media: 'SNES / DS / PSP' },
       srwf:      { colId: 'srw-f-saturn',     media: 'DISCO SATURN' },
       srwalpha:  { colId: 'srw-alpha-ps1',    media: 'CD-ROM PS1' },
       srwag:     { colId: 'srw-alpha-gaiden', media: 'CD-ROM PS1' },
@@ -1712,6 +1740,15 @@
       srwd:      { colId: 'srw-d-gba',        media: 'CARTUCHO GBA' },
       og2:       { colId: 'srw-og2-gba',      media: 'CARTUCHO GBA' },
       srwj:      { colId: 'srw-j-gba',        media: 'CARTUCHO GBA' },
+      ogs:       { colId: 'srw-ogs-ps2',      media: 'DVD-ROM PS2' },
+      ogg:       { colId: 'srw-ogg-ps2',      media: 'DVD-ROM PS2' },
+      ef:        { colId: 'srw-ef-ds',        media: 'TARJETA NDS' },
+      mk2:       { colId: 'srw-mk2-psp',      media: 'UMD PSP' },
+      '2og':     { colId: 'srw-2og-ps3',      media: 'BLU-RAY PS3' },
+      mk3:       { colId: 'srw-mk3-ps3',      media: 'PS3 / PS VITA' },
+      ogdp:      { colId: 'srw-2og-ps3',      media: 'PS3 DIGITAL/ED.' },
+      mkf:       { colId: 'srw-mkf-ps3',      media: 'BLU-RAY PS3' },
+      ogmd:      { colId: 'srw-ogmd-ps4',     media: 'BLU-RAY PS4/PS3' },
       srwalpha2: { colId: 'srw-alpha2-ps2',   media: 'DVD-ROM PS2' },
       srwalpha3: { colId: 'srw-alpha3-ps2',   media: 'DVD-ROM PS2' },
       srww:      { colId: 'srw-w-ds',         media: 'TARJETA NDS' },
@@ -1728,9 +1765,12 @@
     var colById = {};
     (COLLECTION_DB.games || []).forEach(function (cg) { colById[cg.id] = cg; });
 
-    var eraFilterBtns = (branch === 'og' ? [] : [{ num: 'all', label: branch === 'crossover' ? 'Todas Crossover (23)' : 'Todas (25)' }].concat(eraGroups.map(function (e) {
-      return { num: e.num, label: (e.num === 'OG' ? 'OG · Originals' : (e.num + '. ' + e.label.split(' · ')[0])) };
-    }))).map(function (b) {
+    var ogActiveCount = OG_GAME_IDS.filter(function (id) { return !!GAMES_DB[id]; }).length;
+    var totalActiveGames = Object.keys(GAMES_DB).length;
+
+    var eraFilterBtns = [{ num: 'all', label: branch === 'og' ? ('Toda Saga OG (' + ogActiveCount + ')') : (branch === 'crossover' ? 'Todas Crossover (23)' : ('Todas (' + totalActiveGames + ')')) }].concat(eraGroups.map(function (e) {
+      return { num: e.num, label: (e.num + ' · ' + e.label.split(' · ')[0]) };
+    })).map(function (b) {
       var isAct = state.homeEraFilter === b.num;
       return '<button onclick="state.homeEraFilter=\'' + b.num + '\'; render();" class="px-3 py-1.5 rounded-sm font-mono text-[10px] tracking-[0.12em] uppercase border transition ' + (isAct ? 'bg-[#d4b46a]/15 text-[#f3dfad] border-[#d4b46a]/70 font-bold' : 'bg-transparent text-slate-400 border-slate-800 hover:border-slate-600 hover:text-slate-200') + '">' + escHtml(b.label) + '</button>';
     }).join('');
@@ -1858,7 +1898,7 @@
 
                 '<div class="pt-1 flex flex-wrap items-center justify-between gap-3">' +
                   '<span class="srw-cta-sheen inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-[#d4b46a] via-[#e8cd8b] to-[#c9a34e] text-[#140e04] rounded-[2px] font-mono text-[11px] font-extrabold tracking-[0.18em] shadow-[0_14px_30px_-10px_rgba(212,180,106,0.65)]">INGRESAR AL UNIVERSO OG <span class="text-sm">→</span></span>' +
-                  '<span class="font-mono text-[10px] text-slate-300/90 tabular-nums">2 Enciclopedias · ' + ogMuseumGames.length + ' Ediciones Físicas</span>' +
+                  '<span class="font-mono text-[10px] text-slate-300/90 tabular-nums">' + ogActiveCount + ' Enciclopedias · ' + ogMuseumGames.length + ' Ediciones Físicas</span>' +
                 '</div>' +
               '</div>' +
             '</button>' +
@@ -1918,7 +1958,7 @@
           // Banda Inferior Sobria: Telemetría del Archivo Global + Acceso al Museo
           '<section class="bg-[#090d16]/90 border border-[#d4b46a]/22 rounded-sm px-6 py-4 flex flex-wrap items-center justify-between gap-4">' +
             '<div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tabular-nums text-slate-300">' +
-              '<span><strong class="text-[#f3dfad] text-sm">25</strong> <span class="text-[10px] text-slate-500">VOLÚMENES TÁCTICOS</span></span>' +
+              '<span><strong class="text-[#f3dfad] text-sm">' + totalActiveGames + '</strong> <span class="text-[10px] text-slate-500">VOLÚMENES TÁCTICOS</span></span>' +
               '<span class="text-slate-800">|</span>' +
               '<span><strong class="text-white text-sm">' + totalUnitsAll + '</strong> <span class="text-[10px] text-slate-500">MECHAS</span></span>' +
               '<span class="text-slate-800">|</span>' +
