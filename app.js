@@ -29,6 +29,7 @@
   var OG_PERFECT_FILE_GALLERY = NS.OG_PERFECT_FILE_GALLERY || [];
   var COLLECTION_DB = NS.COLLECTION_DB || { consoles: [], games: [] };
   var MODEL_KITS_DB = NS.MODEL_KITS_DB || { meta: {}, kits: [] };
+  var OG_ANIME_DB = NS.OG_ANIME_DB || { meta: {}, series: [], rarities: [] };
   var STATIC_ASSETS = NS.STATIC_ASSETS || {};
   var WEAPON_HOTSPOTS = NS.WEAPON_HOTSPOTS || {};
   var MODELS_3D_DB = NS.MODELS_3D_DB || {};
@@ -253,6 +254,10 @@
     plamoSort: 'featured',
     plamoOwned: safeParseJSON(safeStorageGet('srw_v3_plamo_owned', '{}'), {}),
     plamoActiveImg: {},
+    animeSeries: 'divine-wars',
+    animeSearch: '',
+    animeTab: 'episodes',
+    animeWatched: safeParseJSON(safeStorageGet('srw_v3_anime_watched', '{}'), {}),
     raConfig: safeParseJSON(safeStorageGet('srw_v2_ra_cfg', '{}'), { username: '', apiKey: '', includeApiInBackup: false }),
     raData: safeParseJSON(safeStorageGet('srw_v2_ra_data', '{}'), {}),
     raLoading: false,
@@ -1136,6 +1141,7 @@
     if (snap.view === 'collection-detail' && snap.selectedId) return '#collection-detail/' + encodeURIComponent(snap.selectedId);
     if (snap.view === 'modelkits') return '#modelkits';
     if (snap.view === 'modelkit-detail' && snap.selectedId) return '#modelkit-detail/' + encodeURIComponent(snap.selectedId);
+    if (snap.view === 'og-anime') return '#og-anime';
     var base = '#' + encodeURIComponent(snap.activeGame) + '/' + encodeURIComponent(snap.view || 'home');
     if (snap.selectedId) base += '/' + encodeURIComponent(snap.selectedId);
     return base;
@@ -1204,6 +1210,7 @@
     if (parts[0] === 'collection-detail' && parts[1]) return { view: 'collection-detail', selectedId: parts[1], homeMode: 'hub' };
     if (parts[0] === 'modelkits') return { view: 'modelkits', selectedId: null, homeMode: 'hub' };
     if (parts[0] === 'modelkit-detail' && parts[1]) return { view: 'modelkit-detail', selectedId: parts[1], homeMode: 'hub' };
+    if (parts[0] === 'og-anime') return { view: 'og-anime', selectedId: null, homeMode: 'hub' };
     if (GAMES_DB[parts[0]]) {
       var br = isOgGame(parts[0]) ? 'og' : 'crossover';
       return { activeGame: parts[0], view: parts[1] || 'home', selectedId: parts[2] || null, homeMode: 'hub', homeSagaBranch: br };
@@ -1359,7 +1366,8 @@
             '</div>' +
           '</div>' +
           '<button onclick="navigate(\'collection\')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#d4b46a]/12 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ')</button>' +
-          '<button onclick="navigate(\'modelkits\')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-sky-500/12 hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">❖ ROBOTS ARMABLES (' + (MODEL_KITS_DB.kits || []).length + ')</button>';
+          '<button onclick="navigate(\'modelkits\')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-sky-500/12 hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">❖ ROBOTS ARMABLES (' + (MODEL_KITS_DB.kits || []).length + ')</button>' +
+          '<button onclick="navigate(\'og-anime\')" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-rose-500/12 hover:bg-rose-500 text-rose-200 hover:text-white border border-rose-400/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">▶ ANIME OG (55)</button>';
       } else {
         var isOgNow = isOgGame(g.id);
         var pillOrder = isOgNow
@@ -1392,6 +1400,11 @@
     if (globalPlamoBtn) {
       var isPlamoActive = state.view === 'modelkits' || state.view === 'modelkit-detail';
       globalPlamoBtn.className = 'w-full flex items-center ' + (state.desktopCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-2.5') + ' py-2 rounded border text-left transition ' + (isPlamoActive ? 'bg-sky-500/25 text-sky-100 border-sky-400/80 shadow-sm' : 'text-sky-300/85 border-sky-500/25 bg-sky-500/5 hover:bg-sky-500/15 hover:text-sky-100');
+    }
+    var globalAnimeBtn = document.getElementById('nav-global-og-anime');
+    if (globalAnimeBtn) {
+      var isAnimeActive = state.view === 'og-anime';
+      globalAnimeBtn.className = 'w-full flex items-center ' + (state.desktopCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-2.5') + ' py-2 rounded border text-left transition ' + (isAnimeActive ? 'bg-rose-500/25 text-rose-100 border-rose-400/80 shadow-sm' : 'text-rose-300/85 border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/15 hover:text-rose-100');
     }
 
     var nav = document.getElementById('sidebar-nav');
@@ -1563,6 +1576,19 @@
         if (hay.indexOf(q) !== -1) {
           hits.push({ tag: 'PLAMO', cls: 'text-[#f3dfad]', title: kit.name, sub: kit.manufacturer + ' · ' + kit.line + ' (' + kit.marketPriceUsd + ')', fn: function () { navigate('modelkit-detail', kit.id); } });
         }
+      });
+
+      ((OG_ANIME_DB && OG_ANIME_DB.series) || []).forEach(function (ser) {
+        var sHay = (ser.title + ' ' + (ser.jpTitle || '') + ' ' + ser.studio + ' ' + ser.director + ' anime og').toLowerCase();
+        if (sHay.indexOf(q) !== -1) {
+          hits.push({ tag: 'ANIME OG', cls: 'text-rose-300', title: ser.title, sub: ser.format + ' · ' + ser.studio, fn: function () { state.animeSeries = ser.id; state.animeTab = 'episodes'; state.animeSearch = ''; navigate('og-anime'); } });
+        }
+        (ser.episodes || []).forEach(function (ep) {
+          var eHay = (ep.title + ' ' + ep.origTitle + ' ' + ep.arc + ' ' + (ep.mechas || []).join(' ') + ' ' + ep.summary).toLowerCase();
+          if (eHay.indexOf(q) !== -1) {
+            hits.push({ tag: 'ANIME EP', cls: 'text-rose-300', title: ser.code + ' Ep. ' + ep.num + ' — ' + ep.title, sub: ep.origTitle + ' · ' + ep.airDate, fn: function () { state.animeSeries = ser.id; state.animeTab = 'episodes'; state.animeSearch = ep.title; navigate('og-anime'); } });
+          }
+        });
       });
 
       COMBAT_DB.parts.forEach(function (pt) {
@@ -2056,8 +2082,11 @@
               '<span><strong class="text-amber-300 text-sm">' + COLLECTION_DB.games.length + '</strong> <span class="text-[10px] text-slate-500">MUSEO</span></span>' +
               '<span class="text-slate-800">|</span>' +
               '<span><strong class="text-sky-300 text-sm">' + (MODEL_KITS_DB.kits || []).length + '</strong> <span class="text-[10px] text-slate-500">MODEL KITS</span></span>' +
+              '<span class="text-slate-800">|</span>' +
+              '<span><strong class="text-rose-300 text-sm">55</strong> <span class="text-[10px] text-slate-500">ANIME OG EPS</span></span>' +
             '</div>' +
             '<div class="flex flex-wrap items-center gap-2.5">' +
+              '<button onclick="navigate(\'og-anime\')" class="px-4 py-2 rounded-sm bg-rose-500/15 hover:bg-rose-500 text-rose-200 hover:text-white border border-rose-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">▶ ANIME OG (55 CAPS) →</button>' +
               '<button onclick="navigate(\'modelkits\')" class="px-4 py-2 rounded-sm bg-sky-500/15 hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">❖ ROBOTS ARMABLES (OG &amp; SERIES) →</button>' +
               '<button onclick="navigate(\'collection\')" class="px-4 py-2 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">◆ MUSEO DEL COLECCIONISTA (' + COLLECTION_DB.games.length + ') →</button>' +
             '</div>' +
@@ -5243,6 +5272,270 @@
     );
   }
 
+  // ---------------------------------------------------------------------------
+  // 8B. ARCHIVO DEL ANIME ORIGINAL GENERATION (DIVINE WARS / INSPECTOR / OVA)
+  // ---------------------------------------------------------------------------
+  function toggleAnimeWatched(epId) {
+    if (state.animeWatched[epId]) delete state.animeWatched[epId];
+    else state.animeWatched[epId] = true;
+    safeStorageSet('srw_v3_anime_watched', JSON.stringify(state.animeWatched));
+    render();
+  }
+
+  function setAnimeSeries(seriesId) {
+    state.animeSeries = seriesId;
+    state.animeSearch = '';
+    render();
+  }
+
+  function toggleAnimeSeriesAll(seriesId) {
+    var ser = (OG_ANIME_DB.series || []).find(function (s) { return s.id === seriesId; });
+    if (!ser) return;
+    var eps = ser.episodes || [];
+    var allDone = eps.every(function (ep) { return !!state.animeWatched[ep.id]; });
+    eps.forEach(function (ep) {
+      if (allDone) delete state.animeWatched[ep.id];
+      else state.animeWatched[ep.id] = true;
+    });
+    safeStorageSet('srw_v3_anime_watched', JSON.stringify(state.animeWatched));
+    showToast(allDone ? ('Desmarcados ' + eps.length + ' episodios de ' + ser.code) : ('Marcados ' + eps.length + ' episodios de ' + ser.code + ' como vistos'));
+    render();
+  }
+
+  function renderOgAnimeView() {
+    var seriesList = OG_ANIME_DB.series || [];
+    var rarities = OG_ANIME_DB.rarities || [];
+    var meta = OG_ANIME_DB.meta || {};
+    var activeSer = seriesList.find(function (s) { return s.id === state.animeSeries; }) || seriesList[0];
+    if (!activeSer) {
+      return '<div class="bg-hangar-panel border border-hangar-border rounded p-6 font-mono text-xs text-slate-400">Base de datos de Anime OG no cargada.</div>';
+    }
+
+    var totalEpsAll = seriesList.reduce(function (acc, s) { return acc + (s.episodes || []).length; }, 0);
+    var watchedAll = 0;
+    seriesList.forEach(function (s) {
+      (s.episodes || []).forEach(function (ep) { if (state.animeWatched[ep.id]) watchedAll++; });
+    });
+    var pctAll = totalEpsAll ? Math.round((watchedAll / totalEpsAll) * 100) : 0;
+
+    var activeEps = activeSer.episodes || [];
+    var activeWatched = activeEps.filter(function (ep) { return !!state.animeWatched[ep.id]; }).length;
+    var q = String(state.animeSearch || '').trim().toLowerCase();
+    var filteredEps = activeEps.filter(function (ep) {
+      if (!q) return true;
+      var hay = ('ep ' + ep.num + ' ' + ep.title + ' ' + ep.origTitle + ' ' + ep.arc + ' ' + (ep.mechas || []).join(' ') + ' ' + ep.summary + ' ' + ep.airDate).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    // Tarjetas de las 3 producciones oficiales
+    var seriesCardsHtml = seriesList.map(function (s, idx) {
+      var isSel = s.id === activeSer.id;
+      var eps = s.episodes || [];
+      var done = eps.filter(function (ep) { return !!state.animeWatched[ep.id]; }).length;
+      return (
+        '<button onclick="setAnimeSeries(\'' + s.id + '\')" class="group relative overflow-hidden rounded-sm border text-left transition flex flex-col justify-between min-h-[188px] p-4 ' + (isSel ? 'border-[#d4b46a] bg-[#131018] shadow-[0_18px_38px_-18px_rgba(212,180,106,0.45)]' : 'border-hangar-border bg-[#0b0f18] hover:border-[#d4b46a]/60') + '">' +
+          '<img src="' + escAttr(s.heroArt) + '" alt="' + escAttr(s.title) + '" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top opacity-25 group-hover:opacity-35 group-hover:scale-105 transition duration-500" />' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-[#080a10] via-[#080a10]/80 to-[#080a10]/35"></div>' +
+          '<div class="relative z-10 flex items-center justify-between gap-2">' +
+            '<span class="font-mono text-[10px] font-bold tracking-[0.18em] px-2 py-0.5 rounded-sm border ' + (isSel ? 'bg-[#d4b46a] text-[#141006] border-[#d4b46a]' : 'bg-[#0a0d14]/85 text-[#f3dfad] border-[#d4b46a]/40') + '">0' + (idx + 1) + ' · ' + escHtml(s.code) + '</span>' +
+            '<span class="font-mono text-[10px] font-bold tabular-nums ' + (done === eps.length && eps.length ? 'text-emerald-300' : 'text-slate-300') + '">' + done + '/' + eps.length + ' VISTOS</span>' +
+          '</div>' +
+          '<div class="relative z-10 mt-6 space-y-1">' +
+            '<div class="font-editorial text-sm sm:text-base font-bold text-white leading-snug">' + escHtml(s.title) + '</div>' +
+            '<div class="font-mono text-[10px] text-[#d4b46a]/90">' + escHtml(s.years) + ' · ' + escHtml(s.studio) + '</div>' +
+            '<div class="font-mono text-[10px] text-slate-400">Dir. ' + escHtml(s.director) + ' · ' + escHtml(s.format) + '</div>' +
+          '</div>' +
+        '</button>'
+      );
+    }).join('');
+
+    // Contenido según pestaña activa
+    var tabContentHtml = '';
+    if (state.animeTab === 'episodes') {
+      tabContentHtml = (
+        '<div class="space-y-4">' +
+          // Dossier técnico de la serie seleccionada
+          '<section class="bg-[#0c101a] border border-[#d4b46a]/30 rounded-sm overflow-hidden">' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12">' +
+              '<div class="lg:col-span-4 relative min-h-[220px] bg-[#07090f] border-b lg:border-b-0 lg:border-r border-[#d4b46a]/20 overflow-hidden">' +
+                '<img src="' + escAttr(activeSer.heroArt) + '" alt="' + escAttr(activeSer.title) + '" class="w-full h-full object-cover object-top" />' +
+                '<div class="absolute inset-0 bg-gradient-to-t from-[#07090f] via-transparent to-transparent"></div>' +
+                '<div class="absolute bottom-3 left-3 right-3">' +
+                  '<div class="font-mono text-[10px] text-[#f3dfad] tracking-[0.18em] uppercase">' + escHtml(activeSer.code) + '</div>' +
+                  '<div class="text-xs font-mono text-slate-300 mt-0.5">' + escHtml(activeSer.jpTitle) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lg:col-span-8 p-5 space-y-4">' +
+                '<div class="flex flex-wrap items-start justify-between gap-3">' +
+                  '<div>' +
+                    '<h2 class="font-editorial text-xl sm:text-2xl font-bold text-white">' + escHtml(activeSer.title) + '</h2>' +
+                    '<div class="text-xs font-mono text-[#d4b46a] mt-1">' + escHtml(activeSer.adaptationOf) + '</div>' +
+                  '</div>' +
+                  '<button onclick="toggleAnimeSeriesAll(\'' + activeSer.id + '\')" class="px-3 py-1.5 rounded-sm border font-mono text-[10px] font-bold tracking-[0.12em] transition ' + (activeWatched === activeEps.length ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200 hover:bg-emerald-500/30' : 'bg-[#121723] border-[#d4b46a]/45 text-[#f3dfad] hover:bg-[#d4b46a] hover:text-[#141006]') + '">' + (activeWatched === activeEps.length ? '✓ SERIE COMPLETADA (DESMARCAR)' : '✓ MARCAR SERIE COMPLETA (' + activeEps.length + ')') + '</button>' +
+                '</div>' +
+                '<p class="text-sm text-slate-300 font-body leading-relaxed">' + escHtml(activeSer.synopsis) + '</p>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">' +
+                  '<div class="bg-[#080b12] border border-hangar-border rounded p-3 space-y-1">' +
+                    '<div class="font-mono text-[10px] text-[#d4b46a] font-bold uppercase tracking-wider">Ficha Técnica &amp; Estilo</div>' +
+                    '<div class="text-slate-300 font-body"><strong class="text-slate-100">Estudio:</strong> ' + escHtml(activeSer.studio) + '</div>' +
+                    '<div class="text-slate-300 font-body"><strong class="text-slate-100">Dirección:</strong> ' + escHtml(activeSer.director) + '</div>' +
+                    '<div class="text-slate-300 font-body"><strong class="text-slate-100">Animación:</strong> ' + escHtml(activeSer.animationStyle) + '</div>' +
+                    '<div class="text-slate-300 font-body"><strong class="text-slate-100">Emisión:</strong> ' + escHtml(activeSer.years) + '</div>' +
+                  '</div>' +
+                  '<div class="bg-[#080b12] border border-hangar-border rounded p-3 space-y-1.5">' +
+                    '<div class="font-mono text-[10px] text-rose-300 font-bold uppercase tracking-wider">Banda Sonora (JAM Project &amp; Themes)</div>' +
+                    '<div class="space-y-0.5 text-slate-300 font-body">' +
+                      (activeSer.music.op || []).map(function (t) { return '<div><span class="text-[#d4b46a] font-mono text-[10px]">♫</span> ' + escHtml(t) + '</div>'; }).join('') +
+                      (activeSer.music.ed || []).map(function (t) { return '<div><span class="text-sky-300 font-mono text-[10px]">♪</span> ' + escHtml(t) + '</div>'; }).join('') +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="bg-[#080b12] border border-[#d4b46a]/20 rounded p-3 space-y-1">' +
+                  '<div class="font-mono text-[10px] text-amber-300 font-bold uppercase tracking-wider">Ediciones Físicas Blu-ray / DVD (Coleccionismo)</div>' +
+                  '<ul class="space-y-1 text-xs text-slate-300 font-body list-disc list-inside">' +
+                    (activeSer.homeVideo || []).map(function (hv) { return '<li>' + escHtml(hv) + '</li>'; }).join('') +
+                  '</ul>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          // Barra de búsqueda de episodios
+          '<div class="flex flex-wrap items-center justify-between gap-3 bg-[#0b101b] border border-hangar-border rounded-sm p-3.5">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<span class="font-mono text-xs font-bold text-[#f3dfad]">GUÍA DE EPISODIOS · ' + escHtml(activeSer.code) + '</span>' +
+              '<span class="font-mono text-[11px] text-slate-400 tabular-nums">(' + filteredEps.length + ' de ' + activeEps.length + ' episodios · ' + activeWatched + ' vistos)</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 flex-1 sm:flex-initial sm:w-80">' +
+              '<input type="text" value="' + escAttr(state.animeSearch) + '" oninput="state.animeSearch=this.value; render();" placeholder="Filtrar episodio, arco, mecha (ej. Dygenguar)..." class="w-full bg-[#070a12] border border-hangar-border focus:border-[#d4b46a] rounded-sm px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none" />' +
+              (state.animeSearch ? '<button onclick="state.animeSearch=\'\'; render();" class="px-2.5 py-1.5 rounded-sm bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono text-[10px]">✕</button>' : '') +
+            '</div>' +
+          '</div>' +
+
+          // Listado de episodios
+          (filteredEps.length ? (
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+              filteredEps.map(function (ep) {
+                var watched = !!state.animeWatched[ep.id];
+                var isSpecial = ep.id === 'dw-26';
+                return (
+                  '<article class="rounded-sm border p-4 flex flex-col justify-between gap-3 transition ' + (watched ? 'bg-emerald-950/15 border-emerald-500/45' : (isSpecial ? 'bg-[#17111b] border-[#d4b46a]/50' : 'bg-[#0b101b] border-hangar-border hover:border-[#d4b46a]/45')) + '">' +
+                    '<div class="space-y-2">' +
+                      '<div class="flex items-start justify-between gap-2">' +
+                        '<div class="flex items-center gap-2 flex-wrap">' +
+                          '<span class="font-mono text-xs font-bold px-2 py-0.5 rounded-sm tabular-nums ' + (isSpecial ? 'bg-[#d4b46a] text-[#141006]' : 'bg-rose-500/20 text-rose-200 border border-rose-500/40') + '">EP. ' + String(ep.num).padStart(2, '0') + '</span>' +
+                          '<span class="font-mono text-[10px] px-2 py-0.5 rounded-sm bg-slate-800/90 text-[#f3dfad] border border-slate-700">' + escHtml(ep.arc) + '</span>' +
+                          '<span class="font-mono text-[10px] text-slate-400">' + escHtml(ep.airDate) + '</span>' +
+                        '</div>' +
+                        '<button onclick="toggleAnimeWatched(\'' + ep.id + '\')" class="shrink-0 px-2.5 py-1 rounded-sm font-mono text-[10px] font-bold border transition ' + (watched ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : 'bg-[#090d16] border-slate-700 text-slate-400 hover:border-emerald-400/60 hover:text-emerald-200') + '">' + (watched ? '✓ VISTO' : '○ MARCAR') + '</button>' +
+                      '</div>' +
+                      '<div>' +
+                        '<h3 class="text-sm sm:text-base font-bold text-slate-100 leading-snug">' + escHtml(ep.title) + '</h3>' +
+                        '<div class="font-mono text-[11px] text-slate-400 mt-0.5">' + escHtml(ep.origTitle) + '</div>' +
+                      '</div>' +
+                      '<p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(ep.summary) + '</p>' +
+                    '</div>' +
+                    '<div class="flex flex-wrap gap-1.5 pt-2 border-t border-hangar-border/70">' +
+                      '<span class="font-mono text-[9px] text-slate-500 uppercase self-center mr-1">MECHAS:</span>' +
+                      (ep.mechas || []).map(function (m) {
+                        return '<span class="px-2 py-0.5 rounded-sm bg-[#121827] border border-[#d4b46a]/25 font-mono text-[10px] text-[#f3dfad]">' + escHtml(m) + '</span>';
+                      }).join('') +
+                    '</div>' +
+                  '</article>'
+                );
+              }).join('') +
+            '</div>'
+          ) : (
+            '<div class="bg-[#0b101b] border border-hangar-border rounded p-8 text-center font-mono text-xs text-slate-400">No se encontraron episodios que coincidan con "' + escHtml(state.animeSearch) + '".</div>'
+          )) +
+        '</div>'
+      );
+    } else if (state.animeTab === 'rarities') {
+      tabContentHtml = (
+        '<section class="space-y-4">' +
+          '<div class="bg-[#0c101a] border border-[#d4b46a]/30 rounded-sm p-4">' +
+            '<h2 class="font-editorial text-lg font-bold text-[#f3dfad]">Rarezas, Curiosidades y Diferencias Canon (Anime vs Juegos)</h2>' +
+            '<p class="text-xs text-slate-300 font-body mt-1">Investigación curatorial de datos históricos poco conocidos, diferencias de animación y piezas de coleccionismo físico de la saga animada Original Generation.</p>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+            rarities.map(function (r) {
+              return (
+                '<article class="bg-[#0b101b] border border-[#d4b46a]/25 hover:border-[#d4b46a]/60 rounded-sm p-5 space-y-2.5 transition">' +
+                  '<div class="inline-block font-mono text-[10px] font-bold tracking-[0.16em] px-2.5 py-0.5 rounded-sm bg-rose-500/15 border border-rose-400/40 text-rose-200 uppercase">' + escHtml(r.tag) + '</div>' +
+                  '<h3 class="font-editorial text-base font-bold text-white leading-snug">' + escHtml(r.title) + '</h3>' +
+                  '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(r.detail) + '</p>' +
+                '</article>'
+              );
+            }).join('') +
+          '</div>' +
+        '</section>'
+      );
+    } else {
+      tabContentHtml = (
+        '<section class="space-y-4">' +
+          '<div class="bg-[#0c101a] border border-[#d4b46a]/30 rounded-sm p-5 space-y-2">' +
+            '<div class="font-mono text-[10px] font-bold tracking-[0.18em] text-[#d4b46a] uppercase">GUÍA CURATORIAL DE VISIONADO</div>' +
+            '<h2 class="font-editorial text-xl font-bold text-white">Orden Cronológico Recomendado (Por qué el OVA de 2005 se ve al final)</h2>' +
+            '<p class="text-sm text-slate-300 font-body leading-relaxed">Uno de los errores más comunes al acercarse al anime de Super Robot Wars OG es empezar por <strong class="text-white">The Animation (2005)</strong> por ser el primero en estrenarse. Sin embargo, ese OVA ocurre cronológicamente <em>después</em> de la guerra contra los Inspectores y los Einst. Sigue este orden oficial para disfrutar la historia sin spoilers:</p>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">' +
+            (meta.watchOrder || []).map(function (w) {
+              return (
+                '<div class="bg-[#0b101b] border border-[#d4b46a]/35 rounded-sm p-5 flex flex-col justify-between gap-4">' +
+                  '<div class="space-y-2.5">' +
+                    '<div class="flex items-center justify-between">' +
+                      '<span class="font-editorial text-2xl font-bold text-[#d4b46a]">' + escHtml(w.step) + '</span>' +
+                      '<span class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">CANON OG</span>' +
+                    '</div>' +
+                    '<h3 class="font-editorial text-base font-bold text-white">' + escHtml(w.label) + '</h3>' +
+                    '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(w.note) + '</p>' +
+                  '</div>' +
+                  '<button onclick="state.animeSeries=\'' + w.seriesId + '\'; state.animeTab=\'episodes\'; render();" class="w-full py-2 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 font-mono text-[10px] font-bold tracking-[0.14em] transition">VER EPISODIOS DE ESTA SERIE →</button>' +
+                '</div>'
+              );
+            }).join('') +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    return (
+      '<div class="space-y-6">' +
+        // Hero Editorial Anime OG
+        '<section class="opf-hero-stage rounded-sm p-6 sm:p-8 space-y-5 relative overflow-hidden">' +
+          '<div class="flex flex-wrap items-start justify-between gap-4">' +
+            '<div class="space-y-2 max-w-3xl">' +
+              '<div class="inline-flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.22em] text-rose-300 uppercase">' +
+                '<span class="w-2 h-2 rounded-full bg-rose-500"></span>' +
+                '<span>ARCHIVO OFICIAL DE ANIMACIÓN · UNIVERSO ORIGINAL GENERATION (2005–2011)</span>' +
+              '</div>' +
+              '<h1 class="font-editorial text-2xl sm:text-4xl font-bold text-white tracking-wide">' + escHtml(meta.title || 'Serie Animada — Super Robot Wars OG') + '</h1>' +
+              '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(meta.subtitle || '') + '</p>' +
+            '</div>' +
+            '<div class="bg-[#090c14]/90 border border-[#d4b46a]/35 rounded-sm px-4 py-3 min-w-[210px] space-y-1.5">' +
+              '<div class="flex items-center justify-between font-mono text-[10px] text-slate-400">' +
+                '<span>PROGRESO DE VISIONADO</span>' +
+                '<span class="text-[#f3dfad] font-bold tabular-nums">' + pctAll + '%</span>' +
+              '</div>' +
+              '<div class="font-mono text-lg font-bold text-white tabular-nums">' + watchedAll + ' <span class="text-xs text-slate-400 font-normal">/ ' + totalEpsAll + ' episodios</span></div>' +
+              '<div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-rose-500 to-[#d4b46a] transition-all duration-300" style="width:' + pctAll + '%"></div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">' + seriesCardsHtml + '</div>' +
+        '</section>' +
+
+        // Navegación por pestañas
+        '<div class="flex flex-wrap items-center gap-2 border-b border-hangar-border pb-3">' +
+          '<button onclick="state.animeTab=\'episodes\'; render();" class="px-4 py-2 rounded-sm font-mono text-xs font-bold tracking-wider border transition ' + (state.animeTab === 'episodes' ? 'bg-[#d4b46a] text-[#141006] border-[#d4b46a]' : 'bg-[#0b101b] text-slate-300 border-hangar-border hover:border-[#d4b46a]/50') + '">▶ LISTADO DE EPISODIOS (' + activeEps.length + ')</button>' +
+          '<button onclick="state.animeTab=\'rarities\'; render();" class="px-4 py-2 rounded-sm font-mono text-xs font-bold tracking-wider border transition ' + (state.animeTab === 'rarities' ? 'bg-rose-500 text-white border-rose-400' : 'bg-[#0b101b] text-slate-300 border-hangar-border hover:border-rose-400/50') + '">★ RAREZAS Y CANON (' + rarities.length + ')</button>' +
+          '<button onclick="state.animeTab=\'guide\'; render();" class="px-4 py-2 rounded-sm font-mono text-xs font-bold tracking-wider border transition ' + (state.animeTab === 'guide' ? 'bg-sky-500 text-[#04111f] border-sky-400' : 'bg-[#0b101b] text-slate-300 border-hangar-border hover:border-sky-400/50') + '">◆ ORDEN DE VISIONADO (CRONOLOGÍA)</button>' +
+        '</div>' +
+
+        tabContentHtml +
+      '</div>'
+    );
+  }
+
   function exportFullBackupV3() {
     var assetsList = Object.keys(state.assetsMap).map(function (k) { return state.assetsMap[k]; });
     var manifest = assetsList.map(function (a) {
@@ -5263,7 +5556,8 @@
         favorites: state.favorites,
         ppPlanner: state.ppPlanner,
         collectionOwned: state.collectionOwned,
-        plamoOwned: state.plamoOwned
+        plamoOwned: state.plamoOwned,
+        animeWatched: state.animeWatched
       },
       retroAchievements: {
         username: state.raConfig.username || '',
@@ -5306,6 +5600,7 @@
         if (pers.ppPlanner) { state.ppPlanner = Object.assign({}, state.ppPlanner, pers.ppPlanner); safeStorageSet('srw_v3_pp', JSON.stringify(state.ppPlanner)); }
         if (pers.collectionOwned) { state.collectionOwned = Object.assign({}, state.collectionOwned, pers.collectionOwned); safeStorageSet('srw_v3_collection_owned', JSON.stringify(state.collectionOwned)); }
         if (pers.plamoOwned) { state.plamoOwned = Object.assign({}, state.plamoOwned, pers.plamoOwned); safeStorageSet('srw_v3_plamo_owned', JSON.stringify(state.plamoOwned)); }
+        if (pers.animeWatched) { state.animeWatched = Object.assign({}, state.animeWatched, pers.animeWatched); safeStorageSet('srw_v3_anime_watched', JSON.stringify(state.animeWatched)); }
 
         var idbAssets = Array.isArray(data.indexedDBAssets) ? data.indexedDBAssets : [];
         var restores = idbAssets.filter(function (rec) { return rec && rec.key && rec.dataUrl; }).map(function (rec) {
@@ -5378,6 +5673,7 @@
         case 'collection-detail': container.innerHTML = renderCollectionDetail(state.selectedId); break;
         case 'modelkits': container.innerHTML = renderModelKitsView(); break;
         case 'modelkit-detail': container.innerHTML = renderModelKitDetail(state.selectedId); break;
+        case 'og-anime': container.innerHTML = renderOgAnimeView(); break;
         case 'assets': container.innerHTML = renderAssetsManager(); break;
         case 'audit': container.innerHTML = renderAuditAndBackup(); break;
         default: container.innerHTML = renderHome();
@@ -5416,6 +5712,9 @@
   root.setCollectionImg = setCollectionImg;
   root.togglePlamoStatus = togglePlamoStatus;
   root.setPlamoImg = setPlamoImg;
+  root.toggleAnimeWatched = toggleAnimeWatched;
+  root.setAnimeSeries = setAnimeSeries;
+  root.toggleAnimeSeriesAll = toggleAnimeSeriesAll;
   root.exportFullBackupV3 = exportFullBackupV3;
   root.importFullBackupV3 = importFullBackupV3;
   root.jumpCross = jumpCross;
