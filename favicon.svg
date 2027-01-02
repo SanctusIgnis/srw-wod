@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges">
+  <!-- Fondo obsidiana sutil con esquinas redondeadas -->
+  <rect x="0" y="0" width="16" height="16" rx="3" fill="#070b14"/>
+  <!-- Contorno oscuro de silueta -->
+  <rect x="6" y="1" width="4" height="1" fill="#0f172a"/>
+  <!-- Cresta superior (Head Camera) -->
+  <rect x="7" y="1" width="2" height="1" fill="#e2e8f0"/>
+  <rect x="7" y="2" width="2" height="2" fill="#e11d48"/>
+  <!-- Casco blanco superior -->
+  <rect x="5" y="2" width="2" height="2" fill="#f8fafc"/>
+  <rect x="9" y="2" width="2" height="2" fill="#f8fafc"/>
+  <rect x="4" y="4" width="8" height="3" fill="#f8fafc"/>
+  <rect x="3" y="5" width="1" height="5" fill="#cbd5e1"/>
+  <rect x="12" y="5" width="1" height="5" fill="#cbd5e1"/>
+  <!-- Antena V-Fin dorada icónica -->
+  <rect x="1" y="3" width="2" height="1" fill="#facc15"/>
+  <rect x="2" y="4" width="2" height="1" fill="#facc15"/>
+  <rect x="4" y="5" width="3" height="1" fill="#facc15"/>
+  <rect x="13" y="3" width="2" height="1" fill="#facc15"/>
+  <rect x="12" y="4" width="2" height="1" fill="#facc15"/>
+  <rect x="9" y="5" width="3" height="1" fill="#facc15"/>
+  <rect x="6" y="6" width="4" height="1" fill="#eab308"/>
+  <!-- Gema roja central del V-Fin -->
+  <rect x="7" y="5" width="2" height="2" fill="#e11d48"/>
+  <!-- Visor oscuro + Ojos amarillos brillantes -->
+  <rect x="4" y="7" width="8" height="2" fill="#0f172a"/>
+  <rect x="5" y="7" width="2" height="1" fill="#fde047"/>
+  <rect x="9" y="7" width="2" height="1" fill="#fde047"/>
+  <!-- Mascarilla blanca + rejillas de ventilación -->
+  <rect x="4" y="9" width="8" height="3" fill="#f8fafc"/>
+  <rect x="6" y="10" width="4" height="1" fill="#64748b"/>
+  <rect x="6" y="11" width="4" height="1" fill="#94a3b8"/>
+  <!-- Mejillas laterales metálicas -->
+  <rect x="3" y="10" width="1" height="2" fill="#94a3b8"/>
+  <rect x="12" y="10" width="1" height="2" fill="#94a3b8"/>
+  <!-- Mentón rojo clásico RX-78-2 -->
+  <rect x="5" y="12" width="6" height="1" fill="#e2e8f0"/>
+  <rect x="7" y="12" width="2" height="2" fill="#e11d48"/>
+  <!-- Cuello azul Gundam + detalle amarillo pecho -->
+  <rect x="4" y="14" width="8" height="2" fill="#2563eb"/>
+  <rect x="6" y="14" width="4" height="1" fill="#1d4ed8"/>
+  <rect x="5" y="15" width="1" height="1" fill="#facc15"/>
+  <rect x="10" y="15" width="1" height="1" fill="#facc15"/>
+</svg>
