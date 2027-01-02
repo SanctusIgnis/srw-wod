@@ -191,4 +191,31 @@
       }
     });
   });
+  // Emparejamiento automático de retratos de pilotos recurrentes por nombre verificado en STATIC_ASSETS
+  var pilotPortraitByName = {};
+  Object.keys(GDB).forEach(function (gid) {
+    var gm = GDB[gid];
+    if (!gm || !gm.pilots) return;
+    gm.pilots.forEach(function (pl) {
+      var k = gid + ':pilot:' + pl.id;
+      if (A[k] && A[k].dataUrl) {
+        var norm = String(pl.name || '').toLowerCase().replace(/\s*\([^)]*\)/g, '').trim();
+        if (norm && !pilotPortraitByName[norm]) pilotPortraitByName[norm] = A[k];
+      }
+    });
+  });
+
+  Object.keys(GDB).forEach(function (gid) {
+    var gm = GDB[gid];
+    if (!gm || !gm.pilots) return;
+    gm.pilots.forEach(function (pl) {
+      var k = gid + ':pilot:' + pl.id;
+      if (!A[k]) {
+        var norm = String(pl.name || '').toLowerCase().replace(/\s*\([^)]*\)/g, '').trim();
+        if (pilotPortraitByName[norm]) {
+          A[k] = Object.assign({}, pilotPortraitByName[norm]);
+        }
+      }
+    });
+  });
 })(window);
