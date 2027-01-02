@@ -366,7 +366,7 @@
     return rec;
   }
 
-  var BGM_QUOTES = {
+  var BGM_QUOTES = Object.assign({
     'alteisen': { bgm: 'Steel Beowulf', quote: 'Si el blindaje enemigo es demasiado grueso, solo hay que perforarlo de frente.' },
     'alteisen-riese': { bgm: 'Steel Beowulf', quote: 'Una apuesta arriesgada… pero nunca pierdo cuando protejo a Excellen.' },
     'kyosuke': { bgm: 'Steel Beowulf', quote: 'No importa cuán bajas sean las probabilidades, voy a atravesar esa línea.' },
@@ -601,7 +601,7 @@
     'masato-srwj': { bgm: 'Dark Prison', quote: 'Ningún enemigo sobrevive al Dimensional Coupler del Great Zeorymer.' },
     'tekkaman-blade-srwj': { bgm: 'Dark Knight', quote: '¡TEK SETTER! ¡VOLTEKKA A MÁXIMA POTENCIA!' },
     'mazinkaiser-srwj': { bgm: 'Time to Come', quote: '¡Final Kaiser Blade desenvainada en la cumbre visual de GBA!' }
-  };
+  }, NS.BGM_QUOTES_EXTRA || {});
 
   // Catálogo verificado de pistas OST oficiales de SRW (87 temas canónicos)
   var BGM_YOUTUBE_MAP = {
