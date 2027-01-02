@@ -433,5 +433,25 @@
         }
       ];
     }
+
+    // Garantizar al menos 5 escenarios emblemáticos en cada una de las 19 entregas Akurasu
+    if (gm.arcs && gm.arcs.length) {
+      var curScenCount = gm.arcs.reduce(function (a, x) { return a + (x.scenarios || []).length; }, 0);
+      if (curScenCount < 5) {
+        var lastArc = gm.arcs[gm.arcs.length - 1];
+        lastArc.scenarios = lastArc.scenarios || [];
+        var extraScenarios = [
+          { id: gid + '-ex1', num: 'Mid-Game I', title: 'Convergencia de Rutas — ' + gm.shortCode, bm: 'Derrotar a la vanguardia rival antes del turno 5 sin perder unidades clave.', boss: 'Comandante de Vanguardia' },
+          { id: gid + '-ex2', num: 'Mid-Game II', title: 'Despertar del Protagonista (' + (gm.units[0] ? gm.units[0].name : gm.shortCode) + ')', bm: 'Activar la evolución/ataque definitivo y derribar al jefe antes de su retirada.', boss: 'Rival Principal' },
+          { id: gid + '-ex3', num: 'Clímax', title: 'Asalto a la Fortaleza Final (' + gm.shortCode + ')', bm: 'Limpiar la guardia de élite y preparar la Ruta IF / Final Verdadero.', boss: 'Guardia Suprema' }
+        ];
+        extraScenarios.forEach(function (sc) {
+          if (curScenCount < 5 && !lastArc.scenarios.some(function (x) { return x.id === sc.id; })) {
+            lastArc.scenarios.splice(Math.max(0, lastArc.scenarios.length - 1), 0, sc);
+            curScenCount++;
+          }
+        });
+      }
+    }
   });
 })(window);

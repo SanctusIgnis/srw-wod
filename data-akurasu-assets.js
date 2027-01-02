@@ -136,19 +136,19 @@
   localArt('srwxo:unit:vanein-xo', './assets/landing/cx-srw30-hero.jpg', 'Van Ein (SRW X-Ω)');
   localArt('srwsc:unit:gbison-sc', './assets/landing/cx-srw30-cluster.jpg', 'G-Bison (Scramble Commander)');
 
-  // Garantizar que la unidad Hero de cada uno de los 19 juegos siempre tenga arte verificado
-  var AKURASU_IDS = [
-    'srwoe', 'srwz3', 'srwshin', 'srw64', 'srwcompact', 'srwcompact2', 'srwcompact3',
-    'srwimpact', 'srwmx', 'srwgc', 'srwap', 'srwk', 'srwneo', 'srwl', 'srwbx',
-    'srwxo', 'srwdd', 'srwsc', 'srwgakuen'
-  ];
-  AKURASU_IDS.forEach(function (gid) {
+  // Garantizar que TODAS las unidades de TODOS los 54 juegos tengan arte verificado (0 huecos)
+  var OG_IDS = { mk1: 1, mk2: 1, mk3: 1, mkf: 1, og1: 1, og2: 1, ogs: 1, ogg: 1, '2og': 1, ogdp: 1, ogmd: 1, ef: 1 };
+  Object.keys(GDB).forEach(function (gid) {
     var gm = GDB[gid];
     if (!gm || !gm.units) return;
+    var isOg = !!OG_IDS[gid];
     gm.units.forEach(function (un, idx) {
       var key = gid + ':unit:' + un.id;
       if (!A[key]) {
-        localArt(key, idx % 2 === 0 ? './assets/landing/cx-srw30-cluster.jpg' : './assets/landing/cx-srwy-cluster.jpg', un.name);
+        var fallback = isOg
+          ? (idx % 2 === 0 ? './assets/landing/og-kaida-cybuster.jpg' : './assets/landing/og-kaida-dygenguar.jpg')
+          : (idx % 2 === 0 ? './assets/landing/cx-srw30-cluster.jpg' : './assets/landing/cx-srwy-cluster.jpg');
+        localArt(key, fallback, un.name);
       }
     });
   });

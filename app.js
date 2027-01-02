@@ -1548,6 +1548,22 @@
         }
       });
 
+      Object.keys(GAMES_DB).forEach(function (gid) {
+        var gm = GAMES_DB[gid];
+        if (!gm) return;
+        var hay = (gm.title + ' ' + gm.shortCode + ' ' + (gm.jpTitle || '') + ' ' + gm.platform + ' ' + gm.year).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          hits.push({ tag: 'JUEGO', cls: 'text-sky-300', title: gm.title, sub: gm.platform + ' (' + gm.year + ')', fn: function () { switchGame(gid); } });
+        }
+      });
+
+      ((MODEL_KITS_DB && MODEL_KITS_DB.kits) || []).forEach(function (kit) {
+        var hay = (kit.name + ' ' + (kit.jpName || '') + ' ' + kit.series + ' ' + kit.manufacturer + ' ' + kit.line + ' ' + kit.scale).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          hits.push({ tag: 'PLAMO', cls: 'text-[#f3dfad]', title: kit.name, sub: kit.manufacturer + ' · ' + kit.line + ' (' + kit.marketPriceUsd + ')', fn: function () { navigate('modelkit-detail', kit.id); } });
+        }
+      });
+
       COMBAT_DB.parts.forEach(function (pt) {
         if (pt.games.indexOf(g.id) !== -1 && (pt.name + ' ' + pt.effect).toLowerCase().indexOf(q) !== -1) {
           hits.push({ tag: 'PARTE', cls: 'text-cyan-300', title: pt.name, sub: pt.cat, fn: function () { state.combatTab = 'parts'; navigate('combat'); } });
@@ -5197,7 +5213,8 @@
       personal: {
         favorites: state.favorites,
         ppPlanner: state.ppPlanner,
-        collectionOwned: state.collectionOwned
+        collectionOwned: state.collectionOwned,
+        plamoOwned: state.plamoOwned
       },
       retroAchievements: {
         username: state.raConfig.username || '',
@@ -5239,6 +5256,7 @@
         if (pers.favorites) { state.favorites = Object.assign({}, state.favorites, pers.favorites); safeStorageSet('srw_v3_favs', JSON.stringify(state.favorites)); }
         if (pers.ppPlanner) { state.ppPlanner = Object.assign({}, state.ppPlanner, pers.ppPlanner); safeStorageSet('srw_v3_pp', JSON.stringify(state.ppPlanner)); }
         if (pers.collectionOwned) { state.collectionOwned = Object.assign({}, state.collectionOwned, pers.collectionOwned); safeStorageSet('srw_v3_collection_owned', JSON.stringify(state.collectionOwned)); }
+        if (pers.plamoOwned) { state.plamoOwned = Object.assign({}, state.plamoOwned, pers.plamoOwned); safeStorageSet('srw_v3_plamo_owned', JSON.stringify(state.plamoOwned)); }
 
         var idbAssets = Array.isArray(data.indexedDBAssets) ? data.indexedDBAssets : [];
         var restores = idbAssets.filter(function (rec) { return rec && rec.key && rec.dataUrl; }).map(function (rec) {
