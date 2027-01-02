@@ -28,6 +28,7 @@
   var OG_PERFECT_FILE_PLATES = NS.OG_PERFECT_FILE_PLATES || { units: {}, pilots: {} };
   var OG_PERFECT_FILE_GALLERY = NS.OG_PERFECT_FILE_GALLERY || [];
   var COLLECTION_DB = NS.COLLECTION_DB || { consoles: [], games: [] };
+  var MODEL_KITS_DB = NS.MODEL_KITS_DB || { meta: {}, kits: [] };
   var STATIC_ASSETS = NS.STATIC_ASSETS || {};
   var WEAPON_HOTSPOTS = NS.WEAPON_HOTSPOTS || {};
   var MODELS_3D_DB = NS.MODELS_3D_DB || {};
@@ -244,6 +245,12 @@
     collectionStatus: 'all',
     collectionOwned: safeParseJSON(safeStorageGet('srw_v3_collection_owned', '{}'), {}),
     collectionActiveImg: {},
+    plamoUniverse: 'banpresto',
+    plamoSearch: '',
+    plamoMfg: 'all',
+    plamoLine: 'all',
+    plamoStatus: 'all',
+    plamoOwned: safeParseJSON(safeStorageGet('srw_v3_plamo_owned', '{}'), {}),
     raConfig: safeParseJSON(safeStorageGet('srw_v2_ra_cfg', '{}'), { username: '', apiKey: '', includeApiInBackup: false }),
     raData: safeParseJSON(safeStorageGet('srw_v2_ra_data', '{}'), {}),
     raLoading: false,
@@ -281,6 +288,15 @@
   }
 
   var OG_GAME_IDS = ['mk1', 'og1', 'og2', 'ogs', 'ogg', 'ef', 'mk2', '2og', 'mk3', 'ogdp', 'mkf', 'ogmd'];
+  var CX_GAME_IDS = [
+    'srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwshin', 'srwf', 'srw64',
+    'srwcompact', 'srwcompact2', 'srwcompact3', 'srwalpha', 'srwag',
+    'srwa', 'srwap', 'srwr', 'srwd', 'srwj',
+    'srwimpact', 'srwalpha2', 'srwsc', 'srwmx', 'srwgc', 'srwalpha3',
+    'srww', 'srwk', 'srwl', 'srwneo', 'srwgakuen',
+    'srwz', 'srwz2', 'srwoe', 'srwux', 'srwz3', 'srwbx',
+    'srwxo', 'srwv', 'srwx', 'srwt', 'srwdd', 'srw30', 'srwy'
+  ];
   function isOgGame(id) {
     return OG_GAME_IDS.indexOf(id) !== -1;
   }
@@ -1116,6 +1132,7 @@
     if (snap.view === 'home' && snap.homeMode === 'gateway') return '#gateway';
     if (snap.view === 'collection') return '#collection';
     if (snap.view === 'collection-detail' && snap.selectedId) return '#collection-detail/' + encodeURIComponent(snap.selectedId);
+    if (snap.view === 'modelkits') return '#modelkits';
     var base = '#' + encodeURIComponent(snap.activeGame) + '/' + encodeURIComponent(snap.view || 'home');
     if (snap.selectedId) base += '/' + encodeURIComponent(snap.selectedId);
     return base;
@@ -1182,6 +1199,7 @@
     var parts = raw.split('/').map(function (p) { try { return decodeURIComponent(p); } catch (e) { return p; } });
     if (parts[0] === 'collection') return { view: 'collection', selectedId: null, homeMode: 'hub' };
     if (parts[0] === 'collection-detail' && parts[1]) return { view: 'collection-detail', selectedId: parts[1], homeMode: 'hub' };
+    if (parts[0] === 'modelkits') return { view: 'modelkits', selectedId: null, homeMode: 'hub' };
     if (GAMES_DB[parts[0]]) {
       var br = isOgGame(parts[0]) ? 'og' : 'crossover';
       return { activeGame: parts[0], view: parts[1] || 'home', selectedId: parts[2] || null, homeMode: 'hub', homeSagaBranch: br };
@@ -1310,7 +1328,7 @@
     }
     if (switcher) {
       var ogIds = OG_GAME_IDS.filter(function (k) { return !!GAMES_DB[k]; });
-      var cxIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj', 'srwalpha2', 'srwalpha3', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].filter(function (k) { return !!GAMES_DB[k]; });
+      var cxIds = CX_GAME_IDS.filter(function (k) { return !!GAMES_DB[k]; });
       var mkOpt = function (gid) {
         var gm = GAMES_DB[gid];
         return '<option value="' + gid + '"' + (gid === g.id ? ' selected' : '') + '>' + escHtml(gm.shortCode + ' — ' + gm.platform + ' (' + gm.year + ')') + '</option>';
@@ -1336,12 +1354,13 @@
               '<div class="font-mono text-[9px] text-[#d4b46a]/80 tracking-[0.18em] mt-0.5">OFFICIAL PERFECT FILE · DUAL-UNIVERSE ARCHIVE</div>' +
             '</div>' +
           '</div>' +
-          '<button onclick="navigate(\'collection\')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#d4b46a]/12 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ')</button>';
+          '<button onclick="navigate(\'collection\')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[#d4b46a]/12 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">◆ MUSEO FÍSICO (' + COLLECTION_DB.games.length + ')</button>' +
+          '<button onclick="navigate(\'modelkits\')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-sky-500/12 hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">❖ ROBOTS ARMABLES (' + (MODEL_KITS_DB.kits || []).length + ')</button>';
       } else {
         var isOgNow = isOgGame(g.id);
         var pillOrder = isOgNow
           ? OG_GAME_IDS.filter(function (id) { return !!GAMES_DB[id]; })
-          : ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'srwd', 'srwj', 'srwalpha2', 'srwalpha3', 'srww', 'srwz', 'srwz2', 'srwux', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'].filter(function (id) { return !!GAMES_DB[id]; });
+          : CX_GAME_IDS.filter(function (id) { return !!GAMES_DB[id]; });
         var curIdx = pillOrder.indexOf(g.id);
         if (curIdx < 0) curIdx = 0;
         var prevId = pillOrder[(curIdx - 1 + pillOrder.length) % pillOrder.length];
@@ -1364,6 +1383,11 @@
     if (globalColBtn) {
       var isColActive = state.view === 'collection' || state.view === 'collection-detail';
       globalColBtn.className = 'w-full flex items-center ' + (state.desktopCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-2.5') + ' py-2 rounded border text-left transition ' + (isColActive ? 'bg-amber-500/25 text-amber-200 border-amber-400/80 shadow-sm' : 'text-amber-300/85 border-amber-500/25 bg-amber-500/5 hover:bg-amber-500/15 hover:text-amber-200');
+    }
+    var globalPlamoBtn = document.getElementById('nav-global-modelkits');
+    if (globalPlamoBtn) {
+      var isPlamoActive = state.view === 'modelkits';
+      globalPlamoBtn.className = 'w-full flex items-center ' + (state.desktopCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-2.5') + ' py-2 rounded border text-left transition ' + (isPlamoActive ? 'bg-sky-500/25 text-sky-100 border-sky-400/80 shadow-sm' : 'text-sky-300/85 border-sky-500/25 bg-sky-500/5 hover:bg-sky-500/15 hover:text-sky-100');
     }
 
     var nav = document.getElementById('sidebar-nav');
@@ -1670,39 +1694,63 @@
         ]
       },
       {
-        num: 'II', label: 'Era 32-Bit · Revolución', years: '1997–2001', branch: 'crossover',
+        num: 'II', label: 'Era 32/64-Bit & WonderSwan (Shin / F / 64 / Compact / Alpha)', years: '1996–2003', branch: 'crossover',
         items: [
+          { id: 'srwshin', year: '1996 · PS1', code: 'Shin SRW', sub: '3D Real & Debut SRX' },
           { id: 'srwf', year: '1997–98 · SAT', code: 'SRW F / Final', sub: 'Eva & Mazinkaiser' },
+          { id: 'srw64', year: '1999 · N64', code: 'SRW 64', sub: 'Giant Robo & 4 Rutas' },
+          { id: 'srwcompact', year: '1999 · WS/C', code: 'Compact 1', sub: 'Scene Select' },
+          { id: 'srwcompact2', year: '2000–01 · WS', code: 'Compact 2', sub: 'Debut Alteisen & Einst' },
+          { id: 'srwcompact3', year: '2003 · WSC', code: 'Compact 3', sub: 'Ialdabaoth & Escaflowne' },
           { id: 'srwalpha', year: '2000 · PS1', code: 'SRW Alpha', sub: 'Macross & SRX' },
           { id: 'srwag', year: '2001 · PS1', code: 'Alpha Gaiden', sub: 'Turn A & Sanger' }
         ]
       },
       {
-        num: 'III', label: 'Era GBA · Portátiles con Letra (A / R / D / J)', years: '2001–2005', branch: 'crossover',
+        num: 'III', label: 'Era GBA & PSP Portátil (A / A Portable / R / D / J)', years: '2001–2008', branch: 'crossover',
         items: [
           { id: 'srwa', year: '2001 · GBA', code: 'SRW A', sub: 'Shadow-Mirror & G Gundam' },
+          { id: 'srwap', year: '2008 · PSP', code: 'SRW A Portable', sub: 'Remake Voces & EWAC' },
           { id: 'srwr', year: '2002 · GBA', code: 'SRW R', sub: 'Excellence & Dendoh' },
           { id: 'srwd', year: '2003 · GBA', code: 'SRW D', sub: 'Macross 7 & Big O' },
-          { id: 'srwj', year: '2005 · GBA', code: 'SRW J', sub: 'SEED, Zeorymer & Full Metal Panic' }
+          { id: 'srwj', year: '2005 · GBA', code: 'SRW J', sub: 'SEED, Zeorymer & FMP' }
         ]
       },
       {
-        num: 'IV', label: 'Era Dorada PS2 & Portátil (Alpha / Z / W / UX)', years: '2003–2013', branch: 'crossover',
+        num: 'IV', label: 'Era Dorada PS2 / GC / Wii (Impact / Alpha 2–3 / MX / GC / NEO)', years: '2002–2009', branch: 'crossover',
         items: [
+          { id: 'srwimpact', year: '2002 · PS2', code: 'SRW Impact', sub: '101 Mapas & Riese' },
           { id: 'srwalpha2', year: '2003 · PS2', code: '2nd Alpha', sub: 'Dygenguar & GGG' },
+          { id: 'srwsc', year: '2003–07 · PS2', code: 'Scramble Cmd', sub: 'RTS 3D & Macross Zero' },
+          { id: 'srwmx', year: '2004–05 · PS2/PSP', code: 'SRW MX / MXP', sub: 'RahXephon & Zeorymer' },
+          { id: 'srwgc', year: '2004–06 · GC/360', code: 'SRW GC / XO', sub: 'Part-Targeting & J9' },
           { id: 'srwalpha3', year: '2005 · PS2', code: '3rd Alpha', sub: 'Dis Astranagant' },
+          { id: 'srwneo', year: '2009 · Wii', code: 'SRW NEO', sub: '3D Sin Cuadrícula & Eldran' }
+        ]
+      },
+      {
+        num: 'V', label: 'Era NDS / PSP / 3DS & Saga Z (W / K / L / Z–Z3 / OE / UX / BX)', years: '2007–2015', branch: 'crossover',
+        items: [
           { id: 'srww', year: '2007 · NDS', code: 'SRW W', sub: 'Valzacard & Golion' },
+          { id: 'srwk', year: '2009 · NDS', code: 'SRW K', sub: 'Gun x Sword & Fafner' },
+          { id: 'srwgakuen', year: '2009 · NDS/GBC', code: 'Gakuen / LB', sub: 'Torneos 200+ Mechas' },
+          { id: 'srwl', year: '2010 · NDS', code: 'SRW L', sub: 'Eva 1.0 & Linebarrels' },
           { id: 'srwz', year: '2008 · PS2', code: 'SRW Z', sub: 'Tri-Battle & ZEUTH' },
           { id: 'srwz2', year: '2011–12 · PSP', code: '2nd SRW Z', sub: 'Gurren, Geass & 00' },
-          { id: 'srwux', year: '2013 · 3DS', code: 'SRW UX', sub: 'Fafner & Demonbane' }
+          { id: 'srwoe', year: '2013 · PSP PSN', code: 'SRW OE', sub: '8 Caps · Exert, Zoids & Patlabor' },
+          { id: 'srwux', year: '2013 · 3DS', code: 'SRW UX', sub: 'Fafner & Demonbane' },
+          { id: 'srwz3', year: '2014–15 · PS3/Vita', code: '3rd SRW Z', sub: 'Jigoku / Rengoku / Tengoku' },
+          { id: 'srwbx', year: '2015 · 3DS', code: 'SRW BX', sub: 'Knight Gundam & AGE' }
         ]
       },
       {
-        num: 'V', label: 'Era HD Internacional & Nueva Gen (V / X / T / 30 / Y)', years: '2017–2025', branch: 'crossover',
+        num: 'VI', label: 'Era HD Internacional, Móvil & Nueva Gen (V / X / T / X-Ω / DD / 30 / Y)', years: '2015–2025', branch: 'crossover',
         items: [
+          { id: 'srwxo', year: '2015–21 · Móvil', code: 'SRW X-Ω', sub: '100+ Crossovers' },
           { id: 'srwv', year: '2017 · HD', code: 'SRW V', sub: 'Yamato & ZERO' },
           { id: 'srwx', year: '2018 · HD', code: 'SRW X', sub: 'Al-Warth & Wataru' },
           { id: 'srwt', year: '2019 · HD', code: 'SRW T', sub: 'Bebop & Rayearth' },
+          { id: 'srwdd', year: '2019+ · Móvil', code: 'SRW DD', sub: 'Didarion & Cross-Pilot' },
           { id: 'srw30', year: '2021 · 30º ANIV.', code: 'SRW 30', sub: 'Gridman & Huckebein' },
           { id: 'srwy', year: '2025 · NUEVA ERA', code: 'SRW Y', sub: 'G-Witch & Godzilla' }
         ]
@@ -1715,12 +1763,12 @@
       : (branch === 'crossover' ? crossoverEraGroups : ogEraGroups.concat(crossoverEraGroups));
 
     // Todas las variantes físicas de la Saga OG en el Museo
-    var OG_MUSEUM_IDS = ['srw-og1-gba', 'srw-og2-gba', 'srw-ogs-ps2', 'srw-ogg-ps2', 'srw-2og-ps3', 'srw-ogmd-ps4', 'srw-ef-ds', 'srw-mk1-snes', 'srw-mk2-psp', 'srw-mk3-ps3', 'srw-mkf-ps3'];
+    var OG_MUSEUM_IDS = ['srw-og1-gba', 'srw-og2-gba', 'srw-ogs-ps2', 'srw-ogg-ps2', 'srw-2og-ps3', 'srw-ogdp-ps3', 'srw-ogmd-ps4', 'srw-ef-ds', 'srw-ef-exceed-ds', 'srw-mk1-snes', 'srw-mk2-psp', 'srw-mk3-ps3', 'srw-mkf-ps3'];
     var ogMuseumGames = OG_MUSEUM_IDS.map(function (cid) {
       return (COLLECTION_DB.games || []).find(function (cg) { return cg.id === cid; });
     }).filter(Boolean);
 
-    var allChronoIds = ['srw1', 'srw2', 'srw3', 'srwex', 'srw4', 'mk1', 'srwf', 'srwalpha', 'srwag', 'srwa', 'srwr', 'og1', 'srwalpha2', 'srwd', 'og2', 'srwalpha3', 'srwj', 'ogs', 'ogg', 'srww', 'ef', 'srwz', 'srwz2', 'mk2', '2og', 'srwux', 'mk3', 'ogdp', 'mkf', 'ogmd', 'srwv', 'srwx', 'srwt', 'srw30', 'srwy'];
+    var allChronoIds = OG_GAME_IDS.concat(CX_GAME_IDS);
     var activeVolNum = String(Math.max(1, allChronoIds.indexOf(g.id) + 1)).padStart(2, '0');
 
     // Mapa físico oficial (Portada real + formato físico + vínculo al Museo) para todos los Volúmenes
@@ -1730,11 +1778,17 @@
       srw3:      { colId: 'srw-3-snes',       media: 'CARTUCHO SNES' },
       srwex:     { colId: 'srw-ex-snes',      media: 'CARTUCHO SNES' },
       srw4:      { colId: 'srw-4-snes',       media: 'CARTUCHO SNES' },
+      srwshin:   { colId: 'srw-shin-ps1',     media: 'CD-ROM PS1' },
+      srw64:     { colId: 'srw-64-n64',       media: 'CARTUCHO N64' },
+      srwcompact:  { colId: 'srw-compact1-ws',  media: 'WONDERSWAN / WSC' },
+      srwcompact2: { colId: 'srw-compact2-ws',  media: '3 CARTUCHOS WS' },
+      srwcompact3: { colId: 'srw-compact3-wsc', media: 'WONDERSWAN COLOR' },
       mk1:       { colId: 'srw-mk1-snes',     media: 'SNES / DS / PSP' },
       srwf:      { colId: 'srw-f-saturn',     media: 'DISCO SATURN' },
       srwalpha:  { colId: 'srw-alpha-ps1',    media: 'CD-ROM PS1' },
       srwag:     { colId: 'srw-alpha-gaiden', media: 'CD-ROM PS1' },
       srwa:      { colId: 'srw-a-gba',        media: 'CARTUCHO GBA' },
+      srwap:     { colId: 'srw-ap-psp',       media: 'UMD PSP' },
       srwr:      { colId: 'srw-r-gba',        media: 'CARTUCHO GBA' },
       og1:       { colId: 'srw-og1-gba',      media: 'CARTUCHO GBA' },
       srwd:      { colId: 'srw-d-gba',        media: 'CARTUCHO GBA' },
@@ -1746,18 +1800,31 @@
       mk2:       { colId: 'srw-mk2-psp',      media: 'UMD PSP' },
       '2og':     { colId: 'srw-2og-ps3',      media: 'BLU-RAY PS3' },
       mk3:       { colId: 'srw-mk3-ps3',      media: 'PS3 / PS VITA' },
-      ogdp:      { colId: 'srw-2og-ps3',      media: 'PS3 DIGITAL/ED.' },
+      ogdp:      { colId: 'srw-ogdp-ps3',     media: 'PS3 DIGITAL/ED.' },
       mkf:       { colId: 'srw-mkf-ps3',      media: 'BLU-RAY PS3' },
       ogmd:      { colId: 'srw-ogmd-ps4',     media: 'BLU-RAY PS4/PS3' },
+      srwimpact: { colId: 'srw-impact-ps2',   media: 'DVD-ROM PS2' },
       srwalpha2: { colId: 'srw-alpha2-ps2',   media: 'DVD-ROM PS2' },
+      srwsc:     { colId: 'srw-sc12-ps2',     media: 'DVD-ROM PS2' },
+      srwmx:     { colId: 'srw-mx-ps2',       media: 'PS2 / UMD PSP' },
+      srwgc:     { colId: 'srw-gc-cube',      media: 'GC / XBOX 360' },
       srwalpha3: { colId: 'srw-alpha3-ps2',   media: 'DVD-ROM PS2' },
       srww:      { colId: 'srw-w-ds',         media: 'TARJETA NDS' },
+      srwk:      { colId: 'srw-k-ds',         media: 'TARJETA NDS' },
+      srwl:      { colId: 'srw-l-ds',         media: 'TARJETA NDS' },
+      srwneo:    { colId: 'srw-neo-wii',      media: 'DISCO WII' },
+      srwgakuen: { colId: 'srw-gakuen-ds',    media: 'NDS / GBC' },
       srwz:      { colId: 'srw-z-ps2',        media: 'DVD-ROM PS2' },
       srwz2:     { colId: 'srw-z2-psp',       media: 'UMD PSP' },
+      srwoe:     { colId: 'srw-oe-psp',       media: 'PSP PSN (8 CAPS)' },
       srwux:     { colId: 'srw-ux-3ds',       media: 'CARTUCHO 3DS' },
+      srwz3:     { colId: 'srw-z3-tengoku-ps3', media: 'PS3 / PS VITA' },
+      srwbx:     { colId: 'srw-bx-3ds',       media: 'CARTUCHO 3DS' },
+      srwxo:     { colId: 'srw-xomega-mobile', media: 'iOS / ANDROID' },
       srwv:      { colId: 'srw-v-ps4',        media: 'EDICIÓN HD' },
       srwx:      { colId: 'srw-x-ps4',        media: 'EDICIÓN HD' },
       srwt:      { colId: 'srw-t-ps4',        media: 'EDICIÓN HD' },
+      srwdd:     { colId: 'srw-dd-mobile',    media: 'iOS / ANDROID' },
       srw30:     { colId: 'srw-30-modern',    media: 'EDICIÓN 30º ANIV.' },
       srwy:      { colId: 'srw-y-modern',     media: 'EDICIÓN PS5 / SW' }
     };
@@ -1766,9 +1833,11 @@
     (COLLECTION_DB.games || []).forEach(function (cg) { colById[cg.id] = cg; });
 
     var ogActiveCount = OG_GAME_IDS.filter(function (id) { return !!GAMES_DB[id]; }).length;
+    var cxActiveCount = CX_GAME_IDS.filter(function (id) { return !!GAMES_DB[id]; }).length;
     var totalActiveGames = Object.keys(GAMES_DB).length;
+    var cxMuseumCount = Math.max(0, (COLLECTION_DB.games || []).length - ogMuseumGames.length);
 
-    var eraFilterBtns = [{ num: 'all', label: branch === 'og' ? ('Toda Saga OG (' + ogActiveCount + ')') : (branch === 'crossover' ? 'Todas Crossover (23)' : ('Todas (' + totalActiveGames + ')')) }].concat(eraGroups.map(function (e) {
+    var eraFilterBtns = [{ num: 'all', label: branch === 'og' ? ('Toda Saga OG (' + ogActiveCount + ')') : (branch === 'crossover' ? ('Todas Crossover (' + cxActiveCount + ')') : ('Todas (' + totalActiveGames + ')')) }].concat(eraGroups.map(function (e) {
       return { num: e.num, label: (e.num + ' · ' + e.label.split(' · ')[0]) };
     })).map(function (b) {
       var isAct = state.homeEraFilter === b.num;
@@ -1914,7 +1983,7 @@
               '<div class="relative z-20 space-y-5">' +
                 '<div class="flex flex-wrap items-center justify-between gap-2">' +
                   '<span class="font-mono text-[10px] font-bold tracking-[0.22em] px-3 py-1 bg-[#060b16]/85 border border-sky-400/65 text-sky-200 uppercase">UNIVERSO II · LICENCIAS DE ANIME &amp; LETRAS</span>' +
-                  '<span class="font-mono text-[10px] text-sky-300/90 tracking-[0.14em] tabular-nums bg-black/60 px-2.5 py-1 border border-sky-400/25">1991 → 2025 · 23 VOLÚMENES</span>' +
+                  '<span class="font-mono text-[10px] text-sky-300/90 tracking-[0.14em] tabular-nums bg-black/60 px-2.5 py-1 border border-sky-400/25">1991 → 2025 · ' + cxActiveCount + ' VOLÚMENES</span>' +
                 '</div>' +
 
                 // Tríptico de Leyendas Crossover (SRW Y Cluster + SRW Alpha + SRW Z)
@@ -1944,29 +2013,34 @@
 
                 '<div class="flex items-center gap-2 overflow-x-auto pb-1">' +
                   renderMiniStrip(cxMiniBoxes, 'border-sky-400/45') +
-                  '<span class="font-mono text-[10px] text-sky-300 pl-1 whitespace-nowrap font-bold">+27 EDICIONES</span>' +
+                  '<span class="font-mono text-[10px] text-sky-300 pl-1 whitespace-nowrap font-bold">+' + Math.max(0, cxMuseumCount - cxMiniBoxes.length) + ' EDICIONES</span>' +
                 '</div>' +
 
                 '<div class="pt-1 flex flex-wrap items-center justify-between gap-3">' +
                   '<span class="srw-cta-sheen inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 text-[#04111f] rounded-[2px] font-mono text-[11px] font-extrabold tracking-[0.18em] shadow-[0_14px_30px_-10px_rgba(56,189,248,0.65)]">INGRESAR AL UNIVERSO CROSSOVER <span class="text-sm">→</span></span>' +
-                  '<span class="font-mono text-[10px] text-slate-300/90 tabular-nums">23 Volúmenes · 33 Ediciones Físicas</span>' +
+                  '<span class="font-mono text-[10px] text-slate-300/90 tabular-nums">' + cxActiveCount + ' Volúmenes · ' + cxMuseumCount + ' Ediciones Físicas</span>' +
                 '</div>' +
               '</div>' +
             '</button>' +
           '</section>' +
 
-          // Banda Inferior Sobria: Telemetría del Archivo Global + Acceso al Museo
+          // Banda Inferior Sobria: Telemetría del Archivo Global + Acceso al Museo + Taller Plamo
           '<section class="bg-[#090d16]/90 border border-[#d4b46a]/22 rounded-sm px-6 py-4 flex flex-wrap items-center justify-between gap-4">' +
             '<div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tabular-nums text-slate-300">' +
-              '<span><strong class="text-[#f3dfad] text-sm">' + totalActiveGames + '</strong> <span class="text-[10px] text-slate-500">VOLÚMENES TÁCTICOS</span></span>' +
+              '<span><strong class="text-[#f3dfad] text-sm">' + totalActiveGames + '</strong> <span class="text-[10px] text-slate-500">VOLÚMENES AKURASU</span></span>' +
               '<span class="text-slate-800">|</span>' +
               '<span><strong class="text-white text-sm">' + totalUnitsAll + '</strong> <span class="text-[10px] text-slate-500">MECHAS</span></span>' +
               '<span class="text-slate-800">|</span>' +
-              '<span><strong class="text-white text-sm">' + totalPilotsAll + '</strong> <span class="text-[10px] text-slate-500">PILOTOS &amp; NPCS</span></span>' +
+              '<span><strong class="text-white text-sm">' + totalPilotsAll + '</strong> <span class="text-[10px] text-slate-500">PILOTOS</span></span>' +
               '<span class="text-slate-800">|</span>' +
-              '<span><strong class="text-sky-300 text-sm">' + COLLECTION_DB.games.length + '</strong> <span class="text-[10px] text-slate-500">CAJAS EN MUSEO</span></span>' +
+              '<span><strong class="text-amber-300 text-sm">' + COLLECTION_DB.games.length + '</strong> <span class="text-[10px] text-slate-500">MUSEO</span></span>' +
+              '<span class="text-slate-800">|</span>' +
+              '<span><strong class="text-sky-300 text-sm">' + (MODEL_KITS_DB.kits || []).length + '</strong> <span class="text-[10px] text-slate-500">MODEL KITS</span></span>' +
             '</div>' +
-            '<button onclick="navigate(\'collection\')" class="px-4 py-2 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">◆ ABRIR MUSEO DEL COLECCIONISTA (' + COLLECTION_DB.games.length + ' TÍTULOS) →</button>' +
+            '<div class="flex flex-wrap items-center gap-2.5">' +
+              '<button onclick="navigate(\'modelkits\')" class="px-4 py-2 rounded-sm bg-sky-500/15 hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">❖ ROBOTS ARMABLES (OG &amp; SERIES) →</button>' +
+              '<button onclick="navigate(\'collection\')" class="px-4 py-2 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">◆ MUSEO DEL COLECCIONISTA (' + COLLECTION_DB.games.length + ') →</button>' +
+            '</div>' +
           '</section>' +
         '</div>'
       );
@@ -1982,7 +2056,7 @@
         '</div>' +
         '<div class="inline-flex rounded-sm border border-slate-800 bg-[#060911] p-0.5 font-mono text-[10px]">' +
           '<button onclick="selectSagaBranch(\'og\', true)" class="px-3 py-1 rounded-sm transition ' + (branch === 'og' ? 'bg-[#d4b46a] text-[#141006] font-bold' : 'text-slate-400 hover:text-[#f3dfad]') + '">SAGA OG</button>' +
-          '<button onclick="selectSagaBranch(\'crossover\', true)" class="px-3 py-1 rounded-sm transition ' + (branch === 'crossover' ? 'bg-sky-400 text-[#05121f] font-bold' : 'text-slate-400 hover:text-sky-200') + '">CROSSOVER (23)</button>' +
+          '<button onclick="selectSagaBranch(\'crossover\', true)" class="px-3 py-1 rounded-sm transition ' + (branch === 'crossover' ? 'bg-sky-400 text-[#05121f] font-bold' : 'text-slate-400 hover:text-sky-200') + '">CROSSOVER (' + cxActiveCount + ')</button>' +
         '</div>' +
       '</section>'
     );
@@ -4680,6 +4754,208 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 7B. TALLER PLAMO — ROBOTS ARMABLES (ORIGINALES BANPRESTO vs DEMÁS SERIES)
+  // ---------------------------------------------------------------------------
+  function resolvePlamoArt(kit) {
+    if (!kit || !kit.artRef) return '';
+    if (kit.artRef.type === 'local') return kit.artRef.url || '';
+    if (kit.artRef.type === 'static' && STATIC_ASSETS[kit.artRef.key]) {
+      return STATIC_ASSETS[kit.artRef.key].dataUrl || '';
+    }
+    return '';
+  }
+
+  function togglePlamoStatus(kitId) {
+    var cur = state.plamoOwned[kitId] || '';
+    var next = cur === '' ? 'backlog' : (cur === 'backlog' ? 'built' : '');
+    if (next) state.plamoOwned[kitId] = next;
+    else delete state.plamoOwned[kitId];
+    safeStorageSet('srw_v3_plamo_owned', JSON.stringify(state.plamoOwned));
+    showToast(next === 'backlog' ? 'Kit añadido a En Caja (Backlog)' : (next === 'built' ? '¡Kit marcado como Armado en Vitrina!' : 'Kit retirado de tu Taller'));
+    render();
+  }
+
+  function renderModelKitsView() {
+    var allKits = (MODEL_KITS_DB && MODEL_KITS_DB.kits) ? MODEL_KITS_DB.kits : [];
+    var activeUni = state.plamoUniverse === 'series' ? 'series' : 'banpresto';
+    var isOgUni = activeUni === 'banpresto';
+
+    var ogKits = allKits.filter(function (k) { return k.universe === 'banpresto'; });
+    var seriesKits = allKits.filter(function (k) { return k.universe === 'series'; });
+    var uniKits = isOgUni ? ogKits : seriesKits;
+
+    // Fabricantes y líneas disponibles en el universo activo
+    var mfgSet = {};
+    var lineSet = {};
+    uniKits.forEach(function (k) {
+      if (k.manufacturer) mfgSet[k.manufacturer] = (mfgSet[k.manufacturer] || 0) + 1;
+      if (k.line) lineSet[k.line] = (lineSet[k.line] || 0) + 1;
+    });
+    var mfgs = Object.keys(mfgSet);
+    var lines = Object.keys(lineSet);
+    if (state.plamoMfg !== 'all' && !mfgSet[state.plamoMfg]) state.plamoMfg = 'all';
+    if (state.plamoLine !== 'all' && !lineSet[state.plamoLine]) state.plamoLine = 'all';
+
+    var q = (state.plamoSearch || '').trim().toLowerCase();
+    var filtered = uniKits.filter(function (k) {
+      if (state.plamoMfg !== 'all' && k.manufacturer !== state.plamoMfg) return false;
+      if (state.plamoLine !== 'all' && k.line !== state.plamoLine) return false;
+      var st = state.plamoOwned[k.id] || '';
+      if (state.plamoStatus === 'built' && st !== 'built') return false;
+      if (state.plamoStatus === 'backlog' && st !== 'backlog') return false;
+      if (state.plamoStatus === 'pbandai' && (k.releaseType || '').indexOf('Bandai') === -1) return false;
+      if (q) {
+        var hay = (k.name + ' ' + k.jpName + ' ' + k.series + ' ' + k.manufacturer + ' ' + k.line + ' ' + k.notes).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var builtCount = uniKits.filter(function (k) { return state.plamoOwned[k.id] === 'built'; }).length;
+    var backlogCount = uniKits.filter(function (k) { return state.plamoOwned[k.id] === 'backlog'; }).length;
+
+    var diffBadgeCls = function (d) {
+      if (d === 'Principiante') return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+      if (d === 'Intermedio') return 'bg-sky-500/15 text-sky-300 border-sky-500/40';
+      if (d === 'Avanzado') return 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+      return 'bg-rose-500/15 text-rose-300 border-rose-500/40';
+    };
+
+    var cardsHtml = filtered.length ? filtered.map(function (k) {
+      var artUrl = resolvePlamoArt(k);
+      var st = state.plamoOwned[k.id] || '';
+      var isPB = (k.releaseType || '').indexOf('P-Bandai') !== -1;
+      var stBtnCls = st === 'built'
+        ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/60 hover:bg-emerald-500/30'
+        : (st === 'backlog'
+          ? 'bg-amber-500/20 text-amber-200 border-amber-400/60 hover:bg-amber-500/30'
+          : 'bg-[#0e1422] text-slate-300 border-slate-700 hover:border-sky-400 hover:text-white');
+      var stBtnTxt = st === 'built' ? '✓ ARMADO EN VITRINA' : (st === 'backlog' ? '📦 EN CAJA (BACKLOG)' : '+ AÑADIR A MI TALLER');
+
+      return (
+        '<article class="mecha-card-hover bg-[#0b101b] border ' + (isOgUni ? 'border-[#d4b46a]/25 hover:border-[#d4b46a]/75' : 'border-sky-500/25 hover:border-sky-400/75') + ' rounded-sm overflow-hidden flex flex-col justify-between">' +
+          '<div>' +
+            '<div class="relative h-48 bg-radar-bay border-b border-slate-800/80 flex items-center justify-center p-3 overflow-hidden">' +
+              (artUrl
+                ? '<img src="' + escAttr(artUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(k.name) + '" class="max-h-44 w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"/>'
+                : '<span class="font-mono text-xs text-slate-500">MODEL KIT</span>') +
+              '<div class="absolute top-2 left-2 flex flex-wrap gap-1">' +
+                '<span class="px-2 py-0.5 rounded-sm font-mono text-[9px] font-bold tracking-wider uppercase ' + (isOgUni ? 'bg-[#d4b46a] text-[#140f04]' : 'bg-sky-400 text-[#04111f]') + '">' + escHtml(k.line) + '</span>' +
+                (isPB ? '<span class="px-2 py-0.5 rounded-sm font-mono text-[9px] font-bold bg-violet-600/90 text-white tracking-wider">P-BANDAI</span>' : '') +
+              '</div>' +
+              '<div class="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-black/80 border border-slate-700/80 font-mono text-[10px] text-slate-200 tabular-nums">' +
+                escHtml(k.scale) + ' · ' + k.year +
+              '</div>' +
+            '</div>' +
+
+            '<div class="p-4 space-y-2.5">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div>' +
+                  '<div class="font-mono text-[10px] ' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-300') + ' uppercase tracking-wider">' + escHtml(k.manufacturer + ' · ' + k.series) + '</div>' +
+                  '<h3 class="font-editorial text-base font-bold text-slate-50 leading-snug mt-0.5">' + escHtml(k.name) + '</h3>' +
+                  '<div class="font-mono text-[10px] text-slate-500">' + escHtml(k.jpName) + '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">' +
+                '<span class="px-2 py-0.5 rounded-sm border ' + diffBadgeCls(k.difficulty) + '">' + escHtml(k.difficulty) + '</span>' +
+                '<span class="px-2 py-0.5 rounded-sm bg-slate-900 border border-slate-700/80 text-slate-200 tabular-nums">MSRP ¥' + Number(k.priceJpy || 0).toLocaleString('es-ES') + '</span>' +
+              '</div>' +
+
+              '<ul class="space-y-1 pt-1">' +
+                (k.features || []).map(function (f) {
+                  return '<li class="text-xs text-slate-300 font-body flex items-start gap-1.5"><span class="' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-400') + ' mt-0.5">▸</span><span>' + escHtml(f) + '</span></li>';
+                }).join('') +
+              '</ul>' +
+
+              (k.notes ? '<p class="text-[11px] text-slate-400 font-body border-l-2 ' + (isOgUni ? 'border-[#d4b46a]/50' : 'border-sky-400/50') + ' pl-2.5 py-0.5 leading-relaxed">' + escHtml(k.notes) + '</p>' : '') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="px-4 pb-4 pt-1">' +
+            '<button onclick="togglePlamoStatus(\'' + k.id + '\')" class="w-full py-2 px-3 rounded-sm border font-mono text-[10px] font-bold tracking-[0.14em] transition ' + stBtnCls + '">' + stBtnTxt + '</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('') : '<div class="col-span-full bg-[#0b101b] border border-hangar-border rounded-sm p-10 text-center font-mono text-xs text-slate-400">No se encontraron maquetas con los filtros actuales.</div>';
+
+    return (
+      '<div class="space-y-6">' +
+        // Encabezado Dual-Universe Taller Plamo
+        '<section class="opf-hero-stage rounded-sm p-6 sm:p-8 space-y-5">' +
+          '<div class="flex flex-wrap items-start justify-between gap-4">' +
+            '<div class="space-y-2 max-w-3xl">' +
+              '<div class="font-mono text-[10px] tracking-[0.24em] uppercase ' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-300') + '">TALLER PLAMO // ARCHIVO OFICIAL DE ROBOTS ARMABLES (MODEL KITS)</div>' +
+              '<h1 class="font-editorial text-2xl sm:text-4xl font-bold text-slate-50 tracking-wide">ROBOTS ARMABLES DE SUPER ROBOT WARS</h1>' +
+              '<p class="text-sm text-slate-300 font-body leading-relaxed">Catálogo separado en dos grandes apartados: los <strong class="text-[#f3dfad]">Originales de Banpresto (Bandai HG SRW OG, SMP y Kotobukiya S.R.G-S / S.R.D-S)</strong> y las <strong class="text-sky-300">Demás Series Crossover (Gunpla, Mazinger/Getter Infinitism, MODEROID, PLAIOBOT y HMM Zoids)</strong>.</p>' +
+            '</div>' +
+            '<button onclick="openSagaGateway()" class="px-3.5 py-2 rounded-sm bg-[#101626] hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">❖ PORTADA DUAL</button>' +
+          '</div>' +
+
+          // Selector Principal de los Dos Apartados de Robots Armables
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">' +
+            '<button onclick="state.plamoUniverse=\'banpresto\'; state.plamoMfg=\'all\'; state.plamoLine=\'all\'; render();" class="text-left p-4 rounded-sm border transition ' + (isOgUni ? 'bg-[#d4b46a]/15 border-[#d4b46a] shadow-[0_12px_30px_-14px_rgba(212,180,106,0.55)]' : 'bg-[#090d16]/80 border-slate-800 hover:border-[#d4b46a]/60') + '">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-mono text-[10px] font-bold tracking-[0.2em] text-[#d4b46a] uppercase">APARTADO I · 100% BANPRESTO</span>' +
+                '<span class="font-mono text-xs font-bold text-[#f3dfad] tabular-nums">' + ogKits.length + ' KITS</span>' +
+              '</div>' +
+              '<div class="font-editorial text-lg font-bold text-slate-50 mt-1">Originales de Banpresto (SRW OG)</div>' +
+              '<div class="text-xs text-slate-400 font-body mt-0.5">Bandai HG SRW OG · Bandai SMP (SRX / Banpreios) · Kotobukiya S.R.G-S &amp; S.R.D-S</div>' +
+            '</button>' +
+
+            '<button onclick="state.plamoUniverse=\'series\'; state.plamoMfg=\'all\'; state.plamoLine=\'all\'; render();" class="text-left p-4 rounded-sm border transition ' + (!isOgUni ? 'bg-sky-500/15 border-sky-400 shadow-[0_12px_30px_-14px_rgba(56,189,248,0.55)]' : 'bg-[#090d16]/80 border-slate-800 hover:border-sky-400/60') + '">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-mono text-[10px] font-bold tracking-[0.2em] text-sky-300 uppercase">APARTADO II · ANIME CROSSOVER</span>' +
+                '<span class="font-mono text-xs font-bold text-sky-200 tabular-nums">' + seriesKits.length + ' KITS</span>' +
+              '</div>' +
+              '<div class="font-editorial text-lg font-bold text-slate-50 mt-1">Demás Series de SRW (Licencias)</div>' +
+              '<div class="text-xs text-slate-400 font-body mt-0.5">Gunpla HG/RG/MG Ver.Ka · Mazinger &amp; Getter Infinitism · MODEROID · PLAIOBOT · HMM Zoids</div>' +
+            '</button>' +
+          '</div>' +
+        '</section>' +
+
+        // Barra de Telemetría + Filtros
+        '<section class="bg-[#0b101b] border border-hangar-border rounded-sm p-4 space-y-3.5">' +
+          '<div class="flex flex-wrap items-center justify-between gap-3">' +
+            '<div class="flex flex-wrap items-center gap-4 font-mono text-[11px] tabular-nums">' +
+              '<span><strong class="text-white">' + filtered.length + '</strong> <span class="text-slate-500">MOSTRADOS</span></span>' +
+              '<span><strong class="text-emerald-400">' + builtCount + '</strong> <span class="text-slate-500">ARMADOS</span></span>' +
+              '<span><strong class="text-amber-300">' + backlogCount + '</strong> <span class="text-slate-500">EN CAJA (BACKLOG)</span></span>' +
+            '</div>' +
+            '<input type="text" value="' + escAttr(state.plamoSearch) + '" oninput="state.plamoSearch=this.value; render();" placeholder="Buscar kit, mecha, línea o fabricante..." class="w-full sm:w-72 bg-[#070a12] border border-hangar-border focus:border-sky-400 rounded-sm px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none"/>' +
+          '</div>' +
+
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<span class="font-mono text-[10px] text-slate-500 uppercase mr-1">Fabricante:</span>' +
+            ['all'].concat(mfgs).map(function (m) {
+              var act = state.plamoMfg === m;
+              return '<button onclick="state.plamoMfg=\'' + escAttr(m) + '\'; render();" class="px-2.5 py-1 rounded-sm font-mono text-[10px] border transition ' + (act ? 'bg-[#d4b46a]/20 text-[#f3dfad] border-[#d4b46a]' : 'bg-transparent text-slate-400 border-slate-800 hover:text-slate-200') + '">' + (m === 'all' ? 'Todos' : escHtml(m)) + '</button>';
+            }).join('') +
+          '</div>' +
+
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<span class="font-mono text-[10px] text-slate-500 uppercase mr-1">Línea / Estado:</span>' +
+            ['all'].concat(lines).map(function (ln) {
+              var act = state.plamoLine === ln;
+              return '<button onclick="state.plamoLine=\'' + escAttr(ln) + '\'; render();" class="px-2.5 py-1 rounded-sm font-mono text-[10px] border transition ' + (act ? 'bg-sky-500/20 text-sky-200 border-sky-400' : 'bg-transparent text-slate-400 border-slate-800 hover:text-slate-200') + '">' + (ln === 'all' ? 'Todas las Líneas' : escHtml(ln)) + '</button>';
+            }).join('') +
+            '<span class="text-slate-700 mx-1">|</span>' +
+            [['all', 'Todos'], ['built', '✓ Armados'], ['backlog', '📦 En Caja'], ['pbandai', '★ P-Bandai']].map(function (st) {
+              var act = state.plamoStatus === st[0];
+              return '<button onclick="state.plamoStatus=\'' + st[0] + '\'; render();" class="px-2.5 py-1 rounded-sm font-mono text-[10px] border transition ' + (act ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400' : 'bg-transparent text-slate-400 border-slate-800 hover:text-slate-200') + '">' + st[1] + '</button>';
+            }).join('') +
+          '</div>' +
+        '</section>' +
+
+        // Cuadrícula de Model Kits
+        '<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">' +
+          cardsHtml +
+        '</section>' +
+      '</div>'
+    );
+  }
+
+  // ---------------------------------------------------------------------------
   // 8. AUDITORÍA HISTÓRICA, COBERTURA Y BACKUP TOTAL V3 (LOCALSTORAGE + IDB)
   // ---------------------------------------------------------------------------
   function renderAuditAndBackup() {
@@ -4862,6 +5138,7 @@
         case 'compare': container.innerHTML = renderToolsView(); break;
         case 'collection': container.innerHTML = renderCollectionView(); break;
         case 'collection-detail': container.innerHTML = renderCollectionDetail(state.selectedId); break;
+        case 'modelkits': container.innerHTML = renderModelKitsView(); break;
         case 'assets': container.innerHTML = renderAssetsManager(); break;
         case 'audit': container.innerHTML = renderAuditAndBackup(); break;
         default: container.innerHTML = renderHome();
@@ -4898,6 +5175,7 @@
   root.setMediaModalBg = setMediaModalBg;
   root.toggleOwnedGame = toggleOwnedGame;
   root.setCollectionImg = setCollectionImg;
+  root.togglePlamoStatus = togglePlamoStatus;
   root.exportFullBackupV3 = exportFullBackupV3;
   root.importFullBackupV3 = importFullBackupV3;
   root.jumpCross = jumpCross;

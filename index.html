@@ -423,11 +423,15 @@
       </div>
 
       <!-- Archivo Global Independiente (Toda la Saga SRW) -->
-      <div class="p-2 bg-[#0b101b] border-b border-hangar-border space-y-1">
+      <div class="p-2 bg-[#0b101b] border-b border-hangar-border space-y-1.5">
         <div class="sidebar-label text-[10px] font-mono text-amber-400/90 uppercase tracking-wider px-1">ARCHIVO GLOBAL // SAGA SRW</div>
         <button id="nav-global-collection" onclick="navigate('collection')" title="Museo / Colección (Toda la Saga)" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded border text-left transition text-amber-200 border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20">
           <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
           <span class="sidebar-label text-xs font-mono font-bold truncate">Museo / Colección</span>
+        </button>
+        <button id="nav-global-modelkits" onclick="navigate('modelkits')" title="Robots Armables / Taller Plamo (Banpresto OG & Series)" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded border text-left transition text-sky-200 border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20">
+          <svg class="w-4 h-4 shrink-0 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
+          <span class="sidebar-label text-xs font-mono font-bold truncate">Robots Armables (Plamo)</span>
         </button>
       </div>
 
@@ -495,8 +499,12 @@
             <span>ARTE: OFICIAL</span>
           </button>
 
+          <button onclick="navigate('modelkits')" class="hidden md:inline-flex items-center px-3 py-1.5 bg-sky-500/15 hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/50 rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition shrink-0">
+            <span class="flex items-center gap-1.5"><span>❖</span><span>PLAMO</span></span>
+          </button>
+
           <button onclick="navigate('collection')" class="hidden md:inline-flex items-center px-3.5 py-1.5 bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006] rounded-sm font-mono text-[11px] font-bold tracking-[0.14em] transition shrink-0">
-            <span class="flex items-center gap-1.5"><span>◆</span><span>MUSEO 44</span></span>
+            <span class="flex items-center gap-1.5"><span>◆</span><span>MUSEO 65</span></span>
           </button>
         </div>
       </header>
@@ -580,6 +588,9 @@
   <script src="./data-ogdp.js"></script>
   <script src="./data-ogmd.js"></script>
   <script src="./data-ef.js"></script>
+  <script src="./data-akurasu-complete.js"></script>
+  <script src="./data-collection-akurasu.js"></script>
+  <script src="./data-model-kits.js"></script>
   <script src="./data-expansion-b.js"></script>
   <script src="./data-inspect.js"></script>
   <script src="./app.js"></script>
