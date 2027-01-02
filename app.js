@@ -251,6 +251,7 @@
     plamoLine: 'all',
     plamoStatus: 'all',
     plamoOwned: safeParseJSON(safeStorageGet('srw_v3_plamo_owned', '{}'), {}),
+    plamoActiveImg: {},
     raConfig: safeParseJSON(safeStorageGet('srw_v2_ra_cfg', '{}'), { username: '', apiKey: '', includeApiInBackup: false }),
     raData: safeParseJSON(safeStorageGet('srw_v2_ra_data', '{}'), {}),
     raLoading: false,
@@ -1133,6 +1134,7 @@
     if (snap.view === 'collection') return '#collection';
     if (snap.view === 'collection-detail' && snap.selectedId) return '#collection-detail/' + encodeURIComponent(snap.selectedId);
     if (snap.view === 'modelkits') return '#modelkits';
+    if (snap.view === 'modelkit-detail' && snap.selectedId) return '#modelkit-detail/' + encodeURIComponent(snap.selectedId);
     var base = '#' + encodeURIComponent(snap.activeGame) + '/' + encodeURIComponent(snap.view || 'home');
     if (snap.selectedId) base += '/' + encodeURIComponent(snap.selectedId);
     return base;
@@ -1200,6 +1202,7 @@
     if (parts[0] === 'collection') return { view: 'collection', selectedId: null, homeMode: 'hub' };
     if (parts[0] === 'collection-detail' && parts[1]) return { view: 'collection-detail', selectedId: parts[1], homeMode: 'hub' };
     if (parts[0] === 'modelkits') return { view: 'modelkits', selectedId: null, homeMode: 'hub' };
+    if (parts[0] === 'modelkit-detail' && parts[1]) return { view: 'modelkit-detail', selectedId: parts[1], homeMode: 'hub' };
     if (GAMES_DB[parts[0]]) {
       var br = isOgGame(parts[0]) ? 'og' : 'crossover';
       return { activeGame: parts[0], view: parts[1] || 'home', selectedId: parts[2] || null, homeMode: 'hub', homeSagaBranch: br };
@@ -1386,7 +1389,7 @@
     }
     var globalPlamoBtn = document.getElementById('nav-global-modelkits');
     if (globalPlamoBtn) {
-      var isPlamoActive = state.view === 'modelkits';
+      var isPlamoActive = state.view === 'modelkits' || state.view === 'modelkit-detail';
       globalPlamoBtn.className = 'w-full flex items-center ' + (state.desktopCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-2.5') + ' py-2 rounded border text-left transition ' + (isPlamoActive ? 'bg-sky-500/25 text-sky-100 border-sky-400/80 shadow-sm' : 'text-sky-300/85 border-sky-500/25 bg-sky-500/5 hover:bg-sky-500/15 hover:text-sky-100');
     }
 
@@ -4756,13 +4759,22 @@
   // ---------------------------------------------------------------------------
   // 7B. TALLER PLAMO — ROBOTS ARMABLES (ORIGINALES BANPRESTO vs DEMÁS SERIES)
   // ---------------------------------------------------------------------------
+  function resolvePlamoRef(ref) {
+    if (!ref) return '';
+    if (ref.type === 'local') return ref.url || '';
+    if (ref.type === 'static' && STATIC_ASSETS[ref.key]) return STATIC_ASSETS[ref.key].dataUrl || '';
+    return ref.url || '';
+  }
+
   function resolvePlamoArt(kit) {
-    if (!kit || !kit.artRef) return '';
-    if (kit.artRef.type === 'local') return kit.artRef.url || '';
-    if (kit.artRef.type === 'static' && STATIC_ASSETS[kit.artRef.key]) {
-      return STATIC_ASSETS[kit.artRef.key].dataUrl || '';
-    }
-    return '';
+    if (!kit) return '';
+    if (kit.gallery && kit.gallery.length) return resolvePlamoRef(kit.gallery[0]);
+    return resolvePlamoRef(kit.artRef);
+  }
+
+  function setPlamoImg(kitId, idx) {
+    state.plamoActiveImg[kitId] = idx;
+    render();
   }
 
   function togglePlamoStatus(kitId) {
@@ -4773,6 +4785,143 @@
     safeStorageSet('srw_v3_plamo_owned', JSON.stringify(state.plamoOwned));
     showToast(next === 'backlog' ? 'Kit añadido a En Caja (Backlog)' : (next === 'built' ? '¡Kit marcado como Armado en Vitrina!' : 'Kit retirado de tu Taller'));
     render();
+  }
+
+  function renderModelKitDetail(kitId) {
+    var allKits = (MODEL_KITS_DB && MODEL_KITS_DB.kits) ? MODEL_KITS_DB.kits : [];
+    var k = allKits.find(function (x) { return x.id === kitId; });
+    if (!k) return renderModelKitsView();
+    var isOgUni = k.universe === 'banpresto';
+    var gallery = (k.gallery && k.gallery.length) ? k.gallery : (k.artRef ? [Object.assign({ caption: k.name }, k.artRef)] : []);
+    var activeIdx = state.plamoActiveImg[k.id] || 0;
+    if (activeIdx >= gallery.length) activeIdx = 0;
+    var mainItem = gallery[activeIdx] || null;
+    var mainUrl = resolvePlamoRef(mainItem);
+    var st = state.plamoOwned[k.id] || '';
+    var isPB = (k.releaseType || '').indexOf('P-Bandai') !== -1;
+
+    var trendCls = k.marketTrend === 'grial'
+      ? 'bg-rose-500/20 text-rose-200 border-rose-400/50'
+      : (k.marketTrend === 'pbandai'
+        ? 'bg-violet-500/20 text-violet-200 border-violet-400/50'
+        : (k.marketTrend === 'alza'
+          ? 'bg-amber-500/20 text-amber-200 border-amber-400/50'
+          : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50'));
+
+    var stBtnCls = st === 'built'
+      ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/60 hover:bg-emerald-500/30'
+      : (st === 'backlog'
+        ? 'bg-amber-500/20 text-amber-200 border-amber-400/60 hover:bg-amber-500/30'
+        : 'bg-[#0e1422] text-slate-200 border-slate-700 hover:border-sky-400 hover:text-white');
+    var stBtnTxt = st === 'built' ? '✓ ARMADO EN VITRINA' : (st === 'backlog' ? '📦 EN CAJA (BACKLOG)' : '+ AÑADIR A MI TALLER');
+
+    var thumbsHtml = gallery.length > 1 ? (
+      '<div class="flex flex-wrap gap-2 pt-2">' +
+        gallery.map(function (im, i) {
+          var u = resolvePlamoRef(im);
+          var act = i === activeIdx;
+          return (
+            '<button onclick="setPlamoImg(\'' + k.id + '\', ' + i + ')" title="' + escAttr(im.caption || k.name) + '" class="w-20 h-16 bg-[#060910] border rounded-sm p-1 flex items-center justify-center overflow-hidden transition ' + (act ? (isOgUni ? 'border-[#d4b46a] ring-1 ring-[#d4b46a]' : 'border-sky-400 ring-1 ring-sky-400') : 'border-slate-800 hover:border-slate-500') + '">' +
+              (u ? '<img src="' + escAttr(u) + '" referrerpolicy="no-referrer" alt="' + escAttr(im.caption || '') + '" class="max-h-full max-w-full object-contain"/>' : '') +
+            '</button>'
+          );
+        }).join('') +
+      '</div>'
+    ) : '';
+
+    return (
+      '<div class="space-y-6">' +
+        '<div class="flex flex-wrap items-center justify-between gap-3">' +
+          '<button onclick="navigate(\'modelkits\')" class="font-mono text-xs ' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-300') + ' hover:underline">← VOLVER AL TALLER PLAMO</button>' +
+          '<span class="font-mono text-[10px] tracking-[0.18em] uppercase px-2.5 py-1 rounded-sm border ' + (isOgUni ? 'border-[#d4b46a]/45 text-[#f3dfad] bg-[#d4b46a]/10' : 'border-sky-400/45 text-sky-200 bg-sky-500/10') + '">' + (isOgUni ? 'APARTADO I · ORIGINALES BANPRESTO' : 'APARTADO II · SERIES CROSSOVER') + '</span>' +
+        '</div>' +
+
+        // Hero Dossier de 2 Columnas: Galería + Panel Financiero & Specs
+        '<section class="opf-hero-stage rounded-sm p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6">' +
+          // Columna Izquierda: Galería Multi-Foto con Zoom
+          '<div class="lg:col-span-5 space-y-2.5">' +
+            '<div class="relative h-80 sm:h-96 bg-radar-bay border border-slate-800 rounded-sm flex items-center justify-center p-4 overflow-hidden">' +
+              (mainUrl
+                ? '<img src="' + escAttr(mainUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(k.name) + '" class="max-h-full max-w-full object-contain drop-shadow-[0_20px_32px_rgba(0,0,0,0.9)]"/>'
+                : '<span class="font-mono text-xs text-slate-500">MODEL KIT</span>') +
+              '<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">' +
+                '<span class="px-2 py-0.5 rounded-sm font-mono text-[10px] font-bold uppercase ' + (isOgUni ? 'bg-[#d4b46a] text-[#140f04]' : 'bg-sky-400 text-[#04111f]') + '">' + escHtml(k.line) + '</span>' +
+                (isPB ? '<span class="px-2 py-0.5 rounded-sm font-mono text-[10px] font-bold bg-violet-600 text-white">P-BANDAI</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400">' +
+              '<span class="truncate">' + escHtml((mainItem && mainItem.caption) || k.name) + '</span>' +
+              (mainUrl ? '<button onclick="openCollectionImageModal(\'' + escAttr(mainUrl) + '\', \'' + escAttr((mainItem && mainItem.caption) || k.name) + '\')" class="shrink-0 px-2.5 py-1 rounded-sm bg-[#101626] hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/45 text-[10px] font-bold transition">🔍 AMPLIAR</button>' : '') +
+            '</div>' +
+            thumbsHtml +
+          '</div>' +
+
+          // Columna Derecha: Título, Comparativa de Precios y Ficha Técnica
+          '<div class="lg:col-span-7 space-y-5">' +
+            '<div class="space-y-1">' +
+              '<div class="font-mono text-[10px] ' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-300') + ' uppercase tracking-[0.2em]">' + escHtml(k.manufacturer + ' · ' + k.series) + '</div>' +
+              '<h1 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-50 leading-tight">' + escHtml(k.name) + '</h1>' +
+              '<div class="font-mono text-xs text-slate-400">' + escHtml(k.jpName) + '</div>' +
+            '</div>' +
+
+            // Comparativa Precio de Salida vs Precio Estimado Actual
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+              '<div class="bg-[#090d16] border border-slate-800 rounded-sm p-4 space-y-1">' +
+                '<div class="font-mono text-[10px] text-slate-500 uppercase tracking-wider">PRECIO DE SALIDA (MSRP OFICIAL)</div>' +
+                '<div class="font-mono text-xl font-bold text-slate-100 tabular-nums">¥' + Number(k.priceJpy || 0).toLocaleString('es-ES') + ' <span class="text-xs font-normal text-slate-400">(~$' + (k.launchPriceUsd || 35) + ' USD)</span></div>' +
+                '<div class="font-mono text-[10px] text-slate-400">Publicado: <strong class="text-slate-200">' + escHtml(k.releaseDate || ('Año ' + k.year)) + '</strong></div>' +
+              '</div>' +
+              '<div class="bg-[#090d16] border ' + (isOgUni ? 'border-[#d4b46a]/45' : 'border-sky-400/45') + ' rounded-sm p-4 space-y-1">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="font-mono text-[10px] text-slate-400 uppercase tracking-wider">PRECIO ESTIMADO ACTUAL</span>' +
+                  '<span class="px-2 py-0.5 rounded-sm border font-mono text-[9px] font-bold ' + trendCls + '">' + escHtml(k.marketDelta || '+25%') + '</span>' +
+                '</div>' +
+                '<div class="font-mono text-xl font-bold ' + (isOgUni ? 'text-[#f3dfad]' : 'text-sky-300') + ' tabular-nums">' + escHtml(k.marketPriceUsd || 'Consultar mercado') + '</div>' +
+                '<div class="font-mono text-[10px] text-slate-400">Distribución: <strong class="text-slate-200">' + escHtml(k.releaseType) + '</strong></div>' +
+              '</div>' +
+            '</div>' +
+
+            // Ficha Técnica del Modelista
+            '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-[11px]">' +
+              '<div class="bg-[#0b101b] border border-hangar-border rounded-sm p-3"><div class="text-[9px] text-slate-500 uppercase">ESCALA</div><div class="text-slate-100 font-bold mt-0.5">' + escHtml(k.scale) + '</div></div>' +
+              '<div class="bg-[#0b101b] border border-hangar-border rounded-sm p-3"><div class="text-[9px] text-slate-500 uppercase">ALTURA ARMADO</div><div class="text-slate-100 font-bold mt-0.5">' + escHtml(k.heightCm || '~17.5 cm') + '</div></div>' +
+              '<div class="bg-[#0b101b] border border-hangar-border rounded-sm p-3"><div class="text-[9px] text-slate-500 uppercase">DIFICULTAD</div><div class="text-slate-100 font-bold mt-0.5">' + escHtml(k.difficulty) + '</div></div>' +
+              '<div class="bg-[#0b101b] border border-hangar-border rounded-sm p-3"><div class="text-[9px] text-slate-500 uppercase">ENSAMBLAJE</div><div class="text-slate-100 font-bold mt-0.5 text-[10px]">' + escHtml(k.assemblyType || 'Snap-fit') + '</div></div>' +
+            '</div>' +
+
+            '<div class="bg-[#0b101b] border border-hangar-border rounded-sm px-4 py-2.5 font-mono text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">' +
+              '<span><strong class="text-slate-100">Runners y Piezas:</strong> ' + escHtml(k.runners || '12 runners') + '</span>' +
+              '<button onclick="togglePlamoStatus(\'' + k.id + '\')" class="px-4 py-1.5 rounded-sm border font-mono text-[10px] font-bold tracking-[0.14em] transition ' + stBtnCls + '">' + stBtnTxt + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        // Bloques Inferiores: Accesorios + Ingeniería + Guía de Compra/Modelismo
+        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">' +
+          '<section class="bg-[#0b101b] border border-hangar-border rounded-sm p-5 space-y-3">' +
+            '<div class="font-mono text-[10px] ' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-400') + ' uppercase tracking-widest font-bold">CONTENIDO DE CAJA, ARMAS Y ACCESORIOS</div>' +
+            '<ul class="space-y-2">' +
+              (k.accessories || []).map(function (acc) {
+                return '<li class="text-sm text-slate-200 font-body flex items-start gap-2"><span class="' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-400') + '">▸</span><span>' + escHtml(acc) + '</span></li>';
+              }).join('') +
+            '</ul>' +
+            '<div class="pt-2 border-t border-slate-800/80 space-y-1.5">' +
+              '<div class="font-mono text-[10px] text-slate-400 uppercase tracking-wider">GIMMICKS E INGENIERÍA</div>' +
+              (k.features || []).map(function (f) {
+                return '<div class="text-xs text-slate-300 font-body">• ' + escHtml(f) + '</div>';
+              }).join('') +
+            '</div>' +
+          '</section>' +
+
+          '<section class="bg-amber-950/15 border border-[#d4b46a]/40 rounded-sm p-5 space-y-3">' +
+            '<div class="font-mono text-[10px] text-[#d4b46a] uppercase tracking-widest font-bold">GUÍA DEL MODELISTA Y COLECCIONISTA</div>' +
+            '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escHtml(k.collectorAdvice || k.notes) + '</p>' +
+            (k.notes && k.collectorAdvice !== k.notes ? '<p class="text-xs text-slate-300 font-body border-l-2 border-[#d4b46a]/60 pl-3 py-1">' + escHtml(k.notes) + '</p>' : '') +
+            '<div class="pt-2 font-mono text-[10px] text-slate-400">* Los precios estimados actuales reflejan rangos orientativos de tiendas de importación, Mandarake y mercado secundario internacional (cajas selladas).</div>' +
+          '</section>' +
+        '</div>' +
+      '</div>'
+    );
   }
 
   function renderModelKitsView() {
@@ -4832,10 +4981,19 @@
           : 'bg-[#0e1422] text-slate-300 border-slate-700 hover:border-sky-400 hover:text-white');
       var stBtnTxt = st === 'built' ? '✓ ARMADO EN VITRINA' : (st === 'backlog' ? '📦 EN CAJA (BACKLOG)' : '+ AÑADIR A MI TALLER');
 
+      var trendBadge = k.marketTrend === 'grial'
+        ? 'bg-rose-500/20 text-rose-200 border-rose-400/50'
+        : (k.marketTrend === 'pbandai'
+          ? 'bg-violet-500/20 text-violet-200 border-violet-400/50'
+          : (k.marketTrend === 'alza'
+            ? 'bg-amber-500/20 text-amber-200 border-amber-400/50'
+            : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50'));
+      var photoCount = (k.gallery || []).length || 1;
+
       return (
         '<article class="mecha-card-hover bg-[#0b101b] border ' + (isOgUni ? 'border-[#d4b46a]/25 hover:border-[#d4b46a]/75' : 'border-sky-500/25 hover:border-sky-400/75') + ' rounded-sm overflow-hidden flex flex-col justify-between">' +
           '<div>' +
-            '<div class="relative h-48 bg-radar-bay border-b border-slate-800/80 flex items-center justify-center p-3 overflow-hidden">' +
+            '<button onclick="navigate(\'modelkit-detail\', \'' + k.id + '\')" class="w-full relative h-48 bg-radar-bay border-b border-slate-800/80 flex items-center justify-center p-3 overflow-hidden focus:outline-none">' +
               (artUrl
                 ? '<img src="' + escAttr(artUrl) + '" referrerpolicy="no-referrer" alt="' + escAttr(k.name) + '" class="max-h-44 w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"/>'
                 : '<span class="font-mono text-xs text-slate-500">MODEL KIT</span>') +
@@ -4843,37 +5001,47 @@
                 '<span class="px-2 py-0.5 rounded-sm font-mono text-[9px] font-bold tracking-wider uppercase ' + (isOgUni ? 'bg-[#d4b46a] text-[#140f04]' : 'bg-sky-400 text-[#04111f]') + '">' + escHtml(k.line) + '</span>' +
                 (isPB ? '<span class="px-2 py-0.5 rounded-sm font-mono text-[9px] font-bold bg-violet-600/90 text-white tracking-wider">P-BANDAI</span>' : '') +
               '</div>' +
+              '<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-sm bg-black/80 border border-slate-700/80 font-mono text-[9px] text-slate-300">' + photoCount + ' fotos</div>' +
               '<div class="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-black/80 border border-slate-700/80 font-mono text-[10px] text-slate-200 tabular-nums">' +
-                escHtml(k.scale) + ' · ' + k.year +
+                escHtml(k.scale) + ' · ' + escHtml(k.heightCm || '') +
               '</div>' +
-            '</div>' +
+            '</button>' +
 
             '<div class="p-4 space-y-2.5">' +
-              '<div class="flex items-start justify-between gap-2">' +
+              '<button onclick="navigate(\'modelkit-detail\', \'' + k.id + '\')" class="text-left block w-full group focus:outline-none">' +
+                '<div class="font-mono text-[10px] ' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-300') + ' uppercase tracking-wider">' + escHtml(k.manufacturer + ' · ' + k.series) + '</div>' +
+                '<h3 class="font-editorial text-base font-bold text-slate-50 group-hover:text-[#f3dfad] leading-snug mt-0.5 transition">' + escHtml(k.name) + '</h3>' +
+                '<div class="font-mono text-[10px] text-slate-500 mt-0.5">Publicado: ' + escHtml(k.releaseDate || ('Año ' + k.year)) + '</div>' +
+              '</button>' +
+
+              // Comparativa Precio Salida vs Precio Estimado Actual
+              '<div class="bg-[#080b13] border border-slate-800/90 rounded-sm p-2.5 grid grid-cols-2 gap-2 font-mono text-[10px]">' +
                 '<div>' +
-                  '<div class="font-mono text-[10px] ' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-300') + ' uppercase tracking-wider">' + escHtml(k.manufacturer + ' · ' + k.series) + '</div>' +
-                  '<h3 class="font-editorial text-base font-bold text-slate-50 leading-snug mt-0.5">' + escHtml(k.name) + '</h3>' +
-                  '<div class="font-mono text-[10px] text-slate-500">' + escHtml(k.jpName) + '</div>' +
+                  '<div class="text-[9px] text-slate-500 uppercase">SALIDA (MSRP)</div>' +
+                  '<div class="text-slate-200 font-bold tabular-nums mt-0.5">¥' + Number(k.priceJpy || 0).toLocaleString('es-ES') + ' <span class="text-slate-500 font-normal">(~$' + (k.launchPriceUsd || 35) + ')</span></div>' +
+                '</div>' +
+                '<div class="border-l border-slate-800 pl-2">' +
+                  '<div class="flex items-center justify-between gap-1"><span class="text-[9px] text-slate-500 uppercase">ACTUAL EST.</span><span class="px-1 py-0 rounded-sm border text-[8px] font-bold ' + trendBadge + '">' + escHtml(k.marketDelta || '') + '</span></div>' +
+                  '<div class="' + (isOgUni ? 'text-[#f3dfad]' : 'text-sky-300') + ' font-bold tabular-nums mt-0.5">' + escHtml(k.marketPriceUsd || '') + '</div>' +
                 '</div>' +
               '</div>' +
 
               '<div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">' +
                 '<span class="px-2 py-0.5 rounded-sm border ' + diffBadgeCls(k.difficulty) + '">' + escHtml(k.difficulty) + '</span>' +
-                '<span class="px-2 py-0.5 rounded-sm bg-slate-900 border border-slate-700/80 text-slate-200 tabular-nums">MSRP ¥' + Number(k.priceJpy || 0).toLocaleString('es-ES') + '</span>' +
+                '<span class="px-2 py-0.5 rounded-sm bg-slate-900 border border-slate-700/80 text-slate-300">' + escHtml(k.runners || '') + '</span>' +
               '</div>' +
 
-              '<ul class="space-y-1 pt-1">' +
-                (k.features || []).map(function (f) {
+              '<ul class="space-y-1 pt-0.5">' +
+                (k.features || []).slice(0, 2).map(function (f) {
                   return '<li class="text-xs text-slate-300 font-body flex items-start gap-1.5"><span class="' + (isOgUni ? 'text-[#d4b46a]' : 'text-sky-400') + ' mt-0.5">▸</span><span>' + escHtml(f) + '</span></li>';
                 }).join('') +
               '</ul>' +
-
-              (k.notes ? '<p class="text-[11px] text-slate-400 font-body border-l-2 ' + (isOgUni ? 'border-[#d4b46a]/50' : 'border-sky-400/50') + ' pl-2.5 py-0.5 leading-relaxed">' + escHtml(k.notes) + '</p>' : '') +
             '</div>' +
           '</div>' +
 
-          '<div class="px-4 pb-4 pt-1">' +
-            '<button onclick="togglePlamoStatus(\'' + k.id + '\')" class="w-full py-2 px-3 rounded-sm border font-mono text-[10px] font-bold tracking-[0.14em] transition ' + stBtnCls + '">' + stBtnTxt + '</button>' +
+          '<div class="px-4 pb-4 pt-1 flex items-center gap-2">' +
+            '<button onclick="navigate(\'modelkit-detail\', \'' + k.id + '\')" class="flex-1 py-2 px-2.5 rounded-sm border ' + (isOgUni ? 'border-[#d4b46a]/50 bg-[#d4b46a]/10 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#140f04]' : 'border-sky-400/50 bg-sky-500/10 hover:bg-sky-400 text-sky-200 hover:text-[#04111f]') + ' font-mono text-[10px] font-bold tracking-[0.12em] transition">FICHA Y FOTOS →</button>' +
+            '<button onclick="togglePlamoStatus(\'' + k.id + '\')" title="' + escAttr(stBtnTxt) + '" class="py-2 px-2.5 rounded-sm border font-mono text-[10px] font-bold transition ' + stBtnCls + '">' + (st === 'built' ? '✓ ARMADO' : (st === 'backlog' ? '📦 CAJA' : '+ TALLER')) + '</button>' +
           '</div>' +
         '</article>'
       );
@@ -5139,6 +5307,7 @@
         case 'collection': container.innerHTML = renderCollectionView(); break;
         case 'collection-detail': container.innerHTML = renderCollectionDetail(state.selectedId); break;
         case 'modelkits': container.innerHTML = renderModelKitsView(); break;
+        case 'modelkit-detail': container.innerHTML = renderModelKitDetail(state.selectedId); break;
         case 'assets': container.innerHTML = renderAssetsManager(); break;
         case 'audit': container.innerHTML = renderAuditAndBackup(); break;
         default: container.innerHTML = renderHome();
@@ -5176,6 +5345,7 @@
   root.toggleOwnedGame = toggleOwnedGame;
   root.setCollectionImg = setCollectionImg;
   root.togglePlamoStatus = togglePlamoStatus;
+  root.setPlamoImg = setPlamoImg;
   root.exportFullBackupV3 = exportFullBackupV3;
   root.importFullBackupV3 = importFullBackupV3;
   root.jumpCross = jumpCross;
