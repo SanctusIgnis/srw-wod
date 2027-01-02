@@ -1,0 +1,41 @@
+name: Deploy SRW WoD to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy to Cloudflare Pages (srw-wod)
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage clean static bundle (exclude .git, .agents, .blend)
+        run: |
+          mkdir -p dist
+          rsync -av --progress ./ dist/ \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '.agents' \
+            --exclude 'dist' \
+            --exclude 'node_modules' \
+            --exclude '*.blend' \
+            --exclude '*.blend1' \
+            --exclude 'README.md' \
+            --exclude 'CHANGELOG_WIKI.md'
+          find dist -type f -size +24M -print -delete
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=srw-wod --branch=main
