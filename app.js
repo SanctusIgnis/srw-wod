@@ -250,6 +250,7 @@
     plamoMfg: 'all',
     plamoLine: 'all',
     plamoStatus: 'all',
+    plamoSort: 'featured',
     plamoOwned: safeParseJSON(safeStorageGet('srw_v3_plamo_owned', '{}'), {}),
     plamoActiveImg: {},
     raConfig: safeParseJSON(safeStorageGet('srw_v2_ra_cfg', '{}'), { username: '', apiKey: '', includeApiInBackup: false }),
@@ -2224,6 +2225,24 @@
     var guideObj = GUIDES_DB[g.id];
     var guideTierCount = guideObj ? (guideObj.squadTierS || []).length : 0;
 
+    // Bloque editorial de Series Participantes, Versiones y Fuente Akurasu (si el volumen los declara)
+    var seriesStripHtml = (g.seriesList && g.seriesList.length) ? (
+      '<section class="bg-[#090d16] border border-sky-500/25 rounded-sm p-5 space-y-3">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div>' +
+            '<div class="font-mono text-[10px] text-sky-300 uppercase tracking-[0.2em] font-bold">ELENCO OFICIAL DE SERIES &amp; VERSIONES // ' + escHtml(g.shortCode) + '</div>' +
+            '<div class="font-mono text-[11px] text-slate-400 mt-0.5">' + escHtml((g.versions || [g.platform]).join(' · ')) + '</div>' +
+          '</div>' +
+          (g.akurasuUrl ? '<a href="' + escAttr(g.akurasuUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-500/10 hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/45 font-mono text-[10px] font-bold tracking-[0.14em] transition">FUENTE AKURASU WIKI ↗</a>' : '') +
+        '</div>' +
+        '<div class="flex flex-wrap gap-1.5">' +
+          g.seriesList.map(function (sr) {
+            return '<span class="px-2.5 py-1 rounded-sm bg-[#0d1322] border border-slate-800 font-mono text-[10px] text-slate-200">' + escHtml(sr) + '</span>';
+          }).join('') +
+        '</div>' +
+      '</section>'
+    ) : '';
+
     return (
       '<div class="space-y-10">' +
         // 0. PORTALES DUALES DE UNIVERSO — SAGA OG vs SAGA CROSSOVER (LICENCIAS DE ANIME)
@@ -2306,6 +2325,8 @@
             '</div>' +
           '</div>' +
         '</section>' +
+
+        seriesStripHtml +
 
         // 2. ÍNDICE RÁPIDO DEL VOLUMEN (4 CAPÍTULOS EDITORIALES)
         '<section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' +
@@ -4972,12 +4993,31 @@
       if (state.plamoStatus === 'built' && st !== 'built') return false;
       if (state.plamoStatus === 'backlog' && st !== 'backlog') return false;
       if (state.plamoStatus === 'pbandai' && (k.releaseType || '').indexOf('Bandai') === -1) return false;
+      if (state.plamoStatus === 'grial' && k.marketTrend !== 'grial') return false;
       if (q) {
         var hay = (k.name + ' ' + k.jpName + ' ' + k.series + ' ' + k.manufacturer + ' ' + k.line + ' ' + k.notes).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
     });
+
+    // Ordenamiento configurable del catálogo Plamo
+    var sortMode = state.plamoSort || 'featured';
+    if (sortMode === 'newest') filtered.sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+    else if (sortMode === 'price_asc') filtered.sort(function (a, b) { return (a.priceJpy || 0) - (b.priceJpy || 0); });
+    else if (sortMode === 'price_desc') filtered.sort(function (a, b) { return (b.priceJpy || 0) - (a.priceJpy || 0); });
+
+    // Cálculo en vivo de Valoración de Colección Personal (MSRP vs Mercado Estimado)
+    var parseMidUsd = function (str, fallback) {
+      var nums = String(str || '').match(/\d+/g);
+      if (!nums || !nums.length) return fallback || 0;
+      if (nums.length >= 2) return Math.round((Number(nums[0]) + Number(nums[1])) / 2);
+      return Number(nums[0]);
+    };
+    var ownedAllKits = allKits.filter(function (k) { return !!state.plamoOwned[k.id]; });
+    var portfolioMsrp = ownedAllKits.reduce(function (a, k) { return a + (k.launchPriceUsd || 0); }, 0);
+    var portfolioMarket = ownedAllKits.reduce(function (a, k) { return a + parseMidUsd(k.marketPriceUsd, k.launchPriceUsd || 0); }, 0);
+    var portfolioGainPct = portfolioMsrp > 0 ? Math.round(((portfolioMarket - portfolioMsrp) / portfolioMsrp) * 100) : 0;
 
     var builtCount = uniKits.filter(function (k) { return state.plamoOwned[k.id] === 'built'; }).length;
     var backlogCount = uniKits.filter(function (k) { return state.plamoOwned[k.id] === 'backlog'; }).length;
@@ -5107,9 +5147,18 @@
             '<div class="flex flex-wrap items-center gap-4 font-mono text-[11px] tabular-nums">' +
               '<span><strong class="text-white">' + filtered.length + '</strong> <span class="text-slate-500">MOSTRADOS</span></span>' +
               '<span><strong class="text-emerald-400">' + builtCount + '</strong> <span class="text-slate-500">ARMADOS</span></span>' +
-              '<span><strong class="text-amber-300">' + backlogCount + '</strong> <span class="text-slate-500">EN CAJA (BACKLOG)</span></span>' +
+              '<span><strong class="text-amber-300">' + backlogCount + '</strong> <span class="text-slate-500">EN CAJA</span></span>' +
+              (ownedAllKits.length ? '<span class="px-2.5 py-0.5 rounded-sm bg-[#101626] border border-[#d4b46a]/40 text-[#f3dfad]">MI VITRINA (' + ownedAllKits.length + '): MSRP ~$' + portfolioMsrp + ' → EST. ~$' + portfolioMarket + ' USD (' + (portfolioGainPct >= 0 ? '+' : '') + portfolioGainPct + '%)</span>' : '<span class="text-[10px] text-slate-500">Marca kits en tu taller para calcular la valoración estimada de tu vitrina</span>') +
             '</div>' +
-            '<input type="text" value="' + escAttr(state.plamoSearch) + '" oninput="state.plamoSearch=this.value; render();" placeholder="Buscar kit, mecha, línea o fabricante..." class="w-full sm:w-72 bg-[#070a12] border border-hangar-border focus:border-sky-400 rounded-sm px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none"/>' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<select onchange="state.plamoSort=this.value; render();" class="bg-[#070a12] border border-hangar-border focus:border-sky-400 rounded-sm px-2.5 py-1.5 font-mono text-[10px] text-slate-200 outline-none">' +
+                '<option value="featured"' + (sortMode === 'featured' ? ' selected' : '') + '>Orden: Curado</option>' +
+                '<option value="newest"' + (sortMode === 'newest' ? ' selected' : '') + '>Más Recientes</option>' +
+                '<option value="price_asc"' + (sortMode === 'price_asc' ? ' selected' : '') + '>MSRP: Menor → Mayor</option>' +
+                '<option value="price_desc"' + (sortMode === 'price_desc' ? ' selected' : '') + '>MSRP: Mayor → Menor</option>' +
+              '</select>' +
+              '<input type="text" value="' + escAttr(state.plamoSearch) + '" oninput="state.plamoSearch=this.value; render();" placeholder="Buscar kit, mecha, línea o fabricante..." class="w-full sm:w-64 bg-[#070a12] border border-hangar-border focus:border-sky-400 rounded-sm px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none"/>' +
+            '</div>' +
           '</div>' +
 
           '<div class="flex flex-wrap items-center gap-2">' +
@@ -5127,7 +5176,7 @@
               return '<button onclick="state.plamoLine=\'' + escAttr(ln) + '\'; render();" class="px-2.5 py-1 rounded-sm font-mono text-[10px] border transition ' + (act ? 'bg-sky-500/20 text-sky-200 border-sky-400' : 'bg-transparent text-slate-400 border-slate-800 hover:text-slate-200') + '">' + (ln === 'all' ? 'Todas las Líneas' : escHtml(ln)) + '</button>';
             }).join('') +
             '<span class="text-slate-700 mx-1">|</span>' +
-            [['all', 'Todos'], ['built', '✓ Armados'], ['backlog', '📦 En Caja'], ['pbandai', '★ P-Bandai']].map(function (st) {
+            [['all', 'Todos'], ['built', '✓ Armados'], ['backlog', '📦 En Caja'], ['pbandai', '★ P-Bandai'], ['grial', '◆ Grial']].map(function (st) {
               var act = state.plamoStatus === st[0];
               return '<button onclick="state.plamoStatus=\'' + st[0] + '\'; render();" class="px-2.5 py-1 rounded-sm font-mono text-[10px] border transition ' + (act ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400' : 'bg-transparent text-slate-400 border-slate-800 hover:text-slate-200') + '">' + st[1] + '</button>';
             }).join('') +
