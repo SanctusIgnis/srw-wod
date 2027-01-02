@@ -437,6 +437,18 @@
           <svg class="w-4 h-4 shrink-0 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
           <span class="sidebar-label text-xs font-mono font-bold truncate">Anime OG (55 Caps)</span>
         </button>
+        <button id="nav-global-figures" onclick="navigate('figures')" title="Museo Chogokin y Figuras Die-Cast (18 Piezas)" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded border text-left transition text-amber-100 border-[#d4b46a]/40 bg-[#d4b46a]/10 hover:bg-[#d4b46a]/20">
+          <svg class="w-4 h-4 shrink-0 text-[#d4b46a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span class="sidebar-label text-xs font-mono font-bold truncate">Chogokin &amp; Die-Cast (18)</span>
+        </button>
+        <div class="sidebar-label grid grid-cols-2 gap-1 pt-0.5">
+          <button id="nav-global-series-matrix" onclick="navigate('series-matrix')" title="Matriz de Franquicias Anime" class="px-2 py-1.5 rounded border text-left font-mono text-[10px] font-bold truncate transition text-indigo-200 border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20">⊞ Franquicias</button>
+          <button id="nav-global-sound-room" onclick="navigate('sound-room')" title="SRW Sound Room (24 Himnos)" class="px-2 py-1.5 rounded border text-left font-mono text-[10px] font-bold truncate transition text-amber-200 border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20">♫ Sound Room</button>
+          <button id="nav-global-media-vault" onclick="navigate('media-vault')" title="Manga, Artbooks y Maestros" class="px-2 py-1.5 rounded border text-left font-mono text-[10px] font-bold truncate transition text-violet-200 border-violet-500/30 bg-violet-500/10 hover:bg-violet-500/20">❖ Manga/Arte</button>
+          <button id="nav-global-lineage" onclick="navigate('lineage')" title="Árbol Genealógico OG y Continuidades" class="px-2 py-1.5 rounded border text-left font-mono text-[10px] font-bold truncate transition text-cyan-200 border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20">⎇ Linaje OG</button>
+          <button id="nav-global-translations" onclick="navigate('translations')" title="Guía de Traducciones y Parches" class="px-2 py-1.5 rounded border text-left font-mono text-[10px] font-bold truncate transition text-emerald-200 border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20">🌐 Parches</button>
+          <button id="nav-global-ace-quiz" onclick="navigate('ace-quiz')" title="Trivia Ace Pilot y Recomendador" class="px-2 py-1.5 rounded border text-left font-mono text-[10px] font-bold truncate transition text-rose-200 border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20">★ Ace Trivia</button>
+        </div>
       </div>
 
       <!-- Selector escalable de juego activo -->
@@ -614,7 +626,14 @@
   <script src="./data-akurasu-assets.js"></script>
   <script src="./data-expansion-b.js"></script>
   <script src="./data-og-anime.js"></script>
+  <script src="./data-series-matrix.js"></script>
+  <script src="./data-figures-chogokin.js"></script>
+  <script src="./data-sound-room.js"></script>
+  <script src="./data-media-vault.js"></script>
+  <script src="./data-lineage.js"></script>
+  <script src="./data-translations.js"></script>
   <script src="./data-inspect.js"></script>
+  <script src="./data-parity-and-quiz.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

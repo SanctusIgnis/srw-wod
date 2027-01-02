@@ -30,6 +30,13 @@
   var COLLECTION_DB = NS.COLLECTION_DB || { consoles: [], games: [] };
   var MODEL_KITS_DB = NS.MODEL_KITS_DB || { meta: {}, kits: [] };
   var OG_ANIME_DB = NS.OG_ANIME_DB || { meta: {}, series: [], rarities: [] };
+  var SERIES_MATRIX_DB = NS.SERIES_MATRIX_DB || { meta: {}, categories: [], series: [] };
+  var FIGURES_DB = NS.FIGURES_DB || { meta: {}, figures: [] };
+  var SOUND_ROOM_DB = NS.SOUND_ROOM_DB || { meta: {}, categories: [], tracks: [] };
+  var MEDIA_VAULT_DB = NS.MEDIA_VAULT_DB || { meta: {}, mangas: [], artbooks: [], masters: [] };
+  var LINEAGE_DB = NS.LINEAGE_DB || { meta: {}, mechaTrees: [], timelines: [] };
+  var TRANSLATIONS_DB = NS.TRANSLATIONS_DB || { meta: {}, entries: [] };
+  var ACE_QUIZ_DB = NS.ACE_QUIZ_DB || { meta: {}, questions: [], recommender: [] };
   var STATIC_ASSETS = NS.STATIC_ASSETS || {};
   var WEAPON_HOTSPOTS = NS.WEAPON_HOTSPOTS || {};
   var MODELS_3D_DB = NS.MODELS_3D_DB || {};
@@ -258,6 +265,20 @@
     animeSearch: '',
     animeTab: 'episodes',
     animeWatched: safeParseJSON(safeStorageGet('srw_v3_anime_watched', '{}'), {}),
+    seriesMatrixCat: 'all',
+    seriesMatrixSearch: '',
+    seriesMatrixSort: 'count',
+    figuresUni: 'all',
+    figuresSearch: '',
+    figuresOwned: safeParseJSON(safeStorageGet('srw_v3_figures_owned', '{}'), {}),
+    figuresActiveImg: {},
+    soundRoomCat: 'all',
+    mediaVaultTab: 'mangas',
+    lineageTab: 'trees',
+    transFilter: 'all',
+    quizTab: 'trivia',
+    quizAnswers: {},
+    quizRecId: 'rec-modern',
     raConfig: safeParseJSON(safeStorageGet('srw_v2_ra_cfg', '{}'), { username: '', apiKey: '', includeApiInBackup: false }),
     raData: safeParseJSON(safeStorageGet('srw_v2_ra_data', '{}'), {}),
     raLoading: false,
@@ -1142,6 +1163,13 @@
     if (snap.view === 'modelkits') return '#modelkits';
     if (snap.view === 'modelkit-detail' && snap.selectedId) return '#modelkit-detail/' + encodeURIComponent(snap.selectedId);
     if (snap.view === 'og-anime') return '#og-anime';
+    if (snap.view === 'series-matrix') return '#series-matrix';
+    if (snap.view === 'figures') return '#figures';
+    if (snap.view === 'sound-room') return '#sound-room';
+    if (snap.view === 'media-vault') return '#media-vault';
+    if (snap.view === 'lineage') return '#lineage';
+    if (snap.view === 'translations') return '#translations';
+    if (snap.view === 'ace-quiz') return '#ace-quiz';
     var base = '#' + encodeURIComponent(snap.activeGame) + '/' + encodeURIComponent(snap.view || 'home');
     if (snap.selectedId) base += '/' + encodeURIComponent(snap.selectedId);
     return base;
@@ -1211,6 +1239,13 @@
     if (parts[0] === 'modelkits') return { view: 'modelkits', selectedId: null, homeMode: 'hub' };
     if (parts[0] === 'modelkit-detail' && parts[1]) return { view: 'modelkit-detail', selectedId: parts[1], homeMode: 'hub' };
     if (parts[0] === 'og-anime') return { view: 'og-anime', selectedId: null, homeMode: 'hub' };
+    if (parts[0] === 'series-matrix') return { view: 'series-matrix', selectedId: null, homeMode: 'hub' };
+    if (parts[0] === 'figures') return { view: 'figures', selectedId: null, homeMode: 'hub' };
+    if (parts[0] === 'sound-room') return { view: 'sound-room', selectedId: null, homeMode: 'hub' };
+    if (parts[0] === 'media-vault') return { view: 'media-vault', selectedId: null, homeMode: 'hub' };
+    if (parts[0] === 'lineage') return { view: 'lineage', selectedId: null, homeMode: 'hub' };
+    if (parts[0] === 'translations') return { view: 'translations', selectedId: null, homeMode: 'hub' };
+    if (parts[0] === 'ace-quiz') return { view: 'ace-quiz', selectedId: null, homeMode: 'hub' };
     if (GAMES_DB[parts[0]]) {
       var br = isOgGame(parts[0]) ? 'og' : 'crossover';
       return { activeGame: parts[0], view: parts[1] || 'home', selectedId: parts[2] || null, homeMode: 'hub', homeSagaBranch: br };
@@ -1406,6 +1441,20 @@
       var isAnimeActive = state.view === 'og-anime';
       globalAnimeBtn.className = 'w-full flex items-center ' + (state.desktopCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-2.5') + ' py-2 rounded border text-left transition ' + (isAnimeActive ? 'bg-rose-500/25 text-rose-100 border-rose-400/80 shadow-sm' : 'text-rose-300/85 border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/15 hover:text-rose-100');
     }
+    var globalMatrixBtn = document.getElementById('nav-global-series-matrix');
+    if (globalMatrixBtn) {
+      globalMatrixBtn.className = 'px-2 py-1.5 rounded border text-left font-mono text-[10px] font-bold truncate transition ' + (state.view === 'series-matrix' ? 'bg-indigo-500 text-white border-indigo-300' : 'text-indigo-200 border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20');
+    }
+    var globalFigBtn = document.getElementById('nav-global-figures');
+    if (globalFigBtn) {
+      globalFigBtn.className = 'w-full flex items-center ' + (state.desktopCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-2.5') + ' py-2 rounded border text-left transition ' + (state.view === 'figures' ? 'bg-[#d4b46a]/25 text-[#f3dfad] border-[#d4b46a] shadow-sm' : 'text-amber-100/90 border-[#d4b46a]/35 bg-[#d4b46a]/10 hover:bg-[#d4b46a]/20');
+    }
+    [['nav-global-sound-room', 'sound-room', 'amber'], ['nav-global-media-vault', 'media-vault', 'violet'], ['nav-global-lineage', 'lineage', 'cyan'], ['nav-global-translations', 'translations', 'emerald'], ['nav-global-ace-quiz', 'ace-quiz', 'rose']].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (!el) return;
+      var act = state.view === pair[1];
+      el.className = 'px-2 py-1.5 rounded border text-left font-mono text-[10px] font-bold truncate transition ' + (act ? ('bg-' + pair[2] + '-500 text-white border-' + pair[2] + '-300') : ('text-' + pair[2] + '-200 border-' + pair[2] + '-500/30 bg-' + pair[2] + '-500/10 hover:bg-' + pair[2] + '-500/20'));
+    });
 
     var nav = document.getElementById('sidebar-nav');
     if (nav) {
@@ -1589,6 +1638,27 @@
             hits.push({ tag: 'ANIME EP', cls: 'text-rose-300', title: ser.code + ' Ep. ' + ep.num + ' — ' + ep.title, sub: ep.origTitle + ' · ' + ep.airDate, fn: function () { state.animeSeries = ser.id; state.animeTab = 'episodes'; state.animeSearch = ep.title; navigate('og-anime'); } });
           }
         });
+      });
+
+      ((SERIES_MATRIX_DB && SERIES_MATRIX_DB.series) || []).forEach(function (fr) {
+        var fHay = (fr.name + ' ' + (fr.jpName || '') + ' ' + fr.studio + ' ' + (fr.mechas || []).join(' ') + ' ' + fr.debut).toLowerCase();
+        if (fHay.indexOf(q) !== -1) {
+          hits.push({ tag: 'FRANQUICIA', cls: 'text-indigo-300', title: fr.name + ' (' + fr.year + ')', sub: (fr.games || []).length + ' juegos SRW · Debut: ' + fr.debut, fn: function () { state.seriesMatrixCat = 'all'; state.seriesMatrixSearch = fr.name; navigate('series-matrix'); } });
+        }
+      });
+
+      ((FIGURES_DB && FIGURES_DB.figures) || []).forEach(function (fig) {
+        var fHay = (fig.name + ' ' + (fig.jpName || '') + ' ' + fig.manufacturer + ' ' + fig.line + ' ' + fig.series + ' chogokin die-cast').toLowerCase();
+        if (fHay.indexOf(q) !== -1) {
+          hits.push({ tag: 'DIE-CAST', cls: 'text-[#f3dfad]', title: fig.name, sub: fig.manufacturer + ' · ' + fig.line + ' (' + fig.msrpUsd + ')', fn: function () { state.figuresUni = 'all'; state.figuresSearch = fig.name; navigate('figures'); } });
+        }
+      });
+
+      ((SOUND_ROOM_DB && SOUND_ROOM_DB.tracks) || []).forEach(function (tr) {
+        var tHay = (tr.title + ' ' + tr.artist + ' ' + tr.composer + ' ' + tr.debut + ' sound room bgm').toLowerCase();
+        if (tHay.indexOf(q) !== -1) {
+          hits.push({ tag: 'SOUND ROOM', cls: 'text-amber-300', title: tr.title, sub: tr.artist + ' · ' + tr.debut, fn: function () { state.soundRoomCat = 'all'; navigate('sound-room'); } });
+        }
       });
 
       COMBAT_DB.parts.forEach(function (pt) {
@@ -2086,7 +2156,12 @@
               '<span><strong class="text-rose-300 text-sm">55</strong> <span class="text-[10px] text-slate-500">ANIME OG EPS</span></span>' +
             '</div>' +
             '<div class="flex flex-wrap items-center gap-2.5">' +
-              '<button onclick="navigate(\'og-anime\')" class="px-4 py-2 rounded-sm bg-rose-500/15 hover:bg-rose-500 text-rose-200 hover:text-white border border-rose-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">▶ ANIME OG (55 CAPS) →</button>' +
+              '<button onclick="navigate(\'figures\')" class="px-4 py-2 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">◆ CHOGOKIN &amp; DIE-CAST (' + ((FIGURES_DB && FIGURES_DB.figures) || []).length + ') →</button>' +
+              '<button onclick="navigate(\'series-matrix\')" class="px-4 py-2 rounded-sm bg-indigo-500/15 hover:bg-indigo-500 text-indigo-200 hover:text-white border border-indigo-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">⊞ FRANQUICIAS (' + ((SERIES_MATRIX_DB && SERIES_MATRIX_DB.series) || []).length + ') →</button>' +
+              '<button onclick="navigate(\'sound-room\')" class="px-4 py-2 rounded-sm bg-amber-500/15 hover:bg-amber-400 text-amber-200 hover:text-[#141006] border border-amber-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">♫ SOUND ROOM →</button>' +
+              '<button onclick="navigate(\'translations\')" class="px-4 py-2 rounded-sm bg-emerald-500/15 hover:bg-emerald-400 text-emerald-200 hover:text-[#04111f] border border-emerald-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">🌐 PARCHES →</button>' +
+              '<button onclick="navigate(\'ace-quiz\')" class="px-4 py-2 rounded-sm bg-rose-500/15 hover:bg-rose-500 text-rose-200 hover:text-white border border-rose-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">★ ACE TRIVIA →</button>' +
+              '<button onclick="navigate(\'og-anime\')" class="px-4 py-2 rounded-sm bg-rose-500/15 hover:bg-rose-500 text-rose-200 hover:text-white border border-rose-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">▶ ANIME OG (55) →</button>' +
               '<button onclick="navigate(\'modelkits\')" class="px-4 py-2 rounded-sm bg-sky-500/15 hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">❖ ROBOTS ARMABLES (OG &amp; SERIES) →</button>' +
               '<button onclick="navigate(\'collection\')" class="px-4 py-2 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 font-mono text-[10px] font-bold tracking-[0.16em] transition">◆ MUSEO DEL COLECCIONISTA (' + COLLECTION_DB.games.length + ') →</button>' +
             '</div>' +
@@ -5536,6 +5611,535 @@
     );
   }
 
+  // ---------------------------------------------------------------------------
+  // 8C. MATRIZ DE FRANQUICIAS ANIME (SERIES DEBUT & APPEARANCE TRACKER)
+  // ---------------------------------------------------------------------------
+  function renderSeriesMatrixView() {
+    var allSeries = (SERIES_MATRIX_DB && SERIES_MATRIX_DB.series) || [];
+    var cats = (SERIES_MATRIX_DB && SERIES_MATRIX_DB.categories) || [];
+    var meta = (SERIES_MATRIX_DB && SERIES_MATRIX_DB.meta) || {};
+    var q = String(state.seriesMatrixSearch || '').trim().toLowerCase();
+
+    var filtered = allSeries.filter(function (fr) {
+      if (state.seriesMatrixCat !== 'all' && fr.cat !== state.seriesMatrixCat) return false;
+      if (!q) return true;
+      var gameNames = (fr.games || []).map(function (gid) { return GAMES_DB[gid] ? (GAMES_DB[gid].shortCode + ' ' + GAMES_DB[gid].title) : gid; }).join(' ');
+      var hay = (fr.name + ' ' + (fr.jpName || '') + ' ' + fr.studio + ' ' + fr.debut + ' ' + (fr.mechas || []).join(' ') + ' ' + fr.curatorNote + ' ' + gameNames).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }).slice();
+
+    if (state.seriesMatrixSort === 'count') {
+      filtered.sort(function (a, b) { return (b.games || []).length - (a.games || []).length || a.year - b.year; });
+    } else if (state.seriesMatrixSort === 'year') {
+      filtered.sort(function (a, b) { return a.year - b.year; });
+    } else {
+      filtered.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    }
+
+    var catColors = {
+      'gundam-uc': 'bg-sky-500/15 text-sky-200 border-sky-400/40',
+      'gundam-au': 'bg-cyan-500/15 text-cyan-200 border-cyan-400/40',
+      'dynamic': 'bg-rose-500/15 text-rose-200 border-rose-400/40',
+      'super-classic': 'bg-amber-500/15 text-amber-200 border-amber-400/40',
+      'real-classic': 'bg-emerald-500/15 text-emerald-200 border-emerald-400/40',
+      'brave-modern': 'bg-violet-500/15 text-violet-200 border-violet-400/40',
+      'banpresto': 'bg-[#d4b46a]/20 text-[#f3dfad] border-[#d4b46a]/50'
+    };
+
+    return (
+      '<div class="space-y-6">' +
+        '<section class="opf-hero-stage rounded-sm p-6 sm:p-8 space-y-4">' +
+          '<div class="flex flex-wrap items-start justify-between gap-4">' +
+            '<div class="space-y-2 max-w-3xl">' +
+              '<div class="font-mono text-[10px] font-bold tracking-[0.22em] text-indigo-300 uppercase">⊞ DIRECTORIO MAESTRO DE LICENCIAS &amp; DEBUTS · AKURASU TRACKER</div>' +
+              '<h1 class="font-editorial text-2xl sm:text-4xl font-bold text-white">' + escHtml(meta.title || 'Matriz de Franquicias Anime') + '</h1>' +
+              '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(meta.subtitle || '') + '</p>' +
+            '</div>' +
+            '<div class="bg-[#090c14]/90 border border-indigo-400/35 rounded-sm px-4 py-3 font-mono text-right">' +
+              '<div class="text-[10px] text-slate-400">FRANQUICIAS INDEXADAS</div>' +
+              '<div class="text-2xl font-bold text-indigo-300 tabular-nums">' + allSeries.length + '</div>' +
+              '<div class="text-[10px] text-[#d4b46a]">ENLAZADAS A 54 JUEGOS SRW</div>' +
+            '</div>' +
+          '</div>' +
+
+          // Filtros por categoría + búsqueda + orden
+          '<div class="flex flex-wrap items-center gap-2 pt-2">' +
+            cats.map(function (c) {
+              var active = state.seriesMatrixCat === c.id;
+              return '<button onclick="state.seriesMatrixCat=\'' + c.id + '\'; render();" class="px-3 py-1.5 rounded-sm font-mono text-[11px] font-bold border transition ' + (active ? 'bg-indigo-500 text-white border-indigo-400' : 'bg-[#0b101b] text-slate-300 border-hangar-border hover:border-indigo-400/50') + '">' + escHtml(c.label) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-3">' +
+            '<input type="text" value="' + escAttr(state.seriesMatrixSearch) + '" oninput="state.seriesMatrixSearch=this.value; render();" placeholder="Buscar anime, mecha, estudio o juego (ej. Nu Gundam, Evangelion, SRW Z)..." class="flex-1 min-w-[240px] bg-[#070a12] border border-hangar-border focus:border-indigo-400 rounded-sm px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 outline-none" />' +
+            (state.seriesMatrixSearch ? '<button onclick="state.seriesMatrixSearch=\'\'; render();" class="px-3 py-2 rounded-sm bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs">Limpiar ✕</button>' : '') +
+            '<select onchange="state.seriesMatrixSort=this.value; render();" class="bg-[#070a12] border border-hangar-border rounded-sm px-3 py-2 font-mono text-xs text-slate-200 outline-none">' +
+              '<option value="count"' + (state.seriesMatrixSort === 'count' ? ' selected' : '') + '>Ordenar: Más apariciones</option>' +
+              '<option value="year"' + (state.seriesMatrixSort === 'year' ? ' selected' : '') + '>Ordenar: Año original</option>' +
+              '<option value="alpha"' + (state.seriesMatrixSort === 'alpha' ? ' selected' : '') + '>Ordenar: A → Z</option>' +
+            '</select>' +
+            '<span class="font-mono text-xs text-slate-400 tabular-nums">Mostrando <strong class="text-white">' + filtered.length + '</strong></span>' +
+          '</div>' +
+        '</section>' +
+
+        // Tarjetas de franquicias
+        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">' +
+          filtered.map(function (fr) {
+            var validGames = (fr.games || []).filter(function (gid) { return !!GAMES_DB[gid]; });
+            var recGame = GAMES_DB[fr.recommendedGame];
+            var badgeCls = catColors[fr.cat] || 'bg-slate-800 text-slate-200 border-slate-700';
+            return (
+              '<article class="bg-[#0b101b] border border-hangar-border hover:border-indigo-400/55 rounded-sm p-5 flex flex-col justify-between gap-4 transition">' +
+                '<div class="space-y-2.5">' +
+                  '<div class="flex items-start justify-between gap-2">' +
+                    '<div class="flex flex-wrap items-center gap-2">' +
+                      '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-sm border ' + badgeCls + '">' + escHtml(String(fr.year)) + '</span>' +
+                      '<span class="font-mono text-[10px] text-slate-400">' + escHtml(fr.studio) + '</span>' +
+                    '</div>' +
+                    '<span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-sm bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 tabular-nums shrink-0">' + validGames.length + ' JUEGOS</span>' +
+                  '</div>' +
+                  '<div>' +
+                    '<h2 class="font-editorial text-lg font-bold text-white leading-snug">' + escHtml(fr.name) + '</h2>' +
+                    '<div class="font-mono text-[11px] text-slate-400">' + escHtml(fr.jpName || '') + ' · <span class="text-[#d4b46a]">Debut: ' + escHtml(fr.debut) + '</span></div>' +
+                  '</div>' +
+                  '<p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(fr.curatorNote) + '</p>' +
+                  '<div class="flex flex-wrap gap-1.5">' +
+                    (fr.mechas || []).map(function (m) {
+                      return '<span class="px-2 py-0.5 rounded-sm bg-[#121827] border border-[#d4b46a]/25 font-mono text-[10px] text-[#f3dfad]">' + escHtml(m) + '</span>';
+                    }).join('') +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="space-y-2.5 pt-3 border-t border-hangar-border/70">' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<span class="font-mono text-[9px] text-slate-500 uppercase mr-1">APARECE EN:</span>' +
+                    validGames.map(function (gid) {
+                      var gm = GAMES_DB[gid];
+                      return '<button onclick="switchGame(\'' + gid + '\')" title="' + escAttr(gm.title + ' (' + gm.platform + ', ' + gm.year + ')') + '" class="px-2 py-0.5 rounded-sm bg-[#090d16] hover:bg-indigo-500 text-slate-200 hover:text-white border border-slate-700 hover:border-indigo-400 font-mono text-[10px] font-bold transition">' + escHtml(gm.shortCode) + '</button>';
+                    }).join('') +
+                  '</div>' +
+                  (recGame ? (
+                    '<div class="flex items-center justify-between gap-2 bg-[#080b12] border border-[#d4b46a]/25 rounded-sm px-3 py-2">' +
+                      '<span class="font-mono text-[10px] text-slate-400">★ Recomendado para fans: <strong class="text-[#f3dfad]">' + escHtml(recGame.title) + '</strong></span>' +
+                      '<button onclick="switchGame(\'' + recGame.id + '\')" class="px-2.5 py-1 rounded-sm bg-[#d4b46a]/15 hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/50 font-mono text-[10px] font-bold transition shrink-0">ABRIR →</button>' +
+                    '</div>'
+                  ) : '') +
+                '</div>' +
+              '</article>'
+            );
+          }).join('') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8D. FASES 2, 3, 4, 5, 6 Y 7 — CHOGOKIN, SOUND ROOM, MEDIA VAULT, LINAJE,
+  //     TRADUCCIONES Y ACADEMIA ACE PILOT
+  // ---------------------------------------------------------------------------
+  function toggleFigureOwned(figId) {
+    if (state.figuresOwned[figId]) delete state.figuresOwned[figId];
+    else state.figuresOwned[figId] = true;
+    safeStorageSet('srw_v3_figures_owned', JSON.stringify(state.figuresOwned));
+    render();
+  }
+
+  function setFigureImg(figId, idx) {
+    state.figuresActiveImg[figId] = idx;
+    render();
+  }
+
+  function renderFiguresChogokinView() {
+    var all = (FIGURES_DB && FIGURES_DB.figures) || [];
+    var meta = (FIGURES_DB && FIGURES_DB.meta) || {};
+    var q = String(state.figuresSearch || '').trim().toLowerCase();
+    var ownedCount = all.filter(function (f) { return !!state.figuresOwned[f.id]; }).length;
+    var filtered = all.filter(function (f) {
+      if (state.figuresUni !== 'all' && f.universe !== state.figuresUni) return false;
+      if (!q) return true;
+      return (f.name + ' ' + (f.jpName || '') + ' ' + f.manufacturer + ' ' + f.line + ' ' + f.series + ' ' + f.gimmicks).toLowerCase().indexOf(q) !== -1;
+    });
+
+    return (
+      '<div class="space-y-6">' +
+        '<section class="opf-hero-stage rounded-sm p-6 sm:p-8 space-y-4">' +
+          '<div class="flex flex-wrap items-start justify-between gap-4">' +
+            '<div class="space-y-2 max-w-3xl">' +
+              '<div class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#d4b46a] uppercase">◆ VITRINA DE ALEACIÓN METÁLICA · SOUL OF CHOGOKIN / RIOBOT / CCSTOYS / METAL BUILD</div>' +
+              '<h1 class="font-editorial text-2xl sm:text-4xl font-bold text-white">' + escHtml(meta.title || 'Museo Chogokin & Die-Cast') + '</h1>' +
+              '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(meta.subtitle || '') + '</p>' +
+            '</div>' +
+            '<div class="bg-[#090c14]/90 border border-[#d4b46a]/40 rounded-sm px-4 py-3 font-mono text-right">' +
+              '<div class="text-[10px] text-slate-400">MI VITRINA DIE-CAST</div>' +
+              '<div class="text-2xl font-bold text-[#f3dfad] tabular-nums">' + ownedCount + ' / ' + all.length + '</div>' +
+              '<div class="text-[10px] text-emerald-300">54 FOTOS REALES VERIFICADAS</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            [['all', 'Todas (' + all.length + ')'], ['banpresto', 'Banpresto OG (6)'], ['crossover', 'Crossover Chogokin / Metal Build (12)']].map(function (b) {
+              var act = state.figuresUni === b[0];
+              return '<button onclick="state.figuresUni=\'' + b[0] + '\'; render();" class="px-3 py-1.5 rounded-sm font-mono text-xs font-bold border transition ' + (act ? 'bg-[#d4b46a] text-[#141006] border-[#d4b46a]' : 'bg-[#0b101b] text-slate-300 border-hangar-border hover:border-[#d4b46a]/50') + '">' + b[1] + '</button>';
+            }).join('') +
+            '<input type="text" value="' + escAttr(state.figuresSearch) + '" oninput="state.figuresSearch=this.value; render();" placeholder="Filtrar figura, fabricante (RIOBOT, CCSTOYS, GX-46R)..." class="flex-1 min-w-[220px] bg-[#070a12] border border-hangar-border focus:border-[#d4b46a] rounded-sm px-3 py-1.5 text-xs text-slate-100 outline-none" />' +
+          '</div>' +
+        '</section>' +
+
+        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">' +
+          filtered.map(function (f) {
+            var idx = state.figuresActiveImg[f.id] || 0;
+            var photos = f.photos || [];
+            var activePhoto = photos[idx] || photos[0] || '';
+            var owned = !!state.figuresOwned[f.id];
+            return (
+              '<article class="bg-[#0b101b] border rounded-sm overflow-hidden flex flex-col justify-between ' + (owned ? 'border-emerald-400/60' : 'border-[#d4b46a]/25 hover:border-[#d4b46a]/65') + ' transition">' +
+                '<div class="grid grid-cols-1 sm:grid-cols-12">' +
+                  '<div class="sm:col-span-5 bg-[#060910] p-3 flex flex-col justify-between gap-2 border-b sm:border-b-0 sm:border-r border-hangar-border">' +
+                    '<div class="relative aspect-square bg-[#04060b] rounded-sm overflow-hidden flex items-center justify-center cursor-zoom-in" onclick="openCollectionImageModal(\'' + escAttr(activePhoto) + '\', \'' + escAttr(f.name) + '\')">' +
+                      '<img src="' + escAttr(activePhoto) + '" alt="' + escAttr(f.name) + '" loading="lazy" class="w-full h-full object-contain p-1.5" />' +
+                    '</div>' +
+                    '<div class="flex items-center justify-center gap-1.5">' +
+                      photos.map(function (p, pi) {
+                        return '<button onclick="setFigureImg(\'' + f.id + '\',' + pi + ')" class="w-11 h-11 rounded-sm overflow-hidden border bg-[#04060b] ' + (pi === idx ? 'border-[#d4b46a]' : 'border-slate-700 opacity-65 hover:opacity-100') + '"><img src="' + escAttr(p) + '" alt="Vista ' + (pi + 1) + '" class="w-full h-full object-cover" /></button>';
+                      }).join('') +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="sm:col-span-7 p-4 space-y-2.5 flex flex-col justify-between">' +
+                    '<div class="space-y-2">' +
+                      '<div class="flex items-start justify-between gap-2">' +
+                        '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-sm bg-[#d4b46a]/15 text-[#f3dfad] border border-[#d4b46a]/40">' + escHtml(f.line) + '</span>' +
+                        '<button onclick="toggleFigureOwned(\'' + f.id + '\')" class="px-2.5 py-0.5 rounded-sm font-mono text-[10px] font-bold border transition ' + (owned ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : 'bg-[#090d16] border-slate-700 text-slate-400 hover:border-emerald-400') + '">' + (owned ? '✓ EN VITRINA' : '+ TENGO ESTA PIEZA') + '</button>' +
+                      '</div>' +
+                      '<div>' +
+                        '<h2 class="font-editorial text-base font-bold text-white leading-snug">' + escHtml(f.name) + '</h2>' +
+                        '<div class="font-mono text-[10px] text-slate-400 mt-0.5">' + escHtml(f.jpName) + '</div>' +
+                        '<div class="font-mono text-[10px] text-sky-300 mt-0.5">' + escHtml(f.manufacturer) + ' · ' + escHtml(f.releaseDate) + '</div>' +
+                      '</div>' +
+                      '<div class="grid grid-cols-2 gap-2 bg-[#070a12] border border-hangar-border rounded p-2 font-mono text-[10px]">' +
+                        '<div><div class="text-slate-500">MSRP SALIDA</div><div class="text-slate-100 font-bold">' + escHtml(f.msrpUsd) + '</div></div>' +
+                        '<div><div class="text-slate-500">MERCADO ACTUAL</div><div class="text-[#f3dfad] font-bold">' + escHtml(f.marketPriceUsd) + '</div></div>' +
+                        '<div><div class="text-slate-500">ALTURA</div><div class="text-slate-200">' + escHtml(f.height) + '</div></div>' +
+                        '<div><div class="text-slate-500">TENDENCIA</div><div class="text-rose-300 font-bold">' + escHtml(f.trend) + '</div></div>' +
+                      '</div>' +
+                      '<p class="text-xs text-slate-300 font-body leading-relaxed"><strong class="text-slate-100">Ingeniería &amp; Gimmicks:</strong> ' + escHtml(f.gimmicks) + '</p>' +
+                      '<div class="text-[11px] bg-amber-950/20 border border-amber-500/25 rounded p-2 text-amber-200/90 font-body"><strong class="font-mono text-[10px] text-amber-300">AUTENTICIDAD:</strong> ' + escHtml(f.authenticityTip) + '</div>' +
+                    '</div>' +
+                    '<div class="flex items-center justify-between pt-2 border-t border-hangar-border/70 font-mono text-[10px]">' +
+                      '<span class="text-slate-400 truncate">' + escHtml(f.series) + '</span>' +
+                      '<a href="' + escAttr(f.storeUrl) + '" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 font-bold shrink-0">VER EN ' + escHtml(f.storeName.toUpperCase()) + ' ↗</a>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderSoundRoomView() {
+    var tracks = (SOUND_ROOM_DB && SOUND_ROOM_DB.tracks) || [];
+    var cats = (SOUND_ROOM_DB && SOUND_ROOM_DB.categories) || [];
+    var meta = (SOUND_ROOM_DB && SOUND_ROOM_DB.meta) || {};
+    var filtered = tracks.filter(function (t) { return state.soundRoomCat === 'all' || t.cat === state.soundRoomCat; });
+
+    return (
+      '<div class="space-y-6">' +
+        '<section class="opf-hero-stage rounded-sm p-6 sm:p-8 space-y-4">' +
+          '<div class="space-y-2 max-w-3xl">' +
+            '<div class="font-mono text-[10px] font-bold tracking-[0.22em] text-amber-300 uppercase">♫ SRW SOUND ROOM · JAM PROJECT / BANPRESTO SOUND TEAM / ANIME OST</div>' +
+            '<h1 class="font-editorial text-2xl sm:text-4xl font-bold text-white">' + escHtml(meta.title || 'SRW Sound Room') + '</h1>' +
+            '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(meta.subtitle || '') + '</p>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-2">' +
+            cats.map(function (c) {
+              var act = state.soundRoomCat === c.id;
+              return '<button onclick="state.soundRoomCat=\'' + c.id + '\'; render();" class="px-3.5 py-1.5 rounded-sm font-mono text-xs font-bold border transition ' + (act ? 'bg-amber-400 text-[#141006] border-amber-300' : 'bg-[#0b101b] text-slate-300 border-hangar-border hover:border-amber-400/50') + '">' + escHtml(c.label) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</section>' +
+
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+          filtered.map(function (t) {
+            return (
+              '<article class="bg-[#0b101b] border border-hangar-border hover:border-amber-400/50 rounded-sm p-5 flex flex-col justify-between gap-3 transition">' +
+                '<div class="space-y-2">' +
+                  '<div class="flex items-start justify-between gap-2">' +
+                    '<div class="flex items-center gap-2">' +
+                      '<span class="font-mono text-xs font-bold px-2 py-0.5 rounded-sm bg-amber-500/20 text-amber-200 border border-amber-400/40 tabular-nums">TRACK ' + escHtml(t.trackNo) + '</span>' +
+                      '<span class="font-mono text-[10px] text-slate-400">' + escHtml(t.mood) + '</span>' +
+                    '</div>' +
+                    (GAMES_DB[t.gameId] ? '<button onclick="switchGame(\'' + t.gameId + '\')" class="px-2 py-0.5 rounded-sm bg-[#121827] hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/40 font-mono text-[10px] font-bold transition">' + escHtml(GAMES_DB[t.gameId].shortCode) + ' →</button>' : '') +
+                  '</div>' +
+                  '<div>' +
+                    '<h2 class="font-editorial text-lg font-bold text-white">' + escHtml(t.title) + '</h2>' +
+                    '<div class="font-mono text-[11px] text-amber-300/90">' + escHtml(t.artist) + ' · Comp: ' + escHtml(t.composer) + '</div>' +
+                    '<div class="font-mono text-[10px] text-slate-400 mt-0.5">Debut: ' + escHtml(t.debut) + '</div>' +
+                  '</div>' +
+                  '<p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(t.history) + '</p>' +
+                '</div>' +
+                '<div class="bg-[#070a12] border-l-2 border-amber-400 px-3 py-2 font-mono text-[11px] italic text-amber-100/90">“' + escHtml(t.quote) + '”</div>' +
+              '</article>'
+            );
+          }).join('') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderMediaVaultView() {
+    var db = MEDIA_VAULT_DB || { meta: {}, mangas: [], artbooks: [], masters: [] };
+    var bodyHtml = '';
+    if (state.mediaVaultTab === 'mangas') {
+      bodyHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+        (db.mangas || []).map(function (m) {
+          return '<article class="bg-[#0b101b] border border-violet-500/25 rounded-sm p-5 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2"><span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-sm bg-violet-500/20 text-violet-200 border border-violet-400/40">' + escHtml(m.canonStatus) + '</span><span class="font-mono text-[10px] text-slate-400">' + escHtml(m.years) + '</span></div>' +
+            '<div><h2 class="font-editorial text-lg font-bold text-white">' + escHtml(m.title) + '</h2><div class="font-mono text-[11px] text-slate-400">' + escHtml(m.jpTitle) + '</div></div>' +
+            '<div class="font-mono text-[11px] text-[#f3dfad]">' + escHtml(m.author) + ' · ' + escHtml(m.volumes) + '</div>' +
+            '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(m.summary) + '</p>' +
+          '</article>';
+        }).join('') + '</div>';
+    } else if (state.mediaVaultTab === 'artbooks') {
+      bodyHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+        (db.artbooks || []).map(function (a) {
+          return '<article class="bg-[#0b101b] border border-[#d4b46a]/30 rounded-sm p-5 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2"><span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-sm bg-[#d4b46a]/20 text-[#f3dfad] border border-[#d4b46a]/45">' + escHtml(a.type) + '</span><span class="font-mono text-[10px] text-slate-400">' + escHtml(a.year) + '</span></div>' +
+            '<h2 class="font-editorial text-lg font-bold text-white">' + escHtml(a.title) + '</h2>' +
+            '<div class="font-mono text-[11px] text-sky-300">' + escHtml(a.publisher) + '</div>' +
+            '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(a.detail) + '</p>' +
+          '</article>';
+        }).join('') + '</div>';
+    } else {
+      bodyHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+        (db.masters || []).map(function (ms) {
+          return '<article class="bg-[#0b101b] border border-amber-400/25 rounded-sm p-5 space-y-3">' +
+            '<div><h2 class="font-editorial text-lg font-bold text-white">' + escHtml(ms.name) + '</h2><div class="font-mono text-[11px] text-[#d4b46a]">' + escHtml(ms.role) + '</div></div>' +
+            '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(ms.bio) + '</p>' +
+            '<div class="flex flex-wrap gap-1.5 pt-2 border-t border-hangar-border/70">' +
+              (ms.signatureWorks || []).map(function (w) { return '<span class="px-2 py-0.5 rounded-sm bg-[#121827] border border-[#d4b46a]/25 font-mono text-[10px] text-[#f3dfad]">' + escHtml(w) + '</span>'; }).join('') +
+            '</div>' +
+          '</article>';
+        }).join('') + '</div>';
+    }
+
+    return (
+      '<div class="space-y-6">' +
+        '<section class="opf-hero-stage rounded-sm p-6 sm:p-8 space-y-4">' +
+          '<div class="font-mono text-[10px] font-bold tracking-[0.22em] text-violet-300 uppercase">❖ BÓVEDA EDITORIAL &amp; SALÓN DE MAESTROS</div>' +
+          '<h1 class="font-editorial text-2xl sm:text-4xl font-bold text-white">' + escHtml((db.meta && db.meta.title) || 'Bóveda Editorial SRW') + '</h1>' +
+          '<p class="text-xs sm:text-sm text-slate-300 font-body max-w-3xl leading-relaxed">' + escHtml((db.meta && db.meta.subtitle) || '') + '</p>' +
+          '<div class="flex flex-wrap gap-2">' +
+            [['mangas', 'Mangas Oficiales (' + (db.mangas || []).length + ')'], ['artbooks', 'Artbooks & Drama CDs (' + (db.artbooks || []).length + ')'], ['masters', 'Maestros Diseñadores (' + (db.masters || []).length + ')']].map(function (t) {
+              var act = state.mediaVaultTab === t[0];
+              return '<button onclick="state.mediaVaultTab=\'' + t[0] + '\'; render();" class="px-4 py-2 rounded-sm font-mono text-xs font-bold border transition ' + (act ? 'bg-violet-500 text-white border-violet-300' : 'bg-[#0b101b] text-slate-300 border-hangar-border hover:border-violet-400/50') + '">' + t[1] + '</button>';
+            }).join('') +
+          '</div>' +
+        '</section>' +
+        bodyHtml +
+      '</div>'
+    );
+  }
+
+  function renderLineageView() {
+    var db = LINEAGE_DB || { meta: {}, mechaTrees: [], timelines: [] };
+    return (
+      '<div class="space-y-6">' +
+        '<section class="opf-hero-stage rounded-sm p-6 sm:p-8 space-y-4">' +
+          '<div class="font-mono text-[10px] font-bold tracking-[0.22em] text-cyan-300 uppercase">⎇ INGENIERÍA BANPRESTO OG &amp; ARQUITECTURA DE CONTINUIDADES</div>' +
+          '<h1 class="font-editorial text-2xl sm:text-4xl font-bold text-white">' + escHtml((db.meta && db.meta.title) || 'Árbol Genealógico Mecha OG') + '</h1>' +
+          '<p class="text-xs sm:text-sm text-slate-300 font-body max-w-3xl leading-relaxed">' + escHtml((db.meta && db.meta.subtitle) || '') + '</p>' +
+          '<div class="flex flex-wrap gap-2">' +
+            '<button onclick="state.lineageTab=\'trees\'; render();" class="px-4 py-2 rounded-sm font-mono text-xs font-bold border transition ' + (state.lineageTab === 'trees' ? 'bg-cyan-400 text-[#04111f] border-cyan-300' : 'bg-[#0b101b] text-slate-300 border-hangar-border') + '">⎇ ÁRBOLES GENEALÓGICOS MECHA (' + (db.mechaTrees || []).length + ')</button>' +
+            '<button onclick="state.lineageTab=\'timelines\'; render();" class="px-4 py-2 rounded-sm font-mono text-xs font-bold border transition ' + (state.lineageTab === 'timelines' ? 'bg-[#d4b46a] text-[#141006] border-[#d4b46a]' : 'bg-[#0b101b] text-slate-300 border-hangar-border') + '">◆ LAS 4 CONTINUIDADES DE LA SAGA</button>' +
+          '</div>' +
+        '</section>' +
+        (state.lineageTab === 'trees' ? (
+          '<div class="space-y-5">' +
+            (db.mechaTrees || []).map(function (tree) {
+              return (
+                '<section class="bg-[#0b101b] border border-[#d4b46a]/30 rounded-sm p-5 space-y-4">' +
+                  '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                    '<div><span class="font-mono text-[10px] font-bold text-[#d4b46a] tracking-[0.2em]">' + escHtml(tree.code) + '</span><h2 class="font-editorial text-xl font-bold text-white">' + escHtml(tree.title) + '</h2></div>' +
+                  '</div>' +
+                  '<p class="text-xs sm:text-sm text-slate-300 font-body">' + escHtml(tree.summary) + '</p>' +
+                  '<div class="grid grid-cols-1 md:grid-cols-5 gap-3">' +
+                    (tree.nodes || []).map(function (n, ni) {
+                      return (
+                        '<div class="relative bg-[#070a12] border border-hangar-border hover:border-[#d4b46a]/60 rounded-sm p-3.5 space-y-1.5 transition">' +
+                          '<div class="flex items-center justify-between"><span class="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#d4b46a]/20 text-[#f3dfad]">' + escHtml(n.stage) + '</span><span class="font-mono text-[9px] text-slate-500">' + (ni < tree.nodes.length - 1 ? '→' : '★') + '</span></div>' +
+                          '<div class="font-mono text-[10px] text-sky-300">' + escHtml(n.model) + '</div>' +
+                          '<div class="font-editorial text-sm font-bold text-white leading-snug">' + escHtml(n.name) + '</div>' +
+                          '<div class="font-mono text-[10px] text-emerald-300">Piloto: ' + escHtml(n.pilot) + '</div>' +
+                          '<p class="text-[11px] text-slate-400 font-body leading-relaxed">' + escHtml(n.note) + '</p>' +
+                        '</div>'
+                      );
+                    }).join('') +
+                  '</div>' +
+                '</section>'
+              );
+            }).join('') +
+          '</div>'
+        ) : (
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+            (db.timelines || []).map(function (tl) {
+              return (
+                '<article class="bg-[#0b101b] border border-[#d4b46a]/30 rounded-sm p-5 space-y-3">' +
+                  '<div class="flex items-center justify-between gap-2"><h2 class="font-editorial text-lg font-bold text-white">' + escHtml(tl.name) + '</h2><span class="font-mono text-[10px] text-[#f3dfad] shrink-0">' + escHtml(tl.era) + '</span></div>' +
+                  '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml(tl.desc) + '</p>' +
+                  '<div class="flex flex-wrap gap-1.5 pt-2 border-t border-hangar-border/70">' +
+                    (tl.games || []).filter(function (gid) { return !!GAMES_DB[gid]; }).map(function (gid, idx) {
+                      return '<button onclick="switchGame(\'' + gid + '\')" class="px-2.5 py-1 rounded-sm bg-[#070a12] hover:bg-[#d4b46a] text-slate-200 hover:text-[#141006] border border-slate-700 font-mono text-[10px] font-bold transition">' + (idx + 1) + '. ' + escHtml(GAMES_DB[gid].shortCode) + '</button>';
+                    }).join('') +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('') +
+          '</div>'
+        )) +
+      '</div>'
+    );
+  }
+
+  function renderTranslationsView() {
+    var db = TRANSLATIONS_DB || { meta: {}, entries: [] };
+    var entries = db.entries || [];
+    var filtered = entries.filter(function (e) { return state.transFilter === 'all' || e.status === state.transFilter; });
+    var stMeta = {
+      'official': { label: 'OFICIAL EN INGLÉS', cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50' },
+      'fan-complete': { label: 'PARCHE COMPLETO (EN)', cls: 'bg-sky-500/20 text-sky-200 border-sky-400/50' },
+      'partial': { label: 'MENÚS / PARCIAL', cls: 'bg-amber-500/20 text-amber-200 border-amber-400/50' },
+      'jp-only': { label: 'SOLO JAPONÉS (+ GUÍAS)', cls: 'bg-slate-800 text-slate-300 border-slate-600' }
+    };
+
+    return (
+      '<div class="space-y-6">' +
+        '<section class="opf-hero-stage rounded-sm p-6 sm:p-8 space-y-4">' +
+          '<div class="font-mono text-[10px] font-bold tracking-[0.22em] text-emerald-300 uppercase">🌐 PRESERVACIÓN &amp; ACCESIBILIDAD · LOCALIZACIONES OFICIALES Y FAN-TRANSLATIONS</div>' +
+          '<h1 class="font-editorial text-2xl sm:text-4xl font-bold text-white">' + escHtml((db.meta && db.meta.title) || 'Guía de Traducciones y Parches') + '</h1>' +
+          '<p class="text-xs sm:text-sm text-slate-300 font-body max-w-3xl leading-relaxed">' + escHtml((db.meta && db.meta.subtitle) || '') + '</p>' +
+          '<div class="flex flex-wrap gap-2">' +
+            [['all', 'Todos (' + entries.length + ')'], ['official', 'Oficial EN (' + entries.filter(function (x) { return x.status === 'official'; }).length + ')'], ['fan-complete', 'Parche Completo (' + entries.filter(function (x) { return x.status === 'fan-complete'; }).length + ')'], ['partial', 'Parcial / Menús'], ['jp-only', 'Solo JP']].map(function (b) {
+              var act = state.transFilter === b[0];
+              return '<button onclick="state.transFilter=\'' + b[0] + '\'; render();" class="px-3.5 py-1.5 rounded-sm font-mono text-xs font-bold border transition ' + (act ? 'bg-emerald-400 text-[#04111f] border-emerald-300' : 'bg-[#0b101b] text-slate-300 border-hangar-border') + '">' + b[1] + '</button>';
+            }).join('') +
+          '</div>' +
+        '</section>' +
+
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+          filtered.map(function (e) {
+            var gm = GAMES_DB[e.gameId];
+            var sm = stMeta[e.status] || stMeta['jp-only'];
+            return (
+              '<article class="bg-[#0b101b] border border-hangar-border hover:border-emerald-400/50 rounded-sm p-4 space-y-2.5 transition">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-sm border ' + sm.cls + '">' + sm.label + '</span>' +
+                  (gm ? '<button onclick="switchGame(\'' + gm.id + '\')" class="px-2.5 py-0.5 rounded-sm bg-[#121827] hover:bg-[#d4b46a] text-[#f3dfad] hover:text-[#141006] border border-[#d4b46a]/40 font-mono text-[10px] font-bold transition">VER JUEGO →</button>' : '') +
+                '</div>' +
+                '<div>' +
+                  '<h2 class="font-editorial text-base font-bold text-white">' + escHtml(gm ? gm.title : e.gameId) + '</h2>' +
+                  '<div class="font-mono text-[11px] text-sky-300">' + escHtml(e.platform) + ' · ' + escHtml(e.lang) + '</div>' +
+                  '<div class="font-mono text-[10px] text-slate-400">Equipo/Editor: ' + escHtml(e.team) + ' (' + escHtml(e.year) + ')</div>' +
+                '</div>' +
+                '<p class="text-xs text-slate-300 font-body leading-relaxed">' + escHtml(e.notes) + '</p>' +
+              '</article>'
+            );
+          }).join('') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function answerAceQuiz(qIdx, optIdx) {
+    state.quizAnswers[qIdx] = optIdx;
+    render();
+  }
+
+  function resetAceQuiz() {
+    state.quizAnswers = {};
+    render();
+  }
+
+  function renderAceQuizView() {
+    var db = ACE_QUIZ_DB || { meta: {}, questions: [], recommender: [] };
+    var qs = db.questions || [];
+    var answeredCount = Object.keys(state.quizAnswers).length;
+    var score = 0;
+    qs.forEach(function (q, i) { if (state.quizAnswers[i] === q.answer) score++; });
+    var rank = score >= 11 ? 'SUPREME ACE (SANGER / AMURO TIER)' : (score >= 8 ? 'ACE PILOT (LÍDER DE ESCUADRÓN)' : (score >= 5 ? 'PILOTO VETERANO' : 'CADETE EN ENTRENAMIENTO'));
+    var activeRec = (db.recommender || []).find(function (r) { return r.id === state.quizRecId; }) || (db.recommender || [])[0];
+
+    return (
+      '<div class="space-y-6">' +
+        '<section class="opf-hero-stage rounded-sm p-6 sm:p-8 space-y-4">' +
+          '<div class="flex flex-wrap items-start justify-between gap-4">' +
+            '<div class="space-y-2 max-w-3xl">' +
+              '<div class="font-mono text-[10px] font-bold tracking-[0.22em] text-rose-300 uppercase">★ ACADEMIA DE PILOTOS SRW · TRIVIA + ASISTENTE DE ENTRADA</div>' +
+              '<h1 class="font-editorial text-2xl sm:text-4xl font-bold text-white">' + escHtml((db.meta && db.meta.title) || 'Academia Ace Pilot') + '</h1>' +
+              '<p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">' + escHtml((db.meta && db.meta.subtitle) || '') + '</p>' +
+            '</div>' +
+            '<div class="bg-[#090c14]/90 border border-rose-400/40 rounded-sm px-4 py-3 font-mono text-right">' +
+              '<div class="text-[10px] text-slate-400">PUNTUACIÓN ACE</div>' +
+              '<div class="text-2xl font-bold text-[#f3dfad] tabular-nums">' + score + ' / ' + qs.length + '</div>' +
+              '<div class="text-[10px] text-rose-300 font-bold">' + (answeredCount === qs.length ? rank : (answeredCount + ' respondidas')) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-2">' +
+            '<button onclick="state.quizTab=\'trivia\'; render();" class="px-4 py-2 rounded-sm font-mono text-xs font-bold border transition ' + (state.quizTab === 'trivia' ? 'bg-rose-500 text-white border-rose-300' : 'bg-[#0b101b] text-slate-300 border-hangar-border') + '">★ PRUEBA DE PILOTO ACE (' + qs.length + ' PREGUNTAS)</button>' +
+            '<button onclick="state.quizTab=\'recommender\'; render();" class="px-4 py-2 rounded-sm font-mono text-xs font-bold border transition ' + (state.quizTab === 'recommender' ? 'bg-[#d4b46a] text-[#141006] border-[#d4b46a]' : 'bg-[#0b101b] text-slate-300 border-hangar-border') + '">◆ ASISTENTE: ¿POR CUÁL SRW EMPIEZO?</button>' +
+            (answeredCount > 0 && state.quizTab === 'trivia' ? '<button onclick="resetAceQuiz()" class="px-3 py-2 rounded-sm bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs">Reiniciar Trivia ↺</button>' : '') +
+          '</div>' +
+        '</section>' +
+
+        (state.quizTab === 'trivia' ? (
+          '<div class="space-y-4">' +
+            qs.map(function (q, qi) {
+              var picked = state.quizAnswers[qi];
+              var hasPicked = picked !== undefined;
+              return (
+                '<article class="bg-[#0b101b] border border-hangar-border rounded-sm p-5 space-y-3">' +
+                  '<div class="font-mono text-[10px] text-[#d4b46a] font-bold">PREGUNTA ' + String(qi + 1).padStart(2, '0') + ' / ' + qs.length + '</div>' +
+                  '<h2 class="text-sm sm:text-base font-bold text-white leading-snug">' + escHtml(q.q) + '</h2>' +
+                  '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                    q.options.map(function (opt, oi) {
+                      var cls = 'bg-[#070a12] border-hangar-border text-slate-200 hover:border-[#d4b46a]/60';
+                      if (hasPicked) {
+                        if (oi === q.answer) cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-100 font-bold';
+                        else if (oi === picked) cls = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                        else cls = 'bg-[#070a12] border-slate-800 text-slate-500';
+                      }
+                      return '<button onclick="answerAceQuiz(' + qi + ',' + oi + ')" class="text-left px-3.5 py-2.5 rounded-sm border text-xs font-body transition ' + cls + '">' + String.fromCharCode(65 + oi) + '. ' + escHtml(opt) + '</button>';
+                    }).join('') +
+                  '</div>' +
+                  (hasPicked ? '<div class="text-xs font-body rounded p-3 ' + (picked === q.answer ? 'bg-emerald-950/30 border border-emerald-500/40 text-emerald-200' : 'bg-rose-950/30 border border-rose-500/40 text-rose-200') + '">' + escHtml(q.explain) + '</div>' : '') +
+                '</article>'
+              );
+            }).join('') +
+          '</div>'
+        ) : (
+          '<section class="bg-[#0b101b] border border-[#d4b46a]/30 rounded-sm p-6 space-y-5">' +
+            '<h2 class="font-editorial text-xl font-bold text-white">Selecciona tu perfil de jugador:</h2>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+              (db.recommender || []).map(function (r) {
+                var act = activeRec && activeRec.id === r.id;
+                return '<button onclick="state.quizRecId=\'' + r.id + '\'; render();" class="text-left p-4 rounded-sm border transition ' + (act ? 'bg-[#d4b46a]/20 border-[#d4b46a] text-white' : 'bg-[#070a12] border-hangar-border text-slate-300 hover:border-[#d4b46a]/50') + '"><div class="text-xs sm:text-sm font-bold">' + escHtml(r.label) + '</div></button>';
+              }).join('') +
+            '</div>' +
+            (activeRec ? (
+              '<div class="bg-[#070a12] border border-[#d4b46a]/50 rounded-sm p-5 space-y-3">' +
+                '<div class="font-mono text-[10px] font-bold text-[#d4b46a] tracking-[0.2em]">VEREDICTO DEL CURADOR JEFE</div>' +
+                '<p class="text-sm text-slate-200 font-body leading-relaxed">' + escHtml(activeRec.reason) + '</p>' +
+                '<div class="flex flex-wrap gap-3 pt-1">' +
+                  (GAMES_DB[activeRec.gameId] ? '<button onclick="switchGame(\'' + activeRec.gameId + '\')" class="px-4 py-2 rounded-sm bg-[#d4b46a] hover:bg-[#e5c983] text-[#141006] font-mono text-xs font-bold transition">★ EMPEZAR POR ' + escHtml(GAMES_DB[activeRec.gameId].title) + ' →</button>' : '') +
+                  (GAMES_DB[activeRec.altId] ? '<button onclick="switchGame(\'' + activeRec.altId + '\')" class="px-4 py-2 rounded-sm bg-sky-500/20 hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/50 font-mono text-xs font-bold transition">ALTERNATIVA: ' + escHtml(GAMES_DB[activeRec.altId].title) + ' →</button>' : '') +
+                '</div>' +
+              '</div>'
+            ) : '') +
+          '</section>'
+        )) +
+      '</div>'
+    );
+  }
+
   function exportFullBackupV3() {
     var assetsList = Object.keys(state.assetsMap).map(function (k) { return state.assetsMap[k]; });
     var manifest = assetsList.map(function (a) {
@@ -5557,7 +6161,8 @@
         ppPlanner: state.ppPlanner,
         collectionOwned: state.collectionOwned,
         plamoOwned: state.plamoOwned,
-        animeWatched: state.animeWatched
+        animeWatched: state.animeWatched,
+        figuresOwned: state.figuresOwned
       },
       retroAchievements: {
         username: state.raConfig.username || '',
@@ -5601,6 +6206,7 @@
         if (pers.collectionOwned) { state.collectionOwned = Object.assign({}, state.collectionOwned, pers.collectionOwned); safeStorageSet('srw_v3_collection_owned', JSON.stringify(state.collectionOwned)); }
         if (pers.plamoOwned) { state.plamoOwned = Object.assign({}, state.plamoOwned, pers.plamoOwned); safeStorageSet('srw_v3_plamo_owned', JSON.stringify(state.plamoOwned)); }
         if (pers.animeWatched) { state.animeWatched = Object.assign({}, state.animeWatched, pers.animeWatched); safeStorageSet('srw_v3_anime_watched', JSON.stringify(state.animeWatched)); }
+        if (pers.figuresOwned) { state.figuresOwned = Object.assign({}, state.figuresOwned, pers.figuresOwned); safeStorageSet('srw_v3_figures_owned', JSON.stringify(state.figuresOwned)); }
 
         var idbAssets = Array.isArray(data.indexedDBAssets) ? data.indexedDBAssets : [];
         var restores = idbAssets.filter(function (rec) { return rec && rec.key && rec.dataUrl; }).map(function (rec) {
@@ -5674,6 +6280,13 @@
         case 'modelkits': container.innerHTML = renderModelKitsView(); break;
         case 'modelkit-detail': container.innerHTML = renderModelKitDetail(state.selectedId); break;
         case 'og-anime': container.innerHTML = renderOgAnimeView(); break;
+        case 'series-matrix': container.innerHTML = renderSeriesMatrixView(); break;
+        case 'figures': container.innerHTML = renderFiguresChogokinView(); break;
+        case 'sound-room': container.innerHTML = renderSoundRoomView(); break;
+        case 'media-vault': container.innerHTML = renderMediaVaultView(); break;
+        case 'lineage': container.innerHTML = renderLineageView(); break;
+        case 'translations': container.innerHTML = renderTranslationsView(); break;
+        case 'ace-quiz': container.innerHTML = renderAceQuizView(); break;
         case 'assets': container.innerHTML = renderAssetsManager(); break;
         case 'audit': container.innerHTML = renderAuditAndBackup(); break;
         default: container.innerHTML = renderHome();
@@ -5715,6 +6328,10 @@
   root.toggleAnimeWatched = toggleAnimeWatched;
   root.setAnimeSeries = setAnimeSeries;
   root.toggleAnimeSeriesAll = toggleAnimeSeriesAll;
+  root.toggleFigureOwned = toggleFigureOwned;
+  root.setFigureImg = setFigureImg;
+  root.answerAceQuiz = answerAceQuiz;
+  root.resetAceQuiz = resetAceQuiz;
   root.exportFullBackupV3 = exportFullBackupV3;
   root.importFullBackupV3 = importFullBackupV3;
   root.jumpCross = jumpCross;
