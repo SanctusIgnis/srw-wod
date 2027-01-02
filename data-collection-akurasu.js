@@ -542,4 +542,178 @@
   EXTRA_COLLECTION_GAMES.forEach(function (gm) {
     if (!have[gm.id]) C.games.push(gm);
   });
+
+  // ---------------------------------------------------------------------------
+  // ENRIQUECIMIENTO DE GALERÍAS MULTI-FOTO Y EDICIONES DE COLECCIONISTA
+  // ---------------------------------------------------------------------------
+  var GALLERY_AND_COLLECTOR_PATCH = {
+    'srw-oe-psp': {
+      extraImages: [
+        { url: './assets/landing/cx-srw30-cluster.jpg', caption: 'Visual Crossover — Patlabor, Zoids, Gurren Lagann, Code Geass y Eldran' },
+        { url: './assets/landing/cx-srwy-cluster.jpg', caption: 'Formato Episódico 8 Capítulos + Motor 3D sin Cuadrícula (PSN JP)' }
+      ]
+    },
+    'srw-z3-jigoku-ps3': {
+      extraImages: [
+        { url: './assets/landing/cx-srwy-cluster.jpg', caption: 'Arte Promocional HD — Z-BLUE (Genion, Unicorn, Eva Rebuild, Gurren Lagann)' }
+      ],
+      extraEditions: [
+        { name: 'Edición Reserva JP (Folleto Oficial + Código SRW 1 HD)', detail: 'La primera tirada en PS3 y PS Vita incluyó el código de descarga gratuita de Super Robot Wars (1991) HD Remake.' }
+      ]
+    },
+    'srw-z3-tengoku-ps3': {
+      extraImages: [
+        { url: './assets/landing/cx-srw30-cluster.jpg', caption: 'Clímax de la Trilogía Z — Diebuster, Gunbuster, Unicorn y Shurouga Sin' }
+      ],
+      extraEditions: [
+        { name: 'Bono Rengoku-hen (Campaña Puente de 15 Escenarios)', detail: 'Incluido en la primera tirada física de PS3/Vita; conecta Jigoku-hen con Tengoku-hen.' }
+      ]
+    },
+    'srw-k-ds': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Titles/Super%20Robot%20Taisen%20K%20(Japan).png', caption: 'Pantalla de Título Dual Screen (Nintendo DS, 2009)' },
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Snaps/Super%20Robot%20Taisen%20K%20(Japan).png', caption: 'Captura Real de Combate Partner Battle (NDS)' }
+      ]
+    },
+    'srw-l-ds': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Titles/Super%20Robot%20Taisen%20L%20(Japan).png', caption: 'Pantalla de Título Dual Screen (Nintendo DS, 2010)' },
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Snaps/Super%20Robot%20Taisen%20L%20(Japan).png', caption: 'Captura Real de Combate en Hardware NDS' }
+      ]
+    },
+    'srw-neo-wii': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Wii/Named_Titles/Super%20Robot%20Taisen%20NEO%20(Japan).png', caption: 'Pantalla de Título 3D (Nintendo Wii, 2009)' },
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Wii/Named_Snaps/Super%20Robot%20Taisen%20NEO%20(Japan).png', caption: 'Captura Real del Motor 3D sin Cuadrícula (Wii)' }
+      ]
+    },
+    'srw-shin-ps1': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Titles/Shin%20Super%20Robot%20Taisen%20(Japan).png', caption: 'Pantalla de Título Original (PlayStation 1, 1996)' },
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Snaps/Shin%20Super%20Robot%20Taisen%20(Japan).png', caption: 'Captura Real 3D Escala Real (Debut SRX Team)' },
+        { url: './assets/landing/og-kaida-srx.jpg', caption: 'Lámina Oficial — SRX-00 (Nacido en Shin SRW, 1996)' }
+      ]
+    },
+    'srw-compact1-ws': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Bandai%20-%20WonderSwan/Named_Titles/Super%20Robot%20Taisen%20Compact%20(Japan).png', caption: 'Pantalla de Título WonderSwan (1999)' },
+        { url: 'https://thumbnails.libretro.com/Bandai%20-%20WonderSwan/Named_Snaps/Super%20Robot%20Taisen%20Compact%20(Japan).png', caption: 'Captura Real en Hardware WonderSwan' }
+      ]
+    },
+    'srw-compact3-wsc': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Bandai%20-%20WonderSwan%20Color/Named_Titles/Super%20Robot%20Taisen%20Compact%203%20(Japan).png', caption: 'Pantalla de Título WonderSwan Color (2003)' },
+        { url: 'https://thumbnails.libretro.com/Bandai%20-%20WonderSwan%20Color/Named_Snaps/Super%20Robot%20Taisen%20Compact%203%20(Japan).png', caption: 'Captura Real — Debut de Ialdabaoth y Escaflowne' }
+      ],
+      extraEditions: [
+        { name: 'Tirada Única WonderSwan Color (2003)', detail: 'Nunca tuvo reedición económica ni port directo; su caja vertical de cartón y manual a color intactos lo convierten en un grial mayor.' }
+      ]
+    },
+    'srw-mxp-psp': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation%20Portable/Named_Titles/Super%20Robot%20Taisen%20MX%20Portable%20(Japan).png', caption: 'Pantalla de Título Panorámica 16:9 (PSP, 2005)' },
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation%20Portable/Named_Snaps/Super%20Robot%20Taisen%20MX%20Portable%20(Japan).png', caption: 'Captura Real en Hardware PSP' }
+      ],
+      extraEditions: [
+        { name: 'Edición PSP The Best (2007)', detail: 'Reedición económica japonesa en UMD con portada plateada y el mismo contenido completo.' }
+      ]
+    },
+    'srw-completebox-ps1': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Titles/Super%20Robot%20Taisen%20Complete%20Box%20(Japan).png', caption: 'Pantalla de Título — SRW Complete Box (PS1, 1999)' },
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Snaps/Super%20Robot%20Taisen%20Complete%20Box%20(Japan).png', caption: 'Captura Real Remake 32-Bit (SRW 2 / 3 / EX)' }
+      ]
+    },
+    'srw-2g-gb': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy/Named_Titles/Dai-2-Ji%20Super%20Robot%20Taisen%20G%20(Japan).png', caption: 'Pantalla de Título Game Boy (1995)' },
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy/Named_Snaps/Dai-2-Ji%20Super%20Robot%20Taisen%20G%20(Japan).png', caption: 'Captura Real — Debut de G Gundam y V Gundam' }
+      ],
+      extraEditions: [
+        { name: 'Edición Super Game Boy Compatible (1995)', detail: 'Incluye marco temático personalizado y paletas de color al jugarse en Super Famicom mediante Super Game Boy.' }
+      ]
+    },
+    'srw-4s-ps1': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Titles/Dai-4-Ji%20Super%20Robot%20Taisen%20S%20(Japan).png', caption: 'Pantalla de Título PS1 (Primer SRW con Voces, 1996)' },
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation/Named_Snaps/Dai-4-Ji%20Super%20Robot%20Taisen%20S%20(Japan).png', caption: 'Captura Real PS1 con Cinemáticas y Seiyuu' }
+      ],
+      extraEditions: [
+        { name: 'Edición PlayStation The Best (1997)', detail: 'Reedición oficial de Banpresto con etiqueta dorada The Best tras superar las 500.000 copias.' }
+      ]
+    },
+    'srw-1hd-ps3': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy/Named_Titles/Super%20Robot%20Taisen%20(Japan).png', caption: 'Homenaje al Clásico de 1991 Remasterizado en HD (PS3 / Vita, 2014)' }
+      ],
+      extraEditions: [
+        { name: 'Código Exclusivo Primera Tirada 3rd SRW Z Jigoku-hen', detail: 'Originalmente entregado gratis con las primeras copias de Jigoku-hen antes de venderse por separado en PSN JP.' }
+      ]
+    },
+    'srw-ogdp-ps3': {
+      extraImages: [
+        { url: './assets/landing/og-kaida-cybuster.jpg', caption: 'Universo La Gias & Shu Shirakawa (Granzon / Neo Granzon)' }
+      ]
+    },
+    'srw-ef-exceed-ds': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Titles/Mugen%20no%20Frontier%20EXCEED%20-%20Super%20Robot%20Taisen%20OG%20Saga%20(Japan).png', caption: 'Pantalla de Título — Endless Frontier EXCEED (NDS, 2010)' },
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Snaps/Mugen%20no%20Frontier%20EXCEED%20-%20Super%20Robot%20Taisen%20OG%20Saga%20(Japan).png', caption: 'Captura Real de Combate de Combos (Monolith Soft)' }
+      ]
+    },
+    'srw-sc12-ps2': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Titles/Super%20Robot%20Taisen%20-%20Scramble%20Commander%20(Japan).png', caption: 'Pantalla de Título RTS 3D (PS2, 2003)' },
+        { url: 'https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Snaps/Super%20Robot%20Taisen%20-%20Scramble%20Commander%20(Japan).png', caption: 'Captura Real de Batalla en Tiempo Real (PS2)' }
+      ],
+      extraEditions: [
+        { name: 'Bono de Reserva Scramble Commander the 2nd (2007)', detail: 'Incluyó un DVD promocional especial con tráilers de mechas en escala real y arte de Macross Zero.' }
+      ]
+    },
+    'srw-gakuen-ds': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Titles/SupaRobo%20Gakuen%20(Japan).png', caption: 'Pantalla de Título — Super Robot Gakuen (NDS, 2009)' },
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%20DS/Named_Snaps/SupaRobo%20Gakuen%20(Japan).png', caption: 'Captura Real del Simulador Escolar 5v5 (NDS)' }
+      ],
+      extraEditions: [
+        { name: 'Bono de Reserva JP (Libreto Academia SupaRobo)', detail: 'Folleto ilustrado con perfiles de estudiantes y estrategias de equipos para el modo duelo.' }
+      ]
+    },
+    'srw-linkbattler-gbc': {
+      extraImages: [
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Color/Named_Titles/Super%20Robot%20Taisen%20-%20Link%20Battler%20(Japan).png', caption: 'Pantalla de Título Game Boy Color (1999)' },
+        { url: 'https://thumbnails.libretro.com/Nintendo%20-%20Game%20Boy%20Color/Named_Snaps/Super%20Robot%20Taisen%20-%20Link%20Battler%20(Japan).png', caption: 'Captura Real — Duelo 3v3 Compatible con SRW 64' }
+      ],
+      extraEditions: [
+        { name: 'Pack Oficial Transfer Pak N64 + SRW 64', detail: 'Se promocionó junto al Nintendo 64 Transfer Pak para intercambiar unidades exclusivas con Super Robot Wars 64.' }
+      ]
+    },
+    'srw-xomega-mobile': {
+      extraImages: [
+        { url: './assets/landing/cx-srw30-hero.jpg', caption: 'Legado de más de 100 Franquicias Crossover (2015–2021)' }
+      ]
+    },
+    'srw-dd-mobile': {
+      extraImages: [
+        { url: './assets/landing/cx-srwy-hero.jpg', caption: 'Servicio Continuo Táctico + Eventos Cross-Pilot (2019–Presente)' }
+      ]
+    }
+  };
+
+  C.games.forEach(function (gm) {
+    var patch = GALLERY_AND_COLLECTOR_PATCH[gm.id];
+    if (!patch) return;
+    if (patch.extraImages) {
+      gm.images = gm.images || [];
+      patch.extraImages.forEach(function (im) {
+        if (!gm.images.some(function (x) { return x.url === im.url; })) gm.images.push(im);
+      });
+    }
+    if (patch.extraEditions) {
+      gm.specialEditions = gm.specialEditions || [];
+      patch.extraEditions.forEach(function (ed) {
+        if (!gm.specialEditions.some(function (x) { return x.name === ed.name; })) gm.specialEditions.push(ed);
+      });
+    }
+  });
 })(window);
