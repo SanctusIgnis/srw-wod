@@ -4891,7 +4891,10 @@
 
             '<div class="bg-[#0b101b] border border-hangar-border rounded-sm px-4 py-2.5 font-mono text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">' +
               '<span><strong class="text-slate-100">Runners y Piezas:</strong> ' + escHtml(k.runners || '12 runners') + '</span>' +
-              '<button onclick="togglePlamoStatus(\'' + k.id + '\')" class="px-4 py-1.5 rounded-sm border font-mono text-[10px] font-bold tracking-[0.14em] transition ' + stBtnCls + '">' + stBtnTxt + '</button>' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                (k.storeUrl ? '<a href="' + escAttr(k.storeUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-[#101626] hover:bg-sky-400 text-sky-200 hover:text-[#04111f] border border-sky-400/45 font-mono text-[10px] font-bold tracking-[0.12em] transition">VER EN TIENDA (' + escHtml(k.storeName || 'Ref.') + ') ↗</a>' : '') +
+                '<button onclick="togglePlamoStatus(\'' + k.id + '\')" class="px-4 py-1.5 rounded-sm border font-mono text-[10px] font-bold tracking-[0.14em] transition ' + stBtnCls + '">' + stBtnTxt + '</button>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</section>' +
