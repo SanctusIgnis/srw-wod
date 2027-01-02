@@ -88,9 +88,35 @@
     'srwbx:unit:agefx-bx': 'srwv:unit:unicorn-v',
     // SRW GC / NEO / X-Ω / DD / SC / Gakuen
     'srwgc:unit:soulsaber-gc': 'ogmd:unit:soul-saber-ff-md',
+    'srwgc:unit:mazinkaiser-gc': 'srwf:unit:mazinkaiser-srwf',
     'srwdd:unit:didarion-dd': 'srw30:unit:huckebein-30th',
+    'srwdd:unit:hi-nu-dd': 'srw1:unit:nu-gundam',
+    'srwsc:unit:eva01-sc': 'srwf:unit:eva-01-srwf',
+    'srwsc:unit:freedom-sc': 'srwv:unit:strike-freedom-v',
+    'srwsc:unit:mazinger-sc': 'srw1:unit:mazinger-z',
     'srwgakuen:unit:gakuen-sim': 'og1:unit:alteisen',
-    'srwgakuen:unit:linkbattler-unit': 'srw1:unit:rx-78-2'
+    'srwgakuen:unit:linkbattler-unit': 'srw1:unit:rx-78-2',
+    'srwgakuen:unit:alteisen-gak': 'og1:unit:alteisen',
+    'srwgakuen:unit:valzacard-gak': 'srww:unit:valzacard-w',
+    'srwgakuen:unit:gaogaigar-gak': 'srwalpha3:unit:genesic-gaogaigar-a3',
+    'srwgakuen:unit:strikefreedom-gak': 'srwv:unit:strike-freedom-v',
+    // Shin / 64 / Compact 1-3 nuevos
+    'srwshin:unit:r2-shin': 'og1:unit:r-2-powered',
+    'srwshin:unit:r3-shin': 'og1:unit:r-3-powered',
+    'srwshin:unit:wingzero-shin': 'srwf:unit:wing-zero-srwf',
+    'srwshin:unit:voltes-shin': 'srwa:unit:voltes-v-srwa',
+    'srw64:unit:shingetter-64': 'srwalpha:unit:shin-getter-alpha',
+    'srw64:unit:wingzero-64': 'srwf:unit:wing-zero-srwf',
+    'srw64:unit:dancouga-64': 'srw4:unit:dancouga-srw4',
+    'srwcompact:unit:billbine-c1': 'srw4:unit:billbine-srw4',
+    'srwcompact:unit:mazinger-c1': 'srw1:unit:mazinger-z',
+    'srwcompact:unit:nu-c1': 'srw1:unit:nu-gundam',
+    'srwcompact:unit:combattler-c1': 'srw4:unit:combattler-v-srw4',
+    'srwcompact:unit:raideen-c1': 'srw4:unit:raideen-srw4',
+    'srwcompact2:unit:persoen-c2': 'og2:unit:persoenlichkeit',
+    'srwcompact2:unit:god-c2': 'srwa:unit:god-gundam-srwa',
+    'srwcompact2:unit:dancouga-c2': 'srw4:unit:dancouga-srw4',
+    'srwcompact3:unit:billbine-c3': 'srw4:unit:billbine-srw4'
   };
 
   // --- Mapeos Exactos de Pilotos ---
@@ -118,7 +144,20 @@
     'srwk:pilot:kira-k': 'srwj:pilot:kira-srwj',
     'srwl:pilot:shinji-l': 'srwf:pilot:shinji-srwf',
     'srwl:pilot:alto-l': 'srwz2:pilot:alto-z2',
-    'srwbx:pilot:guy-bx': 'srwalpha2:pilot:guy-a2'
+    'srwbx:pilot:guy-bx': 'srwalpha2:pilot:guy-a2',
+    // Nuevos pilotos de las 11 entregas expandidas
+    'srwshin:pilot:rai-shin': 'og1:pilot:rai',
+    'srwshin:pilot:aya-shin': 'og1:pilot:aya',
+    'srw64:pilot:ryoma-64': 'srw2:pilot:ryoma-srw2',
+    'srwcompact:pilot:amuro-c1': 'srw2:pilot:amuro-srw2',
+    'srwcompact2:pilot:alfimi-c2': 'og2:pilot:alfimi',
+    'srwcompact2:pilot:domon-c2': 'srwa:pilot:domon-srwa',
+    'srwdd:pilot:amuro-dd': 'srw2:pilot:amuro-srw2',
+    'srwsc:pilot:shinji-sc': 'srwf:pilot:shinji-srwf',
+    'srwsc:pilot:kira-sc': 'srwj:pilot:kira-srwj',
+    'srwgakuen:pilot:kyosuke-gak': 'og1:pilot:kyosuke',
+    'srwgakuen:pilot:guy-gak': 'srwalpha2:pilot:guy-a2',
+    'srwgakuen:pilot:kira-gak': 'srwj:pilot:kira-srwj'
   };
 
   Object.keys(UNIT_ALIASES).forEach(function (k) { alias(k, UNIT_ALIASES[k]); });
